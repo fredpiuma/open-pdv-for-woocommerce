@@ -203,15 +203,9 @@ class Frontend {
 		$initial_props = wp_json_encode( $vars );
 		$cdn_base_url  = wp_json_encode( $app_base_url );
 
-		/**
-		 * Add path to worker scripts.
-		 */
-		$idb_worker  = PLUGIN_URL . 'assets/js/indexeddb.worker.js';
-
 		// Frontend globals and initialProps.
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Inline JavaScript for POS frontend
 		echo "<script>
-    var idbWorker = '{$idb_worker}';
     var initialProps = {$initial_props};
     var cdnBaseUrl = {$cdn_base_url};
 	var baseUrl = '{$open_pdv_base_path}';

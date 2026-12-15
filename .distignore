@@ -1,0 +1,14 @@
+.git
+.github
+.gitignore
+.distignore
+node_modules
+packages
+docs
+pnpm-lock.yaml
+pnpm-workspace.yaml
+package.json
+turbo.json
+eslint.config.mjs
+CONTEXT.md
+GLOSSARY.md

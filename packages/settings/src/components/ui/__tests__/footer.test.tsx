@@ -8,7 +8,7 @@ describe('Footer', () => {
 	it('renders the author contact links and no third-party host', () => {
 		const { container } = render(<Footer />);
 
-		expect(screen.getByText('Need help?')).toBeTruthy();
+		expect(screen.getByText('Precisa de uma solução sob medida para a sua loja?')).toBeTruthy();
 		const links = Array.from(container.querySelectorAll('a')).map((a) => a.getAttribute('href'));
 		expect(links).toEqual([
 			'https://wa.me/5511914636944',

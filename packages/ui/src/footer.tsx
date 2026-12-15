@@ -24,7 +24,7 @@ export const CONTACT_LINKS = [
  * should pass translated strings.
  */
 export function Footer({
-	needHelpLabel = 'Need help?',
+	needHelpLabel = 'Precisa de uma solução sob medida para a sua loja?',
 	opensNewTabLabel = '(opens in new tab)',
 }: FooterProps) {
 	const newTabHint = <span className="openpdv:sr-only">{` ${opensNewTabLabel}`}</span>;
@@ -32,6 +32,7 @@ export function Footer({
 	return (
 		<footer className="openpdv:border-t openpdv:border-gray-200 openpdv:shrink-0 openpdv:px-6 openpdv:py-2 openpdv:flex openpdv:flex-col openpdv:sm:flex-row openpdv:flex-wrap openpdv:items-start openpdv:gap-x-4 openpdv:gap-y-2 openpdv:text-xs">
 			<span className="openpdv:font-semibold openpdv:text-gray-500">{needHelpLabel}</span>
+			<span className="openpdv:text-gray-500">Frederico de Castro · Senior Web Developer &amp; Software Architect</span>
 			<div className={groupClassName}>
 				{CONTACT_LINKS.map((link) => (
 					<a
