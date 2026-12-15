@@ -1,0 +1,3 @@
+var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="c1b4b314-bb97-458c-ac8c-5c5281898681",_sentryDebugIdIdentifier="sentry-dbid-c1b4b314-bb97-458c-ac8c-5c5281898681")}catch(e){}
+var SENTRY_RELEASE;SENTRY_RELEASE={name: "WCPOS", version: "2.0.7"};
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return t.GalleryComponent}});var t=r(d[0])},1011,[1412]);
