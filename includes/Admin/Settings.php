@@ -41,7 +41,6 @@ class Settings {
 		 * @param Settings $this Settings class instance for the current admin context.
 		 */
 		do_action( 'open_pdv_admin_settings_init', $this );
-		do_action_deprecated( 'open_pdv_admin_settings_init', array( $this ), '2.0.0', 'open_pdv_admin_settings_init' );
 	}
 
 	/**
@@ -150,7 +149,7 @@ class Settings {
 			? WC()->countries->get_base_country()
 			: '';
 		$store_options = apply_filters( 'open_pdv_cloud_print_store_options', array() );
-		$store_options = apply_filters_deprecated( 'open_pdv_cloud_print_store_options', array( $store_options ), '2.0.0', 'open_pdv_cloud_print_store_options' );
+		$store_options = $store_options;
 		// Embedded data is encoded with markup characters hex-escaped.
 		$json_flags      = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 

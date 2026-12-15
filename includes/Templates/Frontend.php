@@ -65,15 +65,12 @@ class Frontend {
 
 		// last chance before frontend template is rendered.
 		do_action( 'open_pdv_frontend_template_redirect' );
-		do_action_deprecated( 'open_pdv_frontend_template_redirect', array(), '2.0.0', 'open_pdv_frontend_template_redirect' );
 
 		// add head & footer actions.
 		add_action( 'open_pdv_head', array( $this, 'head' ) );
 		add_action( 'open_pdv_footer', array( $this, 'footer' ) );
 		// A theme's pos.php override fires the 1.x names itself; the bridge
 		// lives on the listener side (ADR 0041).
-		add_action( 'open_pdv_head', array( $this, 'legacy_head' ) );
-		add_action( 'open_pdv_footer', array( $this, 'legacy_footer' ) );
 
 		// Generate user credentials BEFORE including template to ensure cookies can be set.
 		// The set_web_session_cookie() call in Auth::get_user_data() requires headers not yet sent.
@@ -96,21 +93,7 @@ class Frontend {
 		return add_query_arg( SHORT_NAME, '1', $login_url );
 	}
 
-	/**
-	 * Re-fire `open_pdv_head` (1.x) as `open_pdv_head`.
-	 */
-	public function legacy_head(): void {
-		_deprecated_hook( 'open_pdv_head', '2.0.0', 'open_pdv_head' );
-		do_action( 'open_pdv_head' );
-	}
 
-	/**
-	 * Re-fire `open_pdv_footer` (1.x) as `open_pdv_footer`.
-	 */
-	public function legacy_footer(): void {
-		_deprecated_hook( 'open_pdv_footer', '2.0.0', 'open_pdv_footer' );
-		do_action( 'open_pdv_footer' );
-	}
 
 	/**
 	 * Output the head scripts.
@@ -140,7 +123,7 @@ class Frontend {
 			'open_pdv_development_mode',
 			( \defined( 'OPEN_PDV_DEVELOPMENT' ) && OPEN_PDV_DEVELOPMENT ) || ( isset( $_ENV['DEVELOPMENT'] ) && wp_validate_boolean( sanitize_text_field( wp_unslash( $_ENV['DEVELOPMENT'] ) ) ) )
 		);
-		return (bool) apply_filters_deprecated( 'open_pdv_development_mode', array( $filtered ), '2.0.0', 'open_pdv_development_mode' );
+		return (bool) $filtered;
 	}
 
 	/**
@@ -216,7 +199,7 @@ class Frontend {
 		 * @hook open_pdv_inline_vars
 		 */
 		$vars = apply_filters( 'open_pdv_inline_vars', $vars );
-		$vars = apply_filters_deprecated( 'open_pdv_inline_vars', array( $vars ), '2.0.0', 'open_pdv_inline_vars' );
+		$vars = $vars;
 		$initial_props = wp_json_encode( $vars );
 		$cdn_base_url  = wp_json_encode( $app_base_url );
 

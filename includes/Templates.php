@@ -751,7 +751,7 @@ class Templates {
 		 * @hook open_pdv_wp_overnight_pdf_templates_enabled
 		 */
 		$filtered = apply_filters( 'open_pdv_wp_overnight_pdf_templates_enabled', $available );
-		return (bool) apply_filters_deprecated( 'open_pdv_wp_overnight_pdf_templates_enabled', array( $filtered ), '2.0.0', 'open_pdv_wp_overnight_pdf_templates_enabled' );
+		return (bool) $filtered;
 	}
 
 	/**

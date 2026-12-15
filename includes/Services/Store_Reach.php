@@ -55,7 +55,7 @@ final class Store_Reach {
 	 */
 	public static function for_request( \WP_REST_Request $request ): self {
 		$answer = apply_filters( self::FILTER, array(), $request );
-		$answer = apply_filters_deprecated( 'open_pdv_closures_list_args', array( $answer, $request ), '2.0.0', 'open_pdv_closures_list_args' );
+		$answer = $answer;
 		if ( ! is_array( $answer ) ) {
 			Logger::warning(
 				'Store reach refused: ' . self::FILTER . ' did not return an array',

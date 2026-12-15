@@ -287,7 +287,7 @@ class Cloud_Print_Trigger_Service {
 		 * @param \WC_Order $order       The order being processed.
 		 */
 		$assignments = apply_filters( 'open_pdv_cloud_print_assignments', $assignments, $order );
-		$assignments = apply_filters_deprecated( 'open_pdv_cloud_print_assignments', array( $assignments, $order ), '2.0.0', 'open_pdv_cloud_print_assignments' );
+		$assignments = $assignments;
 		if ( ! \is_array( $assignments ) ) {
 			$assignments = array();
 		}

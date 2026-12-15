@@ -35,7 +35,7 @@ class Gallery_Registry {
 		 * @param array<string,array<string,mixed>> $catalogue Gallery templates keyed by template key.
 		 */
 		$filtered = apply_filters( 'open_pdv_gallery_templates', self::catalogue() );
-		return (array) apply_filters_deprecated( 'open_pdv_gallery_templates', array( $filtered ), '2.0.0', 'open_pdv_gallery_templates' );
+		return (array) $filtered;
 	}
 
 	/**

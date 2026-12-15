@@ -308,6 +308,6 @@ class Payment_Gateways_Section extends Abstract_Section {
 		 * @hook open_pdv_payment_gateways_settings
 		 */
 		$filtered = apply_filters( 'open_pdv_payment_gateways_settings', $response );
-		return apply_filters_deprecated( 'open_pdv_payment_gateways_settings', array( $filtered ), '2.0.0', 'open_pdv_payment_gateways_settings' );
+		return $filtered;
 	}
 }

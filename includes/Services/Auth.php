@@ -431,7 +431,7 @@ class Auth {
 		 * @hook open_pdv_jwt_access_token_before_sign
 		 */
 		$payload = apply_filters( 'open_pdv_jwt_access_token_before_sign', $token, $user );
-		$payload = apply_filters_deprecated( 'open_pdv_jwt_access_token_before_sign', array( $payload, $user ), '2.0.0', 'open_pdv_jwt_access_token_before_sign' );
+		$payload = $payload;
 		$token   = JWT::encode( $payload, $this->get_secret_key(), 'HS256' );
 
 		$expires_at        = $this->get_payload_claim( $payload, 'exp' );
@@ -522,7 +522,7 @@ class Auth {
 		 * @hook open_pdv_jwt_refresh_token_before_sign
 		 */
 		$token = apply_filters( 'open_pdv_jwt_refresh_token_before_sign', $token, $user );
-		$token = apply_filters_deprecated( 'open_pdv_jwt_refresh_token_before_sign', array( $token, $user ), '2.0.0', 'open_pdv_jwt_refresh_token_before_sign' );
+		$token = $token;
 		$token = JWT::encode( $token, $this->get_refresh_secret_key(), 'HS256' );
 
 		if ( $reuse ) {
@@ -1024,7 +1024,7 @@ class Auth {
 	 */
 	private function get_access_token_expire( int $issued_at ): int {
 		$filtered = apply_filters( 'open_pdv_jwt_access_token_expire', $issued_at + ( HOUR_IN_SECONDS / 2 ), $issued_at );
-		return (int) apply_filters_deprecated( 'open_pdv_jwt_access_token_expire', array( $filtered, $issued_at ), '2.0.0', 'open_pdv_jwt_access_token_expire' );
+		return (int) $filtered;
 	}
 
 	/**
@@ -1041,7 +1041,7 @@ class Auth {
 	 */
 	private function get_refresh_token_expire( int $issued_at ): int {
 		$filtered = apply_filters( 'open_pdv_jwt_refresh_token_expire', $issued_at + ( DAY_IN_SECONDS * 30 ), $issued_at );
-		return (int) apply_filters_deprecated( 'open_pdv_jwt_refresh_token_expire', array( $filtered, $issued_at ), '2.0.0', 'open_pdv_jwt_refresh_token_expire' );
+		return (int) $filtered;
 	}
 
 	/**

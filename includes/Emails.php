@@ -32,7 +32,7 @@ class Emails {
 				'failed_order',
 			)
 		);
-		$admin_emails = apply_filters_deprecated( 'open_pdv_admin_emails', array( $admin_emails ), '2.0.0', 'open_pdv_admin_emails' );
+		$admin_emails = $admin_emails;
 
 		$customer_emails = apply_filters(
 			'open_pdv_customer_emails',
@@ -44,7 +44,7 @@ class Emails {
 				'customer_refunded_order',
 			)
 		);
-		$customer_emails = apply_filters_deprecated( 'open_pdv_customer_emails', array( $customer_emails ), '2.0.0', 'open_pdv_customer_emails' );
+		$customer_emails = $customer_emails;
 
 		// Hook into email enabled filters - this is the main control mechanism.
 		foreach ( $admin_emails as $email_id ) {
@@ -105,7 +105,7 @@ class Emails {
 		 * @param WC_Email $email_class The email class instance.
 		 */
 		$filtered = apply_filters( 'open_pdv_admin_email_enabled', $is_enabled, $email_id, $order, $email_class );
-		return apply_filters_deprecated( 'open_pdv_admin_email_enabled', array( $filtered, $email_id, $order, $email_class ), '2.0.0', 'open_pdv_admin_email_enabled' );
+		return $filtered;
 	}
 
 	/**
@@ -144,7 +144,7 @@ class Emails {
 		 * @param WC_Email $email_class The email class instance.
 		 */
 		$filtered = apply_filters( 'open_pdv_customer_email_enabled', $is_enabled, $email_id, $order, $email_class );
-		return apply_filters_deprecated( 'open_pdv_customer_email_enabled', array( $filtered, $email_id, $order, $email_class ), '2.0.0', 'open_pdv_customer_email_enabled' );
+		return $filtered;
 	}
 
 	/**

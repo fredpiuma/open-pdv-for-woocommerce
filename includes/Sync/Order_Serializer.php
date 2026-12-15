@@ -142,7 +142,7 @@ final class Order_Serializer {
 			 * This filter is additive and must not remove WooCommerce REST fields.
 			 */
 			$payload = apply_filters( 'open_pdv_sync_serialized_order', $payload, $order, $request );
-			$payload = (array) apply_filters_deprecated( 'open_pdv_sync_serialized_order', array( $payload, $order, $request ), '2.0.0', 'open_pdv_sync_serialized_order' );
+			$payload = (array) $payload;
 		}
 
 		return $payload;
@@ -522,7 +522,7 @@ final class Order_Serializer {
 		 * @param string[] $fields Top-level order keys inside the hash.
 		 */
 		$fields = apply_filters( 'open_pdv_sync_order_revision_fields', $fields );
-		$fields = (array) apply_filters_deprecated( 'open_pdv_sync_order_revision_fields', array( $fields ), '2.0.0', 'open_pdv_sync_order_revision_fields' );
+		$fields = (array) $fields;
 
 		// tax_ids is a read-time decoration (Tax_Id_Reader) wc/v3 never carries and
 		// _rxdb_digest is transport metadata; neither is a schema key, so scoping

@@ -358,7 +358,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 
 		$filters   = array( 'status' => (string) $request->get_param( 'status' ) );
 		$ttl = apply_filters( 'open_pdv_integrity_scan_cache_ttl', 120 );
-		$ttl = (int) apply_filters_deprecated( 'open_pdv_integrity_scan_cache_ttl', array( $ttl ), '2.0.0', 'open_pdv_integrity_scan_cache_ttl' );
+		$ttl = (int) $ttl;
 		$key_parts = array( $collection, $bucket_size, $filters, $window_start, $window_end );
 		// Two product scopes (say, two store languages) must never share a cached aggregate.
 		$scope = 'products' === $collection ? Digest_Index::product_scope_sql( 't.id' ) : '';

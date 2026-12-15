@@ -340,7 +340,7 @@ class Raster_Thermal_Emitter {
 		 * @param string $path Absolute path to a .ttf file.
 		 */
 		$path = apply_filters( 'open_pdv_receipt_raster_font', $bundled );
-		$path = (string) apply_filters_deprecated( 'open_pdv_receipt_raster_font', array( $path ), '2.0.0', 'open_pdv_receipt_raster_font' );
+		$path = (string) $path;
 
 		if ( '' === $path || ! is_readable( $path ) ) {
 			return is_readable( $bundled ) ? $bundled : '';

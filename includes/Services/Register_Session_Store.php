@@ -377,7 +377,7 @@ final class Register_Session_Store {
 			if ( 'closed' === $fields['status'] ) {
 				$threshold = Settings::instance()->get_general_settings()['variance_threshold'] ?? '';
 				$threshold = apply_filters( 'open_pdv_session_variance_threshold', $threshold, $session );
-				$threshold = apply_filters_deprecated( 'open_pdv_session_variance_threshold', array( $threshold, $session ), '2.0.0', 'open_pdv_session_variance_threshold' );
+				$threshold = $threshold;
 				$approved = Closure_Store::tenders( $session['approved_counted'] ?? null );
 				$counted = Closure_Store::tenders( $fields['counted'] );
 				if ( 'closed' === $session['status'] && Closure_Store::tenders( $session['counted'] ) != $counted ) {

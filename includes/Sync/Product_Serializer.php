@@ -266,7 +266,7 @@ final class Product_Serializer {
 		 * @var mixed $augmented
 		 */
 		$augmented = apply_filters( 'open_pdv_sync_serialized_product', $payload, $object, $request );
-		$augmented = apply_filters_deprecated( 'open_pdv_sync_serialized_product', array( $augmented, $object, $request ), '2.0.0', 'open_pdv_sync_serialized_product' );
+		$augmented = $augmented;
 
 		return \is_array( $augmented ) ? $augmented : $payload;
 	}

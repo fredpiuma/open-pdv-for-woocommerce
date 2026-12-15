@@ -157,17 +157,6 @@ class Menu {
 				'settings' => $this->settings_screen_id,
 			)
 		);
-		do_action_deprecated(
-			'open_pdv_register_pos_admin',
-			array(
-				array(
-					'toplevel' => $this->toplevel_screen_id,
-					'settings' => $this->settings_screen_id,
-				),
-			),
-			'2.0.0',
-			'open_pdv_register_pos_admin'
-		);
 	}
 
 	/**
@@ -245,7 +234,7 @@ class Menu {
 		 * @hook open_pdv_template_gallery_preview_base_url
 		 */
 		$filtered = apply_filters( 'open_pdv_template_gallery_preview_base_url', $url );
-		return apply_filters_deprecated( 'open_pdv_template_gallery_preview_base_url', array( $filtered ), '2.0.0', 'open_pdv_template_gallery_preview_base_url' );
+		return $filtered;
 	}
 
 	/**

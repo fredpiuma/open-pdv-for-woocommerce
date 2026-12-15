@@ -134,7 +134,6 @@ final class Fiscal_Record_Writers {
 		 * @param array    $fields Record fields as offered to the store.
 		 */
 		do_action( 'open_pdv_fiscal_record_failed', $type, $order, $fields );
-		do_action_deprecated( 'open_pdv_fiscal_record_failed', array( $type, $order, $fields ), '2.0.0', 'open_pdv_fiscal_record_failed' );
 		return false;
 	}
 
@@ -475,7 +474,6 @@ final class Fiscal_Record_Writers {
 			/* translators: %s: fiscal record type (sale, refund, void, cancellation). */
 			$order->add_order_note( sprintf( __( 'POS fiscal %s record could not be written; it will need recovery.', 'open-pdv-for-woocommerce' ), 'sale' ) );
 			do_action( 'open_pdv_fiscal_record_failed', 'sale', $order, array() );
-			do_action_deprecated( 'open_pdv_fiscal_record_failed', array( 'sale', $order, array() ), '2.0.0', 'open_pdv_fiscal_record_failed' );
 		}
 	}
 
@@ -911,7 +909,7 @@ final class Fiscal_Record_Writers {
 			 * @param int   $order_id Order ID.
 			 */
 			$enriched = apply_filters( 'open_pdv_fiscal_snapshot_enrich', $snapshot, $order_id );
-			$enriched = apply_filters_deprecated( 'open_pdv_fiscal_snapshot_enrich', array( $enriched, $order_id ), '2.0.0', 'open_pdv_fiscal_snapshot_enrich' );
+			$enriched = $enriched;
 			return is_array( $enriched ) ? $enriched : $snapshot;
 		};
 		return $fields;
@@ -995,7 +993,6 @@ final class Fiscal_Record_Writers {
 	private function fail_quietly( string $type, WC_Order $order, WC_Order_Refund $refund, \Throwable $error ): void {
 		Logger::log( 'Fiscal ' . $type . ' record failed: ' . $error->getMessage() );
 		do_action( 'open_pdv_fiscal_record_failed', $type, $order, array( 'refund_id' => $refund->get_id() ) );
-		do_action_deprecated( 'open_pdv_fiscal_record_failed', array( $type, $order, array( 'refund_id' => $refund->get_id() ) ), '2.0.0', 'open_pdv_fiscal_record_failed' );
 	}
 
 	/** Provenance for a refund's records: the refund's own stamp and its session's store.
@@ -1174,7 +1171,6 @@ final class Fiscal_Record_Writers {
 						// Only the sweep retries it now (the parked entry selects the order): tell a human once.
 						$order->add_order_note( __( 'POS fiscal tender correction record could not be written; it will need recovery.', 'open-pdv-for-woocommerce' ) );
 						do_action( 'open_pdv_fiscal_record_failed', 'late_sale', $order, $context );
-						do_action_deprecated( 'open_pdv_fiscal_record_failed', array( 'late_sale', $order, $context ), '2.0.0', 'open_pdv_fiscal_record_failed' );
 					}
 					$fresh = wc_get_order( $order->get_id() );
 					if ( $fresh instanceof WC_Order ) {

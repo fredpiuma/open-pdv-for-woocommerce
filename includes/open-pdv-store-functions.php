@@ -34,7 +34,7 @@ if ( ! \function_exists( 'open_pdv_get_stores' ) ) {
 		$store = new Store();
 
 		$filtered = apply_filters( 'open_pdv_get_stores', array( $store ), $args );
-		return apply_filters_deprecated( 'open_pdv_get_stores', array( $filtered, $args ), '2.0.0', 'open_pdv_get_stores' );
+		return $filtered;
 	}
 }
 
@@ -62,7 +62,7 @@ if ( ! \function_exists( 'open_pdv_get_store' ) ) {
 		$store = new Store();
 
 		$filtered = apply_filters( 'open_pdv_get_store', $store, $the_store, $args );
-		return apply_filters_deprecated( 'open_pdv_get_store', array( $filtered, $the_store, $args ), '2.0.0', 'open_pdv_get_store' );
+		return $filtered;
 	}
 }
 

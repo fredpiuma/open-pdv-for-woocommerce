@@ -293,19 +293,8 @@ final class Sync_Journal {
 		add_action( 'open_pdv_invalidate', array( $this, 'record_invalidation' ), 10, 2 );
 		// Extensions fire this one, so the bridge lives on the listener side
 		// (ADR 0041): the 1.x name re-fires the 2.0 name until 2.2.
-		add_action( 'open_pdv_invalidate', array( $this, 'record_legacy_invalidation' ), 10, 2 );
 	}
 
-	/**
-	 * Re-fire `open_pdv_invalidate` (1.x) as `open_pdv_invalidate`.
-	 *
-	 * @param string $object_type Canonical (singular) journal object type.
-	 * @param int    $object_id   Changed object ID.
-	 */
-	public function record_legacy_invalidation( $object_type = '', $object_id = 0 ): void {
-		_deprecated_hook( 'open_pdv_invalidate', '2.0.0', 'open_pdv_invalidate' );
-		do_action( 'open_pdv_invalidate', $object_type, $object_id );
-	}
 
 	/**
 	 * Record an out-of-band change announced by an extension.

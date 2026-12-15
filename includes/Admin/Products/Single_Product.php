@@ -176,7 +176,7 @@ class Single_Product {
 			$selected = '';
 			if ( 'add' == get_current_screen()->action ) {
 				$selected = apply_filters( 'open_pdv_default_product_visibility', '', $post );
-				$selected = apply_filters_deprecated( 'open_pdv_default_product_visibility', array( $selected, $post ), '2.0.0', 'open_pdv_default_product_visibility' );
+				$selected = $selected;
 			}
 		}
 
@@ -255,6 +255,6 @@ class Single_Product {
 		 * @param array $excluded_fields Array of field keys to exclude from custom barcode input.
 		 */
 		$filtered = apply_filters( 'open_pdv_excluded_custom_barcode_fields', $excluded_fields );
-		return apply_filters_deprecated( 'open_pdv_excluded_custom_barcode_fields', array( $filtered ), '2.0.0', 'open_pdv_excluded_custom_barcode_fields' );
+		return $filtered;
 	}
 }

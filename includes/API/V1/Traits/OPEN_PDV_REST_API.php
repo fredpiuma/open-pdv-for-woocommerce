@@ -181,11 +181,11 @@ trait OPEN_PDV_REST_API {
 		}
 
 		$warning_threshold = apply_filters( 'open_pdv_meta_data_warning_threshold', 50 );
-		$warning_threshold = (int) apply_filters_deprecated( 'open_pdv_meta_data_warning_threshold', array( $warning_threshold ), '2.0.0', 'open_pdv_meta_data_warning_threshold' );
+		$warning_threshold = (int) $warning_threshold;
 		$error_threshold = apply_filters( 'open_pdv_meta_data_error_threshold', 500 );
-		$error_threshold = (int) apply_filters_deprecated( 'open_pdv_meta_data_error_threshold', array( $error_threshold ), '2.0.0', 'open_pdv_meta_data_error_threshold' );
+		$error_threshold = (int) $error_threshold;
 		$include_top_keys = apply_filters( 'open_pdv_meta_data_log_top_keys', false, $object, $count );
-		$include_top_keys = (bool) apply_filters_deprecated( 'open_pdv_meta_data_log_top_keys', array( $include_top_keys, $object, $count ), '2.0.0', 'open_pdv_meta_data_log_top_keys' );
+		$include_top_keys = (bool) $include_top_keys;
 		$context           = $include_top_keys ? 'Top meta keys: ' . $this->open_pdv_get_top_meta_keys( $raw_meta ) : null;
 
 		if ( $count >= $error_threshold ) {
@@ -286,9 +286,9 @@ trait OPEN_PDV_REST_API {
 		}
 
 		$warning_threshold = apply_filters( 'open_pdv_response_size_warning_threshold', 100000 );
-		$warning_threshold = (int) apply_filters_deprecated( 'open_pdv_response_size_warning_threshold', array( $warning_threshold ), '2.0.0', 'open_pdv_response_size_warning_threshold' );
+		$warning_threshold = (int) $warning_threshold;
 		$error_threshold = apply_filters( 'open_pdv_response_size_error_threshold', 500000 );
-		$error_threshold = (int) apply_filters_deprecated( 'open_pdv_response_size_error_threshold', array( $error_threshold ), '2.0.0', 'open_pdv_response_size_error_threshold' );
+		$error_threshold = (int) $error_threshold;
 
 		if ( $estimated_size >= $error_threshold ) {
 			$logged_ids[ $key ] = true;

@@ -142,7 +142,7 @@ final class Orders_Controller extends WP_REST_Controller {
 		 * @param WP_REST_Request $request Pull request.
 		 */
 		$filtered = apply_filters( 'open_pdv_order_pull_ids', $ids, $request );
-		$filtered = apply_filters_deprecated( 'open_pdv_order_pull_ids', array( $filtered, $request ), '2.0.0', 'open_pdv_order_pull_ids' );
+		$filtered = $filtered;
 		$allowed = array_map( 'intval', (array) $filtered );
 		$allowed = array_flip( $allowed ); // O(1) membership for 250-row pages.
 
@@ -221,7 +221,7 @@ final class Orders_Controller extends WP_REST_Controller {
 		}
 
 		$payloads = apply_filters( 'open_pdv_sync_order_pull_payloads', array_column( $documents, 'payload' ), 'orders', $request );
-		$payloads = (array) apply_filters_deprecated( 'open_pdv_sync_order_pull_payloads', array( $payloads, 'orders', $request ), '2.0.0', 'open_pdv_sync_order_pull_payloads' );
+		$payloads = (array) $payloads;
 		foreach ( $payloads as $index => $payload ) {
 			$documents[ $index ]['payload'] = $payload;
 		}

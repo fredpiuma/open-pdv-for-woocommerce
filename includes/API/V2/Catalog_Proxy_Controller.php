@@ -97,7 +97,7 @@ class Catalog_Proxy_Controller extends WP_REST_Controller {
 			return $response;
 		}
 		$data = apply_filters( 'open_pdv_sync_proxy_response', $response->get_data(), $resource, $request );
-		$data = apply_filters_deprecated( 'open_pdv_sync_proxy_response', array( $data, $resource, $request ), '2.0.0', 'open_pdv_sync_proxy_response' );
+		$data = $data;
 		$response->set_data( $behavior->post_process( $data ) );
 
 		return $response;

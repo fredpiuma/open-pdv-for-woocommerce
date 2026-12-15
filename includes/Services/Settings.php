@@ -101,7 +101,6 @@ class Settings {
 			 * @hook open_pdv_register_settings_sections
 			 */
 			do_action( 'open_pdv_register_settings_sections', $this->registry );
-			do_action_deprecated( 'open_pdv_register_settings_sections', array( $this->registry ), '2.0.0', 'open_pdv_register_settings_sections' );
 		}
 
 		return $this->registry;

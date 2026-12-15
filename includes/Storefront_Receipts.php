@@ -102,7 +102,7 @@ class Storefront_Receipts {
 		 */
 		$default_enabled = wp_validate_boolean( open_pdv_get_settings( 'general', 'storefront_receipt_enabled' ) );
 		$enabled = apply_filters( 'open_pdv_storefront_receipt_my_account_button', $default_enabled, $order );
-		$enabled = (bool) apply_filters_deprecated( 'open_pdv_storefront_receipt_my_account_button', array( $enabled, $order ), '2.0.0', 'open_pdv_storefront_receipt_my_account_button' );
+		$enabled = (bool) $enabled;
 		if ( ! $enabled || null === Templates::get_active_template_id( 'receipt' ) ) {
 			return $actions;
 		}
@@ -124,7 +124,7 @@ class Storefront_Receipts {
 			array( 'processing', 'completed', 'refunded' ),
 			$order
 		);
-		$statuses = (array) apply_filters_deprecated( 'open_pdv_storefront_receipt_order_statuses', array( $statuses, $order ), '2.0.0', 'open_pdv_storefront_receipt_order_statuses' );
+		$statuses = (array) $statuses;
 		if ( ! $order->has_status( $statuses ) ) {
 			return $actions;
 		}

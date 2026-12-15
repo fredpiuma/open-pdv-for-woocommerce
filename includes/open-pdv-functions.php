@@ -443,7 +443,7 @@ if ( ! \function_exists( 'open_pdv_locate_template' ) ) {
 		 * @return string $path The full path to the template.
 		 */
 		$filtered_path = apply_filters( 'open_pdv_locate_template', $path, $template );
-		$filtered_path = apply_filters_deprecated( 'open_pdv_locate_template', array( $filtered_path, $template ), '2.0.0', 'open_pdv_locate_template' );
+		$filtered_path = $filtered_path;
 
 		// Check if the filtered template file exists.
 		if ( file_exists( $filtered_path ) ) {

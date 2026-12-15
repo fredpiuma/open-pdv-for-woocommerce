@@ -117,7 +117,7 @@ class Registers_Controller extends WP_REST_Controller {
 		}
 		/** Extension filter for the register list; not an authorization seam. Store_Reach narrows the result. */
 		$filtered = apply_filters( 'open_pdv_registers_list_args', $args, $request );
-		$filtered = apply_filters_deprecated( 'open_pdv_registers_list_args', array( $filtered, $request ), '2.0.0', 'open_pdv_registers_list_args' );
+		$filtered = $filtered;
 		$args = Store_Reach::for_request( $request )->narrow( $filtered );
 		return new WP_REST_Response( ( new Register_Store() )->list( $args ) );
 	}
@@ -130,7 +130,7 @@ class Registers_Controller extends WP_REST_Controller {
 	 */
 	public function get_health( $request ) {
 		$filtered = apply_filters( 'open_pdv_registers_list_args', array(), $request );
-		$filtered = apply_filters_deprecated( 'open_pdv_registers_list_args', array( $filtered, $request ), '2.0.0', 'open_pdv_registers_list_args' );
+		$filtered = $filtered;
 		$args = Store_Reach::for_request( $request )->narrow( $filtered );
 		$registers = ( new Register_Store() )->list( $args );
 		$known_ids = ( new Register_Store() )->known_ids();
@@ -215,7 +215,7 @@ class Registers_Controller extends WP_REST_Controller {
 					if ( is_wp_error( $fields ) ) {
 						return $fields;
 					}
-					$fields = apply_filters_deprecated( 'open_pdv_register_update_fields', array( $fields, $row, $request ), '2.0.0', 'open_pdv_register_update_fields' );
+					$fields = $fields;
 					return new WP_REST_Response( $store->update( $id, $fields ) );
 				},
 				'Register update lock failed.'

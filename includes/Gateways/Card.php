@@ -27,7 +27,7 @@ class Card extends Abstract_POS_Gateway {
 		$this->title       = /* translators: POS payment gateway label shown during checkout. */ __( 'Card', 'open-pdv-for-woocommerce' );
 		$this->description = '';
 		$this->icon = apply_filters( 'open_pdv_card_icon', '' );
-		$this->icon = apply_filters_deprecated( 'open_pdv_card_icon', array( $this->icon ), '2.0.0', 'open_pdv_card_icon' );
+		$this->icon = $this->icon;
 		$this->has_fields  = true;
 		$this->enabled     = 'no';
 		$this->supports    = array( 'products', 'refunds' );

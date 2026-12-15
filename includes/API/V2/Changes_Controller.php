@@ -685,7 +685,7 @@ final class Changes_Controller extends WP_REST_Controller {
 	 */
 	private function canonicalize_for_revision( array $payload ): array {
 		$excluded = apply_filters( 'open_pdv_sync_revision_excluded_fields', array( 'related_ids', '_links', 'links' ) );
-		$excluded = apply_filters_deprecated( 'open_pdv_sync_revision_excluded_fields', array( $excluded ), '2.0.0', 'open_pdv_sync_revision_excluded_fields' );
+		$excluded = $excluded;
 		foreach ( (array) $excluded as $field ) {
 			unset( $payload[ $field ] );
 		}

@@ -662,7 +662,7 @@ class Stock_Validator {
 			'open_pdv_stock_validation_exempt_statuses',
 			array( 'pos-open', 'pos-partial', 'pending', 'auto-draft', 'checkout-draft', 'draft', 'cancelled', 'refunded', 'failed', 'trash' )
 		);
-		$statuses = apply_filters_deprecated( 'open_pdv_stock_validation_exempt_statuses', array( $statuses ), '2.0.0', 'open_pdv_stock_validation_exempt_statuses' );
+		$statuses = $statuses;
 
 		return $statuses;
 	}

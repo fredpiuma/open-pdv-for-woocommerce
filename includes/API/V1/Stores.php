@@ -144,7 +144,7 @@ class Stores extends WP_REST_Controller {
 		 * @param WP_REST_Request    $request    Request object.
 		 */
 		$filtered = apply_filters( 'open_pdv_rest_prepare_store', $response, $store, $request );
-		return apply_filters_deprecated( 'open_pdv_rest_prepare_store', array( $filtered, $store, $request ), '2.0.0', 'open_pdv_rest_prepare_store' );
+		return $filtered;
 	}
 
 	/**

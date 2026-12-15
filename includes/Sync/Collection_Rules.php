@@ -518,7 +518,7 @@ final class Collection_Rules {
 			 */
 			$declared                        = $rules[ $collection ]['search'];
 			$filtered = apply_filters( 'open_pdv_search_fields', $declared, $collection );
-			$filtered = apply_filters_deprecated( 'woocommerce_pos_search_fields', array( $filtered, $collection ), '2.0.0', 'open_pdv_search_fields' );
+			$filtered = $filtered;
 			$rules[ $collection ]['search'] = self::normalize_search_declaration( $declared, $filtered );
 		}
 

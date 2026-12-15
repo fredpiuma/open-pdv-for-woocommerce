@@ -710,7 +710,6 @@ class Ledger {
 			 * @hook open_pdv_payment_refused
 			 */
 			do_action( 'open_pdv_payment_refused', $order, $row );
-			do_action_deprecated( 'open_pdv_payment_refused', array( $order, $row ), '2.0.0', 'open_pdv_payment_refused' );
 			return $this->refusal_error( $row, $order );
 		}
 
@@ -780,7 +779,6 @@ class Ledger {
 		 * @hook open_pdv_payment_recorded
 		 */
 		do_action( 'open_pdv_payment_recorded', $order, $row );
-		do_action_deprecated( 'open_pdv_payment_recorded', array( $order, $row ), '2.0.0', 'open_pdv_payment_recorded' );
 		return $row;
 	}
 
@@ -1416,7 +1414,6 @@ class Ledger {
 		 */
 		try {
 			do_action( 'open_pdv_refund_allocated', $order, $row, $refund, Money::format( $saved ) );
-			do_action_deprecated( 'open_pdv_refund_allocated', array( $order, $row, $refund, Money::format( $saved ) ), '2.0.0', 'open_pdv_refund_allocated' );
 		} catch ( \Throwable $error ) {
 			// The allocation is stored; a listener's throw must not reach WooCommerce's deleting catch (rule 8).
 			$this->report( $order, sprintf( 'Open PDV refund #%d allocated on order #%d, but a open_pdv_refund_allocated listener threw: %s', $refund_id, $order->get_id(), $error->getMessage() ) );
@@ -1675,7 +1672,6 @@ class Ledger {
 			$refund = wc_get_order( $refund_id );
 			if ( $refund instanceof \WC_Order_Refund && $refund->get_parent_id() === $order->get_id() ) {
 				do_action( 'open_pdv_refund_allocated', $order, $row, $refund, Money::format( Money::minor( $pending['amount'] ) ) );
-				do_action_deprecated( 'open_pdv_refund_allocated', array( $order, $row, $refund, Money::format( Money::minor( $pending['amount'] ) ) ), '2.0.0', 'open_pdv_refund_allocated' );
 			}
 		}
 		return $row;
@@ -2114,7 +2110,6 @@ class Ledger {
 			);
 			Logger::log( sprintf( 'Open PDV payment %s voided on order #%d: %s %s%s', $row['id'], $order->get_id(), $row['amount'], $row['currency'], '' === $reason ? '' : ': ' . $reason ) );
 			do_action( 'open_pdv_payment_voided', $order, $row, $applied, $reason );
-			do_action_deprecated( 'open_pdv_payment_voided', array( $order, $row, $applied, $reason ), '2.0.0', 'open_pdv_payment_voided' );
 		}
 		return $applied;
 	}

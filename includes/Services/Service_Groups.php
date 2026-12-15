@@ -215,7 +215,6 @@ final class Service_Groups {
 		 * @since 1.10.8
 		 */
 		do_action( 'open_pdv_order_services_ready' );
-		do_action_deprecated( 'open_pdv_order_services_ready', array(), '2.0.0', 'open_pdv_order_services_ready' );
 	}
 
 	/**

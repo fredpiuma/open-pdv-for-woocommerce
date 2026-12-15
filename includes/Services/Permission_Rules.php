@@ -326,7 +326,7 @@ class Permission_Rules {
 		 * @hook open_pdv_protected_account_capabilities
 		 */
 		$caps = apply_filters( 'open_pdv_protected_account_capabilities', array( 'manage_options', 'manage_woocommerce', 'edit_users', 'edit_posts' ) );
-		$caps = apply_filters_deprecated( 'open_pdv_protected_account_capabilities', array( $caps ), '2.0.0', 'open_pdv_protected_account_capabilities' );
+		$caps = $caps;
 
 		return array_values( array_unique( array_filter( array_map( 'strval', (array) $caps ) ) ) );
 	}

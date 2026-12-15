@@ -60,7 +60,7 @@ class Notices {
 		 * @hook open_pdv_admin_notices
 		 */
 		$notices = apply_filters( 'open_pdv_admin_notices', self::$notices );
-		$notices = apply_filters_deprecated( 'open_pdv_admin_notices', array( $notices ), '2.0.0', 'open_pdv_admin_notices' );
+		$notices = $notices;
 		if ( empty( $notices ) ) {
 			return;
 		}

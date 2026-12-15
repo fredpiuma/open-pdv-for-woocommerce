@@ -60,7 +60,7 @@ final class Request_Lane {
 			 * @param string $lane One of the Request_Lane constants.
 			 */
 			self::$lane = (string) apply_filters( 'open_pdv_request_lane', self::detect() );
-			self::$lane = (string) apply_filters_deprecated( 'open_pdv_request_lane', array( self::$lane ), '2.0.0', 'open_pdv_request_lane' );
+			self::$lane = (string) self::$lane;
 		}
 		return self::$lane;
 	}

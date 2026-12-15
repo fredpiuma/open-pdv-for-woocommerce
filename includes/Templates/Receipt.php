@@ -51,16 +51,8 @@ class Receipt {
 		add_action( 'open_pdv_receipt_head', array( $this, 'receipt_head' ) );
 		// Saved PHP templates fire the 1.x name themselves; a template is
 		// merchant data, so the bridge lives on the listener side (ADR 0041).
-		add_action( 'open_pdv_receipt_head', array( $this, 'legacy_receipt_head' ) );
 	}
 
-	/**
-	 * Re-fire `open_pdv_receipt_head` (1.x) as `open_pdv_receipt_head`.
-	 */
-	public function legacy_receipt_head(): void {
-		_deprecated_hook( 'open_pdv_receipt_head', '2.0.0', 'open_pdv_receipt_head' );
-		do_action( 'open_pdv_receipt_head' );
-	}
 
 	/**
 	 * Adds a script to the head of the WordPress template when the
@@ -129,7 +121,6 @@ class Receipt {
 			 * @hook open_pdv_before_template_render
 			 */
 			do_action( 'open_pdv_before_template_render', $this->order_id, $order );
-			do_action_deprecated( 'open_pdv_before_template_render', array( $this->order_id, $order ), '2.0.0', 'open_pdv_before_template_render' );
 
 			/**
 			 * Check for custom template first.
@@ -181,7 +172,6 @@ class Receipt {
 			 * @hook open_pdv_after_template_render
 			 */
 			do_action( 'open_pdv_after_template_render', $this->order_id, $order );
-			do_action_deprecated( 'open_pdv_after_template_render', array( $this->order_id, $order ), '2.0.0', 'open_pdv_after_template_render' );
 
 			exit;
 		} catch ( Exception $e ) {
@@ -220,7 +210,7 @@ class Receipt {
 		 * @hook open_pdv_storefront_receipt_template
 		 */
 		$template = apply_filters( 'open_pdv_storefront_receipt_template', $this->get_custom_template( ! empty( $receipt_data['fiscal']['is_closure_document'] ) ? 'closure' : 'receipt' ), $order );
-		$template = apply_filters_deprecated( 'open_pdv_storefront_receipt_template', array( $template, $order ), '2.0.0', 'open_pdv_storefront_receipt_template' );
+		$template = $template;
 		if ( ! \is_array( $template ) || empty( $template ) ) {
 			wp_die(
 				esc_html__( 'No receipt template is configured.', 'open-pdv-for-woocommerce' ),
@@ -238,7 +228,7 @@ class Receipt {
 		 * @hook open_pdv_receipt_pdf_data
 		 */
 		$receipt_data = apply_filters( 'open_pdv_receipt_pdf_data', $receipt_data, $order );
-		$receipt_data = apply_filters_deprecated( 'open_pdv_receipt_pdf_data', array( $receipt_data, $order ), '2.0.0', 'open_pdv_receipt_pdf_data' );
+		$receipt_data = $receipt_data;
 
 		try {
 			$render = static function ( $data ) use ( $template, $order ): string {
@@ -517,7 +507,7 @@ class Receipt {
 		 * @hook open_pdv_print_receipt_path
 		 */
 		$filtered = apply_filters( 'open_pdv_print_receipt_path', open_pdv_locate_template( $file_name ) );
-		return apply_filters_deprecated( 'open_pdv_print_receipt_path', array( $filtered ), '2.0.0', 'open_pdv_print_receipt_path' );
+		return $filtered;
 	}
 
 	/**
@@ -589,7 +579,7 @@ class Receipt {
 		$template = null;
 		if ( 'receipt' === $type ) {
 			$template = apply_filters( 'open_pdv_active_receipt_template', null );
-			$template = apply_filters_deprecated( 'open_pdv_active_receipt_template', array( $template ), '2.0.0', 'open_pdv_active_receipt_template' );
+			$template = $template;
 		}
 
 		if ( $template ) {

@@ -1090,7 +1090,7 @@ class Orders {
 			$item,
 			$pos_data
 		);
-		return (bool) apply_filters_deprecated( 'open_pdv_item_is_on_sale', array( $filtered, $product, $item, $pos_data ), '2.0.0', 'open_pdv_item_is_on_sale' );
+		return (bool) $filtered;
 	}
 
 	/**

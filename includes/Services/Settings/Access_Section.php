@@ -240,7 +240,7 @@ class Access_Section implements Settings_Section_Interface {
 		 * @hook open_pdv_access_settings
 		 */
 		$filtered = apply_filters( 'open_pdv_access_settings', $role_caps );
-		return apply_filters_deprecated( 'open_pdv_access_settings', array( $filtered ), '2.0.0', 'open_pdv_access_settings' );
+		return $filtered;
 	}
 
 	/**

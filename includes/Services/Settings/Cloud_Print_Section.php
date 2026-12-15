@@ -286,7 +286,7 @@ class Cloud_Print_Section extends Abstract_Section {
 		$language = $printer['language'] ?? '';
 		if ( ! \in_array( $language, $accepted, true ) ) {
 			$language = apply_filters( 'open_pdv_cloud_printer_default_language', 'star-prnt', $printer );
-			$language = (string) apply_filters_deprecated( 'open_pdv_cloud_printer_default_language', array( $language, $printer ), '2.0.0', 'open_pdv_cloud_printer_default_language' );
+			$language = (string) $language;
 			if ( ! \in_array( $language, $accepted, true ) ) {
 				$language = 'star-prnt';
 			}

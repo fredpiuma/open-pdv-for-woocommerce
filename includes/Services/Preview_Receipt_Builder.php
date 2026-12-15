@@ -526,7 +526,7 @@ class Preview_Receipt_Builder {
 	public static function apply_receipt_data_filter( array $data ): array {
 		$order = new \WC_Order();
 		$filtered = apply_filters( 'open_pdv_receipt_data', $data, $order, 'preview' );
-		return (array) apply_filters_deprecated( 'open_pdv_receipt_data', array( $filtered, $order, 'preview' ), '2.0.0', 'open_pdv_receipt_data' );
+		return (array) $filtered;
 	}
 
 	/**

@@ -221,7 +221,7 @@ class Logger {
 	 */
 	private static function write_log( string $message ): bool {
 		$filtered = apply_filters( 'open_pdv_logging', true, $message );
-		$filtered = apply_filters_deprecated( 'open_pdv_logging', array( $filtered, $message ), '2.0.0', 'open_pdv_logging' );
+		$filtered = $filtered;
 		if ( ! $filtered ) {
 			return false;
 		}

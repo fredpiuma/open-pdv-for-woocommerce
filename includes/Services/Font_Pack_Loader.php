@@ -46,7 +46,7 @@ class Font_Pack_Loader {
 		 * @hook open_pdv_font_pack_sources
 		 */
 		$filtered = apply_filters( 'open_pdv_font_pack_sources', self::PACKS );
-		return apply_filters_deprecated( 'open_pdv_font_pack_sources', array( $filtered ), '2.0.0', 'open_pdv_font_pack_sources' );
+		return $filtered;
 	}
 
 	/**
@@ -64,7 +64,7 @@ class Font_Pack_Loader {
 		 * @hook open_pdv_font_packs
 		 */
 		$filtered = apply_filters( 'open_pdv_font_packs', array_keys( self::sources() ) );
-		return apply_filters_deprecated( 'open_pdv_font_packs', array( $filtered ), '2.0.0', 'open_pdv_font_packs' );
+		return $filtered;
 	}
 
 	/**

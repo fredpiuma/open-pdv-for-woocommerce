@@ -120,7 +120,7 @@ class API {
 		 * @param string[] $namespaces REST API namespaces.
 		 */
 		$namespaces = apply_filters( 'open_pdv_rest_namespaces', self::ROUTE_NAMESPACES );
-		$namespaces = apply_filters_deprecated( 'open_pdv_rest_namespaces', array( $namespaces ), '2.0.0', 'open_pdv_rest_namespaces' );
+		$namespaces = $namespaces;
 
 		return array_values( array_unique( array_merge( self::ROUTE_NAMESPACES, (array) $namespaces ) ) );
 	}

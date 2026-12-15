@@ -234,7 +234,7 @@ class Closures_Controller extends \WP_REST_Controller {
 			}
 			$request->set_param( 'session_id', $fields['session_id'] );
 			$session = apply_filters( 'open_pdv_session_row', ( new Register_Session_Store() )->get( $fields['session_id'] ), $request );
-			$session = apply_filters_deprecated( 'open_pdv_session_row', array( $session, $request ), '2.0.0', 'open_pdv_session_row' );
+			$session = $session;
 			if ( ! $session || ! $reach->admits( $session['store_id'] ) ) {
 				return $this->error( 'wcpos_session_not_found', 404 );
 			}

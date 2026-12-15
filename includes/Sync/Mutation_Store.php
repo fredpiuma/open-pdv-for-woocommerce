@@ -47,7 +47,7 @@ class Mutation_Store {
 	 */
 	public function reservation_ttl(): int {
 		$filtered = apply_filters( 'open_pdv_sync_reservation_ttl', 900 );
-		$filtered = apply_filters_deprecated( 'open_pdv_sync_reservation_ttl', array( $filtered ), '2.0.0', 'open_pdv_sync_reservation_ttl' );
+		$filtered = $filtered;
 		return max( 60, (int) $filtered );
 	}
 
@@ -414,7 +414,7 @@ class Mutation_Store {
 	public function acquire_record_lock( string $collection, string $uuid ): bool {
 		global $wpdb;
 		$filtered = apply_filters( 'open_pdv_sync_record_lock_timeout', 5 );
-		$filtered = apply_filters_deprecated( 'open_pdv_sync_record_lock_timeout', array( $filtered ), '2.0.0', 'open_pdv_sync_record_lock_timeout' );
+		$filtered = $filtered;
 		$timeout = max( 0, (int) $filtered );
 		$got     = $wpdb->get_var(
 			$wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $this->record_lock_name( $collection, $uuid ), $timeout )

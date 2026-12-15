@@ -85,7 +85,7 @@ class AJAX {
 	 */
 	public function load_single_product_class() {
 		$single_product_class = apply_filters( 'open_pdv_single_product_admin_ajax_class', Single_Product::class );
-		$single_product_class = apply_filters_deprecated( 'open_pdv_single_product_admin_ajax_class', array( $single_product_class ), '2.0.0', 'open_pdv_single_product_admin_ajax_class' );
+		$single_product_class = $single_product_class;
 		new $single_product_class();
 	}
 

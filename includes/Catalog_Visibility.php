@@ -154,7 +154,7 @@ final class Catalog_Visibility {
 		 * @param WC_Product $product    The product entering or already in the POS Only set.
 		 */
 		$visibility = apply_filters( 'open_pdv_pos_only_catalog_visibility', 'hidden', $product );
-		$visibility = apply_filters_deprecated( 'open_pdv_pos_only_catalog_visibility', array( $visibility, $product ), '2.0.0', 'open_pdv_pos_only_catalog_visibility' );
+		$visibility = $visibility;
 		if ( null === $visibility ) {
 			return null;
 		}

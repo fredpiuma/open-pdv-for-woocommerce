@@ -128,7 +128,7 @@ class Payment {
 			'open_pdv_payment_template_dequeue_script_handles',
 			Settings::instance()->dequeue_script_handles()
 		);
-		$script_exclude_list = apply_filters_deprecated( 'open_pdv_payment_template_dequeue_script_handles', array( $script_exclude_list ), '2.0.0', 'open_pdv_payment_template_dequeue_script_handles' );
+		$script_exclude_list = $script_exclude_list;
 
 		/**
 		 * List of style handles to exclude from the payment template.
@@ -139,7 +139,7 @@ class Payment {
 			'open_pdv_payment_template_dequeue_style_handles',
 			Settings::instance()->dequeue_style_handles()
 		);
-		$style_exclude_list = apply_filters_deprecated( 'open_pdv_payment_template_dequeue_style_handles', array( $style_exclude_list ), '2.0.0', 'open_pdv_payment_template_dequeue_style_handles' );
+		$style_exclude_list = $style_exclude_list;
 
 		// Loop through all enqueued styles and dequeue those that are in the exclusion list.
 		if ( \is_array( $style_exclude_list ) ) {
@@ -188,7 +188,6 @@ class Payment {
 		}
 
 		do_action( 'open_pdv_before_pay' );
-		do_action_deprecated( 'open_pdv_before_pay', array(), '2.0.0', 'open_pdv_before_pay' );
 
 		try {
 			// initialize order and nonces before the user is switched to customer.
@@ -331,13 +330,13 @@ class Payment {
 			'open_pdv_payment_template_dequeue_style_handles',
 			Settings::instance()->dequeue_style_handles( $stripe_version )
 		);
-		$style_exclude_list = apply_filters_deprecated( 'open_pdv_payment_template_dequeue_style_handles', array( $style_exclude_list ), '2.0.0', 'open_pdv_payment_template_dequeue_style_handles' );
+		$style_exclude_list = $style_exclude_list;
 
 		$script_exclude_list = apply_filters(
 			'open_pdv_payment_template_dequeue_script_handles',
 			Settings::instance()->dequeue_script_handles( $stripe_version )
 		);
-		$script_exclude_list = apply_filters_deprecated( 'open_pdv_payment_template_dequeue_script_handles', array( $script_exclude_list ), '2.0.0', 'open_pdv_payment_template_dequeue_script_handles' );
+		$script_exclude_list = $script_exclude_list;
 
 		$merged_style_handles  = array_unique( array_merge( $style_handles, $style_exclude_list ) );
 		$merged_script_handles = array_unique( array_merge( $script_handles, $script_exclude_list ) );

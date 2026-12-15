@@ -114,7 +114,7 @@ final class Reports_Registry {
 		 * @hook open_pdv_reports
 		 */
 		$reports = apply_filters( 'open_pdv_reports', $reports );
-		$reports = apply_filters_deprecated( 'open_pdv_reports', array( $reports ), '2.0.0', 'open_pdv_reports' );
+		$reports = $reports;
 		return (array) $reports;
 	}
 

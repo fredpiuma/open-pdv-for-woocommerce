@@ -91,7 +91,7 @@ final class Controller_Registry {
 		 *                           - 'order_statuses'        => Fully qualified name of the class handling order statuses.
 		 */
 		$filtered = apply_filters( 'open_pdv_rest_api_controllers', self::core_v1_map() );
-		return apply_filters_deprecated( 'open_pdv_rest_api_controllers', array( $filtered ), '2.0.0', 'open_pdv_rest_api_controllers' );
+		return $filtered;
 	}
 
 	/**
@@ -171,7 +171,7 @@ final class Controller_Registry {
 		 * @param array $controllers Associative array of v2 service controller class names.
 		 */
 		$filtered = apply_filters( 'open_pdv_rest_api_v2_controllers', $map );
-		return apply_filters_deprecated( 'open_pdv_rest_api_v2_controllers', array( $filtered ), '2.0.0', 'open_pdv_rest_api_v2_controllers' );
+		return $filtered;
 	}
 
 	/**

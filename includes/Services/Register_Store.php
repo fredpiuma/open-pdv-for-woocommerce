@@ -96,7 +96,7 @@ final class Register_Store {
 			if ( is_wp_error( $fields ) ) {
 				return $fields;
 			}
-			$fields = apply_filters_deprecated( 'open_pdv_register_upsert_fields', array( $fields, $request ), '2.0.0', 'open_pdv_register_upsert_fields' );
+			$fields = $fields;
 		}
 		$fields['id'] = $id;
 		$this->insert_row( $fields );
@@ -307,7 +307,7 @@ final class Register_Store {
 	private function repository(): Register_Repository {
 		if ( null === $this->repository ) {
 			$repository = apply_filters( 'open_pdv_register_repository', new Option_Register_Repository() );
-			$repository = apply_filters_deprecated( 'open_pdv_register_repository', array( $repository ), '2.0.0', 'open_pdv_register_repository' );
+			$repository = $repository;
 			if ( ! $repository instanceof Register_Repository ) {
 				Logger::warning( 'open_pdv_register_repository did not return a Register_Repository; using the option' );
 				$repository = new Option_Register_Repository();

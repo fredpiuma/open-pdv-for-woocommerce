@@ -143,7 +143,7 @@ class Admin {
 		 * @param WP_Screen $current_screen The current WP_Screen object being loaded in the admin.
 		 */
 		$handlers = apply_filters( 'open_pdv_admin_screen_handlers', $this->screen_handlers, $current_screen );
-		$handlers = apply_filters_deprecated( 'open_pdv_admin_screen_handlers', array( $handlers, $current_screen ), '2.0.0', 'open_pdv_admin_screen_handlers' );
+		$handlers = $handlers;
 
 		// Check if the current screen has a handler.
 		if ( isset( $handlers[ $current_screen->id ] ) ) {

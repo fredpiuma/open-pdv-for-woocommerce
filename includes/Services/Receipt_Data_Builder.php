@@ -248,7 +248,7 @@ class Receipt_Data_Builder {
 		$printed = array_intersect_key( $row, array_flip( array( 'id', 'number', 'printed_number' ) ) );
 		$order = new \WC_Order();
 		$data = apply_filters( 'open_pdv_receipt_data', $data, $order, $xreport ? 'xreport' : 'closure' );
-		$data = (array) apply_filters_deprecated( 'open_pdv_receipt_data', array( $data, $order, $xreport ? 'xreport' : 'closure' ), '2.0.0', 'open_pdv_receipt_data' );
+		$data = (array) $data;
 		// The identity is core-owned, as on the refund path: an extension cannot restate the
 		// document type or the closure's number. Its other fiscal additions are kept.
 		$data['fiscal'] = array_merge( (array) ( $data['fiscal'] ?? array() ), $identity );
@@ -433,7 +433,7 @@ class Receipt_Data_Builder {
 		 * @hook open_pdv_report_data
 		 */
 		$data = apply_filters( 'open_pdv_report_data', $data, $key, $scope );
-		$data = (array) apply_filters_deprecated( 'open_pdv_report_data', array( $data, $key, $scope ), '2.0.0', 'open_pdv_report_data' );
+		$data = (array) $data;
 
 		// Restored for the same reason the closure path restores its identity, and covering what a
 		// template prints rather than only what `fiscal` records: the key and title name the
@@ -999,7 +999,7 @@ class Receipt_Data_Builder {
 		 * @hook open_pdv_receipt_data
 		 */
 		$data = apply_filters( 'open_pdv_receipt_data', $data, $order, $mode );
-		$data = (array) apply_filters_deprecated( 'open_pdv_receipt_data', array( $data, $order, $mode ), '2.0.0', 'open_pdv_receipt_data' );
+		$data = (array) $data;
 
 		// Frozen identity on live builds (roadmap#243): when a snapshot exists, the
 		// fiscal identity is copied from it, never rebuilt. Applied AFTER the filter
@@ -1183,7 +1183,7 @@ class Receipt_Data_Builder {
 		$data['fiscal']['corrects'] = $corrects;
 		$identity = array_intersect_key( $data['fiscal'], array_flip( array( 'document_type', 'document_label', 'receipt_number', 'sequence', 'immutable_id', 'corrects' ) ) );
 		$data = apply_filters( 'open_pdv_receipt_data', $data, $order, 'refund' );
-		$data = (array) apply_filters_deprecated( 'open_pdv_receipt_data', array( $data, $order, 'refund' ), '2.0.0', 'open_pdv_receipt_data' );
+		$data = (array) $data;
 		// The minted identity is core-owned: an extension unaware of the refund mode
 		// cannot rewrite it after the number and the row are fixed.
 		$data['fiscal']         = array_merge( (array) ( $data['fiscal'] ?? array() ), $identity );

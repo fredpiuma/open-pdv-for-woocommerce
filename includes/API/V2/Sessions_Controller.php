@@ -97,7 +97,7 @@ class Sessions_Controller extends \WP_REST_Controller {
 				// Out of reach answers exactly as absent: no replay, then the missing session's own answers.
 				$known = ( new Register_Session_Store() )->get( strtolower( $request['session_id'] ) );
 				$session = apply_filters( 'open_pdv_session_row', $known, $request );
-				$session = apply_filters_deprecated( 'open_pdv_session_row', array( $session, $request ), '2.0.0', 'open_pdv_session_row' );
+				$session = $session;
 				if ( ! $session || ! Store_Reach::for_request( $request )->admits( $session['store_id'] ) ) {
 					$session = null;
 				}
@@ -106,7 +106,7 @@ class Sessions_Controller extends \WP_REST_Controller {
 			$existing = $movement ? ( $known && ! $session ? null : $store->get( strtolower( $request['session_id'] ), $request['id'] ) ) : $store->get( $request['id'] );
 			/** Filter a directly addressed session or movement row on the write routes; nothing hooks it today. Read routes are checked by Store_Reach. */
 			$row = apply_filters( 'open_pdv_session_row', $existing, $request );
-			$row = apply_filters_deprecated( 'open_pdv_session_row', array( $row, $request ), '2.0.0', 'open_pdv_session_row' );
+			$row = $row;
 			// A directly addressed session must be in the request's store reach.
 			if ( $row && ! $movement && ! Store_Reach::for_request( $request )->admits( $row['store_id'] ) ) {
 				return $this->error( 'wcpos_session_not_found', 404 );
@@ -253,7 +253,7 @@ class Sessions_Controller extends \WP_REST_Controller {
 			$args['register_id'] = strtolower( $request['register_id'] );
 		}
 		$filtered = apply_filters( 'open_pdv_sessions_list_args', $args, $request );
-		$filtered = apply_filters_deprecated( 'open_pdv_sessions_list_args', array( $filtered, $request ), '2.0.0', 'open_pdv_sessions_list_args' );
+		$filtered = $filtered;
 		return new WP_REST_Response( array_map( array( $this, 'visible_row' ), $store->list( Store_Reach::for_request( $request )->narrow( $filtered ) ) ) );
 	}
 

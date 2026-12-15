@@ -121,7 +121,7 @@ class Template_Pdf_Service {
 		}
 
 		$document = apply_filters( 'open_pdv_wp_overnight_pdf_document', null, $document_type, $order );
-		$document = apply_filters_deprecated( 'open_pdv_wp_overnight_pdf_document', array( $document, $document_type, $order ), '2.0.0', 'open_pdv_wp_overnight_pdf_document' );
+		$document = $document;
 		if ( null === $document && \function_exists( 'wcpdf_get_document' ) ) {
 			$document = wcpdf_get_document( $document_type, $order, true );
 		}

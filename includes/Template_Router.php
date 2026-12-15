@@ -307,7 +307,7 @@ class Template_Router {
 		 * @hook open_pdv_content_security_policy
 		 */
 		$policy = apply_filters( 'open_pdv_content_security_policy', '' );
-		$policy = apply_filters_deprecated( 'open_pdv_content_security_policy', array( $policy ), '2.0.0', 'open_pdv_content_security_policy' );
+		$policy = $policy;
 
 		if ( ! empty( $policy ) ) {
 			header( 'Content-Security-Policy: ' . $policy );

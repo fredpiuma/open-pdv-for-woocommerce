@@ -247,7 +247,7 @@ class Visibility_Section extends Abstract_Section {
 		 * @hook open_pdv_product_visibility_settings
 		 */
 		$filtered = apply_filters( 'open_pdv_product_visibility_settings', $settings['products'][ $scope ], $scope );
-		return apply_filters_deprecated( 'open_pdv_product_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_product_visibility_settings' );
+		return $filtered;
 	}
 
 	/**
@@ -269,7 +269,7 @@ class Visibility_Section extends Abstract_Section {
 		 * @hook open_pdv_pos_only_product_visibility_settings
 		 */
 		$filtered = apply_filters( 'open_pdv_pos_only_product_visibility_settings', $settings['pos_only'], $scope );
-		return apply_filters_deprecated( 'open_pdv_pos_only_product_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_pos_only_product_visibility_settings' );
+		return $filtered;
 	}
 
 	/**
@@ -291,7 +291,7 @@ class Visibility_Section extends Abstract_Section {
 		 * @hook open_pdv_online_only_product_visibility_settings
 		 */
 		$filtered = apply_filters( 'open_pdv_online_only_product_visibility_settings', $settings['online_only'], $scope );
-		return apply_filters_deprecated( 'open_pdv_online_only_product_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_online_only_product_visibility_settings' );
+		return $filtered;
 	}
 
 	/**
@@ -313,7 +313,7 @@ class Visibility_Section extends Abstract_Section {
 		 * @hook open_pdv_variations_visibility_settings
 		 */
 		$filtered = apply_filters( 'open_pdv_variations_visibility_settings', $settings['variations'][ $scope ], $scope );
-		return apply_filters_deprecated( 'open_pdv_variations_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_variations_visibility_settings' );
+		return $filtered;
 	}
 
 	/**
@@ -335,7 +335,7 @@ class Visibility_Section extends Abstract_Section {
 		 * @hook open_pdv_pos_only_variations_visibility_settings
 		 */
 		$filtered = apply_filters( 'open_pdv_pos_only_variations_visibility_settings', $settings['pos_only'], $scope );
-		return apply_filters_deprecated( 'open_pdv_pos_only_variations_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_pos_only_variations_visibility_settings' );
+		return $filtered;
 	}
 
 	/**
@@ -357,7 +357,7 @@ class Visibility_Section extends Abstract_Section {
 		 * @hook open_pdv_online_only_variations_visibility_settings
 		 */
 		$filtered = apply_filters( 'open_pdv_online_only_variations_visibility_settings', $settings['online_only'], $scope );
-		return apply_filters_deprecated( 'open_pdv_online_only_variations_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_online_only_variations_visibility_settings' );
+		return $filtered;
 	}
 
 	/**

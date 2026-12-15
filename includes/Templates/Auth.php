@@ -173,7 +173,6 @@ class Auth {
 		 * @hook open_pdv_auth_template_redirect
 		 */
 		do_action( 'open_pdv_auth_template_redirect' );
-		do_action_deprecated( 'open_pdv_auth_template_redirect', array(), '2.0.0', 'open_pdv_auth_template_redirect' );
 
 		// Make this instance available to the template.
 		global $open_pdv_auth_instance; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
@@ -277,7 +276,7 @@ class Auth {
 		 * @hook open_pdv_auth_redirect_origin_allowed
 		 */
 		$filtered = apply_filters( 'open_pdv_auth_redirect_origin_allowed', $allowed, $origin, $url );
-		return (bool) apply_filters_deprecated( 'open_pdv_auth_redirect_origin_allowed', array( $filtered, $origin, $url ), '2.0.0', 'open_pdv_auth_redirect_origin_allowed' );
+		return (bool) $filtered;
 	}
 
 	/**
@@ -518,7 +517,7 @@ class Auth {
 		 * @hook open_pdv_authenticate_user
 		 */
 		$filtered = apply_filters( 'open_pdv_authenticate_user', $user, $username );
-		return apply_filters_deprecated( 'open_pdv_authenticate_user', array( $filtered, $username ), '2.0.0', 'open_pdv_authenticate_user' );
+		return $filtered;
 	}
 
 	/**

@@ -106,7 +106,7 @@ class Cashier {
 		 * @param bool    $include_stores Whether stores were included.
 		 */
 		$filtered = apply_filters( 'open_pdv_cashier_data', $data, $user, $include_stores );
-		return apply_filters_deprecated( 'open_pdv_cashier_data', array( $filtered, $user, $include_stores ), '2.0.0', 'open_pdv_cashier_data' );
+		return $filtered;
 	}
 
 	/**
@@ -130,7 +130,7 @@ class Cashier {
 		 * @param WP_User $user   User object.
 		 */
 		$filtered = apply_filters( 'open_pdv_cashier_accessible_stores', $stores, $user );
-		return apply_filters_deprecated( 'open_pdv_cashier_accessible_stores', array( $filtered, $user ), '2.0.0', 'open_pdv_cashier_accessible_stores' );
+		return $filtered;
 	}
 
 	/**

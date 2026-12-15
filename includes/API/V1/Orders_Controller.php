@@ -211,7 +211,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 		 * @param int  $order_id      The order ID being deleted.
 		 */
 		$restore_stock = apply_filters( 'open_pdv_restore_stock_on_delete', $setting, $order_id );
-		$restore_stock = apply_filters_deprecated( 'open_pdv_restore_stock_on_delete', array( $restore_stock, $order_id ), '2.0.0', 'open_pdv_restore_stock_on_delete' );
+		$restore_stock = $restore_stock;
 		$force         = (bool) $request->get_param( 'force' );
 
 		// Force-delete permanently removes the order, so restore stock beforehand.
@@ -400,7 +400,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 						// Pre-flight: check meta count before WC loads the full order.
 						$meta_count      = $this->open_pdv_preflight_meta_count( $order_id, 'order' );
 						$error_threshold = apply_filters( 'open_pdv_meta_data_error_threshold', 500 );
-						$error_threshold = (int) apply_filters_deprecated( 'open_pdv_meta_data_error_threshold', array( $error_threshold ), '2.0.0', 'open_pdv_meta_data_error_threshold' );
+						$error_threshold = (int) $error_threshold;
 
 						if ( $meta_count >= $error_threshold ) {
 							return $this->open_pdv_build_safe_order_response( $order_id, $meta_count );

@@ -211,7 +211,7 @@ class Resolve_Controller extends WP_REST_Controller {
 	 */
 	protected function apply_matches_filter( array $matches, string $code ): array {
 		$filtered = apply_filters( 'open_pdv_sync_resolve_barcode_matches', $matches, $code );
-		$filtered = apply_filters_deprecated( 'open_pdv_sync_resolve_barcode_matches', array( $filtered, $code ), '2.0.0', 'open_pdv_sync_resolve_barcode_matches' );
+		$filtered = $filtered;
 
 		return \is_array( $filtered ) ? array_values( $filtered ) : array();
 	}

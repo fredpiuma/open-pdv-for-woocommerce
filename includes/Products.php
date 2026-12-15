@@ -524,7 +524,7 @@ class Products {
 		 * @param \WP_Query $query The query being decided.
 		 */
 		$filtered = apply_filters( 'open_pdv_hide_pos_only_products', $hide, $query );
-		return (bool) apply_filters_deprecated( 'open_pdv_hide_pos_only_products', array( $filtered, $query ), '2.0.0', 'open_pdv_hide_pos_only_products' );
+		return (bool) $filtered;
 	}
 
 	/**

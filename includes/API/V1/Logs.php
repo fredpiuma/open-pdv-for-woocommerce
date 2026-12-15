@@ -295,7 +295,7 @@ class Logs extends WP_REST_Controller {
 		 * @param string|null $type 'file' or 'database', or null for auto-detection.
 		 */
 		$type = apply_filters( 'open_pdv_log_handler_type', null );
-		$type = apply_filters_deprecated( 'open_pdv_log_handler_type', array( $type ), '2.0.0', 'open_pdv_log_handler_type' );
+		$type = $type;
 		if ( $type ) {
 			return $type;
 		}

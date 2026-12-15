@@ -198,7 +198,7 @@ abstract class Abstract_Section implements Settings_Section_Interface {
 		 * @hook open_pdv_{$id}_settings
 		 */
 		$settings = apply_filters( "open_pdv_{$this->id()}_settings", $settings );
-		$settings = apply_filters_deprecated( "open_pdv_{$this->id()}_settings", array( $settings ), '2.0.0', "open_pdv_{$this->id()}_settings" );
+		$settings = $settings;
 
 		return $this->redact( $settings );
 	}
@@ -235,7 +235,7 @@ abstract class Abstract_Section implements Settings_Section_Interface {
 		 * @hook open_pdv_pre_save_{$id}_settings
 		 */
 		$settings = apply_filters( "open_pdv_pre_save_{$this->id()}_settings", $settings, $this->id() );
-		$settings = apply_filters_deprecated( "open_pdv_pre_save_{$this->id()}_settings", array( $settings, $this->id() ), '2.0.0', "open_pdv_pre_save_{$this->id()}_settings" );
+		$settings = $settings;
 
 		$option_name    = $this->option_name();
 		$previous_value = get_option( $option_name, null );
@@ -272,7 +272,6 @@ abstract class Abstract_Section implements Settings_Section_Interface {
 			 * @hook open_pdv_saved_{$id}_settings
 			 */
 			do_action( "open_pdv_saved_{$this->id()}_settings", $saved_settings, $this->id() );
-			do_action_deprecated( "open_pdv_saved_{$this->id()}_settings", array( $saved_settings, $this->id() ), '2.0.0', "open_pdv_saved_{$this->id()}_settings" );
 		}
 
 		return $saved_settings;

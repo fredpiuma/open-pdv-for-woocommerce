@@ -160,7 +160,6 @@ class Print_Job_Service {
 			update_post_meta( $id, self::META_DRAWER_CONNECTOR, self::normalize_drawer_connector( (string) $args['drawer_connector'] ) );
 		}
 		do_action( 'open_pdv_print_job_created', (int) $id, (string) $args['printer_id'] );
-		do_action_deprecated( 'open_pdv_print_job_created', array( (int) $id, (string) $args['printer_id'] ), '2.0.0', 'open_pdv_print_job_created' );
 
 		return (int) $id;
 	}
@@ -998,9 +997,9 @@ class Print_Job_Service {
 	 */
 	public function purge_expired(): void {
 		$retention_days = apply_filters( 'open_pdv_print_job_retention_days', 7 );
-		$retention_days = apply_filters_deprecated( 'open_pdv_print_job_retention_days', array( $retention_days ), '2.0.0', 'open_pdv_print_job_retention_days' );
+		$retention_days = $retention_days;
 		$failed_retention_days = apply_filters( 'open_pdv_print_job_failed_retention_days', 30 );
-		$failed_retention_days = apply_filters_deprecated( 'open_pdv_print_job_failed_retention_days', array( $failed_retention_days ), '2.0.0', 'open_pdv_print_job_failed_retention_days' );
+		$failed_retention_days = $failed_retention_days;
 		$windows = array(
 			array(
 				'statuses' => array( self::STATUS_PRINTED, self::STATUS_CANCELLED ),
