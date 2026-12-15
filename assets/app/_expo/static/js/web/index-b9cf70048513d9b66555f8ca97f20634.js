@@ -1,3 +1,3 @@
 var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="eace46e1-3e3f-4d7d-9768-b0b47cf96446",_sentryDebugIdIdentifier="sentry-dbid-eace46e1-3e3f-4d7d-9768-b0b47cf96446")}catch(e){}
-var SENTRY_RELEASE;SENTRY_RELEASE={name: "WCPOS", version: "2.0.7"};
+var SENTRY_RELEASE;SENTRY_RELEASE={name: "Open PDV", version: "1.0.0"};
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return s}});var n=r(d[0]);r(d[1]);var t=r(d[2]),c=r(d[3]),o=r(d[4]),l=r(d[5]),u=r(d[6]);function s(){const s=(0,n.c)(1);let f;return s[0]===Symbol.for("react.memo_cache_sentinel")?(f=(0,u.jsx)(t.ErrorBoundary,{FallbackComponent:c.FallbackScreen,children:(0,u.jsx)(o.Suspense,{children:(0,u.jsx)(l.POSProductsPane,{})})}),s[0]=f):f=s[0],f}},963,[1019,12,1057,1064,1065,1066,6]);

@@ -1,5 +1,5 @@
 var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="c157056d-a5ad-457b-9155-26e864e64e17",_sentryDebugIdIdentifier="sentry-dbid-c157056d-a5ad-457b-9155-26e864e64e17")}catch(e){}
-var SENTRY_RELEASE;SENTRY_RELEASE={name: "WCPOS", version: "2.0.7"};
+var SENTRY_RELEASE;SENTRY_RELEASE={name: "Open PDV", version: "1.0.0"};
 __d(function(g,r,i,a,m,e,d){"use strict";r(d[0])},0,[1]);
 __d(function(g,r,i,a,m,e,d){"use strict";r(d[0]);var n=r(d[1]);(0,r(d[2]).renderRootComponent)(n.App)},1,[2,5,952]);
 __d(function(g,r,i,a,m,e,d){"use strict";r(d[0]),r(d[1])},2,[3,4]);
