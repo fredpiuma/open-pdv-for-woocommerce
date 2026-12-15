@@ -1,0 +1,369 @@
+<?php
+/**
+ * Product_Variations_Controller.
+ *
+ * @package WCPOS\WooCommercePOS
+ */
+
+namespace WCPOS\WooCommercePOS\API\V1;
+
+\defined( 'ABSPATH' ) || die;
+
+if ( ! class_exists( 'WC_REST_Product_Variations_Controller' ) ) {
+	return;
+}
+
+use Exception;
+use WC_Data;
+use WC_REST_Product_Variations_Controller;
+use WCPOS\WooCommercePOS\Logger;
+use WCPOS\WooCommercePOS\Services\Barcode_Field;
+use WCPOS\WooCommercePOS\Sync\Collection_Rules;
+use WCPOS\WooCommercePOS\Sync\Collection_Rules_Plan;
+use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
+use WP_Error;
+use WP_REST_Request;
+use WP_REST_Response;
+use WP_REST_Server;
+
+/**
+ * Product Tgas controller class.
+ *
+ * @NOTE: methods not prefixed with wcpos_ will override WC_REST_Product_Variations_Controller methods
+ */
+class Product_Variations_Controller extends WC_REST_Product_Variations_Controller {
+	use Traits\Product_Helpers;
+	use Traits\Uuid_Handler;
+	use Traits\WCPOS_REST_API;
+
+	/**
+	 * Endpoint namespace.
+	 *
+	 * @var string
+	 */
+	protected $namespace = 'wcpos/v1';
+
+	/**
+	 * Store the request object for use in lifecycle methods.
+	 *
+	 * Null until `wcpos_dispatch_request()` runs: the instance exists, and its filters are
+	 * registered, before any request is assigned — which is why the readers guard with
+	 * `isset()`. Matches the same property on `API\V1\Products_Controller`.
+	 *
+	 * @var null|WP_REST_Request
+	 */
+	protected $wcpos_request;
+
+	/**
+	 * Request keys the variation Collection Rules plan reads on this lane
+	 * (sort, search, and the `wcpos_include`/`wcpos_exclude` id sets).
+	 *
+	 * @var array
+	 */
+	private const WCPOS_SORT_PARAM_MAP = array(
+		'orderby' => 'orderby',
+		'order'   => 'order',
+		'search'  => 'search',
+		'include' => 'wcpos_include',
+		'exclude' => 'wcpos_exclude',
+	);
+
+	/**
+	 * Dispatch request to parent controller, or override if needed.
+	 *
+	 * @param mixed           $dispatch_result Dispatch result, will be used if not empty.
+	 * @param WP_REST_Request $request         Request used to generate the response.
+	 * @param string          $route           Route matched for the request.
+	 * @param array           $handler         Route handler used for the request.
+	 */
+	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
+		$this->wcpos_request = $request;
+
+		add_filter( 'woocommerce_rest_prepare_product_variation_object', array( $this, 'wcpos_variation_response' ), 10, 3 );
+		add_filter( 'woocommerce_rest_pre_insert_product_variation_object', array( $this, 'wcpos_pre_insert_product_variation_object' ), 10, 3 );
+
+		/*
+		 * Check if the request is for all products and if the 'posts_per_page' is set to -1.
+		 * Optimised query for getting all product IDs.
+		 */
+		if ( Bulk_ID_Fast_Path::supports_request( $request ) ) {
+			return $this->wcpos_get_all_posts( $request );
+		}
+
+		return $dispatch_result;
+	}
+
+	/**
+	 * Apply the collection's declared rules for nested and flat direct reads.
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 * @return \WP_Error|\WP_REST_Response
+	 */
+	public function get_items( $request ) {
+		$plan = Collection_Rules::for_request( 'variations', $request, self::WCPOS_SORT_PARAM_MAP );
+		return $plan->around(
+			function () use ( $request ) {
+				return parent::get_items( $request );
+			}
+		);
+	}
+
+	/**
+	 * Register routes.
+	 */
+	public function register_routes(): void {
+		parent::register_routes();
+
+		register_rest_route(
+			$this->namespace,
+			'/products/variations',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'wcpos_get_all_items' ),
+					'permission_callback' => array( $this, 'get_items_permissions_check' ),
+					'args'                => $this->get_collection_params(),
+				),
+				'schema' => array( $this, 'get_public_item_schema' ),
+			)
+		);
+	}
+
+	/**
+	 * Create a single variation.
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 *
+	 * @return WP_Error|WP_REST_Response
+	 */
+	public function create_item( $request ) {
+		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		if ( is_wp_error( $invalid_meta ) ) {
+			return $invalid_meta;
+		}
+
+		return parent::create_item( $request );
+	}
+
+	/**
+	 * Update a single variation.
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 *
+	 * @return WP_Error|WP_REST_Response
+	 */
+	public function update_item( $request ) {
+		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		if ( is_wp_error( $invalid_meta ) ) {
+			return $invalid_meta;
+		}
+
+		return parent::update_item( $request );
+	}
+
+	/**
+	 * Add custom fields to the product schema.
+	 */
+	public function get_item_schema() {
+		$schema = parent::get_item_schema();
+
+		// Add the 'barcode' property if 'properties' exists and is an array.
+		if ( isset( $schema['properties'] ) && \is_array( $schema['properties'] ) ) {
+			$schema['properties']['barcode'] = array(
+				'description' => /* translators: REST API schema field label or error message. */ __( 'Barcode', 'woocommerce-pos' ),
+				'type'        => 'string',
+				'context'     => array( 'view', 'edit' ),
+				'readonly'    => false,
+			);
+		}
+
+		// Check for 'stock_quantity' and allow decimal
+		// Note: 'number' is the valid JSON schema type for decimals (not 'float').
+		if ( $this->wcpos_allow_decimal_quantities() &&
+			isset( $schema['properties']['stock_quantity'] ) &&
+			\is_array( $schema['properties']['stock_quantity'] ) ) {
+			$schema['properties']['stock_quantity']['type'] = 'number';
+		}
+
+		return $schema;
+	}
+
+
+	/**
+	 * Modify the collection params.
+	 */
+	public function get_collection_params() {
+		$params = parent::get_collection_params();
+
+		// Check if 'per_page' parameter exists and has a 'minimum' key before modifying.
+		if ( isset( $params['per_page'] ) && \is_array( $params['per_page'] ) ) {
+			$params['per_page']['minimum'] = -1;
+		}
+
+		// Search text is literal on every lane: `sanitize_text_field` would strip `%30`
+		// and blank malformed UTF-8 before the declared search rule ever saw them.
+		if ( isset( $params['search'] ) && \is_array( $params['search'] ) ) {
+			$params['search']['sanitize_callback'] = 'rest_sanitize_request_arg';
+		}
+
+		// Ensure 'orderby' is set and is an array before attempting to modify it.
+		if ( isset( $params['orderby']['enum'] ) && \is_array( $params['orderby']['enum'] ) ) {
+			// DECLARED once, in Sync\Collection_Rules, and projected here — so a sort cannot
+			// be advertised on one lane and rejected on the other.
+			$new_sort_options = Collection_Rules::orderby_enum( 'variations' );
+			$params['orderby']['enum'] = array_unique( array_merge( $params['orderby']['enum'], $new_sort_options ) );
+		}
+
+		return $params;
+	}
+
+	/**
+	 * Filter the variation response.
+	 *
+	 * @param WP_REST_Response $response  The response object.
+	 * @param WC_Data          $variation Product data.
+	 * @param WP_REST_Request  $request   Request object.
+	 *
+	 * @return WP_REST_Response $response The response object.
+	 */
+	public function wcpos_variation_response( WP_REST_Response $response, WC_Data $variation, WP_REST_Request $request ): WP_REST_Response {
+		$data = $response->get_data();
+
+		// Add the UUID to the product response.
+		$this->maybe_add_post_uuid( $variation );
+
+		// Add the barcode to the product response.
+		$data['barcode'] = $this->wcpos_get_barcode( $variation ); // @phpstan-ignore-line
+
+		// Check if the response has an image.
+		if ( isset( $data['image'] ) && ! empty( $data['image'] ) && isset( $data['image']['id'] ) ) {
+			// Replace the full size 'src' with the URL of the medium size image.
+			$medium_image_data = image_downsize( $data['image']['id'], 'medium' );
+
+			if ( $medium_image_data ) {
+				$data['image']['src'] = $medium_image_data[0];
+			}
+		}
+
+		/*
+		 * Backwards compatibility for WooCommerce < 8.3
+		 *
+		 * WooCommerce added 'parent_id' and 'name' to the variation response in 8.3
+		 */
+		if ( ! isset( $data['parent_id'] ) ) {
+			$data['parent_id'] = $variation->get_parent_id();
+		}
+		if ( ! isset( $data['name'] ) ) {
+			$data['name'] = \function_exists( 'wc_get_formatted_variation' ) ? wc_get_formatted_variation( $variation, true, false, false ) : ''; // @phpstan-ignore-line
+		}
+
+		// Parse the meta data before returning the response.
+		$data['meta_data'] = $this->wcpos_parse_meta_data( $variation );
+
+		// Estimate response size and log if excessive.
+		$this->wcpos_estimate_response_size( $data, $variation->get_id(), 'Variation' );
+
+		$response->set_data( $data );
+
+		return $response;
+	}
+
+	/**
+	 * Stage the request's barcode on the variation before WooCommerce saves it.
+	 *
+	 * Runs on the pre-insert filter so WooCommerce's own save persists the
+	 * barcode and fires the update hooks once. Writing it after that save
+	 * (on woocommerce_rest_insert_*) took a second full save.
+	 *
+	 * @param WC_Data|WP_Error $object   The object about to be saved, or an earlier callback's error.
+	 * @param WP_REST_Request  $request  Request object.
+	 * @param bool             $creating True when creating object, false when updating.
+	 *
+	 * @return WC_Data|WP_Error
+	 */
+	public function wcpos_pre_insert_product_variation_object( $object, WP_REST_Request $request, $creating ) {
+		if ( is_wp_error( $object ) || ! $object instanceof WC_Data ) {
+			return $object;
+		}
+
+		if ( $request->has_param( 'barcode' ) ) {
+			Barcode_Field::stage( $object, $request->get_param( 'barcode' ) );
+		}
+
+		return $object;
+	}
+
+	/**
+	 * Returns array of all product ids, name.
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 *
+	 * @return WP_Error|WP_REST_Response
+	 */
+	public function wcpos_get_all_posts( $request ) {
+		global $wpdb;
+
+		$start_time = microtime( true );
+		$parent_id             = (int) $this->wcpos_request->get_param( 'product_id' );
+		$select_fields         = Bulk_ID_Fast_Path::select_fields( $request, 'ID', 'post_modified_gmt' );
+
+		// Initialize the SQL query.
+		$sql = "SELECT DISTINCT {$select_fields} FROM {$wpdb->posts}";
+		$sql .= " WHERE {$wpdb->posts}.post_type = 'product_variation' AND {$wpdb->posts}.post_status = 'publish'";
+
+		// Drop the POS-hidden ids — Sync\Pos_Visibility owns both the exclusion set and the feature gate.
+		$sql = ( new Pos_Visibility() )->apply_to_sql_where( $sql, 'ID', Pos_Visibility::VARIATIONS );
+
+		$modified_after_date = Bulk_ID_Fast_Path::modified_after_gmt( $request );
+		if ( $modified_after_date ) {
+			$sql .= $wpdb->prepare( ' AND post_modified_gmt > %s', $modified_after_date );
+		}
+
+		$sql = Bulk_ID_Fast_Path::append_id_filters_sql( $sql, $request, "{$wpdb->posts}.ID" );
+
+		// Dynamically add the post_parent clause if a parent ID is provided.
+		if ( $parent_id ) {
+			$sql .= $wpdb->prepare( " AND {$wpdb->posts}.post_parent = %d", $parent_id );
+		}
+
+		try {
+			$results = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- SQL is built with prepare() above.
+
+			return Bulk_ID_Fast_Path::response( $this, $results, $start_time );
+		} catch ( Exception $e ) {
+			return Bulk_ID_Fast_Path::fetch_error( 'Error fetching product variation IDs: ' . $e->getMessage(), 'Error fetching product variation IDs.' );
+		}
+	}
+
+	/**
+	 * Endpoint for getting all product variations, eg: search for sku or barcode.
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 */
+	public function wcpos_get_all_items( $request ) {
+		return $this->get_items( $request );
+	}
+
+
+	/**
+	 * Prepare objects query.
+	 *
+	 * @param WP_REST_Request $request Full details about the request.
+	 *
+	 * @return array|WP_Error
+	 */
+	protected function prepare_objects_query( $request ) {
+		$args = parent::prepare_objects_query( $request );
+
+		/*
+		 * The POS sorts (`sku`, `barcode`, `stock_quantity`, `stock_status`) are NOT mapped
+		 * onto `meta_key` + `orderby => meta_value` here any more. That pair INNER JOINs
+		 * postmeta, so it dropped every variation with no value for the key — a sort acting
+		 * as a filter. `Sync\Collection_Rules` declares them and its scoped plan
+		 * applies them as a LEFT JOIN, on this lane and on `wcpos/v2` alike.
+		 */
+
+		$plan = Collection_Rules::for_request( 'variations', $request, self::WCPOS_SORT_PARAM_MAP );
+		return $plan->filter( Collection_Rules_Plan::HOOK_PREPARE_ARGS, $args );
+	}
+}
