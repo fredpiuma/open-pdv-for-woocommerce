@@ -77,8 +77,6 @@ class Thermal_Renderer {
 				return self::in_band( ( new Starprnt_Thermal_Emitter( $options ) )->emit( $ast ) );
 			case 'epos-xml':
 				return self::in_band( ( new Epos_Xml_Thermal_Emitter( $options ) )->emit( $ast ) );
-			case 'star-markup':
-				return self::in_band( ( new Star_Markup_Thermal_Emitter() )->emit( $ast ) );
 			case 'text':
 				$emitter = new Text_Thermal_Emitter( $options );
 				$body    = $emitter->emit( $ast );
