@@ -5,11 +5,11 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib\Table;
+namespace OpenPDV\Vendor\FontLib\Table;
 
-use WCPOS\Vendor\FontLib\TrueType\File;
-use WCPOS\Vendor\FontLib\Font;
-use WCPOS\Vendor\FontLib\BinaryStream;
+use OpenPDV\Vendor\FontLib\TrueType\File;
+use OpenPDV\Vendor\FontLib\Font;
+use OpenPDV\Vendor\FontLib\BinaryStream;
 /**
  * Generic Font table directory entry.
  *

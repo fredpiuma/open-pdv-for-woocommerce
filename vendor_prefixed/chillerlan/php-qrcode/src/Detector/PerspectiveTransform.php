@@ -9,7 +9,7 @@
  * @copyright    2021 Smiley
  * @license      Apache-2.0
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Detector;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Detector;
 
 use function count;
 /**

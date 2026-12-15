@@ -11,10 +11,10 @@
  *
  * @noinspection PhpComposerExtensionStubsInspection
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Common;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Common;
 
-use WCPOS\Vendor\chillerlan\QRCode\Decoder\QRCodeDecoderException;
-use WCPOS\Vendor\chillerlan\Settings\SettingsContainerInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Decoder\QRCodeDecoderException;
+use OpenPDV\Vendor\chillerlan\Settings\SettingsContainerInterface;
 use function file_get_contents, get_resource_type, imagecolorat, imagecolorsforindex, imagecreatefromstring, imagefilter, imagesx, imagesy, is_resource;
 use const IMG_FILTER_BRIGHTNESS, IMG_FILTER_CONTRAST, IMG_FILTER_GRAYSCALE, IMG_FILTER_NEGATE, PHP_MAJOR_VERSION;
 /**

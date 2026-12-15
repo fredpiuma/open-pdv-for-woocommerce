@@ -2,7 +2,7 @@
 /**
  * POS Order Pay template.
  *
- * This template can be overridden by copying it to yourtheme/woocommerce-pos/payment.php.
+ * This template can be overridden by copying it to yourtheme/open-pdv-for-woocommerce/payment.php.
  * HOWEVER, this is not recommended , don't be surprised if your POS breaks
  */
 
@@ -68,18 +68,18 @@
 			background-color: #ffffff !important;
 		}
 
-		.woocommerce-pos-troubleshooting h3 {
+		.open-pdv-for-woocommerce-troubleshooting h3 {
 			margin: 0.5em 0;
 			padding: 0;
 			font-size: 1em;
 			font-weight: 600;
 		}
 
-		.woocommerce-pos-troubleshooting input[type="checkbox"] {
+		.open-pdv-for-woocommerce-troubleshooting input[type="checkbox"] {
 			margin-right: 5px;
 		}
 
-		.woocommerce-pos-troubleshooting button {
+		.open-pdv-for-woocommerce-troubleshooting button {
 			background: #007cba;
 			border: none;
 			color: #fff;
@@ -88,7 +88,7 @@
 			cursor: pointer;
 		}
 
-		.woocommerce-pos-troubleshooting button:hover {
+		.open-pdv-for-woocommerce-troubleshooting button:hover {
 			background: #005a87;
 		}
 
@@ -382,7 +382,7 @@
 
 	<?php
 	// WooCommerce payment form
-	wcpos_get_woocommerce_template(
+	open_pdv_get_woocommerce_template(
 		'checkout/form-pay.php',
 		array(
 			'order'              => $this->order,

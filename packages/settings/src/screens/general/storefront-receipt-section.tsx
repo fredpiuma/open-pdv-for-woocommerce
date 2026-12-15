@@ -85,7 +85,7 @@ export function StorefrontReceiptSection({
 				<FormRow label={t('settings.storefront_receipt_template')}>
 					<Label tip={t('settings.storefront_receipt_template_tip')}>
 						<React.Suspense
-							fallback={<Skeleton className="wcpos:h-9 wcpos:w-full wcpos:rounded-md" />}
+							fallback={<Skeleton className="openpdv:h-9 openpdv:w-full openpdv:rounded-md" />}
 						>
 							<TemplateSelect
 								value={template}

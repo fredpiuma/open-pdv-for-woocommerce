@@ -1,1 +1,1 @@
-export { FormSection, type FormSectionProps } from '@wcpos/ui';
+export { FormSection, type FormSectionProps } from '@open-pdv/ui';

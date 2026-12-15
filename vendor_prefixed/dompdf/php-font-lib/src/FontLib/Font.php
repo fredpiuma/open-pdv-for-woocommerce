@@ -5,9 +5,9 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib;
+namespace OpenPDV\Vendor\FontLib;
 
-use WCPOS\Vendor\FontLib\Exception\FontNotFoundException;
+use OpenPDV\Vendor\FontLib\Exception\FontNotFoundException;
 /**
  * Generic font file.
  *
@@ -51,7 +51,7 @@ class Font
                 }
         }
         if ($class) {
-            $class = "WCPOS\\Vendor\\FontLib\\{$class}";
+            $class = "OpenPDV\\Vendor\\FontLib\\{$class}";
             /** @var TrueType\File $obj */
             $obj = new $class();
             $obj->load($file);

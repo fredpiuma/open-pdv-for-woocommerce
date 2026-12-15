@@ -158,7 +158,7 @@ describe('createI18nInstance fallback to bundled English', () => {
 	it('returns a Trans component bound to its own i18n instance and namespace', async () => {
 		const result = createI18nInstance({
 			namespace: NS,
-			project: 'woocommerce-pos',
+			project: 'open-pdv-for-woocommerce',
 			resources: {
 				en: { [NS]: enTranslations },
 			},
@@ -177,7 +177,7 @@ describe('createI18nInstance fallback to bundled English', () => {
 	it('does not allow Trans props to override the bound i18n instance or namespace', async () => {
 		const result = createI18nInstance({
 			namespace: NS,
-			project: 'woocommerce-pos',
+			project: 'open-pdv-for-woocommerce',
 			resources: {
 				en: { [NS]: enTranslations },
 			},
@@ -199,7 +199,7 @@ describe('createI18nInstance fallback to bundled English', () => {
 	it('returns bundled English when no other language is bundled', async () => {
 		const { i18nPromise, t } = createI18nInstance({
 			namespace: NS,
-			project: 'woocommerce-pos',
+			project: 'open-pdv-for-woocommerce',
 			resources: {
 				en: { [NS]: enTranslations },
 			},

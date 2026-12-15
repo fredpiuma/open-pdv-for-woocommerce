@@ -9,17 +9,17 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Thermal;
+namespace OpenPDV\Templates\Thermal;
 
 use DOMDocument;
 use DOMElement;
 use DOMNode;
 use RuntimeException;
-use WCPOS\WooCommercePOS\Templates\Barcode_Symbology;
+use OpenPDV\Templates\Barcode_Symbology;
 
 /**
  * Thermal_Markup_Parser class.

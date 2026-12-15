@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Psr\Http\Message;
+namespace OpenPDV\Vendor\Psr\Http\Message;
 
 interface ResponseFactoryInterface
 {

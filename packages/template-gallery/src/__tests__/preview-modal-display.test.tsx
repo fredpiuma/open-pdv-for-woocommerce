@@ -9,7 +9,7 @@ import { usePreview } from '../hooks/use-preview';
 vi.mock('../hooks/use-preview', () => ({ usePreview: vi.fn(() => ({})) }));
 let root: Root;
 beforeEach(() => {
-	(window as any).wcpos = {
+	(window as any).openpdv = {
 		templateGallery: {
 			isProActive: true,
 			displayPreviewUrl: 'https://example.test/wcpos-display/',
@@ -20,7 +20,7 @@ beforeEach(() => {
 afterEach(() => {
 	act(() => root?.unmount());
 	document.body.innerHTML = '';
-	delete (window as any).wcpos;
+	delete (window as any).openpdv;
 	vi.clearAllMocks();
 });
 function mount(isGallery = true, templateId: string | number = 'display-pocket') {
@@ -145,7 +145,7 @@ describe('display preview', () => {
 	] as const)(
 		'without Pro uses a gallery image or explains the requirement (%s, %s)',
 		(isGallery, id) => {
-			(window as any).wcpos.templateGallery.isProActive = false;
+			(window as any).openpdv.templateGallery.isProActive = false;
 			const container = mount(isGallery, id);
 			expect(container.querySelector('iframe, select, [role="radio"]')).toBeNull();
 			if (isGallery && id === 'display-pocket') {
@@ -153,7 +153,7 @@ describe('display preview', () => {
 					'https://example.test/previews/display-pocket.webp'
 				);
 			} else {
-				expect(container.textContent).toContain('Previewing display templates needs WCPOS Pro.');
+				expect(container.textContent).toContain('Previewing display templates needs Open PDV Pro.');
 				expect(container.querySelector('a')).toBeNull();
 			}
 			expect(usePreview).not.toHaveBeenCalled();

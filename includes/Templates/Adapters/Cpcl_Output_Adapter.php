@@ -2,12 +2,12 @@
 /**
  * CPCL output adapter.
  *
- * @package WCPOS\WooCommercePOS\Templates\Adapters
+ * @package OpenPDV\Templates\Adapters
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Adapters;
+namespace OpenPDV\Templates\Adapters;
 
-use WCPOS\WooCommercePOS\Interfaces\Receipt_Output_Adapter_Interface;
+use OpenPDV\Interfaces\Receipt_Output_Adapter_Interface;
 
 /**
  * Cpcl_Output_Adapter class.
@@ -36,7 +36,7 @@ class Cpcl_Output_Adapter implements Receipt_Output_Adapter_Interface {
 			'! 0 200 200 ' . max( 200, $height ) . ' 1',
 			'PW ' . max( 200, $width ),
 			'TEXT 4 0 30 20 ' . $this->sanitize_text( $store_name ),
-			'TEXT 4 0 30 60 WCPOS RECEIPT',
+			'TEXT 4 0 30 60 Open PDV RECEIPT',
 			'TEXT 4 0 30 80 Order #' . $this->sanitize_text( $order_number ),
 			'TEXT 4 0 30 130 Total ' . wc_format_decimal( $total, wc_get_price_decimals() ),
 		);

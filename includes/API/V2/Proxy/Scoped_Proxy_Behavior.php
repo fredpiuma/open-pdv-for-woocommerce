@@ -2,12 +2,12 @@
 /**
  * Scoped catalog proxy behavior base.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Proxy
+ * @package OpenPDV\API\V2\Proxy
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Proxy;
+namespace OpenPDV\API\V2\Proxy;
 
-use WCPOS\WooCommercePOS\Services\Permission_Rules;
+use OpenPDV\Services\Permission_Rules;
 use WP_REST_Request;
 
 /**

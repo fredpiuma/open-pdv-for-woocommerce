@@ -2,20 +2,20 @@
 /**
  * On-demand receipt fonts, stored outside the plugin directory.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
-use const WCPOS\WooCommercePOS\PLUGIN_PATH;
+use OpenPDV\Logger;
+use const OpenPDV\PLUGIN_PATH;
 
 // phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors.Discouraged -- Local atomic file writes; expected IO failures are logged once per pack.
 
 /** Installs font packs for Dompdf and GD. */
 class Font_Pack_Loader {
 	/** Background font installation hook. */
-	const ACTION = 'wcpos_install_font_packs';
+	const ACTION = 'open_pdv_install_font_packs';
 	/** Packs bundled in the plugin's `fonts/packs` folder; the value is the pack folder name. Nothing is downloaded. */
 	const PACKS = array( 'dejavu' => 'dejavu' );
 	/** A read-only uploads folder must not be re-probed on every receipt. */
@@ -29,7 +29,7 @@ class Font_Pack_Loader {
 	 * @return string Absolute path without a trailing slash.
 	 */
 	public function dir(): string {
-		return wp_upload_dir()['basedir'] . '/wcpos-fonts';
+		return wp_upload_dir()['basedir'] . '/open-pdv-fonts';
 	}
 
 	/**
@@ -43,10 +43,10 @@ class Font_Pack_Loader {
 		 *
 		 * @since 2.0.0
 		 * @param array<string, string> $sources Pack name → bundled pack folder.
-		 * @hook wcpos_font_pack_sources
+		 * @hook open_pdv_font_pack_sources
 		 */
-		$filtered = apply_filters( 'wcpos_font_pack_sources', self::PACKS );
-		return apply_filters_deprecated( 'woocommerce_pos_font_pack_sources', array( $filtered ), '2.0.0', 'wcpos_font_pack_sources' );
+		$filtered = apply_filters( 'open_pdv_font_pack_sources', self::PACKS );
+		return apply_filters_deprecated( 'open_pdv_font_pack_sources', array( $filtered ), '2.0.0', 'open_pdv_font_pack_sources' );
 	}
 
 	/**
@@ -57,14 +57,14 @@ class Font_Pack_Loader {
 	public static function packs(): array {
 		/**
 		 * Filters the enabled font packs so a site can drop one it does not need.
-		 * Packs must have a source (see `wcpos_font_pack_sources`).
+		 * Packs must have a source (see `open_pdv_font_pack_sources`).
 		 *
 		 * @since 2.0.0
 		 * @param string[] $packs Enabled pack names.
-		 * @hook wcpos_font_packs
+		 * @hook open_pdv_font_packs
 		 */
-		$filtered = apply_filters( 'wcpos_font_packs', array_keys( self::sources() ) );
-		return apply_filters_deprecated( 'woocommerce_pos_font_packs', array( $filtered ), '2.0.0', 'wcpos_font_packs' );
+		$filtered = apply_filters( 'open_pdv_font_packs', array_keys( self::sources() ) );
+		return apply_filters_deprecated( 'open_pdv_font_packs', array( $filtered ), '2.0.0', 'open_pdv_font_packs' );
 	}
 
 	/**
@@ -90,11 +90,11 @@ class Font_Pack_Loader {
 
 	/** Whether any enabled pack has a cached installation failure. */
 	public function failed(): bool {
-		if ( get_transient( 'wcpos_font_pack_failed_map' ) ) {
+		if ( get_transient( 'open_pdv_font_pack_failed_map' ) ) {
 			return true;
 		}
 		foreach ( self::packs() as $pack ) {
-			if ( get_transient( 'wcpos_font_pack_failed_' . $pack ) ) {
+			if ( get_transient( 'open_pdv_font_pack_failed_' . $pack ) ) {
 				return true;
 			}
 		}
@@ -179,8 +179,8 @@ class Font_Pack_Loader {
 		if ( null !== $installed && ! $refresh ) {
 			return true;
 		}
-		$failed = 'wcpos_font_pack_failed_' . $pack;
-		$lock   = 'wcpos_font_pack_lock_' . $pack;
+		$failed = 'open_pdv_font_pack_failed_' . $pack;
+		$lock   = 'open_pdv_font_pack_lock_' . $pack;
 		if ( get_transient( $failed ) || get_transient( $lock ) ) {
 			return null !== $installed;
 		}
@@ -260,9 +260,9 @@ class Font_Pack_Loader {
 			// shared map; rebuilding it from the receipts on disk self-heals that on
 			// the next call, and writes nothing when it is already current.
 			$this->write_map( $this->dir() );
-			delete_transient( 'wcpos_font_pack_failed_map' );
+			delete_transient( 'open_pdv_font_pack_failed_map' );
 		} catch ( \RuntimeException $e ) {
-			set_transient( 'wcpos_font_pack_failed_map', 1, self::FAILED_TTL );
+			set_transient( 'open_pdv_font_pack_failed_map', 1, self::FAILED_TTL );
 			Logger::log( 'Font packs: ' . $e->getMessage() );
 			return false;
 		}

@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS permission rules. WooCommerce remains the authority for its own fences.
+ * Open PDV permission rules. WooCommerce remains the authority for its own fences.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * In-process decisions using the canonical Sync\Collections names.
@@ -98,13 +98,13 @@ class Permission_Rules {
 			}
 			$row = self::RULES[ $collection ] ?? null;
 			if ( null === $row ) {
-				return current_user_can( 'access_woocommerce_pos' ) ? true : new \WP_Error(
+				return current_user_can( 'access_open_pdv' ) ? true : new \WP_Error(
 					'woocommerce_rest_cannot_view',
 					__( 'Sorry, you cannot list resources.', 'woocommerce' ),
 					array( 'status' => rest_authorization_required_code() )
 				);
 			}
-			if ( 'v1' === $lane && $row[2] && 'read' === $context && current_user_can( 'access_woocommerce_pos' ) ) {
+			if ( 'v1' === $lane && $row[2] && 'read' === $context && current_user_can( 'access_open_pdv' ) ) {
 				return true; // Legacy overrides bypassed even subsequent WC permission filters.
 			}
 			$class   = '\\WC_REST_' . $row[0] . '_Controller';
@@ -258,7 +258,7 @@ class Permission_Rules {
 		}
 		$row = self::RULES[ $collection ] ?? null;
 		if ( ! $permission && $row && $row[2] && $row[1] === $post_type && 'read' === $context ) {
-			$permission = current_user_can( 'access_woocommerce_pos' );
+			$permission = current_user_can( 'access_open_pdv' );
 		}
 		return $permission;
 	}
@@ -323,10 +323,10 @@ class Permission_Rules {
 		 * @param {array} $capabilities
 		 * @returns {array} $capabilities
 		 * @since 1.10.10
-		 * @hook wcpos_protected_account_capabilities
+		 * @hook open_pdv_protected_account_capabilities
 		 */
-		$caps = apply_filters( 'wcpos_protected_account_capabilities', array( 'manage_options', 'manage_woocommerce', 'edit_users', 'edit_posts' ) );
-		$caps = apply_filters_deprecated( 'woocommerce_pos_protected_account_capabilities', array( $caps ), '2.0.0', 'wcpos_protected_account_capabilities' );
+		$caps = apply_filters( 'open_pdv_protected_account_capabilities', array( 'manage_options', 'manage_woocommerce', 'edit_users', 'edit_posts' ) );
+		$caps = apply_filters_deprecated( 'open_pdv_protected_account_capabilities', array( $caps ), '2.0.0', 'open_pdv_protected_account_capabilities' );
 
 		return array_values( array_unique( array_filter( array_map( 'strval', (array) $caps ) ) ) );
 	}
@@ -403,7 +403,7 @@ class Permission_Rules {
 	 * Apply the staff-account rule (#1918) wherever WordPress checks a user edit.
 	 *
 	 * Filters `map_meta_cap` so a till user below shop manager (holds
-	 * `access_woocommerce_pos` but not `manage_woocommerce`) may edit, delete,
+	 * `access_open_pdv` but not `manage_woocommerce`) may edit, delete,
 	 * remove or promote another account only when can_modify() allows it, on core,
 	 * wc/v3 and wp-admin routes as well as the POS lanes. Promoting oneself needs
 	 * `manage_options`. It only ever adds `do_not_allow`; it never grants.
@@ -424,7 +424,7 @@ class Permission_Rules {
 			return $caps;
 		}
 		$actor = (int) $user_id;
-		if ( ! user_can( $actor, 'access_woocommerce_pos' ) || user_can( $actor, 'manage_woocommerce' ) ) {
+		if ( ! user_can( $actor, 'access_open_pdv' ) || user_can( $actor, 'manage_woocommerce' ) ) {
 			return $caps;
 		}
 		$target = (int) $args[0];
@@ -467,7 +467,7 @@ class Permission_Rules {
 	 * @return array|null Role names, or null for an unfenced actor.
 	 */
 	private static function assignable_roles( int $actor ): ?array {
-		if ( $actor < 1 || ! user_can( $actor, 'access_woocommerce_pos' ) || user_can( $actor, 'manage_options' ) ) {
+		if ( $actor < 1 || ! user_can( $actor, 'access_open_pdv' ) || user_can( $actor, 'manage_options' ) ) {
 			return null;
 		}
 		$allowed = self::TILL_ASSIGNABLE_ROLES;
@@ -533,7 +533,7 @@ class Permission_Rules {
 		}
 		delete_option( 'new_user_' . $newuser_key );
 		wp_die(
-			esc_html__( 'Sorry, you are not allowed to give users that role.', 'woocommerce-pos' ),
+			esc_html__( 'Sorry, you are not allowed to give users that role.', 'open-pdv-for-woocommerce' ),
 			'',
 			array( 'response' => 403 )
 		);
@@ -546,8 +546,8 @@ class Permission_Rules {
 	 */
 	public static function denial(): \WP_Error {
 		return new \WP_Error(
-			'woocommerce_pos_rest_cannot_edit_staff_account',
-			__( 'Only an administrator can edit or delete a staff account from the POS.', 'woocommerce-pos' ),
+			'open_pdv_rest_cannot_edit_staff_account',
+			__( 'Only an administrator can edit or delete a staff account from the POS.', 'open-pdv-for-woocommerce' ),
 			array( 'status' => rest_authorization_required_code() )
 		);
 	}

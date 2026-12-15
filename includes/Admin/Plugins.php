@@ -4,14 +4,14 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin;
+namespace OpenPDV\Admin;
 
-use const WCPOS\WooCommercePOS\PLUGIN_FILE;
-use const WCPOS\WooCommercePOS\VERSION;
+use const OpenPDV\PLUGIN_FILE;
+use const OpenPDV\VERSION;
 
 /**
  * Plugins class.
@@ -32,9 +32,9 @@ class Plugins {
 	 */
 	public function plugin_action_links( array $actions ): array {
 		$settings = array(
-			'settings' => '<a href="' . admin_url( 'admin.php?page=woocommerce-pos-settings' ) . '">' .
-			// translators: Plugin row action link that opens WCPOS settings.
-			__( 'Settings', 'woocommerce-pos' ) . '</a>',
+			'settings' => '<a href="' . admin_url( 'admin.php?page=open-pdv-for-woocommerce-settings' ) . '">' .
+			// translators: Plugin row action link that opens Open PDV settings.
+			__( 'Settings', 'open-pdv-for-woocommerce' ) . '</a>',
 		);
 
 		return $settings + $actions;
@@ -68,7 +68,7 @@ class Plugins {
 		if ( '' !== trim( wp_strip_all_tags( $notice ) ) ) {
 			echo '<div style="background-color: #d54e21; padding: 10px; color: #f9f9f9; margin-top: 10px"><strong>' .
 				 // translators: Prefix for an important plugin update notice in the WordPress plugins screen.
-				 esc_html__( 'Important:', 'woocommerce-pos' ) . '</strong> ';
+				 esc_html__( 'Important:', 'open-pdv-for-woocommerce' ) . '</strong> ';
 			echo wp_kses_post( $notice ), '</div>';
 		}
 	}
@@ -82,10 +82,10 @@ class Plugins {
 		<div style="background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%); border: 1px solid #ffb900; border-radius: 4px; padding: 12px 15px; margin-top: 10px;">
 			<p style="margin: 0 0 10px 0; font-weight: 600; color: #856404; font-size: 14px;">
 				<span class="dashicons dashicons-warning" style="color: #ffb900; margin-right: 5px;"></span>
-				<?php /* translators: Plugin admin screen label or notice for WCPOS. */ esc_html_e( 'Major Update', 'woocommerce-pos' ); ?>
+				<?php /* translators: Plugin admin screen label or notice for Open PDV. */ esc_html_e( 'Major Update', 'open-pdv-for-woocommerce' ); ?>
 			</p>
 			<p style="margin: 0 0 10px 0; color: #856404;">
-				<?php esc_html_e( 'Update when you have time to test the POS. You can rollback to the previous version if needed.', 'woocommerce-pos' ); ?>
+				<?php esc_html_e( 'Update when you have time to test the POS. You can rollback to the previous version if needed.', 'open-pdv-for-woocommerce' ); ?>
 			</p>
 		</div>
 		<?php

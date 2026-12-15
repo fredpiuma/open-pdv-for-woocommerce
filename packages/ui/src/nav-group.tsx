@@ -7,8 +7,8 @@ export interface NavGroupProps {
 
 export function NavGroup({ heading, children }: NavGroupProps) {
 	return (
-		<div className="wcpos:mb-4">
-			<h3 className="wcpos:px-4 wcpos:mt-3 wcpos:mb-1 wcpos:text-xs wcpos:font-semibold wcpos:uppercase wcpos:tracking-wider wcpos:text-gray-400">
+		<div className="openpdv:mb-4">
+			<h3 className="openpdv:px-4 openpdv:mt-3 openpdv:mb-1 openpdv:text-xs openpdv:font-semibold openpdv:uppercase openpdv:tracking-wider openpdv:text-gray-400">
 				{heading}
 			</h3>
 			<nav>{children}</nav>

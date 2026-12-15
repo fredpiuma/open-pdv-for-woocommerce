@@ -1,10 +1,10 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\BarcodeBar;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\BarcodeException;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\BarcodeBar;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\BarcodeException;
 /*
  * IMB - Intelligent Mail Barcode - Onecode - USPS-B-3200
  * (requires PHP bcmath extension)

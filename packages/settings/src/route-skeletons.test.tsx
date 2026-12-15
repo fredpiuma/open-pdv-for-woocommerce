@@ -18,7 +18,7 @@ async function renderAppAt(path: string) {
 	vi.resetModules();
 	const { QueryClientProvider } = await import('@tanstack/react-query');
 	const { RouterProvider } = await import('@tanstack/react-router');
-	const { SnackbarProvider } = await import('@wcpos/ui');
+	const { SnackbarProvider } = await import('@open-pdv/ui');
 	const { NoticesProvider } = await import('./hooks/use-notices');
 	const { queryClient } = await import('./query-client');
 	const { router } = await import('./router');

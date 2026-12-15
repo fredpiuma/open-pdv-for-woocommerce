@@ -2,10 +2,10 @@
 /**
  * An order's gateway attempts, as storage holds them.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 

@@ -1,15 +1,15 @@
 <?php
 /**
- * WCPOS collection query rules.
+ * Open PDV collection query rules.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Services\Barcode_Field;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Services\Barcode_Field;
+use OpenPDV\Services\Order_Meta_Store;
 use WP_REST_Request;
 
 /**
@@ -19,7 +19,7 @@ use WP_REST_Request;
  * # The problem this exists to remove
  *
  * A POS query behaviour ("sort orders by cashier-visible payment method", "let
- * `wcpos_include` narrow the result set") used to be written twice: once in the
+ * `open_pdv_include` narrow the result set") used to be written twice: once in the
  * `wcpos/v1` controller that owns the direct lane, and once as a hand-copied mirror
  * inside `V2\Catalog_Proxy_Controller` for the proxy lane. Two encodings of one rule
  * drift — and they had: `payment_method` sorted three different columns across the two
@@ -57,7 +57,7 @@ use WP_REST_Request;
  *             non-empty `search`. wc/v3 resolves `search` to a matched-id set that
  *             CLOBBERS `include`/`exclude`, so the rule takes ownership of the id sets
  *             exactly then; a plain targeted pull keeps wc/v3's native semantics.
- *             A WCPOS-private key such as `wcpos_include` needs no such condition —
+ *             A OpenPDV-private key such as `open_pdv_include` needs no such condition —
  *             wc/v3 never sees it.
  *   - `parse` (string, optional) `'id_list'` runs `wp_parse_id_list` at claim time.
  *             The default reproduces `wcpos/v1`'s historic `array_map( 'intval', (array) $v )`
@@ -188,18 +188,18 @@ final class Collection_Rules {
 
 		if ( 'orders' === $collection ) {
 			$params['pos_cashier'] = array(
-				'description' => /* translators: REST API schema field label or error message. */ __( 'Filter orders by POS cashier.', 'woocommerce-pos' ),
+				'description' => /* translators: REST API schema field label or error message. */ __( 'Filter orders by POS cashier.', 'open-pdv-for-woocommerce' ),
 				'type'        => 'integer',
 				'required'    => false,
 			);
 			// @NOTE - this is different to 'store_id' which is the store the request was made from.
 			$params['pos_store'] = array(
-				'description' => /* translators: REST API schema field label or error message. */ __( 'Filter orders by POS store.', 'woocommerce-pos' ),
+				'description' => /* translators: REST API schema field label or error message. */ __( 'Filter orders by POS store.', 'open-pdv-for-woocommerce' ),
 				'type'        => 'integer',
 				'required'    => false,
 			);
 			$params['pos_register'] = array(
-				'description' => /* translators: REST API schema field label or error message. */ __( 'Filter orders by POS register.', 'woocommerce-pos' ),
+				'description' => /* translators: REST API schema field label or error message. */ __( 'Filter orders by POS register.', 'open-pdv-for-woocommerce' ),
 				'type'        => 'string',
 				'required'    => false,
 			);
@@ -247,7 +247,7 @@ final class Collection_Rules {
 	 * @internal
 	 *
 	 * @param string $collection    Collection slug.
-	 * @param bool   $apply_filters False returns the declaration as shipped, before `wcpos_search_fields`.
+	 * @param bool   $apply_filters False returns the declaration as shipped, before `open_pdv_search_fields`.
 	 *
 	 * @return array{sorts?: array<string, array>, filters?: array<string, array>, search?: array<string, mixed>, visibility?: array<string, mixed>}
 	 */
@@ -517,8 +517,8 @@ final class Collection_Rules {
 			 * @param string $collection Collection slug.
 			 */
 			$declared                        = $rules[ $collection ]['search'];
-			$filtered = apply_filters( 'wcpos_search_fields', $declared, $collection );
-			$filtered = apply_filters_deprecated( 'woocommerce_pos_search_fields', array( $filtered, $collection ), '2.0.0', 'wcpos_search_fields' );
+			$filtered = apply_filters( 'open_pdv_search_fields', $declared, $collection );
+			$filtered = apply_filters_deprecated( 'woocommerce_pos_search_fields', array( $filtered, $collection ), '2.0.0', 'open_pdv_search_fields' );
 			$rules[ $collection ]['search'] = self::normalize_search_declaration( $declared, $filtered );
 		}
 
@@ -526,7 +526,7 @@ final class Collection_Rules {
 	}
 
 	/**
-	 * The meta keys a store ADDED to search through `wcpos_search_fields`, per collection,
+	 * The meta keys a store ADDED to search through `open_pdv_search_fields`, per collection,
 	 * in the form the POS client can search them: the keys the REST `meta_data` exposes.
 	 *
 	 * Published on the site payload so the till folds the same custom fields into its local
@@ -601,7 +601,7 @@ final class Collection_Rules {
 	}
 
 	/**
-	 * The catalog collections' raw id sets — `wcpos/v1`'s `wcpos_include` / `wcpos_exclude`.
+	 * The catalog collections' raw id sets — `wcpos/v1`'s `open_pdv_include` / `open_pdv_exclude`.
 	 *
 	 * Claimed only where a lane's narrowing map exposes them (today: the v1 product and
 	 * variation controllers), and applied by the plan's guarded, scoped `posts_where`

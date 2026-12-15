@@ -29,13 +29,13 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Thermal;
+namespace OpenPDV\Templates\Thermal;
 
-use WCPOS\WooCommercePOS\Templates\Barcode_Symbology;
+use OpenPDV\Templates\Barcode_Symbology;
 
 /**
  * Starprnt_Thermal_Emitter class.
@@ -159,7 +159,7 @@ class Starprnt_Thermal_Emitter {
 	 * @param string $connector Drawer connector.
 	 */
 	private function emit_drawer_pulse( string $connector ): void {
-		$connector = \WCPOS\WooCommercePOS\Services\Print_Job_Service::normalize_drawer_connector( $connector );
+		$connector = \OpenPDV\Services\Print_Job_Service::normalize_drawer_connector( $connector );
 		$trigger   = 'pin5' === $connector ? 0x1a : 0x07;
 
 		$this->raw( array( 0x1b, 0x07, 0x0a, 0x0a, $trigger ) );

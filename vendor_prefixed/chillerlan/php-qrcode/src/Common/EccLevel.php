@@ -8,9 +8,9 @@
  * @copyright    2020 smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Common;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Common;
 
-use WCPOS\Vendor\chillerlan\QRCode\QRCodeException;
+use OpenPDV\Vendor\chillerlan\QRCode\QRCodeException;
 use function array_column;
 /**
  * This class encapsulates the four error correction levels defined by the QR code standard.

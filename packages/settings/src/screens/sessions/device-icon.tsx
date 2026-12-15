@@ -43,7 +43,7 @@ function DeviceIcon({ deviceInfo, className }: DeviceIconProps) {
 	const Icon = ICONS[pickIconKey(deviceInfo)];
 	return (
 		<Icon
-			className={classNames('wcpos:fill-current', className)}
+			className={classNames('openpdv:fill-current', className)}
 			aria-hidden="true"
 			focusable="false"
 		/>

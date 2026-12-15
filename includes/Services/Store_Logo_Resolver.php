@@ -2,10 +2,10 @@
 /**
  * Shared store/site logo resolution.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Store_Logo_Resolver class.

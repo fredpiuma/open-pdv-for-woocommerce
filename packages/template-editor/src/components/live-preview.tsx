@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 
-import { buildPreviewFrameHtml } from '@wcpos/thermal-utils';
-import { PreviewViewport } from '@wcpos/ui';
+import { buildPreviewFrameHtml } from '@open-pdv/thermal-utils';
+import { PreviewViewport } from '@open-pdv/ui';
 
 import { useMustachePreview } from '../hooks/use-mustache-preview';
 import { t } from '../translations';
@@ -29,7 +29,7 @@ export function getPreviewIframeStyle(): CSSProperties {
 }
 
 export function getPreviewBodyClassName(): string {
-	return 'wcpos:flex wcpos:flex-1 wcpos:min-h-0 wcpos:flex-col wcpos:p-0 wcpos:bg-gray-50';
+	return 'openpdv:flex openpdv:flex-1 openpdv:min-h-0 openpdv:flex-col openpdv:p-0 openpdv:bg-gray-50';
 }
 
 export function LivePreview({ content, sampleData, loading, sourcePicker }: LivePreviewProps) {
@@ -37,12 +37,12 @@ export function LivePreview({ content, sampleData, loading, sourcePicker }: Live
 	const srcdoc = buildLivePreviewSrcDoc(renderedHtml);
 
 	return (
-		<div className="wcpos:border wcpos:border-gray-200 wcpos:bg-white wcpos:flex wcpos:flex-col wcpos:rounded-lg wcpos:overflow-hidden">
-			<div className="wcpos:flex wcpos:items-center wcpos:justify-between wcpos:px-3 wcpos:py-2 wcpos:border-b wcpos:border-gray-200 wcpos:bg-gray-50">
-				<span className="wcpos:text-xs wcpos:font-semibold wcpos:text-gray-500 wcpos:uppercase">
+		<div className="openpdv:border openpdv:border-gray-200 openpdv:bg-white openpdv:flex openpdv:flex-col openpdv:rounded-lg openpdv:overflow-hidden">
+			<div className="openpdv:flex openpdv:items-center openpdv:justify-between openpdv:px-3 openpdv:py-2 openpdv:border-b openpdv:border-gray-200 openpdv:bg-gray-50">
+				<span className="openpdv:text-xs openpdv:font-semibold openpdv:text-gray-500 openpdv:uppercase">
 					{t('editor.preview')}
 				</span>
-				<div className="wcpos:flex wcpos:items-center wcpos:gap-3">{sourcePicker}</div>
+				<div className="openpdv:flex openpdv:items-center openpdv:gap-3">{sourcePicker}</div>
 			</div>
 			<div className={getPreviewBodyClassName()}>
 				{loading ? (

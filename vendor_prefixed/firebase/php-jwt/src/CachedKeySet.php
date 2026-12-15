@@ -1,15 +1,15 @@
 <?php
 
-namespace WCPOS\Vendor\Firebase\JWT;
+namespace OpenPDV\Vendor\Firebase\JWT;
 
 use ArrayAccess;
 use InvalidArgumentException;
 use LogicException;
 use OutOfBoundsException;
-use WCPOS\Vendor\Psr\Cache\CacheItemInterface;
-use WCPOS\Vendor\Psr\Cache\CacheItemPoolInterface;
-use WCPOS\Vendor\Psr\Http\Client\ClientInterface;
-use WCPOS\Vendor\Psr\Http\Message\RequestFactoryInterface;
+use OpenPDV\Vendor\Psr\Cache\CacheItemInterface;
+use OpenPDV\Vendor\Psr\Cache\CacheItemPoolInterface;
+use OpenPDV\Vendor\Psr\Http\Client\ClientInterface;
+use OpenPDV\Vendor\Psr\Http\Message\RequestFactoryInterface;
 use RuntimeException;
 use UnexpectedValueException;
 /**

@@ -2,16 +2,16 @@
 /**
  * Collection writer resolver.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Writers
+ * @package OpenPDV\API\V2\Writers
  */
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Lifecycle docblocks are intentionally concise.
 
-namespace WCPOS\WooCommercePOS\API\V2\Writers;
+namespace OpenPDV\API\V2\Writers;
 
-use WCPOS\WooCommercePOS\Interfaces\Collection_Writer_Interface;
-use WCPOS\WooCommercePOS\Sync\Mutation_Store;
-use WCPOS\WooCommercePOS\Sync\Order_Write_Payload;
+use OpenPDV\Interfaces\Collection_Writer_Interface;
+use OpenPDV\Sync\Mutation_Store;
+use OpenPDV\Sync\Order_Write_Payload;
 
 /** Resolves registry metadata to one collection writer. */
 final class Collection_Writer_Resolver {

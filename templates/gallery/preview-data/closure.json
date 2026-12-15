@@ -164,7 +164,7 @@
 "closure_subtitle": "Session closed · totals reset",
 "x_report_subtitle": "Interim report · not a closure · totals continue",
 "management_report": "Management report, not a fiscal document",
-"record_hash": "WCPOS record hash",
+"record_hash": "Open PDV record hash",
 "cashier_signature": "Cashier signature",
 "manager_signature": "Manager signature",
 "count_slip": "Count slip",
@@ -216,7 +216,7 @@
     "name": "Main register"
   },
   "software": {
-    "name": "WCPOS",
+    "name": "Open PDV",
     "plugin_version": "preview"
   },
   "fiscal": {

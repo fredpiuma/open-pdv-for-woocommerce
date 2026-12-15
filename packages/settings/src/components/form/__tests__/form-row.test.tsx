@@ -48,8 +48,8 @@ describe('FormRow', () => {
 			</FormRow>
 		);
 		const description = screen.getByText('Enter your email address');
-		expect(description.className).toContain('wcpos:m-0');
-		expect(description.className).toContain('wcpos:mt-1');
+		expect(description.className).toContain('openpdv:m-0');
+		expect(description.className).toContain('openpdv:mt-1');
 	});
 
 	it('does not render a description when omitted', () => {

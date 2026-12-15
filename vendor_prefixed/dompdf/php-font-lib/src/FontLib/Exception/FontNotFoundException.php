@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\FontLib\Exception;
+namespace OpenPDV\Vendor\FontLib\Exception;
 
 class FontNotFoundException extends \Exception
 {

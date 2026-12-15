@@ -1,14 +1,14 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Property\Selector;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Property\Selector;
 
-use WCPOS\Vendor\Sabberworm\CSS\Comment\Comment;
-use WCPOS\Vendor\Sabberworm\CSS\OutputFormat;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\ParserState;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
-use WCPOS\Vendor\Sabberworm\CSS\ShortClassNameProvider;
-use function WCPOS\Vendor\Safe\preg_match;
+use OpenPDV\Vendor\Sabberworm\CSS\Comment\Comment;
+use OpenPDV\Vendor\Sabberworm\CSS\OutputFormat;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\ParserState;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
+use OpenPDV\Vendor\Sabberworm\CSS\ShortClassNameProvider;
+use function OpenPDV\Vendor\Safe\preg_match;
 /**
  * Class representing a CSS compound selector.
  * Selectors have to be split at combinators (space, `>`, `+`, `~`) before being passed to this class.

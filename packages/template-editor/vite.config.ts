@@ -54,7 +54,7 @@ export default defineConfig(({ mode }) => {
 			target: 'es2022',
 			lib: {
 				entry: path.resolve(__dirname, 'src/index.tsx'),
-				name: 'WCPOSTemplateEditor',
+				name: 'OpenPDVTemplateEditor',
 				formats: ['iife'],
 				fileName: () => 'js/template-editor.js',
 				cssFileName: 'css/template-editor',

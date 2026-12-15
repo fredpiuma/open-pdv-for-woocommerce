@@ -73,7 +73,7 @@ function EmailGroup({
 				/>
 			</Label>
 			{enabled && (
-				<div className="wcpos:ml-12 wcpos:mt-2 wcpos:flex wcpos:flex-col wcpos:gap-2">
+				<div className="openpdv:ml-12 openpdv:mt-2 openpdv:flex openpdv:flex-col openpdv:gap-2">
 					{emailTypes.map(({ key, label: labelKey }) => (
 						<Checkbox
 							key={key}
@@ -134,11 +134,11 @@ function Checkout() {
 				/>
 			</FormSection>
 
-			<div className="wcpos:px-4 wcpos:pb-5">
-				<h2 className="wcpos:mt-4 wcpos:mb-2 wcpos:text-base wcpos:font-semibold">
+			<div className="openpdv:px-4 openpdv:pb-5">
+				<h2 className="openpdv:mt-4 openpdv:mb-2 openpdv:text-base openpdv:font-semibold">
 					{t('checkout.gateways')}
 				</h2>
-				<p className="wcpos:mb-3">{t('checkout.gateways_description')}</p>
+				<p className="openpdv:mb-3">{t('checkout.gateways_description')}</p>
 				<ErrorBoundary FallbackComponent={Error}>
 					<React.Suspense fallback={<ListSkeleton rows={3} />}>
 						<Gateways />

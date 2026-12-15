@@ -2,10 +2,10 @@
 /**
  * Base payment capture-mode handler.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -88,7 +88,7 @@ abstract class Abstract_Capture_Mode_Handler implements Capture_Mode_Handler_Int
 	private function unsupported(): \WP_Error {
 		return new \WP_Error(
 			'wcpos_capture_mode_unsupported',
-			__( 'This payment capture mode does not support that operation.', 'woocommerce-pos' ),
+			__( 'This payment capture mode does not support that operation.', 'open-pdv-for-woocommerce' ),
 			array( 'status' => 501 )
 		);
 	}

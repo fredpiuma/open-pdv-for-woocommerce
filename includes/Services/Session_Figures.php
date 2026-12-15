@@ -2,22 +2,22 @@
 /**
  * Shared figures for one till session.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Gateways;
-use WCPOS\WooCommercePOS\Payments\Contract\Completion_History;
-use WCPOS\WooCommercePOS\Payments\Contract\Descriptor_Builder;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Payments\Contract\Money;
-use WCPOS\WooCommercePOS\Payments\Contract\Order_Lock;
+use OpenPDV\Gateways;
+use OpenPDV\Payments\Contract\Completion_History;
+use OpenPDV\Payments\Contract\Descriptor_Builder;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Payments\Contract\Money;
+use OpenPDV\Payments\Contract\Order_Lock;
 
 /**
  * One instance shares the session snapshot; movements and closure serialize on the register.
  * Captured session legs are counted by their closure_id and late without this closure's stamp.
- * Refunds are counted by _wcpos_closure and late without this closure's stamp, even with no ledger leg.
+ * Refunds are counted by _open_pdv_closure and late without this closure's stamp, even with no ledger leg.
  * Movements are counted before the closure snapshot and late when the closure already exists at write.
  * Late rows correct, never edit, the closure.
  */
@@ -38,7 +38,7 @@ final class Session_Figures {
 	private const LEG_FIELDS = array( 'id', 'session_id', 'status', 'amount', 'refunded_amount', 'method', 'method_id', 'kind', 'entry', 'updated_at_gmt', 'cashier_id' );
 
 	/** The payment row ids whose allocation of this refund the stamping close counted. */
-	public const COUNTED_ALLOCATIONS_META = '_wcpos_closure_allocations';
+	public const COUNTED_ALLOCATIONS_META = '_open_pdv_closure_allocations';
 
 	/** Pro's till-refund destination (cash, manual or original_method), written by its Refund_Audit_Meta. */
 	public const REFUND_DESTINATION_META = '_pos_refund_destination';
@@ -630,7 +630,7 @@ final class Session_Figures {
 			if ( ! $refund instanceof \WC_Order_Refund ) {
 				throw new \RuntimeException( 'Closure refund stamp failed.' );
 			}
-			$refund->update_meta_data( '_wcpos_closure', $closure_id );
+			$refund->update_meta_data( '_open_pdv_closure', $closure_id );
 			// The stamp says the refund was counted; this says which of its allocations were, read from the same ledger.
 			$counted = array();
 			foreach ( self::attributed_allocations( $id, $record['amount'], $this->refund_parent_rows( $record['parent_id'] ) ?? array() ) as $allocation ) {
@@ -645,7 +645,7 @@ final class Session_Figures {
 			if ( $stored instanceof \WC_Order_Refund ) {
 				$stored->read_meta_data( true );
 			}
-			if ( '' !== $wpdb->last_error || ! $stored instanceof \WC_Order_Refund || (string) $stored->get_meta( '_wcpos_closure', true ) !== (string) $closure_id ) {
+			if ( '' !== $wpdb->last_error || ! $stored instanceof \WC_Order_Refund || (string) $stored->get_meta( '_open_pdv_closure', true ) !== (string) $closure_id ) {
 				throw new \RuntimeException( 'Closure refund stamp failed.' );
 			}
 			unset( $refund, $stored );

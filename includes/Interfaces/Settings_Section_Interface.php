@@ -2,10 +2,10 @@
 /**
  * Settings Section interface.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Interfaces;
+namespace OpenPDV\Interfaces;
 
 use WP_Error;
 
@@ -19,7 +19,7 @@ use WP_Error;
 interface Settings_Section_Interface {
 	/**
 	 * The section id, e.g. 'general'. Also the option-name suffix for
-	 * option-backed sections (woocommerce_pos_settings_{id}).
+	 * option-backed sections (open_pdv_settings_{id}).
 	 *
 	 * @return string
 	 */
@@ -35,7 +35,7 @@ interface Settings_Section_Interface {
 
 	/**
 	 * Read the section's public view: defaults merged, legacy shapes migrated
-	 * in memory, the woocommerce_pos_{id}_settings filter applied where the
+	 * in memory, the open_pdv_{id}_settings filter applied where the
 	 * section uses the option-backed template (wholesale-override sections may
 	 * skip it), secrets redacted. Reads are pure — they never write to the
 	 * database.

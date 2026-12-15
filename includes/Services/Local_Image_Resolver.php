@@ -15,10 +15,10 @@
  * Extracted from Pdf_Renderer, which still uses it for Dompdf's data-URI
  * embedding, so both renderers resolve images the same way.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Local_Image_Resolver class.
@@ -170,7 +170,7 @@ class Local_Image_Resolver {
 		$mappings = array(
 			$uploads['baseurl']                                => $uploads['basedir'],
 			content_url()                                      => \defined( 'WP_CONTENT_DIR' ) ? WP_CONTENT_DIR : '',
-			plugins_url( '', $plugin . '/woocommerce-pos.php' ) => $plugin,
+			plugins_url( '', $plugin . '/open-pdv-for-woocommerce.php' ) => $plugin,
 		);
 
 		$normalized = array();

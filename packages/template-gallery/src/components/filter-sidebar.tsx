@@ -45,14 +45,14 @@ function RadioGroup({ hidden, label, name, value, options, onChange }: RadioGrou
 	if (hidden) return null;
 
 	return (
-		<fieldset className="wcpos:flex wcpos:flex-col wcpos:gap-2 wcpos:border-0 wcpos:p-0 wcpos:m-0">
-			<legend className="wcpos:text-xs wcpos:font-semibold wcpos:text-gray-500 wcpos:uppercase wcpos:tracking-wide wcpos:p-0 wcpos:pb-2">
+		<fieldset className="openpdv:flex openpdv:flex-col openpdv:gap-2 openpdv:border-0 openpdv:p-0 openpdv:m-0">
+			<legend className="openpdv:text-xs openpdv:font-semibold openpdv:text-gray-500 openpdv:uppercase openpdv:tracking-wide openpdv:p-0 openpdv:pb-2">
 				{label}
 			</legend>
 			{options.map((option) => (
 				<label
 					key={option.value}
-					className="wcpos:flex wcpos:items-center wcpos:gap-2 wcpos:text-sm wcpos:text-gray-700 wcpos:cursor-pointer"
+					className="openpdv:flex openpdv:items-center openpdv:gap-2 openpdv:text-sm openpdv:text-gray-700 openpdv:cursor-pointer"
 				>
 					<input
 						type="radio"
@@ -60,7 +60,7 @@ function RadioGroup({ hidden, label, name, value, options, onChange }: RadioGrou
 						value={option.value}
 						checked={value === option.value}
 						onChange={() => onChange(option.value)}
-						className="wcpos:accent-wp-admin-theme-color"
+						className="openpdv:accent-wp-admin-theme-color"
 					/>
 					{option.label}
 				</label>
@@ -90,14 +90,14 @@ export function FilterSidebar({
 }: FilterSidebarProps) {
 	if (collapsed) {
 		return (
-			<div className="wcpos:shrink-0">
+			<div className="openpdv:shrink-0">
 				<button
 					type="button"
 					onClick={onToggleCollapse}
 					aria-label={t('filter.expand')}
 					aria-expanded={false}
 					aria-controls="template-filters-sidebar"
-					className="wcpos:p-2 wcpos:border wcpos:border-gray-300 wcpos:rounded-md wcpos:bg-white wcpos:cursor-pointer wcpos:text-gray-600 wcpos:hover:border-gray-400"
+					className="openpdv:p-2 openpdv:border openpdv:border-gray-300 openpdv:rounded-md openpdv:bg-white openpdv:cursor-pointer openpdv:text-gray-600 openpdv:hover:border-gray-400"
 				>
 					&#9776;
 				</button>
@@ -123,11 +123,11 @@ export function FilterSidebar({
 	return (
 		<div
 			id="template-filters-sidebar"
-			className="wcpos:shrink-0 wcpos:w-56 wcpos:flex wcpos:flex-col wcpos:gap-6"
+			className="openpdv:shrink-0 openpdv:w-56 openpdv:flex openpdv:flex-col openpdv:gap-6"
 		>
 			{/* Header */}
-			<div className="wcpos:flex wcpos:items-center wcpos:justify-between">
-				<span className="wcpos:text-sm wcpos:font-semibold wcpos:text-gray-900">
+			<div className="openpdv:flex openpdv:items-center openpdv:justify-between">
+				<span className="openpdv:text-sm openpdv:font-semibold openpdv:text-gray-900">
 					{t('filter.filters')}
 				</span>
 				<button
@@ -136,7 +136,7 @@ export function FilterSidebar({
 					aria-label={t('filter.collapse')}
 					aria-expanded
 					aria-controls="template-filters-sidebar"
-					className="wcpos:bg-transparent wcpos:border-0 wcpos:p-0 wcpos:cursor-pointer wcpos:text-gray-400 wcpos:hover:text-gray-600 wcpos:text-lg wcpos:leading-none"
+					className="openpdv:bg-transparent openpdv:border-0 openpdv:p-0 openpdv:cursor-pointer openpdv:text-gray-400 openpdv:hover:text-gray-600 openpdv:text-lg openpdv:leading-none"
 				>
 					&#10005;
 				</button>
@@ -149,10 +149,10 @@ export function FilterSidebar({
 				placeholder={t('filter.search_placeholder')}
 				value={filters.search}
 				onChange={(e) => handleSearchChange(e.target.value)}
-				className="wcpos:w-full wcpos:px-3 wcpos:py-1.5 wcpos:border wcpos:border-gray-300 wcpos:rounded-md wcpos:text-sm wcpos:focus:outline-hidden wcpos:focus:ring-1 wcpos:focus:ring-wp-admin-theme-color wcpos:focus:border-wp-admin-theme-color"
+				className="openpdv:w-full openpdv:px-3 openpdv:py-1.5 openpdv:border openpdv:border-gray-300 openpdv:rounded-md openpdv:text-sm openpdv:focus:outline-hidden openpdv:focus:ring-1 openpdv:focus:ring-wp-admin-theme-color openpdv:focus:border-wp-admin-theme-color"
 			/>
 
-			<hr className="wcpos:border-0 wcpos:border-t wcpos:border-gray-200 wcpos:m-0" />
+			<hr className="openpdv:border-0 openpdv:border-t openpdv:border-gray-200 openpdv:m-0" />
 
 			{/* Screen */}
 			<RadioGroup
@@ -170,27 +170,27 @@ export function FilterSidebar({
 			/>
 
 			{/* Categories */}
-			<fieldset className="wcpos:flex wcpos:flex-col wcpos:gap-2 wcpos:border-0 wcpos:p-0 wcpos:m-0">
-				<legend className="wcpos:text-xs wcpos:font-semibold wcpos:text-gray-500 wcpos:uppercase wcpos:tracking-wide wcpos:p-0 wcpos:pb-2">
+			<fieldset className="openpdv:flex openpdv:flex-col openpdv:gap-2 openpdv:border-0 openpdv:p-0 openpdv:m-0">
+				<legend className="openpdv:text-xs openpdv:font-semibold openpdv:text-gray-500 openpdv:uppercase openpdv:tracking-wide openpdv:p-0 openpdv:pb-2">
 					{t('filter.category')}
 				</legend>
 				{availableCategories.map((cat) => (
 					<label
 						key={cat}
-						className="wcpos:flex wcpos:items-center wcpos:gap-2 wcpos:text-sm wcpos:text-gray-700 wcpos:cursor-pointer"
+						className="openpdv:flex openpdv:items-center openpdv:gap-2 openpdv:text-sm openpdv:text-gray-700 openpdv:cursor-pointer"
 					>
 						<input
 							type="checkbox"
 							checked={filters.categories.includes(cat)}
 							onChange={() => handleCategoryToggle(cat)}
-							className="wcpos:accent-wp-admin-theme-color"
+							className="openpdv:accent-wp-admin-theme-color"
 						/>
 						{formatLabel(cat)}
 					</label>
 				))}
 			</fieldset>
 
-			<hr className="wcpos:border-0 wcpos:border-t wcpos:border-gray-200 wcpos:m-0" />
+			<hr className="openpdv:border-0 openpdv:border-t openpdv:border-gray-200 openpdv:m-0" />
 
 			{/* Format */}
 			<RadioGroup
@@ -212,7 +212,7 @@ export function FilterSidebar({
 			/>
 
 			{showOutputFilters && (
-				<hr className="wcpos:border-0 wcpos:border-t wcpos:border-gray-200 wcpos:m-0" />
+				<hr className="openpdv:border-0 openpdv:border-t openpdv:border-gray-200 openpdv:m-0" />
 			)}
 
 			{/* Direction */}
@@ -239,7 +239,7 @@ export function FilterSidebar({
 				<button
 					type="button"
 					onClick={handleClear}
-					className="wcpos:text-sm wcpos:text-wp-admin-theme-color wcpos:bg-transparent wcpos:border-0 wcpos:p-0 wcpos:cursor-pointer wcpos:hover:underline"
+					className="openpdv:text-sm openpdv:text-wp-admin-theme-color openpdv:bg-transparent openpdv:border-0 openpdv:p-0 openpdv:cursor-pointer openpdv:hover:underline"
 				>
 					{t('filter.clear_all')}
 				</button>

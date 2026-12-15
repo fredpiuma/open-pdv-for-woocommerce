@@ -1,1 +1,1 @@
-export { Tooltip, type TooltipProps } from '@wcpos/ui';
+export { Tooltip, type TooltipProps } from '@open-pdv/ui';

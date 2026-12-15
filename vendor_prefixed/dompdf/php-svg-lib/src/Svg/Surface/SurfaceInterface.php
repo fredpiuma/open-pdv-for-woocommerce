@@ -5,9 +5,9 @@
  * @link    http://github.com/dompdf/php-svg-lib
  * @license GNU LGPLv3+ http://www.gnu.org/copyleft/lesser.html
  */
-namespace WCPOS\Vendor\Svg\Surface;
+namespace OpenPDV\Vendor\Svg\Surface;
 
-use WCPOS\Vendor\Svg\Style;
+use OpenPDV\Vendor\Svg\Style;
 /**
  * Interface Surface, like CanvasRenderingContext2D
  *

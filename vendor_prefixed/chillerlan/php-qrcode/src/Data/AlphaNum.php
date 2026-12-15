@@ -8,10 +8,10 @@
  * @copyright    2015 Smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Data;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Data;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\BitBuffer;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Mode;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\BitBuffer;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Mode;
 use function ceil, intdiv, preg_match, strpos;
 /**
  * Alphanumeric mode: 0 to 9, A to Z, space, $ % * + - . / :

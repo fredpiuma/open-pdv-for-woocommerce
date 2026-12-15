@@ -5,10 +5,10 @@
  * @link    http://github.com/dompdf/php-svg-lib
  * @license GNU LGPLv3+ http://www.gnu.org/copyleft/lesser.html
  */
-namespace WCPOS\Vendor\Svg\Surface;
+namespace OpenPDV\Vendor\Svg\Surface;
 
-use WCPOS\Vendor\Svg\Document;
-use WCPOS\Vendor\Svg\Style;
+use OpenPDV\Vendor\Svg\Document;
+use OpenPDV\Vendor\Svg\Style;
 class SurfaceCpdf implements SurfaceInterface
 {
     const DEBUG = \false;
@@ -27,7 +27,7 @@ class SurfaceCpdf implements SurfaceInterface
         $w = $dimensions["width"];
         $h = $dimensions["height"];
         if (!$canvas) {
-            $canvas = new \WCPOS\Vendor\Svg\Surface\CPdf(array(0, 0, $w, $h));
+            $canvas = new \OpenPDV\Vendor\Svg\Surface\CPdf(array(0, 0, $w, $h));
             $refl = new \ReflectionClass($canvas);
             $canvas->fontcache = \realpath(\dirname($refl->getFileName()) . "/../../fonts/") . "/";
         }

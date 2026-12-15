@@ -1,20 +1,20 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Sync\Api;
-use WCPOS\WooCommercePOS\Sync\Endpoint_Permissions;
-use WCPOS\WooCommercePOS\Sync\Order_Document;
-use WCPOS\WooCommercePOS\Sync\Order_Pull_Planner;
-use WCPOS\WooCommercePOS\Sync\Order_Query;
-use WCPOS\WooCommercePOS\Sync\Order_Serializer;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
-use WCPOS\WooCommercePOS\Sync\Sync_Journal;
+use OpenPDV\Sync\Api;
+use OpenPDV\Sync\Endpoint_Permissions;
+use OpenPDV\Sync\Order_Document;
+use OpenPDV\Sync\Order_Pull_Planner;
+use OpenPDV\Sync\Order_Query;
+use OpenPDV\Sync\Order_Serializer;
+use OpenPDV\Sync\Pos_Uuid;
+use OpenPDV\Sync\Sync_Journal;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Server;
@@ -141,8 +141,8 @@ final class Orders_Controller extends WP_REST_Controller {
 		 * @param int[]           $ids     Candidate order IDs in this pull page.
 		 * @param WP_REST_Request $request Pull request.
 		 */
-		$filtered = apply_filters( 'wcpos_order_pull_ids', $ids, $request );
-		$filtered = apply_filters_deprecated( 'woocommerce_pos_order_pull_ids', array( $filtered, $request ), '2.0.0', 'wcpos_order_pull_ids' );
+		$filtered = apply_filters( 'open_pdv_order_pull_ids', $ids, $request );
+		$filtered = apply_filters_deprecated( 'open_pdv_order_pull_ids', array( $filtered, $request ), '2.0.0', 'open_pdv_order_pull_ids' );
 		$allowed = array_map( 'intval', (array) $filtered );
 		$allowed = array_flip( $allowed ); // O(1) membership for 250-row pages.
 
@@ -220,8 +220,8 @@ final class Orders_Controller extends WP_REST_Controller {
 			);
 		}
 
-		$payloads = apply_filters( 'wcpos_sync_order_pull_payloads', array_column( $documents, 'payload' ), 'orders', $request );
-		$payloads = (array) apply_filters_deprecated( 'woocommerce_pos_sync_order_pull_payloads', array( $payloads, 'orders', $request ), '2.0.0', 'wcpos_sync_order_pull_payloads' );
+		$payloads = apply_filters( 'open_pdv_sync_order_pull_payloads', array_column( $documents, 'payload' ), 'orders', $request );
+		$payloads = (array) apply_filters_deprecated( 'open_pdv_sync_order_pull_payloads', array( $payloads, 'orders', $request ), '2.0.0', 'open_pdv_sync_order_pull_payloads' );
 		foreach ( $payloads as $index => $payload ) {
 			$documents[ $index ]['payload'] = $payload;
 		}

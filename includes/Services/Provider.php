@@ -6,15 +6,15 @@
  * rows without a provider, polling, content types, poll endpoints, server
  * diagnostics, thermal wire formats and renderable template engines.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Interfaces\Provider_Adapter_Interface;
-use WCPOS\WooCommercePOS\Interfaces\Poll_Provider_Adapter_Interface;
-use WCPOS\WooCommercePOS\Services\Providers\Epson_Sdp_Adapter;
-use WCPOS\WooCommercePOS\Services\Providers\Star_Cloudprnt_Adapter;
+use OpenPDV\Interfaces\Provider_Adapter_Interface;
+use OpenPDV\Interfaces\Poll_Provider_Adapter_Interface;
+use OpenPDV\Services\Providers\Epson_Sdp_Adapter;
+use OpenPDV\Services\Providers\Star_Cloudprnt_Adapter;
 
 /**
  * Provider class.

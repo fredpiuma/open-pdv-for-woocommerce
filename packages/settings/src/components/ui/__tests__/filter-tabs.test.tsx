@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { FilterTabs } from '@wcpos/ui';
+import { FilterTabs } from '@open-pdv/ui';
 
 describe('FilterTabs', () => {
 	const items = [

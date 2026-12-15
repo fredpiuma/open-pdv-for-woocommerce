@@ -18,7 +18,7 @@ import {
 	TableRow,
 	useSnackbar,
 	type ChipVariant,
-} from '@wcpos/ui';
+} from '@open-pdv/ui';
 
 import { useReceiptTemplateNames } from '../../hooks/use-receipt-templates';
 import { t } from '../../translations';
@@ -201,7 +201,7 @@ export function PrintQueue() {
 		onError: (error, id) => {
 			const retryError = error as { code?: string; data?: { retried_to?: number } };
 			const retriedTo = retryError.data?.retried_to;
-			if (retryError.code !== 'wcpos_print_job_already_retried' || !retriedTo) {
+			if (retryError.code !== 'open_pdv_print_job_already_retried' || !retriedTo) {
 				onMutationError();
 				return;
 			}
@@ -326,7 +326,7 @@ export function PrintQueue() {
 			{stalePrinters.map((printer) => (
 				<Notice key={printer.printer_id} status="warning" isDismissible={false}>
 					<div
-						className="wcpos:flex wcpos:items-center wcpos:gap-3 wcpos:flex-wrap"
+						className="openpdv:flex openpdv:items-center openpdv:gap-3 openpdv:flex-wrap"
 						data-testid={`queue-stale-${printer.printer_id}`}
 					>
 						<span>
@@ -361,16 +361,16 @@ export function PrintQueue() {
 			))}
 
 			{!hasAnyJobs ? (
-				<p className="wcpos:text-sm wcpos:text-gray-500" data-testid="queue-empty">
+				<p className="openpdv:text-sm openpdv:text-gray-500" data-testid="queue-empty">
 					{t('cloud_print.queue_empty', 'No print jobs yet.')}
 				</p>
 			) : (
 				<>
-					<div className="wcpos:flex wcpos:items-center wcpos:gap-2 wcpos:flex-wrap wcpos:mb-3">
+					<div className="openpdv:flex openpdv:items-center openpdv:gap-2 openpdv:flex-wrap openpdv:mb-3">
 						<Select
-							id="wcpos-queue-printer-filter"
+							id="open-pdv-queue-printer-filter"
 							inline
-							className="wcpos:w-44 wcpos:max-w-full"
+							className="openpdv:w-44 openpdv:max-w-full"
 							aria-label={t('cloud_print.queue_filter_printer', 'Filter by printer')}
 							options={printerOptions}
 							value={printerFilter}
@@ -381,9 +381,9 @@ export function PrintQueue() {
 							}}
 						/>
 						<Select
-							id="wcpos-queue-status-filter"
+							id="open-pdv-queue-status-filter"
 							inline
-							className="wcpos:w-52 wcpos:max-w-full"
+							className="openpdv:w-52 openpdv:max-w-full"
 							aria-label={t('cloud_print.queue_filter_status', 'Filter by status')}
 							options={statusOptions}
 							value={statusFilter}
@@ -393,7 +393,7 @@ export function PrintQueue() {
 								setSelected(new Set());
 							}}
 						/>
-						<div className="wcpos:flex-1" />
+						<div className="openpdv:flex-1" />
 						{cancellableSelected.length > 0 && (
 							<Button
 								variant="ghost-destructive"
@@ -421,14 +421,14 @@ export function PrintQueue() {
 					</div>
 
 					{jobs.length === 0 ? (
-						<p className="wcpos:text-sm wcpos:text-gray-500" data-testid="queue-no-matches">
+						<p className="openpdv:text-sm openpdv:text-gray-500" data-testid="queue-no-matches">
 							{t('cloud_print.queue_no_matches', 'No jobs match this filter.')}
 						</p>
 					) : (
-						<Table data-testid="queue-table" tableClassName="wcpos:min-w-[52rem]">
+						<Table data-testid="queue-table" tableClassName="openpdv:min-w-[52rem]">
 							<TableHeader>
 								<TableHeaderRow>
-									<TableHead className="wcpos:w-8">
+									<TableHead className="openpdv:w-8">
 										<input
 											type="checkbox"
 											checked={allOnPageSelected}
@@ -437,19 +437,19 @@ export function PrintQueue() {
 											data-testid="queue-select-all"
 										/>
 									</TableHead>
-									<TableHead className="wcpos:w-28">
+									<TableHead className="openpdv:w-28">
 										{t('cloud_print.queue_col_order', 'Order')}
 									</TableHead>
 									<TableHead>{t('cloud_print.queue_col_printer', 'Printer')}</TableHead>
 									<TableHead>{t('cloud_print.queue_col_template', 'Template')}</TableHead>
-									<TableHead className="wcpos:w-28">
+									<TableHead className="openpdv:w-28">
 										{t('cloud_print.queue_col_status', 'Status')}
 									</TableHead>
 									<TableHead>{t('cloud_print.queue_col_detail', 'Detail')}</TableHead>
-									<TableHead className="wcpos:w-32">
+									<TableHead className="openpdv:w-32">
 										{t('cloud_print.queue_col_created', 'Created')}
 									</TableHead>
-									<TableHead className="wcpos:w-24" />
+									<TableHead className="openpdv:w-24" />
 								</TableHeaderRow>
 							</TableHeader>
 							<TableBody>
@@ -480,13 +480,13 @@ export function PrintQueue() {
 														#{job.order_number ?? job.order_id}
 													</a>
 												) : (
-													<span className="wcpos:text-gray-500">
+													<span className="openpdv:text-gray-500">
 														{t('cloud_print.queue_no_order', 'Job {id}', { id: String(job.id) })}
 													</span>
 												)}
 											</TableCell>
 											<TableCell>{printerNames.get(job.printer_id) ?? job.printer_id}</TableCell>
-											<TableCell className="wcpos:text-gray-600">
+											<TableCell className="openpdv:text-gray-600">
 												{templateNames.get(job.template_id) ?? (job.template_id || '—')}
 											</TableCell>
 											<TableCell>
@@ -494,10 +494,10 @@ export function PrintQueue() {
 													{meta.label()}
 												</Chip>
 											</TableCell>
-											<TableCell className="wcpos:text-gray-600">
+											<TableCell className="openpdv:text-gray-600">
 												{job.status === 'failed' && job.unconfirmed ? (
 													<span
-														className="wcpos:text-red-700"
+														className="openpdv:text-red-700"
 														data-testid={`queue-error-${job.id}`}
 													>
 														{job.retried_to
@@ -512,7 +512,7 @@ export function PrintQueue() {
 													</span>
 												) : job.status === 'failed' && job.error ? (
 													<span
-														className="wcpos:text-red-700"
+														className="openpdv:text-red-700"
 														data-testid={`queue-error-${job.id}`}
 													>
 														{job.error}
@@ -523,10 +523,10 @@ export function PrintQueue() {
 													'—'
 												)}
 											</TableCell>
-											<TableCell className="wcpos:tabular-nums wcpos:text-gray-600">
+											<TableCell className="openpdv:tabular-nums openpdv:text-gray-600">
 												{created}
 											</TableCell>
-											<TableCell className="wcpos:text-right">
+											<TableCell className="openpdv:text-right">
 												{(job.status === 'pending' || job.status === 'claimed') && (
 													<Button
 														variant="ghost-destructive"
@@ -571,7 +571,7 @@ export function PrintQueue() {
 					)}
 
 					{totalPages > 1 && (
-						<div className="wcpos:flex wcpos:items-center wcpos:justify-end wcpos:gap-3 wcpos:text-sm wcpos:text-gray-600">
+						<div className="openpdv:flex openpdv:items-center openpdv:justify-end openpdv:gap-3 openpdv:text-sm openpdv:text-gray-600">
 							<span data-testid="queue-page-info">
 								{t('cloud_print.queue_page_info', '{from}–{to} of {total}', {
 									from: String((page - 1) * PER_PAGE + 1),

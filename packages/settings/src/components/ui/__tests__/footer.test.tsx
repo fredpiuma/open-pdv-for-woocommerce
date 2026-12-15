@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { render, screen } from '@testing-library/react';
 
-import { Footer } from '@wcpos/ui';
+import { Footer } from '@open-pdv/ui';
 
 describe('Footer', () => {
 	it('renders the author contact links and no third-party host', () => {

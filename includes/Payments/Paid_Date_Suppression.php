@@ -1,11 +1,11 @@
 <?php
 /**
- * Shared paid-date suppression for WCPOS status writes.
+ * Shared paid-date suppression for Open PDV status writes.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Payments;
+namespace OpenPDV\Payments;
 
 \defined( 'ABSPATH' ) || die;
 

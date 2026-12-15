@@ -8,14 +8,14 @@
  * @copyright    2020 smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Common;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Common;
 
-use WCPOS\Vendor\chillerlan\QRCode\Data\AlphaNum;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Byte;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Hanzi;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Kanji;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Number;
-use WCPOS\Vendor\chillerlan\QRCode\QRCodeException;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\AlphaNum;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Byte;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Hanzi;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Kanji;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Number;
+use OpenPDV\Vendor\chillerlan\QRCode\QRCodeException;
 /**
  * Data mode information - ISO 18004:2006, 6.4.1, Tables 2 and 3
  */

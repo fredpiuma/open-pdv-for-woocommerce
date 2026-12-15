@@ -17,13 +17,13 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS\Templates
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV\Templates
  */
 
-namespace WCPOS\WooCommercePOS\Templates;
+namespace OpenPDV\Templates;
 
-use WCPOS\Vendor\Picqer\Barcode\BarcodeGeneratorPNG;
+use OpenPDV\Vendor\Picqer\Barcode\BarcodeGeneratorPNG;
 
 /**
  * Barcode_Symbology class.
@@ -49,7 +49,7 @@ use WCPOS\Vendor\Picqer\Barcode\BarcodeGeneratorPNG;
  */
 class Barcode_Symbology {
 	/**
-	 * The 1D symbologies WCPOS supports, in canonical (parser) spelling.
+	 * The 1D symbologies Open PDV supports, in canonical (parser) spelling.
 	 *
 	 * Every lane accessor below is total over this list.
 	 *
@@ -160,7 +160,7 @@ class Barcode_Symbology {
 	);
 
 	/**
-	 * Symbologies ePOS-Print accepts that WCPOS does not model itself.
+	 * Symbologies ePOS-Print accepts that Open PDV does not model itself.
 	 *
 	 * Source: Epson ePOS-Print XML reference, `<barcode>` element. These are
 	 * accepted by the printer but absent from self::SYMBOLOGIES, so they are
@@ -479,7 +479,7 @@ class Barcode_Symbology {
 	public static function epos_xml_name( string $type ): string {
 		$requested = strtolower( trim( $type ) );
 
-		// ePOS-Print accepts symbologies WCPOS does not model, and the `type`
+		// ePOS-Print accepts symbologies Open PDV does not model, and the `type`
 		// attribute is free-form, so a template may legitimately ask for one.
 		// Folding those to Code 128 would silently downgrade a working GS1-128
 		// to a scannable-but-wrong symbol, so anything ePOS itself accepts is

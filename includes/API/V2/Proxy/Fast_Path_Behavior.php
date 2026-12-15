@@ -2,10 +2,10 @@
 /**
  * Optional fast-path contract for a catalog proxy behavior.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Proxy
+ * @package OpenPDV\API\V2\Proxy
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Proxy;
+namespace OpenPDV\API\V2\Proxy;
 
 use WP_REST_Request;
 use WP_REST_Response;
@@ -21,7 +21,7 @@ interface Fast_Path_Behavior {
 	 * Answer the request directly when it is this behavior's fast-path shape.
 	 *
 	 * The response is returned as-is: no wc/v3 forward, no
-	 * `wcpos_sync_proxy_response` filter, no post-processing.
+	 * `open_pdv_sync_proxy_response` filter, no post-processing.
 	 *
 	 * @param WP_REST_Request $request Original proxy request.
 	 *

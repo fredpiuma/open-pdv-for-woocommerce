@@ -3,7 +3,7 @@
 /**
  * Loads a string to be parsed.
  */
-namespace WCPOS\Vendor\Masterminds\HTML5\Parser;
+namespace OpenPDV\Vendor\Masterminds\HTML5\Parser;
 
 /*
  *

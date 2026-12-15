@@ -1,18 +1,18 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Services\Barcode_Field;
-use WCPOS\WooCommercePOS\Sync\Api;
-use WCPOS\WooCommercePOS\Sync\Digest_Index;
-use WCPOS\WooCommercePOS\Sync\Endpoint_Permissions;
-use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
-use WCPOS\WooCommercePOS\Sync\Product_Serializer;
+use OpenPDV\Services\Barcode_Field;
+use OpenPDV\Sync\Api;
+use OpenPDV\Sync\Digest_Index;
+use OpenPDV\Sync\Endpoint_Permissions;
+use OpenPDV\Sync\Pos_Visibility;
+use OpenPDV\Sync\Product_Serializer;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
@@ -30,7 +30,7 @@ use WP_REST_Server;
  * that own barcode storage can override resolution entirely; the returned
  * payload is hydrated through the filtered REST serialization path.
  *
- * Not final: the wcpos_sync_resolve_barcode_matches filter is applied
+ * Not final: the open_pdv_sync_resolve_barcode_matches filter is applied
  * through a protected seam that the unit harness subclasses (its
  * apply_filters stub is identity).
  */
@@ -66,7 +66,7 @@ class Resolve_Controller extends WP_REST_Controller {
 		$code    = trim( (string) ( $request->get_param( 'code' ) ?? '' ) );
 
 		if ( '' === $code ) {
-			return new WP_Error( 'woocommerce_pos_sync_missing_code', 'Barcode resolve requires a non-empty code parameter', array( 'status' => 400 ) );
+			return new WP_Error( 'open_pdv_sync_missing_code', 'Barcode resolve requires a non-empty code parameter', array( 'status' => 400 ) );
 		}
 
 		// Discovery: raw SQL finds candidate ids only (ADR 0003 — discovery
@@ -204,14 +204,14 @@ class Resolve_Controller extends WP_REST_Controller {
 	}
 
 	/**
-	 * Seam for wcpos_sync_resolve_barcode_matches: plugins that own
+	 * Seam for open_pdv_sync_resolve_barcode_matches: plugins that own
 	 * barcode storage (ADR 0003: value-based lookups must be hookable) can
 	 * replace discovery output entirely. Protected so the unit harness —
 	 * whose apply_filters stub is identity — can subclass the override path.
 	 */
 	protected function apply_matches_filter( array $matches, string $code ): array {
-		$filtered = apply_filters( 'wcpos_sync_resolve_barcode_matches', $matches, $code );
-		$filtered = apply_filters_deprecated( 'woocommerce_pos_sync_resolve_barcode_matches', array( $filtered, $code ), '2.0.0', 'wcpos_sync_resolve_barcode_matches' );
+		$filtered = apply_filters( 'open_pdv_sync_resolve_barcode_matches', $matches, $code );
+		$filtered = apply_filters_deprecated( 'open_pdv_sync_resolve_barcode_matches', array( $filtered, $code ), '2.0.0', 'open_pdv_sync_resolve_barcode_matches' );
 
 		return \is_array( $filtered ) ? array_values( $filtered ) : array();
 	}

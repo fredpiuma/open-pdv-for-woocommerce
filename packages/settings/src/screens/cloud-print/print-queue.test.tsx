@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 
-import { SnackbarProvider } from '@wcpos/ui';
+import { SnackbarProvider } from '@open-pdv/ui';
 
 import { PrintQueue, type QueueResponse } from './print-queue';
 
@@ -131,9 +131,9 @@ describe('PrintQueue', () => {
 		renderQueue();
 
 		const scroller = await screen.findByTestId('queue-table');
-		expect(scroller).toHaveClass('wcpos-table');
-		expect(scroller.querySelector('table')).toHaveClass('wcpos:min-w-[52rem]');
-		expect(scroller.parentElement).not.toHaveClass('wcpos:overflow-x-auto');
+		expect(scroller).toHaveClass('open-pdv-table');
+		expect(scroller.querySelector('table')).toHaveClass('openpdv:min-w-[52rem]');
+		expect(scroller.parentElement).not.toHaveClass('openpdv:overflow-x-auto');
 	});
 
 	it('renders rows with status chips, printer names, and order links', async () => {
@@ -243,7 +243,7 @@ describe('PrintQueue', () => {
 			if (opts.path.includes('/reprint')) {
 				retryReported = true;
 				return Promise.reject({
-					code: 'wcpos_print_job_already_retried',
+					code: 'open_pdv_print_job_already_retried',
 					data: { status: 409, retried_to: 99 },
 				});
 			}

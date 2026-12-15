@@ -2,10 +2,10 @@
 /**
  * Resolve report identity and store-local time boundaries.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use DateTimeImmutable;
 use DateTimeZone;
@@ -28,17 +28,17 @@ final class Report_Scope_Resolver {
 		$reach = Store_Reach::for_request( $request ?? new \WP_REST_Request( 'GET', '/wcpos/v2/reports' ) );
 		if ( array() === $reach->store_ids() && ! $reach->admits( null ) ) {
 			// A caller allowed neither stores nor unassigned rows can read no report.
-			return new WP_Error( 'wcpos_report_not_found', __( 'Report not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'open_pdv_report_not_found', __( 'Report not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		if ( 'session' === $args['mode'] ) {
 			$session = ( new Register_Session_Store() )->get( $args['session_id'] );
 			// Out of scope answers exactly as absent does, and before the closed check, so the
 			// refusal cannot be read as "this session exists elsewhere, and it is still open".
 			if ( ! $session || ! $reach->admits( $session['store_id'] ) ) {
-				return new WP_Error( 'wcpos_report_session_not_found', __( 'Session not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+				return new WP_Error( 'open_pdv_report_session_not_found', __( 'Session not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 			}
 			if ( empty( $session['closure_id'] ) || empty( $session['closed_at_gmt'] ) ) {
-				return new WP_Error( 'wcpos_report_session_not_closed', __( 'This report runs on a closed session.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+				return new WP_Error( 'open_pdv_report_session_not_closed', __( 'This report runs on a closed session.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 			}
 			if ( ( null !== $register_id && $register_id !== $session['register_id'] ) || ( isset( $args['store_id'] ) && $args['store_id'] !== (int) $session['store_id'] ) ) {
 				return self::mismatch();
@@ -46,7 +46,7 @@ final class Report_Scope_Resolver {
 			$register_id = $session['register_id'];
 			$closure = ( new Closure_Store() )->get( $session['closure_id'] );
 			if ( ! $closure || $closure['session_id'] !== $session['id'] ) {
-				return new WP_Error( 'wcpos_report_session_not_closed', __( 'The closed session must have a linked closure.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+				return new WP_Error( 'open_pdv_report_session_not_closed', __( 'The closed session must have a linked closure.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 			}
 		}
 		$register = null === $register_id ? null : ( new Register_Store() )->get( $register_id );
@@ -61,10 +61,10 @@ final class Report_Scope_Resolver {
 		// the session's retained store for exactly this reason. A session's register the repository
 		// no longer holds (Pro deactivated) is not absent either: the session row is the provenance.
 		if ( ! $session && null !== $register_id && ! $register ) {
-			return new WP_Error( 'wcpos_report_register_not_found', __( 'Register not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'open_pdv_report_register_not_found', __( 'Register not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		if ( ! $session && null !== $register_id && ! $reach->admits( $register['store_id'] ) ) {
-			return new WP_Error( 'wcpos_report_register_not_found', __( 'Register not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'open_pdv_report_register_not_found', __( 'Register not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		// A closed session retains its store even if its register has since moved.
 		$store_id = $session ? (int) $session['store_id'] : (int) ( $register['store_id'] ?? $args['store_id'] ?? 0 );
@@ -75,9 +75,9 @@ final class Report_Scope_Resolver {
 		// leaves $store_id at 0, and there is nothing to authorize: scoping the query is then the
 		// report's own responsibility per the contract.
 		if ( isset( $args['store_id'] ) && ! $reach->admits( $args['store_id'] ) ) {
-			return new WP_Error( 'wcpos_report_not_found', __( 'Report not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'open_pdv_report_not_found', __( 'Report not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
-		$resolver = new Receipt_Store_Resolver( wcpos_get_store( $store_id ) );
+		$resolver = new Receipt_Store_Resolver( open_pdv_get_store( $store_id ) );
 		$timezone = $resolver->resolve_store_timezone();
 		return array_replace(
 			$args,
@@ -91,7 +91,7 @@ final class Report_Scope_Resolver {
 				// through every replay of the old session. Fall back to the label the closure
 				// captured at the time, which is what the closure builder prints anyway.
 				'register_name' => ( $session && ! $reach->admits( $register['store_id'] ?? null ) )
-					? (string) ( $closure['breakdowns']['labels']['register_name'] ?? __( 'Register', 'woocommerce-pos' ) )
+					? (string) ( $closure['breakdowns']['labels']['register_name'] ?? __( 'Register', 'open-pdv-for-woocommerce' ) )
 					: ( $register['name'] ?? ( null === $register_id ? '' : ( new Register_Store() )->display_name( $register_id ) ) ),
 				'timezone' => $timezone->getName(),
 				// `business_day` is nullable, so a session from a dev build that predates the stamp
@@ -151,6 +151,6 @@ final class Report_Scope_Resolver {
 
 	/** Conflicting identifiers cannot widen a report's scope. */
 	private static function mismatch(): WP_Error {
-		return new WP_Error( 'wcpos_report_scope_mismatch', __( 'The session, register and store must describe the same scope.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+		return new WP_Error( 'open_pdv_report_scope_mismatch', __( 'The session, register and store must describe the same scope.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 	}
 }

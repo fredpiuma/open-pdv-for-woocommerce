@@ -2,13 +2,13 @@
 /**
  * Server-derived receipt print counting.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Abstracts\Store;
+use OpenPDV\Abstracts\Store;
 
 /** Marks render copies without changing fiscal snapshots. */
 final class Receipt_Print_Counter {
@@ -70,7 +70,7 @@ final class Receipt_Print_Counter {
 		$data['fiscal']['is_reprint']    = $count > 1;
 		$data['fiscal']['reprint_count'] = max( 0, $count - 1 );
 		if ( isset( $data['order'] ) && is_array( $data['order'] ) ) {
-			$pos_store                = null !== $order ? Receipt_Data_Builder::resolve_pos_store( $order ) : wcpos_get_store();
+			$pos_store                = null !== $order ? Receipt_Data_Builder::resolve_pos_store( $order ) : open_pdv_get_store();
 			$resolver                 = new Receipt_Store_Resolver( \is_object( $pos_store ) ? $pos_store : new Store() );
 			$data['order']['printed'] = Receipt_Date_Formatter::from_timestamp( time(), $resolver->resolve_store_timezone(), $resolver->resolve_locale() );
 		}
@@ -90,14 +90,14 @@ final class Receipt_Print_Counter {
 	 */
 	private function locked( WC_Order $order, callable $work ) {
 		global $wpdb;
-		$lock   = 'wcpos_receipt_print_count_' . $order->get_id();
+		$lock   = 'open_pdv_receipt_print_count_' . $order->get_id();
 		if ( 1 !== (int) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, %d )', $lock, self::LOCK_WAIT_SECONDS ) ) ) {
 			// Never count on stale state: a caller that cannot take the lock does not print as counted.
 			throw new Print_Counter_Busy_Exception( 'The receipt print counter is busy for this order.' );
 		}
 		try {
 			Order_Meta_Store::reread_meta( $order );
-			return $work( (int) $order->get_meta( '_wcpos_receipt_print_count' ) + 1 );
+			return $work( (int) $order->get_meta( '_open_pdv_receipt_print_count' ) + 1 );
 		} finally {
 			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $lock ) );
 		}
@@ -110,7 +110,7 @@ final class Receipt_Print_Counter {
 	 * @param int      $count Count.
 	 */
 	private function save( WC_Order $order, int $count ): void {
-		$order->update_meta_data( '_wcpos_receipt_print_count', (string) $count );
+		$order->update_meta_data( '_open_pdv_receipt_print_count', (string) $count );
 		$order->save();
 	}
 }

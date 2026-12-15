@@ -5,14 +5,14 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib\EOT;
+namespace OpenPDV\Vendor\FontLib\EOT;
 
 /**
  * EOT font file.
  *
  * @package php-font-lib
  */
-class File extends \WCPOS\Vendor\FontLib\TrueType\File
+class File extends \OpenPDV\Vendor\FontLib\TrueType\File
 {
     const TTEMBED_SUBSET = 0x1;
     const TTEMBED_TTCOMPRESSED = 0x4;

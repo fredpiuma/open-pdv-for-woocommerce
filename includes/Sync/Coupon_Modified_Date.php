@@ -2,10 +2,10 @@
 /**
  * Coupon post-date touch shared by the v1 and v2 write lanes.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 /**
  * WC's coupon CPT data store only calls wp_update_post() when a POST field
@@ -27,7 +27,7 @@ namespace WCPOS\WooCommercePOS\Sync;
  * to apply the touch itself — hence this shared helper rather than a second
  * copy of the SQL.
  *
- * @see https://github.com/wcpos/woocommerce-pos-pro/issues/86
+ * @see https://github.com/wcpos/open-pdv-for-woocommerce-pro/issues/86
  */
 class Coupon_Modified_Date {
 	/**

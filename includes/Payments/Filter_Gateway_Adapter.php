@@ -2,10 +2,10 @@
 /**
  * Filter-backed POS payment gateway adapter.
  *
- * @package WCPOS\WooCommercePOS\Payments
+ * @package OpenPDV\Payments
  */
 
-namespace WCPOS\WooCommercePOS\Payments;
+namespace OpenPDV\Payments;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -54,7 +54,7 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 	public function get_pos_provider( ?WP_REST_Request $request = null ): string {
 		$default = $this->direct_adapter ? $this->direct_adapter->get_pos_provider( $request ) : $this->gateway->id;
 
-		return (string) apply_filters( 'wcpos_payment_gateway_provider', $default, $this->gateway, $request );
+		return (string) apply_filters( 'open_pdv_payment_gateway_provider', $default, $this->gateway, $request );
 	}
 
 	/**
@@ -65,7 +65,7 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 	public function get_pos_type( ?WP_REST_Request $request = null ): string {
 		$default = $this->direct_adapter ? $this->direct_adapter->get_pos_type( $request ) : 'manual';
 
-		return (string) apply_filters( 'wcpos_payment_gateway_pos_type', $default, $this->gateway, $request );
+		return (string) apply_filters( 'open_pdv_payment_gateway_pos_type', $default, $this->gateway, $request );
 	}
 
 	/**
@@ -76,7 +76,7 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 	public function get_pos_provider_data( ?WP_REST_Request $request = null ): array {
 		$default = $this->direct_adapter ? $this->direct_adapter->get_pos_provider_data( $request ) : array();
 
-		return (array) apply_filters( 'wcpos_payment_gateway_provider_data', $default, $this->gateway, $request );
+		return (array) apply_filters( 'open_pdv_payment_gateway_provider_data', $default, $this->gateway, $request );
 	}
 
 	/**
@@ -85,10 +85,10 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 	 * @param WP_REST_Request|null $request Request object.
 	 */
 	public function supports_pos_checkout( ?WP_REST_Request $request = null ): bool {
-		$has_handler = false !== has_action( 'wcpos_process_checkout_action_' . $this->gateway->id );
+		$has_handler = false !== has_action( 'open_pdv_process_checkout_action_' . $this->gateway->id );
 		$default     = $this->direct_adapter ? $this->direct_adapter->supports_pos_checkout( $request ) : $has_handler;
 
-		return (bool) apply_filters( 'wcpos_payment_gateway_supports_checkout', $default, $this->gateway, $request );
+		return (bool) apply_filters( 'open_pdv_payment_gateway_supports_checkout', $default, $this->gateway, $request );
 	}
 
 	/**
@@ -101,7 +101,7 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 			? $this->direct_adapter->supports_pos_automatic_refunds( $request )
 			: $this->get_default_refund_support();
 
-		return (bool) apply_filters( 'wcpos_payment_gateway_supports_automatic_refunds', $default, $this->gateway, $request );
+		return (bool) apply_filters( 'open_pdv_payment_gateway_supports_automatic_refunds', $default, $this->gateway, $request );
 	}
 
 	/**
@@ -114,7 +114,7 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 			? $this->direct_adapter->supports_pos_provider_refunds( $request )
 			: ( $this->get_default_refund_support() || $this->descriptor_refunds_via_provider() );
 
-		return (bool) apply_filters( 'wcpos_payment_gateway_supports_provider_refunds', $default, $this->gateway, $request );
+		return (bool) apply_filters( 'open_pdv_payment_gateway_supports_provider_refunds', $default, $this->gateway, $request );
 	}
 
 	/**
@@ -124,7 +124,7 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 	 * @param WP_REST_Request|null $request Request object.
 	 */
 	public function get_pos_bootstrap_response( array $context, ?WP_REST_Request $request = null ): array {
-		// When the base-class wcpos_bootstrap shim is registered on the filter,
+		// When the base-class open_pdv_bootstrap shim is registered on the filter,
 		// let the filter run the adapter — a direct call here would bootstrap
 		// twice, repeating any terminal/payment-session side effects.
 		$default = $this->direct_adapter && false === $this->get_direct_bootstrap_shim_priority()
@@ -136,7 +136,7 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 				'provider_data' => array(),
 			);
 
-		return (array) apply_filters( 'wcpos_payment_gateway_bootstrap', $default, $this->gateway->id, $context, $request );
+		return (array) apply_filters( 'open_pdv_payment_gateway_bootstrap', $default, $this->gateway->id, $context, $request );
 	}
 
 	/**
@@ -151,7 +151,7 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 	 * @return array|\WP_Error
 	 */
 	public function process_pos_checkout_action( array $state, string $action, array $payment_data, WC_Order $order, ?WP_REST_Request $request = null ) {
-		$hook = 'wcpos_process_checkout_action_' . $this->gateway->id;
+		$hook = 'open_pdv_process_checkout_action_' . $this->gateway->id;
 
 		if ( $this->direct_adapter && false === $this->get_direct_checkout_shim_priority( $hook ) ) {
 			$state = $this->direct_adapter->process_pos_checkout_action( $state, $action, $payment_data, $order, $request );
@@ -172,11 +172,11 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 	 * @return int|false
 	 */
 	private function get_direct_checkout_shim_priority( string $hook ) {
-		if ( ! $this->direct_adapter || ! method_exists( $this->direct_adapter, 'wcpos_process_checkout_action' ) ) {
+		if ( ! $this->direct_adapter || ! method_exists( $this->direct_adapter, 'open_pdv_process_checkout_action' ) ) {
 			return false;
 		}
 
-		return has_filter( $hook, array( $this->direct_adapter, 'wcpos_process_checkout_action' ) );
+		return has_filter( $hook, array( $this->direct_adapter, 'open_pdv_process_checkout_action' ) );
 	}
 
 	/**
@@ -185,11 +185,11 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 	 * @return int|false
 	 */
 	private function get_direct_bootstrap_shim_priority() {
-		if ( ! $this->direct_adapter || ! method_exists( $this->direct_adapter, 'wcpos_bootstrap' ) ) {
+		if ( ! $this->direct_adapter || ! method_exists( $this->direct_adapter, 'open_pdv_bootstrap' ) ) {
 			return false;
 		}
 
-		return has_filter( 'wcpos_payment_gateway_bootstrap', array( $this->direct_adapter, 'wcpos_bootstrap' ) );
+		return has_filter( 'open_pdv_payment_gateway_bootstrap', array( $this->direct_adapter, 'open_pdv_bootstrap' ) );
 	}
 
 	/**

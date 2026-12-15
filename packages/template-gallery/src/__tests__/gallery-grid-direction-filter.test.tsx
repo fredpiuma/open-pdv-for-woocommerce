@@ -120,13 +120,13 @@ beforeEach(() => {
 	vi.mocked(useSearch).mockReturnValue({ type: 'receipt' });
 	(
 		window as Window & {
-			wcpos?: { templateGallery?: { adminUrl?: string; previewBaseUrl?: string } };
+			openpdv?: { templateGallery?: { adminUrl?: string; previewBaseUrl?: string } };
 		}
-	).wcpos = {
+	).openpdv = {
 		templateGallery: {
 			adminUrl: 'https://example.test/wp-admin',
 			previewBaseUrl:
-				'https://example.test/wp-content/plugins/woocommerce-pos/assets/img/template-gallery/previews',
+				'https://example.test/wp-content/plugins/open-pdv-for-woocommerce/assets/img/template-gallery/previews',
 		},
 	};
 });
@@ -138,7 +138,7 @@ afterEach(() => {
 	mountedRoots.length = 0;
 	document.body.innerHTML = '';
 	vi.unstubAllGlobals();
-	delete (window as Window & { wcpos?: unknown }).wcpos;
+	delete (window as Window & { openpdv?: unknown }).openpdv;
 });
 
 function mountGrid(): HTMLElement {
@@ -247,14 +247,14 @@ describe('GalleryGrid display templates', () => {
 
 	it('shows the Pro requirement, display creation link and previews without output filters', () => {
 		vi.mocked(useSearch).mockReturnValue({ type: 'display' });
-		Object.assign((window as any).wcpos.templateGallery, { isProActive: false });
+		Object.assign((window as any).openpdv.templateGallery, { isProActive: false });
 		const container = mountGrid();
 
 		expect(container.textContent).toContain('gallery.display_needs_pro');
 		expect(container.querySelector('a.page-title-action')?.getAttribute('href')).toBe(
-			'https://example.test/wp-admin/post-new.php?post_type=wcpos_template&wcpos_type=display'
+			'https://example.test/wp-admin/post-new.php?post_type=wcpos_template&open_pdv_type=display'
 		);
-		expect(container.querySelector('a[href*="docs.wcpos.com"]')).toBeNull();
+		expect(container.querySelector('a[href*="docs.www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce"]')).toBeNull();
 		expect(container.querySelector('input[name="filter-format"]')).toBeNull();
 		expect(container.querySelector('input[name="filter-direction"]')).toBeNull();
 		expect(container.querySelector('button[aria-label="common.preview"]')).not.toBeNull();
@@ -263,7 +263,7 @@ describe('GalleryGrid display templates', () => {
 
 	it.each(['thumbnail', 'card', 'table'])('opens display modal from the %s', (source) => {
 		vi.mocked(useSearch).mockReturnValue({ type: 'display' });
-		Object.assign((window as any).wcpos.templateGallery, {
+		Object.assign((window as any).openpdv.templateGallery, {
 			isProActive: true,
 			displayPreviewUrl: 'https://example.test/wcpos-display/',
 		});

@@ -1,5 +1,5 @@
 {
-  "name": "@wcpos/eslint-config",
+  "name": "@open-pdv/eslint-config",
   "version": "1.2.0",
   "description": "Eslint configuration for React Native",
   "author": "kilbot <paul@kilbot.com>",
@@ -13,7 +13,7 @@
   "dependencies": {
     "@typescript-eslint/eslint-plugin": "^8.59.2",
     "@typescript-eslint/parser": "^8.59.2",
-    "@wcpos/tsconfig": "*",
+    "@open-pdv/tsconfig": "workspace:*",
     "eslint": "^10.8.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-config-universe": "^16.0.0",

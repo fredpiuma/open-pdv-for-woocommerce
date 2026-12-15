@@ -2,13 +2,13 @@
 /**
  * Visibility Settings Section.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services\Settings;
+namespace OpenPDV\Services\Settings;
 
 use WP_Error;
-use WCPOS\WooCommercePOS\Interfaces\Settings_Section_Interface;
+use OpenPDV\Interfaces\Settings_Section_Interface;
 
 /**
  * The Visibility Settings Section: POS-only / online-only id lists for
@@ -16,7 +16,7 @@ use WCPOS\WooCommercePOS\Interfaces\Settings_Section_Interface;
  */
 class Visibility_Section extends Abstract_Section {
 	/** Object-cache group for the per-request memo of the raw option. Non-persistent. */
-	const READ_CACHE_GROUP = 'wcpos_visibility_read';
+	const READ_CACHE_GROUP = 'open_pdv_visibility_read';
 
 	/**
 	 * Registered section providing the visibility storage surface.
@@ -164,9 +164,9 @@ class Visibility_Section extends Abstract_Section {
 			|| ! isset( $args['ids'] )
 		) {
 			return new WP_Error(
-				'woocommerce_pos_settings_error',
+				'open_pdv_settings_error',
 				/* translators: Error message shown when invalid arguments are provided. */
-				__( 'Invalid arguments provided', 'woocommerce-pos' ),
+				__( 'Invalid arguments provided', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -177,8 +177,8 @@ class Visibility_Section extends Abstract_Section {
 		// Check if visibility is set and valid.
 		if ( ! isset( $args['visibility'] ) || ! \in_array( $args['visibility'], $valid_options, true ) ) {
 			return new WP_Error(
-				'woocommerce_pos_settings_error',
-				__( 'Invalid visibility option provided', 'woocommerce-pos' ),
+				'open_pdv_settings_error',
+				__( 'Invalid visibility option provided', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -244,10 +244,10 @@ class Visibility_Section extends Abstract_Section {
 		 * @param {array} $settings
 		 * @returns {array} $settings
 		 * @since 1.0.0
-		 * @hook wcpos_product_visibility_settings
+		 * @hook open_pdv_product_visibility_settings
 		 */
-		$filtered = apply_filters( 'wcpos_product_visibility_settings', $settings['products'][ $scope ], $scope );
-		return apply_filters_deprecated( 'woocommerce_pos_product_visibility_settings', array( $filtered, $scope ), '2.0.0', 'wcpos_product_visibility_settings' );
+		$filtered = apply_filters( 'open_pdv_product_visibility_settings', $settings['products'][ $scope ], $scope );
+		return apply_filters_deprecated( 'open_pdv_product_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_product_visibility_settings' );
 	}
 
 	/**
@@ -266,10 +266,10 @@ class Visibility_Section extends Abstract_Section {
 		 * @param {array} $settings
 		 * @returns {array} $settings
 		 * @since 1.0.0
-		 * @hook wcpos_pos_only_product_visibility_settings
+		 * @hook open_pdv_pos_only_product_visibility_settings
 		 */
-		$filtered = apply_filters( 'wcpos_pos_only_product_visibility_settings', $settings['pos_only'], $scope );
-		return apply_filters_deprecated( 'woocommerce_pos_pos_only_product_visibility_settings', array( $filtered, $scope ), '2.0.0', 'wcpos_pos_only_product_visibility_settings' );
+		$filtered = apply_filters( 'open_pdv_pos_only_product_visibility_settings', $settings['pos_only'], $scope );
+		return apply_filters_deprecated( 'open_pdv_pos_only_product_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_pos_only_product_visibility_settings' );
 	}
 
 	/**
@@ -288,10 +288,10 @@ class Visibility_Section extends Abstract_Section {
 		 * @param {array} $settings
 		 * @returns {array} $settings
 		 * @since 1.0.0
-		 * @hook wcpos_online_only_product_visibility_settings
+		 * @hook open_pdv_online_only_product_visibility_settings
 		 */
-		$filtered = apply_filters( 'wcpos_online_only_product_visibility_settings', $settings['online_only'], $scope );
-		return apply_filters_deprecated( 'woocommerce_pos_online_only_product_visibility_settings', array( $filtered, $scope ), '2.0.0', 'wcpos_online_only_product_visibility_settings' );
+		$filtered = apply_filters( 'open_pdv_online_only_product_visibility_settings', $settings['online_only'], $scope );
+		return apply_filters_deprecated( 'open_pdv_online_only_product_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_online_only_product_visibility_settings' );
 	}
 
 	/**
@@ -310,10 +310,10 @@ class Visibility_Section extends Abstract_Section {
 		 * @param {array} $settings
 		 * @returns {array} $settings
 		 * @since 1.0.0
-		 * @hook wcpos_variations_visibility_settings
+		 * @hook open_pdv_variations_visibility_settings
 		 */
-		$filtered = apply_filters( 'wcpos_variations_visibility_settings', $settings['variations'][ $scope ], $scope );
-		return apply_filters_deprecated( 'woocommerce_pos_variations_visibility_settings', array( $filtered, $scope ), '2.0.0', 'wcpos_variations_visibility_settings' );
+		$filtered = apply_filters( 'open_pdv_variations_visibility_settings', $settings['variations'][ $scope ], $scope );
+		return apply_filters_deprecated( 'open_pdv_variations_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_variations_visibility_settings' );
 	}
 
 	/**
@@ -332,10 +332,10 @@ class Visibility_Section extends Abstract_Section {
 		 * @param {array} $settings
 		 * @returns {array} $settings
 		 * @since 1.0.0
-		 * @hook wcpos_pos_only_variations_visibility_settings
+		 * @hook open_pdv_pos_only_variations_visibility_settings
 		 */
-		$filtered = apply_filters( 'wcpos_pos_only_variations_visibility_settings', $settings['pos_only'], $scope );
-		return apply_filters_deprecated( 'woocommerce_pos_pos_only_variations_visibility_settings', array( $filtered, $scope ), '2.0.0', 'wcpos_pos_only_variations_visibility_settings' );
+		$filtered = apply_filters( 'open_pdv_pos_only_variations_visibility_settings', $settings['pos_only'], $scope );
+		return apply_filters_deprecated( 'open_pdv_pos_only_variations_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_pos_only_variations_visibility_settings' );
 	}
 
 	/**
@@ -354,10 +354,10 @@ class Visibility_Section extends Abstract_Section {
 		 * @param {array} $settings
 		 * @returns {array} $settings
 		 * @since 1.0.0
-		 * @hook wcpos_online_only_variations_visibility_settings
+		 * @hook open_pdv_online_only_variations_visibility_settings
 		 */
-		$filtered = apply_filters( 'wcpos_online_only_variations_visibility_settings', $settings['online_only'], $scope );
-		return apply_filters_deprecated( 'woocommerce_pos_online_only_variations_visibility_settings', array( $filtered, $scope ), '2.0.0', 'wcpos_online_only_variations_visibility_settings' );
+		$filtered = apply_filters( 'open_pdv_online_only_variations_visibility_settings', $settings['online_only'], $scope );
+		return apply_filters_deprecated( 'open_pdv_online_only_variations_visibility_settings', array( $filtered, $scope ), '2.0.0', 'open_pdv_online_only_variations_visibility_settings' );
 	}
 
 	/**

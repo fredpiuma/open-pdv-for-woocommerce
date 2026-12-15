@@ -43,10 +43,10 @@ export function Modal({
 	if (!open) return null;
 
 	return (
-		<div className="wcpos:relative wcpos:z-50">
-			<div className="wcpos:fixed wcpos:inset-0 wcpos:bg-black/30" aria-hidden="true" />
+		<div className="openpdv:relative openpdv:z-50">
+			<div className="openpdv:fixed openpdv:inset-0 openpdv:bg-black/30" aria-hidden="true" />
 			<div
-				className="wcpos:fixed wcpos:inset-0 wcpos:flex wcpos:items-center wcpos:justify-center wcpos:p-4"
+				className="openpdv:fixed openpdv:inset-0 openpdv:flex openpdv:items-center openpdv:justify-center openpdv:p-4"
 				onClick={() => onClose(false)}
 			>
 				<div
@@ -57,20 +57,20 @@ export function Modal({
 					aria-describedby={description ? descriptionId : undefined}
 					onClick={(event) => event.stopPropagation()}
 					className={classNames(
-						'wcpos:mx-auto wcpos:max-w-lg wcpos:w-full wcpos:rounded-lg wcpos:bg-white wcpos:p-6 wcpos:shadow-xl',
+						'openpdv:mx-auto openpdv:max-w-lg openpdv:w-full openpdv:rounded-lg openpdv:bg-white openpdv:p-6 openpdv:shadow-xl',
 						className
 					)}
 				>
 					{title && (
 						<h2
 							id={titleId}
-							className="wcpos:text-lg wcpos:font-semibold wcpos:text-gray-900 wcpos:mb-2"
+							className="openpdv:text-lg openpdv:font-semibold openpdv:text-gray-900 openpdv:mb-2"
 						>
 							{title}
 						</h2>
 					)}
 					{description && (
-						<p id={descriptionId} className="wcpos:text-sm wcpos:text-gray-500 wcpos:mb-4">
+						<p id={descriptionId} className="openpdv:text-sm openpdv:text-gray-500 openpdv:mb-4">
 							{description}
 						</p>
 					)}

@@ -3,8 +3,8 @@ import type { CSSProperties } from 'react';
 
 import apiFetch from '@wordpress/api-fetch';
 
-import { buildPreviewFrameHtml } from '@wcpos/thermal-utils';
-import { PreviewViewport } from '@wcpos/ui';
+import { buildPreviewFrameHtml } from '@open-pdv/thermal-utils';
+import { PreviewViewport } from '@open-pdv/ui';
 
 import { t } from '../translations';
 
@@ -74,7 +74,7 @@ export function getPhpPreviewFrame(
 }
 
 export function getPhpPreviewBodyClassName(): string {
-	return 'wcpos:flex wcpos:flex-1 wcpos:min-h-0 wcpos:flex-col wcpos:p-0 wcpos:bg-gray-50';
+	return 'openpdv:flex openpdv:flex-1 openpdv:min-h-0 openpdv:flex-col openpdv:p-0 openpdv:bg-gray-50';
 }
 
 export function PhpPreview({ previewUrl }: PhpPreviewProps) {
@@ -143,27 +143,27 @@ export function PhpPreview({ previewUrl }: PhpPreviewProps) {
 
 	if (!previewUrl) {
 		return (
-			<div className="wcpos:border wcpos:border-gray-200 wcpos:bg-white wcpos:flex wcpos:items-center wcpos:justify-center wcpos:p-6 wcpos:text-sm wcpos:text-gray-500 wcpos:rounded-lg">
+			<div className="openpdv:border openpdv:border-gray-200 openpdv:bg-white openpdv:flex openpdv:items-center openpdv:justify-center openpdv:p-6 openpdv:text-sm openpdv:text-gray-500 openpdv:rounded-lg">
 				{t('editor.no_orders')}
 			</div>
 		);
 	}
 
 	return (
-		<div className="wcpos:border wcpos:border-gray-200 wcpos:bg-white wcpos:flex wcpos:flex-col wcpos:rounded-lg wcpos:overflow-hidden">
-			<div className="wcpos:flex wcpos:items-center wcpos:px-3 wcpos:py-2 wcpos:border-b wcpos:border-gray-200 wcpos:bg-gray-50">
-				<span className="wcpos:text-xs wcpos:font-semibold wcpos:text-gray-500 wcpos:uppercase">
+		<div className="openpdv:border openpdv:border-gray-200 openpdv:bg-white openpdv:flex openpdv:flex-col openpdv:rounded-lg openpdv:overflow-hidden">
+			<div className="openpdv:flex openpdv:items-center openpdv:px-3 openpdv:py-2 openpdv:border-b openpdv:border-gray-200 openpdv:bg-gray-50">
+				<span className="openpdv:text-xs openpdv:font-semibold openpdv:text-gray-500 openpdv:uppercase">
 					{t('editor.preview')}
 				</span>
 			</div>
-			<div className="wcpos:p-2 wcpos:text-xs wcpos:text-amber-700 wcpos:bg-amber-50 wcpos:border-b wcpos:border-amber-200">
+			<div className="openpdv:p-2 openpdv:text-xs openpdv:text-amber-700 openpdv:bg-amber-50 openpdv:border-b openpdv:border-amber-200">
 				{t('editor.php_save_notice')}
 			</div>
 			<div className={getPhpPreviewBodyClassName()}>
 				{previewState.loading ? (
-					<div className="wcpos:text-sm wcpos:text-gray-500">{t('editor.loading_data')}</div>
+					<div className="openpdv:text-sm openpdv:text-gray-500">{t('editor.loading_data')}</div>
 				) : previewState.requiresOrder ? (
-					<div className="wcpos:flex wcpos:flex-1 wcpos:items-center wcpos:justify-center wcpos:p-6 wcpos:text-sm wcpos:text-gray-500 wcpos:text-center">
+					<div className="openpdv:flex openpdv:flex-1 openpdv:items-center openpdv:justify-center openpdv:p-6 openpdv:text-sm openpdv:text-gray-500 openpdv:text-center">
 						{t('editor.no_orders')}
 					</div>
 				) : (

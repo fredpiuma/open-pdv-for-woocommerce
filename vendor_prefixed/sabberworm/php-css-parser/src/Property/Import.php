@@ -1,14 +1,14 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Property;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Property;
 
-use WCPOS\Vendor\Sabberworm\CSS\Comment\CommentContainer;
-use WCPOS\Vendor\Sabberworm\CSS\OutputFormat;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Position;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Positionable;
-use WCPOS\Vendor\Sabberworm\CSS\ShortClassNameProvider;
-use WCPOS\Vendor\Sabberworm\CSS\Value\URL;
+use OpenPDV\Vendor\Sabberworm\CSS\Comment\CommentContainer;
+use OpenPDV\Vendor\Sabberworm\CSS\OutputFormat;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Position;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Positionable;
+use OpenPDV\Vendor\Sabberworm\CSS\ShortClassNameProvider;
+use OpenPDV\Vendor\Sabberworm\CSS\Value\URL;
 /**
  * Class representing an `@import` rule.
  */

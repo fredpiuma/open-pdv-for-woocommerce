@@ -2,15 +2,15 @@
 /**
  * Auth.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use Exception;
-use WCPOS\Vendor\Firebase\JWT\JWT;
-use WCPOS\Vendor\Firebase\JWT\Key;
-use WCPOS\WooCommercePOS\Services\Settings\Access_Section;
+use OpenPDV\Vendor\Firebase\JWT\JWT;
+use OpenPDV\Vendor\Firebase\JWT\Key;
+use OpenPDV\Services\Settings\Access_Section;
 use WP_Error;
 use WP_User;
 use const DAY_IN_SECONDS;
@@ -108,7 +108,7 @@ class Auth {
 	}
 
 	/**
-	 * Extract a WCPOS token from an authorization value.
+	 * Extract a Open PDV token from an authorization value.
 	 *
 	 * @param mixed $auth_value Authorization value.
 	 *
@@ -129,9 +129,9 @@ class Auth {
 	}
 
 	/**
-	 * Authenticate the current request from its WCPOS token.
+	 * Authenticate the current request from its Open PDV token.
 	 *
-	 * @return false|int|WP_Error User ID, validation error, or false when no WCPOS token is present.
+	 * @return false|int|WP_Error User ID, validation error, or false when no Open PDV token is present.
 	 */
 	public function authenticate_request() {
 		$auth_header = $this->get_auth_header();
@@ -226,10 +226,10 @@ class Auth {
 	 * @return string
 	 */
 	public function get_secret_key(): string {
-		$secret_key = get_option( 'woocommerce_pos_secret_key' );
+		$secret_key = get_option( 'open_pdv_secret_key' );
 		if ( false === $secret_key || empty( $secret_key ) ) {
 			$secret_key = wp_generate_password( 64, true, true );
-			update_option( 'woocommerce_pos_secret_key', $secret_key );
+			update_option( 'open_pdv_secret_key', $secret_key );
 		}
 
 		return $secret_key;
@@ -241,10 +241,10 @@ class Auth {
 	 * @return string
 	 */
 	public function get_refresh_secret_key(): string {
-		$secret_key = get_option( 'woocommerce_pos_refresh_secret_key' );
+		$secret_key = get_option( 'open_pdv_refresh_secret_key' );
 		if ( false === $secret_key || empty( $secret_key ) ) {
 			$secret_key = wp_generate_password( 64, true, true );
-			update_option( 'woocommerce_pos_refresh_secret_key', $secret_key );
+			update_option( 'open_pdv_refresh_secret_key', $secret_key );
 		}
 
 		return $secret_key;
@@ -300,7 +300,7 @@ class Auth {
 				// Check if this specific access token is blacklisted.
 				if ( isset( $decoded_token->jti ) && $this->is_token_blacklisted( $decoded_token->jti ) ) {
 					return new WP_Error(
-						'woocommerce_pos_auth_token_revoked',
+						'open_pdv_auth_token_revoked',
 						'Access token has been revoked',
 						array( 'status' => 403 )
 					);
@@ -310,7 +310,7 @@ class Auth {
 				// This catches ALL access tokens for a revoked session.
 				if ( isset( $decoded_token->refresh_jti ) && $this->is_token_blacklisted( $decoded_token->refresh_jti ) ) {
 					return new WP_Error(
-						'woocommerce_pos_auth_session_revoked',
+						'open_pdv_auth_session_revoked',
 						'Session has been revoked',
 						array( 'status' => 403 )
 					);
@@ -325,7 +325,7 @@ class Auth {
 
 					if ( ! $this->sessions->is_live( $user_id, $refresh_jti ) ) {
 						return new WP_Error(
-							'woocommerce_pos_auth_session_revoked',
+							'open_pdv_auth_session_revoked',
 							'Session has been revoked',
 							array( 'status' => 403 )
 						);
@@ -337,9 +337,9 @@ class Auth {
 
 			// Everything looks good return the decoded token.
 			return $decoded_token;
-		} catch ( \WCPOS\Vendor\Firebase\JWT\ExpiredException $e ) {
+		} catch ( \OpenPDV\Vendor\Firebase\JWT\ExpiredException $e ) {
 			return new WP_Error(
-				'woocommerce_pos_auth_token_expired',
+				'open_pdv_auth_token_expired',
 				'Token expired',
 				array( 'status' => 403 )
 			);
@@ -385,8 +385,8 @@ class Auth {
 		// First thing, check the secret key if not exist return a error.
 		if ( ! $this->get_secret_key() ) {
 			return new WP_Error(
-				'woocommerce_pos_jwt_auth_bad_config',
-				__( 'JWT is not configured properly, please contact the admin', 'woocommerce-pos' ),
+				'open_pdv_jwt_auth_bad_config',
+				__( 'JWT is not configured properly, please contact the admin', 'open-pdv-for-woocommerce' ),
 				array(
 					'status' => 403,
 				)
@@ -428,10 +428,10 @@ class Auth {
 		 *
 		 * @since 1.8.0
 		 *
-		 * @hook wcpos_jwt_access_token_before_sign
+		 * @hook open_pdv_jwt_access_token_before_sign
 		 */
-		$payload = apply_filters( 'wcpos_jwt_access_token_before_sign', $token, $user );
-		$payload = apply_filters_deprecated( 'woocommerce_pos_jwt_access_token_before_sign', array( $payload, $user ), '2.0.0', 'wcpos_jwt_access_token_before_sign' );
+		$payload = apply_filters( 'open_pdv_jwt_access_token_before_sign', $token, $user );
+		$payload = apply_filters_deprecated( 'open_pdv_jwt_access_token_before_sign', array( $payload, $user ), '2.0.0', 'open_pdv_jwt_access_token_before_sign' );
 		$token   = JWT::encode( $payload, $this->get_secret_key(), 'HS256' );
 
 		$expires_at        = $this->get_payload_claim( $payload, 'exp' );
@@ -480,8 +480,8 @@ class Auth {
 		// First thing, check the secret key if not exist return a error.
 		if ( ! $this->get_refresh_secret_key() ) {
 			return new WP_Error(
-				'woocommerce_pos_jwt_auth_bad_config',
-				__( 'JWT is not configured properly, please contact the admin', 'woocommerce-pos' ),
+				'open_pdv_jwt_auth_bad_config',
+				__( 'JWT is not configured properly, please contact the admin', 'open-pdv-for-woocommerce' ),
 				array(
 					'status' => 403,
 				)
@@ -519,10 +519,10 @@ class Auth {
 		 *
 		 * @since 1.8.0
 		 *
-		 * @hook wcpos_jwt_refresh_token_before_sign
+		 * @hook open_pdv_jwt_refresh_token_before_sign
 		 */
-		$token = apply_filters( 'wcpos_jwt_refresh_token_before_sign', $token, $user );
-		$token = apply_filters_deprecated( 'woocommerce_pos_jwt_refresh_token_before_sign', array( $token, $user ), '2.0.0', 'wcpos_jwt_refresh_token_before_sign' );
+		$token = apply_filters( 'open_pdv_jwt_refresh_token_before_sign', $token, $user );
+		$token = apply_filters_deprecated( 'open_pdv_jwt_refresh_token_before_sign', array( $token, $user ), '2.0.0', 'open_pdv_jwt_refresh_token_before_sign' );
 		$token = JWT::encode( $token, $this->get_refresh_secret_key(), 'HS256' );
 
 		if ( $reuse ) {
@@ -535,8 +535,8 @@ class Auth {
 		$evicted   = $this->sessions->record( $user->ID, $jti, $expire, Session_Context::from_request() );
 		if ( null === $evicted ) {
 			return new WP_Error(
-				'woocommerce_pos_auth_session_not_stored',
-				__( 'The sign-in could not be saved, please try again.', 'woocommerce-pos' ),
+				'open_pdv_auth_session_not_stored',
+				__( 'The sign-in could not be saved, please try again.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 503 )
 			);
 		}
@@ -636,7 +636,7 @@ class Auth {
 	 * @return array
 	 */
 	public function get_user_data( WP_User $user, bool $is_web_frontend = false ): array {
-		$jti     = $is_web_frontend && isset( $_COOKIE['wcpos_web_session_jti'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['wcpos_web_session_jti'] ) ) : '';
+		$jti     = $is_web_frontend && isset( $_COOKIE['open_pdv_web_session_jti'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['open_pdv_web_session_jti'] ) ) : '';
 		$session = '' !== $jti && $this->sessions->is_live( $user->ID, $jti ) ? $this->sessions->entry( $user->ID, $jti ) : array();
 		if ( ! empty( $session ) && $session['expires'] > time() + self::WEB_SESSION_REUSE_MIN_REMAINING ) {
 			$refresh = $this->issue_refresh_token( $user, $jti, (int) $session['expires'] );
@@ -736,7 +736,7 @@ class Auth {
 		// Check if refresh token is still valid (not revoked).
 		if ( ! $this->sessions->is_live( $decoded->data->user->id, $decoded->jti ?? '' ) ) {
 			return new WP_Error(
-				'woocommerce_pos_auth_refresh_token_revoked',
+				'open_pdv_auth_refresh_token_revoked',
 				'Refresh token has been revoked',
 				array( 'status' => 403 )
 			);
@@ -745,7 +745,7 @@ class Auth {
 		$user = get_user_by( 'id', $decoded->data->user->id );
 		if ( ! $user ) {
 			return new WP_Error(
-				'woocommerce_pos_auth_user_not_found',
+				'open_pdv_auth_user_not_found',
 				'User not found',
 				array( 'status' => 404 )
 			);
@@ -960,7 +960,7 @@ class Auth {
 		}
 
 		// Use transient with TTL matching token expiration.
-		return set_transient( "wcpos_blacklist_{$jti}", true, $ttl );
+		return set_transient( "open_pdv_blacklist_{$jti}", true, $ttl );
 	}
 
 	/**
@@ -1020,11 +1020,11 @@ class Auth {
 	 *
 	 * @since 1.8.0
 	 *
-	 * @hook wcpos_jwt_access_token_expire
+	 * @hook open_pdv_jwt_access_token_expire
 	 */
 	private function get_access_token_expire( int $issued_at ): int {
-		$filtered = apply_filters( 'wcpos_jwt_access_token_expire', $issued_at + ( HOUR_IN_SECONDS / 2 ), $issued_at );
-		return (int) apply_filters_deprecated( 'woocommerce_pos_jwt_access_token_expire', array( $filtered, $issued_at ), '2.0.0', 'wcpos_jwt_access_token_expire' );
+		$filtered = apply_filters( 'open_pdv_jwt_access_token_expire', $issued_at + ( HOUR_IN_SECONDS / 2 ), $issued_at );
+		return (int) apply_filters_deprecated( 'open_pdv_jwt_access_token_expire', array( $filtered, $issued_at ), '2.0.0', 'open_pdv_jwt_access_token_expire' );
 	}
 
 	/**
@@ -1037,11 +1037,11 @@ class Auth {
 	 *
 	 * @since 1.8.0
 	 *
-	 * @hook wcpos_jwt_refresh_token_expire
+	 * @hook open_pdv_jwt_refresh_token_expire
 	 */
 	private function get_refresh_token_expire( int $issued_at ): int {
-		$filtered = apply_filters( 'wcpos_jwt_refresh_token_expire', $issued_at + ( DAY_IN_SECONDS * 30 ), $issued_at );
-		return (int) apply_filters_deprecated( 'woocommerce_pos_jwt_refresh_token_expire', array( $filtered, $issued_at ), '2.0.0', 'wcpos_jwt_refresh_token_expire' );
+		$filtered = apply_filters( 'open_pdv_jwt_refresh_token_expire', $issued_at + ( DAY_IN_SECONDS * 30 ), $issued_at );
+		return (int) apply_filters_deprecated( 'open_pdv_jwt_refresh_token_expire', array( $filtered, $issued_at ), '2.0.0', 'open_pdv_jwt_refresh_token_expire' );
 	}
 
 	/**
@@ -1105,7 +1105,7 @@ class Auth {
 		}
 
 		// Check transient.
-		return false !== get_transient( "wcpos_blacklist_{$jti}" );
+		return false !== get_transient( "open_pdv_blacklist_{$jti}" );
 	}
 
 	/**
@@ -1114,7 +1114,7 @@ class Auth {
 	 * @param int $user_id The user ID.
 	 */
 	private function cleanup_previous_web_session( int $user_id ): void {
-		$cookie_name = 'wcpos_web_session_jti';
+		$cookie_name = 'open_pdv_web_session_jti';
 
 		if ( ! isset( $_COOKIE[ $cookie_name ] ) ) {
 			return;
@@ -1146,7 +1146,7 @@ class Auth {
 			return;
 		}
 
-		$cookie_name = 'wcpos_web_session_jti';
+		$cookie_name = 'open_pdv_web_session_jti';
 		$jti         = $decoded->jti;
 		$expires     = $decoded->exp ?? ( time() + DAY_IN_SECONDS * 30 );
 

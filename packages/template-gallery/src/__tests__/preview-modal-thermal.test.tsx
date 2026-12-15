@@ -39,7 +39,7 @@ describe('PreviewModal thermal previews', () => {
 
 		const srcDoc = buildPreviewModalSrcDoc(preview);
 
-		expect(srcDoc).toContain('wcpos-preview-paper');
+		expect(srcDoc).toContain('open-pdv-preview-paper');
 		expect(srcDoc).toContain('width:58mm');
 		expect(srcDoc).toContain('Thermal XML 1234');
 		expect(srcDoc).not.toContain('<receipt');

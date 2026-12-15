@@ -3,7 +3,7 @@ import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { TimeInput } from '@wcpos/ui';
+import { TimeInput } from '@open-pdv/ui';
 
 describe('TimeInput', () => {
 	it('uses the browser time picker and forwards TextInput props', () => {

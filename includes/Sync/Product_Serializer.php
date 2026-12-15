@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS sync product serializer.
+ * Open PDV sync product serializer.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 use WC_Product;
 use WC_Product_Variation;
@@ -217,7 +217,7 @@ final class Product_Serializer {
 	 * title and `parent_id` to resolve the parent after a scan.
 	 *
 	 * The same backfill the v1 lane has always carried
-	 * (`API\V1\Product_Variations_Controller::wcpos_variation_response`), for the same reason.
+	 * (`API\V1\Product_Variations_Controller::open_pdv_variation_response`), for the same reason.
 	 *
 	 * @param array                $payload Serialized variation payload.
 	 * @param WC_Product_Variation $object  The variation backing it.
@@ -252,7 +252,7 @@ final class Product_Serializer {
 		}
 
 		/**
-		 * Filters a serialized WCPOS product record.
+		 * Filters a serialized Open PDV product record.
 		 *
 		 * Additive only: it must never remove WooCommerce REST fields.
 		 *
@@ -265,8 +265,8 @@ final class Product_Serializer {
 		 *
 		 * @var mixed $augmented
 		 */
-		$augmented = apply_filters( 'wcpos_sync_serialized_product', $payload, $object, $request );
-		$augmented = apply_filters_deprecated( 'woocommerce_pos_sync_serialized_product', array( $augmented, $object, $request ), '2.0.0', 'wcpos_sync_serialized_product' );
+		$augmented = apply_filters( 'open_pdv_sync_serialized_product', $payload, $object, $request );
+		$augmented = apply_filters_deprecated( 'open_pdv_sync_serialized_product', array( $augmented, $object, $request ), '2.0.0', 'open_pdv_sync_serialized_product' );
 
 		return \is_array( $augmented ) ? $augmented : $payload;
 	}

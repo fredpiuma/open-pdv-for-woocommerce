@@ -2,16 +2,16 @@
 /**
  * Per-order payment mutation locking.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
+use OpenPDV\Logger;
+use OpenPDV\Services\Order_Meta_Store;
 use WP_Error;
 
 /** MySQL mutual exclusion, with a best-effort 300-second option lease fallback. */
@@ -81,7 +81,7 @@ final class Order_Lock {
 		}
 		$value = '';
 		if ( null === $result ) {
-			$option = 'wcpos_payment_lock_' . absint( $order_id );
+			$option = 'open_pdv_payment_lock_' . absint( $order_id );
 			$value  = wp_generate_password( 12, false ) . '|' . time();
 			if ( ! $this->add_lease( $option, $value ) ) {
 				$existing = (string) get_option( $option, '' );
@@ -90,7 +90,7 @@ final class Order_Lock {
 				if ( $created <= 0 || $created >= time() - 300 || ! $this->delete_owner( $option, $existing ) || ! $this->add_lease( $option, $value ) ) {
 					return false;
 				}
-				Logger::log( sprintf( 'WCPOS payment option lock stale lease taken over on order #%d (age %d seconds).', $order_id, time() - $created ) );
+				Logger::log( sprintf( 'Open PDV payment option lock stale lease taken over on order #%d (age %d seconds).', $order_id, time() - $created ) );
 			}
 		} elseif ( '1' !== (string) $result ) {
 			return false;
@@ -118,13 +118,13 @@ final class Order_Lock {
 		$lock = $this->held[ $name ];
 		unset( $this->held[ $name ], self::$owners[ $name ] );
 		if ( 'option' === $lock['driver'] ) {
-			$this->delete_owner( 'wcpos_payment_lock_' . absint( $order_id ), $lock['value'] );
+			$this->delete_owner( 'open_pdv_payment_lock_' . absint( $order_id ), $lock['value'] );
 			return;
 		}
 		try {
 			$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Advisory locks cannot use the object cache.
 		} catch ( \Throwable $exception ) {
-			Logger::log( sprintf( 'Could not release WCPOS payment lock on order #%d.', $order_id ) );
+			Logger::log( sprintf( 'Could not release Open PDV payment lock on order #%d.', $order_id ) );
 		}
 	}
 
@@ -139,7 +139,7 @@ final class Order_Lock {
 		if ( ! $this->acquire( $order_id ) ) {
 			return new WP_Error(
 				'wcpos_payment_locked',
-				__( 'Another payment operation is running on this order.', 'woocommerce-pos' ),
+				__( 'Another payment operation is running on this order.', 'open-pdv-for-woocommerce' ),
 				array(
 					'status' => 409,
 					'retry_after' => 1,
@@ -240,7 +240,7 @@ final class Order_Lock {
 			 * @param bool   $supported Detected from the server version.
 			 * @param string $info      The server version string.
 			 */
-			self::$multi_lock = (bool) apply_filters( 'wcpos_order_lock_supports_multiple_locks', $supported, $info );
+			self::$multi_lock = (bool) apply_filters( 'open_pdv_order_lock_supports_multiple_locks', $supported, $info );
 		}
 		return self::$multi_lock;
 	}
@@ -251,6 +251,6 @@ final class Order_Lock {
 	 * @param int $order_id Order ID.
 	 */
 	private function name( int $order_id ): string {
-		return sprintf( 'wcpos_order_%d_%d', absint( $order_id ), get_current_blog_id() );
+		return sprintf( 'open_pdv_order_%d_%d', absint( $order_id ), get_current_blog_id() );
 	}
 }

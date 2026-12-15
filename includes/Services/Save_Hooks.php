@@ -2,10 +2,10 @@
 /**
  * The WordPress and WooCommerce hooks that run inside someone else's save.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 \defined( 'ABSPATH' ) || die;
 

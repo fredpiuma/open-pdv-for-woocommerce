@@ -3,7 +3,7 @@
  * Update to 1.6.1
  * Changing POS Only products to use settings rather than postmeta.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,10 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Change POS Only products to use settings rather than postmeta.
  * NOTE: we will leave the postmeta in place for now, but this will be removed in a future update.
  */
-function woocommerce_pos_update_pos_visibility_settings_to_1_6_1() {
+function open_pdv_update_pos_visibility_settings_to_1_6_1() {
 	global $wpdb;
 
-	$option_key = 'woocommerce_pos_settings_visibility';
+	$option_key = 'open_pdv_settings_visibility';
 
 	// Check if the option already exists.
 	$visibility_settings = get_option( $option_key );
@@ -98,4 +98,4 @@ function woocommerce_pos_update_pos_visibility_settings_to_1_6_1() {
 }
 
 // Run the update script.
-woocommerce_pos_update_pos_visibility_settings_to_1_6_1();
+open_pdv_update_pos_visibility_settings_to_1_6_1();

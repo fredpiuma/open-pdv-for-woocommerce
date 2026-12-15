@@ -2,10 +2,10 @@
 /**
  * CSV projection of recorded closure figures.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /** Two passes retain only a page of documents and the union of column keys. */
 final class Closure_Csv {

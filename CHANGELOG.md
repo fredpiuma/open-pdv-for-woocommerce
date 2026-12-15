@@ -121,7 +121,7 @@ This release introduces an entirely new receipt template system. It started in e
 
 - **GDPR-friendly consent prompt** with a two-tier landing page (#787, #788, #790, #792, #801, #804).
 - **PostHog analytics foundation** with consent gating; session recording is explicitly disabled (#795, #799).
-- **Reusable `@wcpos/consent` package** so the same consent flow can be embedded elsewhere (#822, #824, #829).
+- **Reusable `@open-pdv/consent` package** so the same consent flow can be embedded elsewhere (#822, #824, #829).
 - **Landing Profile service** for personalized A/B testing (#781, #784, #797).
 - **Upgrade-funnel instrumentation** (#798).
 
@@ -132,7 +132,7 @@ This release introduces an entirely new receipt template system. It started in e
 - **General settings grouped** into Products and Customers sections (#733, #740).
 - **Snackbar improvements** — pinned to viewport, aligned to content area (#867, #878).
 
-## 🧱 Shared UI Package (`@wcpos/ui`)
+## 🧱 Shared UI Package (`@open-pdv/ui`)
 
 Many components extracted into a shared workspace package and reused across settings, templates, and consent:
 
@@ -142,7 +142,7 @@ Many components extracted into a shared workspace package and reused across sett
 - Toggle hardened for hosts without Tailwind preflight (#841, #842, #843)
 - Skeleton loading states (#703, #704)
 - Filter sidebar with horizontal rule (#998)
-- Shared `@wcpos/thermal-utils` workspace package (#730)
+- Shared `@open-pdv/thermal-utils` workspace package (#730)
 
 ## 🧩 Extensions Catalog
 

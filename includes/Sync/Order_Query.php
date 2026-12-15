@@ -1,13 +1,13 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
+use OpenPDV\Services\Order_Meta_Store;
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Ported lab documentation is preserved verbatim.
 

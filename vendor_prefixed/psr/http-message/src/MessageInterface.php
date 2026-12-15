@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Psr\Http\Message;
+namespace OpenPDV\Vendor\Psr\Http\Message;
 
 /**
  * HTTP messages consist of requests from a client to a server and responses

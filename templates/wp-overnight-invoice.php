@@ -4,7 +4,7 @@
  *
  * Renders inline HTML by delegating to PDF Invoices & Packing Slips for WooCommerce.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- Template files use short variable names by convention.
@@ -14,19 +14,19 @@ if ( ! \defined( 'ABSPATH' ) ) {
 }
 
 if ( empty( $order ) ) {
-	echo esc_html__( 'The WP Overnight invoice document is not available.', 'woocommerce-pos' );
+	echo esc_html__( 'The WP Overnight invoice document is not available.', 'open-pdv-for-woocommerce' );
 	return;
 }
 
-$document = apply_filters( 'wcpos_wp_overnight_pdf_document', null, 'invoice', $order );
-$document = apply_filters_deprecated( 'woocommerce_pos_wp_overnight_pdf_document', array( $document, 'invoice', $order ), '2.0.0', 'wcpos_wp_overnight_pdf_document' );
+$document = apply_filters( 'open_pdv_wp_overnight_pdf_document', null, 'invoice', $order );
+$document = apply_filters_deprecated( 'open_pdv_wp_overnight_pdf_document', array( $document, 'invoice', $order ), '2.0.0', 'open_pdv_wp_overnight_pdf_document' );
 
 if ( null === $document && \function_exists( 'wcpdf_get_document' ) ) {
 	$document = wcpdf_get_document( 'invoice', $order, true );
 }
 
 if ( ! $document || ! \is_callable( array( $document, 'get_html' ) ) ) {
-	echo esc_html__( 'The WP Overnight invoice document could not be rendered for this order.', 'woocommerce-pos' );
+	echo esc_html__( 'The WP Overnight invoice document could not be rendered for this order.', 'open-pdv-for-woocommerce' );
 	return;
 }
 

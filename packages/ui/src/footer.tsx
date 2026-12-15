@@ -6,8 +6,8 @@ export interface FooterProps {
 }
 
 const linkClassName =
-	'wcpos:flex wcpos:items-center wcpos:gap-1 wcpos:text-gray-500 wcpos:hover:text-gray-900 wcpos:no-underline';
-const groupClassName = 'wcpos:flex wcpos:flex-col wcpos:md:flex-row wcpos:gap-1 wcpos:lg:gap-4';
+	'openpdv:flex openpdv:items-center openpdv:gap-1 openpdv:text-gray-500 openpdv:hover:text-gray-900 openpdv:no-underline';
+const groupClassName = 'openpdv:flex openpdv:flex-col openpdv:md:flex-row openpdv:gap-1 openpdv:lg:gap-4';
 
 /** Contact channels of the author. Plain links: nothing is loaded from them. */
 export const CONTACT_LINKS = [
@@ -27,11 +27,11 @@ export function Footer({
 	needHelpLabel = 'Need help?',
 	opensNewTabLabel = '(opens in new tab)',
 }: FooterProps) {
-	const newTabHint = <span className="wcpos:sr-only">{` ${opensNewTabLabel}`}</span>;
+	const newTabHint = <span className="openpdv:sr-only">{` ${opensNewTabLabel}`}</span>;
 
 	return (
-		<footer className="wcpos:border-t wcpos:border-gray-200 wcpos:shrink-0 wcpos:px-6 wcpos:py-2 wcpos:flex wcpos:flex-col wcpos:sm:flex-row wcpos:flex-wrap wcpos:items-start wcpos:gap-x-4 wcpos:gap-y-2 wcpos:text-xs">
-			<span className="wcpos:font-semibold wcpos:text-gray-500">{needHelpLabel}</span>
+		<footer className="openpdv:border-t openpdv:border-gray-200 openpdv:shrink-0 openpdv:px-6 openpdv:py-2 openpdv:flex openpdv:flex-col openpdv:sm:flex-row openpdv:flex-wrap openpdv:items-start openpdv:gap-x-4 openpdv:gap-y-2 openpdv:text-xs">
+			<span className="openpdv:font-semibold openpdv:text-gray-500">{needHelpLabel}</span>
 			<div className={groupClassName}>
 				{CONTACT_LINKS.map((link) => (
 					<a

@@ -13,11 +13,11 @@
  * can consist of pairs of numbers or pairs consisting of a numerical digit followed
  * by an X character. Telepen Numeric also includes a mod-127 check digit.
  */
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\BarcodeBar;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\InvalidFormatException;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\BarcodeBar;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\InvalidFormatException;
 class TypeTelepen implements TypeInterface
 {
     private const TELEPEN_START_CHAR = '_';

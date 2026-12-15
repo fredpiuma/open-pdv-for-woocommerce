@@ -9,7 +9,7 @@ interface UnreadLogCounts {
 	warning: number;
 }
 
-let counts: UnreadLogCounts = (window as any)?.wcpos?.settings?.unreadLogCounts ?? {
+let counts: UnreadLogCounts = (window as any)?.openpdv?.settings?.unreadLogCounts ?? {
 	error: 0,
 	warning: 0,
 };

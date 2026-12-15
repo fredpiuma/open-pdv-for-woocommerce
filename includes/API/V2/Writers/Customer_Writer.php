@@ -2,16 +2,16 @@
 /**
  * Customer collection writer.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Writers
+ * @package OpenPDV\API\V2\Writers
  */
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Lifecycle docblocks are intentionally concise.
 
-namespace WCPOS\WooCommercePOS\API\V2\Writers;
+namespace OpenPDV\API\V2\Writers;
 
-use WCPOS\WooCommercePOS\Services\Settings as SettingsService;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Writer;
-use WCPOS\WooCommercePOS\Sync\Order_Write_Payload;
+use OpenPDV\Services\Settings as SettingsService;
+use OpenPDV\Services\Tax_Id_Writer;
+use OpenPDV\Sync\Order_Write_Payload;
 
 /** Adapts customer tax IDs and walk-in billing emails around wc/v3. */
 class Customer_Writer extends Null_Writer {

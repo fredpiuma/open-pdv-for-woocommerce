@@ -2,18 +2,18 @@
 /**
  * Report catalogue and server-produced documents.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Closure_Store;
-use WCPOS\WooCommercePOS\Services\Receipt_Data_Builder;
-use WCPOS\WooCommercePOS\Services\Report_Document_Validator;
-use WCPOS\WooCommercePOS\Services\Report_Scope_Gate;
-use WCPOS\WooCommercePOS\Services\Report_Scope_Resolver;
-use WCPOS\WooCommercePOS\Services\Reports_Registry;
+use OpenPDV\Logger;
+use OpenPDV\Services\Closure_Store;
+use OpenPDV\Services\Receipt_Data_Builder;
+use OpenPDV\Services\Report_Document_Validator;
+use OpenPDV\Services\Report_Scope_Gate;
+use OpenPDV\Services\Report_Scope_Resolver;
+use OpenPDV\Services\Reports_Registry;
 use WP_Error;
 use WP_REST_Response;
 
@@ -61,7 +61,7 @@ class Reports_Controller extends \WP_REST_Controller {
 	}
 
 	/** Reads use the ordinary app protocol headers. */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array();
 	}
 
@@ -117,10 +117,10 @@ class Reports_Controller extends \WP_REST_Controller {
 		// answering 403 here — or 404 device_computed, or a parameter-specific 400 — would hand
 		// back the registration the catalogue withheld, along with the parameters it accepts.
 		if ( null === $report || ! current_user_can( $report['capability'] ) ) {
-			return new WP_Error( 'wcpos_report_not_found', __( 'Report not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'open_pdv_report_not_found', __( 'Report not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		if ( 'device' === $report['source'] ) {
-			return new WP_Error( 'wcpos_report_is_device_computed', __( 'The device builds this report locally; there is no server document.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'open_pdv_report_is_device_computed', __( 'The device builds this report locally; there is no server document.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		$args = $this->parameters( $request->get_params(), $report );
 		if ( is_wp_error( $args ) ) {
@@ -138,9 +138,9 @@ class Reports_Controller extends \WP_REST_Controller {
 		try {
 			$core = ( $report['callback'] )( $scope );
 			if ( ! is_array( $core ) ) {
-				return $this->failed( $key, __( 'The report callback must return an array.', 'woocommerce-pos' ) );
+				return $this->failed( $key, __( 'The report callback must return an array.', 'open-pdv-for-woocommerce' ) );
 			}
-			// The builder owns build → wcpos_report_data → restore identity, so that the
+			// The builder owns build → open_pdv_report_data → restore identity, so that the
 			// report path and the closure path protect their documents the same way.
 			$data = ( new Receipt_Data_Builder() )->build_report_document( $key, $report['title'], $scope, $core );
 			$valid = Report_Document_Validator::validate( $data );
@@ -167,7 +167,7 @@ class Reports_Controller extends \WP_REST_Controller {
 	 */
 	private function parameters( array $params, array $report ) {
 		if ( ! in_array( $params['mode'] ?? null, $report['scopes'], true ) ) {
-			return new WP_Error( 'wcpos_report_scope_unsupported', __( 'This report does not support the requested scope.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new WP_Error( 'open_pdv_report_scope_unsupported', __( 'This report does not support the requested scope.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 		$args = array_intersect_key( $params, array_flip( array( 'mode', 'register_id', 'store_id', 'session_id', 'from', 'to', 'group_by' ) ) );
 		foreach ( array( 'register_id', 'session_id' ) as $field ) {
@@ -211,9 +211,9 @@ class Reports_Controller extends \WP_REST_Controller {
 	 * @return true|WP_Error
 	 */
 	private function authorize() {
-		foreach ( array( 'access_woocommerce_pos', Reports_Registry::DEFAULT_CAPABILITY ) as $cap ) {
+		foreach ( array( 'access_open_pdv', Reports_Registry::DEFAULT_CAPABILITY ) as $cap ) {
 			if ( ! current_user_can( $cap ) ) {
-				return new WP_Error( 'wcpos_report_forbidden', __( 'Sorry, you cannot access this report.', 'woocommerce-pos' ), array( 'status' => 403 ) );
+				return new WP_Error( 'open_pdv_report_forbidden', __( 'Sorry, you cannot access this report.', 'open-pdv-for-woocommerce' ), array( 'status' => 403 ) );
 			}
 		}
 		return true;
@@ -275,7 +275,7 @@ class Reports_Controller extends \WP_REST_Controller {
 	 */
 	private function invalid( string $field ): WP_Error {
 		/* translators: %s: report query field. */
-		return new WP_Error( 'rest_invalid_param', sprintf( __( 'Invalid report field: %s.', 'woocommerce-pos' ), $field ), array( 'status' => 400 ) );
+		return new WP_Error( 'rest_invalid_param', sprintf( __( 'Invalid report field: %s.', 'open-pdv-for-woocommerce' ), $field ), array( 'status' => 400 ) );
 	}
 
 	/**
@@ -286,9 +286,9 @@ class Reports_Controller extends \WP_REST_Controller {
 	 */
 	private function failed( string $key, string $message ): WP_Error {
 		return new WP_Error(
-			'wcpos_report_failed',
+			'open_pdv_report_failed',
 			/* translators: 1: report key, 2: the failure message from the report's plugin. */
-			sprintf( __( 'Report "%1$s" failed: %2$s', 'woocommerce-pos' ), $key, $message ),
+			sprintf( __( 'Report "%1$s" failed: %2$s', 'open-pdv-for-woocommerce' ), $key, $message ),
 			array(
 				'status' => 500,
 				'key' => $key,

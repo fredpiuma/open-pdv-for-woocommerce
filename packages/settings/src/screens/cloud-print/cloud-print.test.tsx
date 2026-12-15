@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 
-import { SnackbarProvider } from '@wcpos/ui';
+import { SnackbarProvider } from '@open-pdv/ui';
 
 import CloudPrint from './index';
 
@@ -57,7 +57,7 @@ beforeEach(() => {
 
 afterEach(() => {
 	delete (window as unknown as { wpApiSettings?: unknown }).wpApiSettings;
-	delete window.wcpos;
+	delete window.openpdv;
 });
 
 describe('CloudPrint screen', () => {
@@ -97,7 +97,7 @@ describe('CloudPrint screen', () => {
 	});
 
 	it('ignores non-array cloud print store options from global settings', async () => {
-		(window as unknown as { wcpos?: { settings?: { cloudPrintStoreOptions?: unknown } } }).wcpos = {
+		(window as unknown as { openpdv?: { settings?: { cloudPrintStoreOptions?: unknown } } }).openpdv = {
 			settings: { cloudPrintStoreOptions: { id: 7, name: 'Store A' } },
 		};
 		routeApiFetch({

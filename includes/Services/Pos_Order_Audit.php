@@ -5,22 +5,22 @@
  * Single source of truth for the `_pos_*` audit keys (who rang up the sale,
  * which store, the cash amounts) shared by the wcpos/v1 orders controller and
  * the wcpos/v2 write controller. The server is the sole authoritative writer
- * of this trail: `_pos_user` and `_woocommerce_pos_version` are always
+ * of this trail: `_pos_user` and `_open_pdv_version` are always
  * server-derived, and the till-sourced values (`_pos_store`, cash-tender) are
  * accepted from the client payload only at create and only when valid.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Payments\Checkout_State_Repository;
-use WCPOS\WooCommercePOS\Payments\Contract\Command_Log;
-use WCPOS\WooCommercePOS\Payments\Contract\Completion_Stamp;
-use WCPOS\WooCommercePOS\Payments\Contract\Attempts;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Sync\Meta_Entry;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Payments\Checkout_State_Repository;
+use OpenPDV\Payments\Contract\Command_Log;
+use OpenPDV\Payments\Contract\Completion_Stamp;
+use OpenPDV\Payments\Contract\Attempts;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Sync\Meta_Entry;
+use OpenPDV\Sync\Pos_Uuid;
 
 /**
  * Pos_Order_Audit service.
@@ -35,7 +35,7 @@ final class Pos_Order_Audit {
 	 *
 	 * @var string[]
 	 */
-	private const SERVER_META_KEYS = array( '_pos_user', '_pos_user_created', '_pos_payment_asserted', '_woocommerce_pos_version', '_wcpos_sale_received_gmt', '_wcpos_receipt_print_count', '_wcpos_sale_day', '_wcpos_sale_day_at', '_wcpos_sale_day_request' );
+	private const SERVER_META_KEYS = array( '_pos_user', '_pos_user_created', '_pos_payment_asserted', '_open_pdv_version', '_open_pdv_sale_received_gmt', '_open_pdv_receipt_print_count', '_wcpos_sale_day', '_wcpos_sale_day_at', '_wcpos_sale_day_request' );
 
 	/**
 	 * Meta the server alone writes: the ledger and its index rows, the Tip fee's row mark (item meta, also
@@ -198,7 +198,7 @@ final class Pos_Order_Audit {
 
 	/**
 	 * Whether a meta key is one of `$keys` as the meta tables compare keys: ignoring case and
-	 * trailing spaces (`_ci` PAD SPACE), so `_WCPOS_PAYMENTS` counts as the ledger key. A strip
+	 * trailing spaces (`_ci` PAD SPACE), so `_OPEN_PDV_PAYMENTS` counts as the ledger key. A strip
 	 * matches this way; a reader of a server-owned key matches byte-exactly (ADR 0040 rule 2).
 	 *
 	 * @param string   $key  Meta key.

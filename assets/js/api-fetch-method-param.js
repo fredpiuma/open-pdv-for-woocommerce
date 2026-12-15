@@ -4,7 +4,7 @@
  * `@wordpress/api-fetch` rewrites PUT/PATCH/DELETE into a POST that carries an
  * `X-HTTP-Method-Override` header (its httpV1 middleware). CRS-default WAFs and
  * some managed hosts 403 both the bare verbs and that header before WordPress
- * sees the request, so every wp-admin mutation in a WCPOS bundle would die on
+ * sees the request, so every wp-admin mutation in a Open PDV bundle would die on
  * such a host. WordPress core reads the `_method` query parameter BEFORE the
  * override header (WP_REST_Server::serve_request), so a plain POST with
  * `?_method=DELETE` reaches the same route handler on every host.
@@ -13,7 +13,7 @@
  * the wp-admin bundles in line. `apiFetch.use()` unshifts, so this runs before
  * the httpV1 middleware, which then sees a POST and adds nothing.
  *
- * Loaded once per admin page via the `wcpos-api-fetch-method-param` script
+ * Loaded once per admin page via the `open-pdv-api-fetch-method-param` script
  * handle; the shared `wp.apiFetch` instance is patched, so every bundle that
  * lists the handle as a dependency is covered.
  */
@@ -24,11 +24,11 @@
 
 	var REWRITTEN_METHODS = { PUT: true, PATCH: true, DELETE: true };
 
-	// Only WCPOS routes are rewritten. The shared instance also serves core
+	// Only Open PDV routes are rewritten. The shared instance also serves core
 	// calls on these screens, and core's own middlewares (media uploads, for
 	// one) key off the verb — a rewritten `DELETE /wp/v2/media/{id}` would be
 	// mistaken for an upload.
-	var WCPOS_ROUTE = /(^|\/)wcpos\/v\d+\//;
+	var OPEN_PDV_ROUTE = /(^|\/)wcpos\/v\d+\//;
 
 	wp.apiFetch.use( function ( options, next ) {
 		var method = String( options.method || 'GET' ).toUpperCase();
@@ -43,7 +43,7 @@
 		var key = typeof options.url === 'string' ? 'url' : 'path';
 		var target = options[ key ];
 
-		if ( typeof target !== 'string' || ! WCPOS_ROUTE.test( target ) ) {
+		if ( typeof target !== 'string' || ! OPEN_PDV_ROUTE.test( target ) ) {
 			return next( options );
 		}
 

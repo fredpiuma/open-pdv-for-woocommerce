@@ -1,15 +1,15 @@
 <?php
 /**
- * The bootstrap both WCPOS plugins run once their own constants and autoloader are in place.
+ * The bootstrap both Open PDV plugins run once their own constants and autoloader are in place.
  *
- * Free calls it from woocommerce-pos.php after its Pro-is-active bail-out, and Pro
+ * Free calls it from open-pdv-for-woocommerce.php after its Pro-is-active bail-out, and Pro
  * calls the copy it bundles. Paths resolve from this file's own directory, so each
  * copy loads its own prefixed vendor libraries and polyfills.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 /**
  * Boots the shared plugin stack for a host plugin file.
@@ -115,7 +115,7 @@ final class Bootstrap {
 			$path = substr( $path, strlen( $home_path ) );
 		}
 
-		return 1 === preg_match( '#^(wcpos-auth|wcpos-checkout)(/|$)#i', trim( $path, '/' ) );
+		return 1 === preg_match( '#^(wcpos-auth|open-pdv-checkout)(/|$)#i', trim( $path, '/' ) );
 	}
 
 	/**

@@ -49,8 +49,8 @@ describe('Toggle', () => {
 	it('centres the switch on a lone label', () => {
 		render(<Toggle checked={false} onChange={() => {}} label="Enable feature" />);
 		const row = screen.getByRole('switch').parentElement!;
-		expect(row.className).toContain('wcpos:items-center');
-		expect(row.className).not.toContain('wcpos:items-start');
+		expect(row.className).toContain('openpdv:items-center');
+		expect(row.className).not.toContain('openpdv:items-start');
 	});
 
 	it('aligns the switch with the label line and keeps the description tight when both are shown', () => {
@@ -63,12 +63,12 @@ describe('Toggle', () => {
 			/>
 		);
 		const row = screen.getByRole('switch').parentElement!;
-		expect(row.className).toContain('wcpos:items-start');
-		expect(row.className).not.toContain('wcpos:items-center');
+		expect(row.className).toContain('openpdv:items-start');
+		expect(row.className).not.toContain('openpdv:items-center');
 		const description = screen.getByText('Turns on the thing');
-		expect(description.className).toContain('wcpos:m-0');
-		expect(description.className).toContain('wcpos:mt-1');
-		expect(description.className).toContain('wcpos:text-xs');
+		expect(description.className).toContain('openpdv:m-0');
+		expect(description.className).toContain('openpdv:mt-1');
+		expect(description.className).toContain('openpdv:text-xs');
 	});
 
 	it('disables the switch when disabled prop is true', () => {

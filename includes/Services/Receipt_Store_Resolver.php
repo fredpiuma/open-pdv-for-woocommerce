@@ -2,10 +2,10 @@
 /**
  * Shared receipt store setting resolver.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use DateTimeZone;
 

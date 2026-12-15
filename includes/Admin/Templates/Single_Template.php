@@ -6,17 +6,17 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin\Templates;
+namespace OpenPDV\Admin\Templates;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Templates as TemplatesManager;
-use const WCPOS\WooCommercePOS\PLUGIN_URL;
-use const WCPOS\WooCommercePOS\TRANSLATION_VERSION;
-use const WCPOS\WooCommercePOS\VERSION as PLUGIN_VERSION;
+use OpenPDV\Logger;
+use OpenPDV\Templates as TemplatesManager;
+use const OpenPDV\PLUGIN_URL;
+use const OpenPDV\TRANSLATION_VERSION;
+use const OpenPDV\VERSION as PLUGIN_VERSION;
 
 /**
  * Single_Template class.
@@ -55,9 +55,9 @@ class Single_Template {
 	 */
 	private static function get_engine_options(): array {
 		return array(
-			'logicless'  => /* translators: Label or action in the receipt templates admin screen. */ __( 'HTML (Offline)', 'woocommerce-pos' ),
-			'thermal'    => /* translators: Label or action in the receipt templates admin screen. */ __( 'XML (Receipt Printer)', 'woocommerce-pos' ),
-			'legacy-php' => /* translators: Label or action in the receipt templates admin screen. */ __( 'PHP (Legacy)', 'woocommerce-pos' ),
+			'logicless'  => /* translators: Label or action in the receipt templates admin screen. */ __( 'HTML (Offline)', 'open-pdv-for-woocommerce' ),
+			'thermal'    => /* translators: Label or action in the receipt templates admin screen. */ __( 'XML (Receipt Printer)', 'open-pdv-for-woocommerce' ),
+			'legacy-php' => /* translators: Label or action in the receipt templates admin screen. */ __( 'PHP (Legacy)', 'open-pdv-for-woocommerce' ),
 		);
 	}
 
@@ -71,8 +71,8 @@ class Single_Template {
 		// Disable visual editor (TinyMCE) for templates.
 		add_filter( 'user_can_richedit', array( $this, 'disable_visual_editor' ) );
 
-		add_action( 'add_meta_boxes_wcpos_template', array( $this, 'add_meta_boxes' ) );
-		add_action( 'save_post_wcpos_template', array( $this, 'save_post' ), 10, 2 );
+		add_action( 'add_meta_boxes_open_pdv_template', array( $this, 'add_meta_boxes' ) );
+		add_action( 'save_post_open_pdv_template', array( $this, 'save_post' ), 10, 2 );
 		add_action( 'wp_insert_post', array( $this, 'assign_new_template_type' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		add_action( 'admin_head-post.php', array( $this, 'hide_publish_status_controls' ) );
@@ -101,9 +101,9 @@ class Single_Template {
 
 		// This gallery-link hint is not a form submission and needs no nonce.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$type = isset( $_GET['wcpos_type'] ) ? sanitize_key( wp_unslash( $_GET['wcpos_type'] ) ) : '';
+		$type = isset( $_GET['open_pdv_type'] ) ? sanitize_key( wp_unslash( $_GET['open_pdv_type'] ) ) : '';
 		if ( \in_array( $type, TemplatesManager::SUPPORTED_TYPES, true ) ) {
-			wp_set_object_terms( $post_id, $type, 'wcpos_template_type' );
+			wp_set_object_terms( $post_id, $type, 'open_pdv_template_type' );
 		}
 	}
 
@@ -145,7 +145,7 @@ class Single_Template {
 	 */
 	public function change_title_placeholder( string $title, \WP_Post $post ): string {
 		if ( 'wcpos_template' === $post->post_type ) {
-			$title = /* translators: Label or action in the receipt templates admin screen. */ __( 'Enter template name', 'woocommerce-pos' );
+			$title = /* translators: Label or action in the receipt templates admin screen. */ __( 'Enter template name', 'open-pdv-for-woocommerce' );
 		}
 
 		return $title;
@@ -164,21 +164,21 @@ class Single_Template {
 		}
 
 		// Back link to the gallery page.
-		$gallery_url = admin_url( 'admin.php?page=wcpos-templates' );
+		$gallery_url = admin_url( 'admin.php?page=open-pdv-templates' );
 		printf(
 			'<p style="margin: 0 0 12px;"><a href="%s">&larr; %s</a></p>',
 			esc_url( $gallery_url ),
 			/* translators: Label or action in the receipt templates admin screen. */
-			esc_html__( 'Back to Templates', 'woocommerce-pos' )
+			esc_html__( 'Back to Templates', 'open-pdv-for-woocommerce' )
 		);
 
 		// Hidden textarea for WordPress save flow — React syncs content here.
-		echo '<textarea name="content" id="wcpos-template-content" style="display:none;">';
+		echo '<textarea name="content" id="open-pdv-template-content" style="display:none;">';
 		echo esc_textarea( $post->post_content );
 		echo '</textarea>';
 
 		// React editor mount point.
-		echo '<div id="wcpos-template-editor"></div>';
+		echo '<div id="open-pdv-template-editor"></div>';
 	}
 
 	/**
@@ -190,15 +190,15 @@ class Single_Template {
 	 */
 	public function add_meta_boxes( ?\WP_Post $post = null ): void {
 		// Remove default taxonomy metaboxes — consolidated into Template Settings.
-		remove_meta_box( 'wcpos_template_typediv', 'wcpos_template', 'side' );
-		remove_meta_box( 'wcpos_template_categorydiv', 'wcpos_template', 'side' );
+		remove_meta_box( 'open_pdv_template_typediv', 'wcpos_template', 'side' );
+		remove_meta_box( 'open_pdv_template_categorydiv', 'wcpos_template', 'side' );
 
 		// Move Publish box to the top of the sidebar by re-registering it first.
 		remove_meta_box( 'submitdiv', 'wcpos_template', 'side' );
 		add_meta_box(
 			'submitdiv',
 			/* translators: Label or action in the receipt templates admin screen. */
-			__( 'Publish', 'woocommerce-pos' ),
+			__( 'Publish', 'open-pdv-for-woocommerce' ),
 			'post_submit_meta_box',
 			'wcpos_template',
 			'side',
@@ -206,9 +206,9 @@ class Single_Template {
 		);
 
 		add_meta_box(
-			'wcpos_template_settings',
+			'open_pdv_template_settings',
 			/* translators: Label or action in the receipt templates admin screen. */
-			__( 'Template Settings', 'woocommerce-pos' ),
+			__( 'Template Settings', 'open-pdv-for-woocommerce' ),
 			array( $this, 'render_settings_metabox' ),
 			'wcpos_template',
 			'side',
@@ -219,7 +219,7 @@ class Single_Template {
 			add_meta_box(
 				'revisionsdiv',
 				/* translators: Label or action in the receipt templates admin screen. */
-				__( 'Revisions', 'woocommerce-pos' ),
+				__( 'Revisions', 'open-pdv-for-woocommerce' ),
 				'post_revisions_meta_box',
 				'wcpos_template',
 				'normal',
@@ -236,7 +236,7 @@ class Single_Template {
 	 * @return void
 	 */
 	public function render_settings_metabox( \WP_Post $post ): void {
-		wp_nonce_field( 'wcpos_template_settings', 'wcpos_template_settings_nonce' );
+		wp_nonce_field( 'open_pdv_template_settings', 'open_pdv_template_settings_nonce' );
 
 		$template    = TemplatesManager::get_template( $post->ID );
 		$type        = $template['type'] ?? 'receipt';
@@ -259,16 +259,16 @@ class Single_Template {
 		}
 
 		$engine_descriptions = array(
-			'logicless'  => __( 'Prints using your browser\'s print dialog. Renders on the device without needing a server connection.', 'woocommerce-pos' ),
-			'thermal'    => __( 'Sends output directly to thermal printers like Epson or Star. Works offline.', 'woocommerce-pos' ),
-			'legacy-php' => __( 'Prints using your browser\'s print dialog. Requires a server connection to generate the receipt.', 'woocommerce-pos' ),
+			'logicless'  => __( 'Prints using your browser\'s print dialog. Renders on the device without needing a server connection.', 'open-pdv-for-woocommerce' ),
+			'thermal'    => __( 'Sends output directly to thermal printers like Epson or Star. Works offline.', 'open-pdv-for-woocommerce' ),
+			'legacy-php' => __( 'Prints using your browser\'s print dialog. Requires a server connection to generate the receipt.', 'open-pdv-for-woocommerce' ),
 		);
 
 		?>
 		<!-- Engine -->
 		<p>
-			<label><strong><?php /* translators: Label or action in the receipt templates admin screen. */ esc_html_e( 'Template Engine', 'woocommerce-pos' ); ?></strong></label>
-			<select name="wcpos_template_engine" id="wcpos-template-engine" style="width: 100%;" <?php echo $disabled; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<label><strong><?php /* translators: Label or action in the receipt templates admin screen. */ esc_html_e( 'Template Engine', 'open-pdv-for-woocommerce' ); ?></strong></label>
+			<select name="open_pdv_template_engine" id="open-pdv-template-engine" style="width: 100%;" <?php echo $disabled; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 				<?php foreach ( $engines as $value => $label ) : ?>
 					<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $engine, $value ); ?>>
 						<?php echo esc_html( $label ); ?>
@@ -276,10 +276,10 @@ class Single_Template {
 				<?php endforeach; ?>
 			</select>
 			<?php if ( $is_display ) : ?>
-				<input type="hidden" name="wcpos_template_engine" value="logicless" />
+				<input type="hidden" name="open_pdv_template_engine" value="logicless" />
 			<?php endif; ?>
 		</p>
-		<p id="wcpos-engine-description" class="description" style="margin-top: -8px;">
+		<p id="open-pdv-engine-description" class="description" style="margin-top: -8px;">
 			<?php echo esc_html( $engine_descriptions[ $engine ] ?? '' ); ?>
 		</p>
 
@@ -287,21 +287,21 @@ class Single_Template {
 		<?php
 		$paper_disabled = ! $is_new || 'thermal' !== $engine ? 'disabled="disabled"' : '';
 		?>
-		<p id="wcpos-paper-size-field" style="<?php echo 'thermal' !== $engine ? 'display:none;' : ''; ?>">
-			<label><strong><?php /* translators: Label or action in the receipt templates admin screen. */ esc_html_e( 'Paper Size', 'woocommerce-pos' ); ?></strong></label>
-			<select name="wcpos_template_paper_width" id="wcpos-template-paper-width" style="width: 100%;" <?php echo $paper_disabled; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-				<option value="80mm" <?php selected( $paper_width, '80mm' ); ?>><?php /* translators: Label or action in the receipt templates admin screen. */ esc_html_e( '80mm (Standard)', 'woocommerce-pos' ); ?></option>
-				<option value="58mm" <?php selected( $paper_width, '58mm' ); ?>><?php /* translators: Label or action in the receipt templates admin screen. */ esc_html_e( '58mm (Narrow)', 'woocommerce-pos' ); ?></option>
+		<p id="open-pdv-paper-size-field" style="<?php echo 'thermal' !== $engine ? 'display:none;' : ''; ?>">
+			<label><strong><?php /* translators: Label or action in the receipt templates admin screen. */ esc_html_e( 'Paper Size', 'open-pdv-for-woocommerce' ); ?></strong></label>
+			<select name="open_pdv_template_paper_width" id="open-pdv-template-paper-width" style="width: 100%;" <?php echo $paper_disabled; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<option value="80mm" <?php selected( $paper_width, '80mm' ); ?>><?php /* translators: Label or action in the receipt templates admin screen. */ esc_html_e( '80mm (Standard)', 'open-pdv-for-woocommerce' ); ?></option>
+				<option value="58mm" <?php selected( $paper_width, '58mm' ); ?>><?php /* translators: Label or action in the receipt templates admin screen. */ esc_html_e( '58mm (Narrow)', 'open-pdv-for-woocommerce' ); ?></option>
 			</select>
 		</p>
 
 		<?php if ( $is_new ) : ?>
 		<script>
 		(function() {
-			var engineSelect = document.getElementById('wcpos-template-engine');
-			var paperField = document.getElementById('wcpos-paper-size-field');
-			var paperSelect = document.getElementById('wcpos-template-paper-width');
-			var descEl = document.getElementById('wcpos-engine-description');
+			var engineSelect = document.getElementById('open-pdv-template-engine');
+			var paperField = document.getElementById('open-pdv-paper-size-field');
+			var paperSelect = document.getElementById('open-pdv-template-paper-width');
+			var descEl = document.getElementById('open-pdv-engine-description');
 			var descriptions = <?php echo wp_json_encode( $engine_descriptions ); ?>;
 
 			if (engineSelect) {
@@ -364,8 +364,8 @@ class Single_Template {
 	 * @return void
 	 */
 	public function save_post( int $post_id, \WP_Post $post ): void {
-		if ( ! isset( $_POST['wcpos_template_settings_nonce'] ) ||
-			 ! wp_verify_nonce( $_POST['wcpos_template_settings_nonce'], 'wcpos_template_settings' ) ) {
+		if ( ! isset( $_POST['open_pdv_template_settings_nonce'] ) ||
+			 ! wp_verify_nonce( $_POST['open_pdv_template_settings_nonce'], 'open_pdv_template_settings' ) ) {
 			return;
 		}
 
@@ -385,12 +385,12 @@ class Single_Template {
 		}
 
 		// Ensure template type term exists (default to receipt).
-		$terms = wp_get_post_terms( $post_id, 'wcpos_template_type' );
+		$terms = wp_get_post_terms( $post_id, 'open_pdv_template_type' );
 		if ( is_wp_error( $terms ) ) {
 			return;
 		}
 		if ( empty( $terms ) ) {
-			wp_set_object_terms( $post_id, 'receipt', 'wcpos_template_type' );
+			wp_set_object_terms( $post_id, 'receipt', 'open_pdv_template_type' );
 		}
 
 		// Engine and paper size are only settable on new templates (first save).
@@ -403,8 +403,8 @@ class Single_Template {
 				update_post_meta( $post_id, '_template_engine', 'logicless' );
 				update_post_meta( $post_id, '_template_output_type', 'html' );
 				update_post_meta( $post_id, '_template_language', 'html' );
-			} elseif ( isset( $_POST['wcpos_template_engine'] ) ) {
-				$engine = sanitize_text_field( wp_unslash( $_POST['wcpos_template_engine'] ) );
+			} elseif ( isset( $_POST['open_pdv_template_engine'] ) ) {
+				$engine = sanitize_text_field( wp_unslash( $_POST['open_pdv_template_engine'] ) );
 				if ( ! empty( $terms ) && \in_array( $terms[0]->slug, array( 'report', 'closure' ), true ) && 'legacy-php' === $engine ) {
 					// New offline documents cannot select the server-only PHP engine.
 					$engine = 'logicless';
@@ -430,8 +430,8 @@ class Single_Template {
 
 			// Save paper width — only relevant for thermal engine.
 			$saved_engine = get_post_meta( $post_id, '_template_engine', true );
-			if ( 'thermal' === $saved_engine && isset( $_POST['wcpos_template_paper_width'] ) ) {
-				$paper_width = sanitize_text_field( wp_unslash( $_POST['wcpos_template_paper_width'] ) );
+			if ( 'thermal' === $saved_engine && isset( $_POST['open_pdv_template_paper_width'] ) ) {
+				$paper_width = sanitize_text_field( wp_unslash( $_POST['open_pdv_template_paper_width'] ) );
 				if ( \in_array( $paper_width, array( '80mm', '58mm' ), true ) ) {
 					update_post_meta( $post_id, '_template_paper_width', $paper_width );
 				}
@@ -466,7 +466,7 @@ class Single_Template {
 			return;
 		}
 
-		$terms = wp_get_post_terms( $post_id, 'wcpos_template_type' );
+		$terms = wp_get_post_terms( $post_id, 'open_pdv_template_type' );
 		$type  = ! empty( $terms ) && ! is_wp_error( $terms ) ? $terms[0]->slug : 'receipt';
 
 		$title = TemplatesManager::get_fallback_template_title(
@@ -560,22 +560,22 @@ class Single_Template {
 		$dir            = $is_development ? 'build' : 'assets';
 
 		wp_enqueue_style(
-			'wcpos-template-editor-styles',
+			'open-pdv-template-editor-styles',
 			PLUGIN_URL . $dir . '/css/template-editor.css',
 			array(),
 			PLUGIN_VERSION
 		);
 
 		wp_enqueue_script(
-			'wcpos-template-editor',
+			'open-pdv-template-editor',
 			PLUGIN_URL . $dir . '/js/template-editor.js',
-			array( 'react', 'react-dom', 'wp-api-fetch', \WCPOS\WooCommercePOS\Admin::API_FETCH_METHOD_PARAM_HANDLE ),
+			array( 'react', 'react-dom', 'wp-api-fetch', \OpenPDV\Admin::API_FETCH_METHOD_PARAM_HANDLE ),
 			PLUGIN_VERSION,
 			true
 		);
 
 		wp_add_inline_script(
-			'wcpos-template-editor',
+			'open-pdv-template-editor',
 			$this->get_editor_inline_script( $post ),
 			'before'
 		);
@@ -594,13 +594,13 @@ class Single_Template {
 	 * @return array<string,mixed>
 	 */
 	public static function get_sample_receipt_data( ?array $template = null ): array {
-		$raw = ( new \WCPOS\WooCommercePOS\Services\Receipt_Preview_Fixture_Loader() )->for_template(
+		$raw = ( new \OpenPDV\Services\Receipt_Preview_Fixture_Loader() )->for_template(
 			$template ?? array(
 				'type' => 'receipt',
 			)
 		);
 
-		return \WCPOS\WooCommercePOS\Services\Receipt_Money_Formatter::format(
+		return \OpenPDV\Services\Receipt_Money_Formatter::format(
 			$raw,
 			$raw['order']['currency'] ?? 'USD'
 		);
@@ -623,7 +623,7 @@ class Single_Template {
 
 		// Keep closure and report samples unformatted; receipt profiles get money companions.
 		$sample_data = \in_array( $type, array( 'closure', 'report' ), true )
-			? ( new \WCPOS\WooCommercePOS\Services\Receipt_Preview_Fixture_Loader() )->for_template(
+			? ( new \OpenPDV\Services\Receipt_Preview_Fixture_Loader() )->for_template(
 				$template ?? array(
 					'type' => $type,
 				)
@@ -635,9 +635,9 @@ class Single_Template {
 		$paper_width = get_post_meta( $post->ID, '_template_paper_width', true );
 
 		$config = array(
-			'isProActive'       => wcpos_is_pro_active(),
+			'isProActive'       => open_pdv_is_pro_active(),
 			// The iframe must share wp-admin's origin for postMessage, so it follows this request's scheme.
-			'displayPreviewUrl' => set_url_scheme( wcpos_display_url(), is_ssl() ? 'https' : 'http' ),
+			'displayPreviewUrl' => set_url_scheme( open_pdv_display_url(), is_ssl() ? 'https' : 'http' ),
 			'type'              => $type,
 			'displayStarter'    => $display_starter,
 			'reportStarters'    => 'report' === $type ? array(
@@ -648,7 +648,7 @@ class Single_Template {
 				'logicless' => TemplatesManager::get_gallery_template_by_key( 'closure-default' )['content'],
 				'thermal' => TemplatesManager::get_gallery_template_by_key( 'thermal-closure-80mm' )['content'],
 			) : null,
-			'fieldSchema'       => \WCPOS\WooCommercePOS\Services\Receipt_Data_Schema::get_field_tree( $type ),
+			'fieldSchema'       => \OpenPDV\Services\Receipt_Data_Schema::get_field_tree( $type ),
 			'sampleData'        => $sample_data,
 			'engine'            => $engine,
 			'paperWidth'        => $paper_width ? $paper_width : null,
@@ -660,7 +660,7 @@ class Single_Template {
 					'limit'       => 1,
 					'return'      => 'ids',
 					'status'      => array( 'completed', 'processing', 'on-hold', 'pending' ),
-					'created_via' => 'woocommerce-pos',
+					'created_via' => 'open-pdv-for-woocommerce',
 				)
 			),
 		);
@@ -671,7 +671,7 @@ class Single_Template {
 		}
 
 		return \sprintf(
-			'var wcpos = wcpos || {}; wcpos.translationVersion = %s; var wcposTemplateEditor = %s;',
+			'var openpdv = openpdv || {}; openpdv.translationVersion = %s; var openpdvTemplateEditor = %s;',
 			wp_json_encode( TRANSLATION_VERSION ),
 			$encoded_config
 		);

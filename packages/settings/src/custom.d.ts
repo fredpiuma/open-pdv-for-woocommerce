@@ -3,7 +3,7 @@
 /// <reference types="vite-plugin-svgr/client" />
 
 declare global {
-	interface WcposSettings {
+	interface Open_PdvSettings {
 		currencySymbol?: string;
 		currencyDecimals?: number;
 		getComponent?: (key: string) => import('react').ComponentType | undefined;
@@ -20,14 +20,14 @@ declare global {
 		cloudPrintStoreOptions?: { id: number; name: string }[];
 	}
 
-	/** Merges with the `WcposGlobal` declared by `@wcpos/i18n`. */
-	interface WcposGlobal {
-		settings?: WcposSettings;
+	/** Merges with the `Open_PdvGlobal` declared by `@open-pdv/i18n`. */
+	interface Open_PdvGlobal {
+		settings?: Open_PdvSettings;
 		[key: string]: unknown;
 	}
 
 	interface Window {
-		wcpos?: WcposGlobal;
+		openpdv?: Open_PdvGlobal;
 		wpApiSettings?: { root?: string; nonce?: string };
 	}
 }

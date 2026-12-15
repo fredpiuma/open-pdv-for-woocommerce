@@ -5,9 +5,9 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib\TrueType;
+namespace OpenPDV\Vendor\FontLib\TrueType;
 
-use WCPOS\Vendor\FontLib\Table\DirectoryEntry;
+use OpenPDV\Vendor\FontLib\Table\DirectoryEntry;
 /**
  * TrueType table directory entry.
  *

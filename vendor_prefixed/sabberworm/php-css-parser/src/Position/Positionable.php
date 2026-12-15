@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Position;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Position;
 
 /**
  * Represents a CSS item that may have a position in the source CSS document (line number and possibly column number).

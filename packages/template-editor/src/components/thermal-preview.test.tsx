@@ -16,7 +16,7 @@ describe('buildThermalPreviewSrcDoc', () => {
 			paperWidth: '58mm',
 		});
 
-		expect(srcDoc).toContain('wcpos-preview-paper');
+		expect(srcDoc).toContain('open-pdv-preview-paper');
 		expect(srcDoc).toContain('width:58mm');
 		expect(srcDoc).toContain('Test receipt');
 	});

@@ -5,9 +5,9 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib;
+namespace OpenPDV\Vendor\FontLib;
 
-use WCPOS\Vendor\FontLib\TrueType\File;
+use OpenPDV\Vendor\FontLib\TrueType\File;
 /**
  * Font header container.
  *

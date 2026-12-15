@@ -5,9 +5,9 @@
  * @link    http://github.com/dompdf/php-svg-lib
  * @license GNU LGPLv3+ http://www.gnu.org/copyleft/lesser.html
  */
-namespace WCPOS\Vendor\Svg;
+namespace OpenPDV\Vendor\Svg;
 
-use WCPOS\Vendor\Svg\Tag\AbstractTag;
+use OpenPDV\Vendor\Svg\Tag\AbstractTag;
 class Style
 {
     const TYPE_COLOR = 1;
@@ -76,7 +76,7 @@ class Style
     {
         $class = isset($attributes["class"]) ? \preg_split('/\\s+/', \trim($attributes["class"])) : null;
         $stylesheets = $tag->getDocument()->getStyleSheets();
-        $outputFormat = \WCPOS\Vendor\Sabberworm\CSS\OutputFormat::createCompact();
+        $outputFormat = \OpenPDV\Vendor\Sabberworm\CSS\OutputFormat::createCompact();
         $styles = array();
         foreach ($stylesheets as $_sc) {
             /** @var \Sabberworm\CSS\RuleSet\DeclarationBlock $_decl */
@@ -91,7 +91,7 @@ class Style
                                 /** @var \Sabberworm\CSS\Rule\Rule $_rule */
                                 foreach ($_decl->getRules() as $_rule) {
                                     $value = $_rule->getValue();
-                                    if ($value instanceof \WCPOS\Vendor\Sabberworm\CSS\Value\Value) {
+                                    if ($value instanceof \OpenPDV\Vendor\Sabberworm\CSS\Value\Value) {
                                         $styles[$_rule->getRule()] = $value->render($outputFormat) . "";
                                     } else {
                                         $styles[$_rule->getRule()] = $value . "";
@@ -106,7 +106,7 @@ class Style
                         /** @var \Sabberworm\CSS\Rule\Rule $_rule */
                         foreach ($_decl->getRules() as $_rule) {
                             $value = $_rule->getValue();
-                            if ($value instanceof \WCPOS\Vendor\Sabberworm\CSS\Value\Value) {
+                            if ($value instanceof \OpenPDV\Vendor\Sabberworm\CSS\Value\Value) {
                                 $styles[$_rule->getRule()] = $value->render($outputFormat) . "";
                             } else {
                                 $styles[$_rule->getRule()] = $value . "";

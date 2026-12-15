@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Svg;
+namespace OpenPDV\Vendor\Svg;
 
 class CssLength
 {

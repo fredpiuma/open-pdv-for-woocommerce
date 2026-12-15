@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS sync augmentation pipeline.
+ * Open PDV sync augmentation pipeline.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 /**
  * THE augmentation pipeline behind both sync read lanes.
@@ -13,9 +13,9 @@ namespace WCPOS\WooCommercePOS\Sync;
  * A served record reaches the client down one of two lanes:
  *
  * - the BATCH lane — the catalog proxy hands a whole wc/v3 LIST to the public
- *   `wcpos_sync_proxy_response` filter;
+ *   `open_pdv_sync_proxy_response` filter;
  * - the PER-OBJECT lane — {@see Product_Serializer} hands ONE serialized product
- *   to the public `wcpos_sync_serialized_product` filter.
+ *   to the public `open_pdv_sync_serialized_product` filter.
  *
  * Every augmentation used to be wired to BOTH filters by hand, so each stamper
  * shipped as a pair of near-identical twins (`stamp_proxy_*` / `stamp_serialized_*`)
@@ -48,12 +48,12 @@ final class Augmentation_Pipeline {
 	/**
 	 * The batch lane's public filter name.
 	 */
-	public const PROXY_FILTER = 'wcpos_sync_proxy_response';
+	public const PROXY_FILTER = 'open_pdv_sync_proxy_response';
 
 	/**
 	 * The per-object product lane's public filter name.
 	 */
-	public const SERIALIZED_FILTER = 'wcpos_sync_serialized_product';
+	public const SERIALIZED_FILTER = 'open_pdv_sync_serialized_product';
 
 	/**
 	 * Lane id for the catalog-proxy batch response.
@@ -97,9 +97,9 @@ final class Augmentation_Pipeline {
 	}
 
 	/**
-	 * Wire the default WCPOS augmentations onto both public filters.
+	 * Wire the default Open PDV augmentations onto both public filters.
 	 *
-	 * Called once from {@see \WCPOS\WooCommercePOS\Init} when the sync feature is
+	 * Called once from {@see \OpenPDV\Init} when the sync feature is
 	 * enabled and the schema latch is healthy.
 	 */
 	public static function install(): void {

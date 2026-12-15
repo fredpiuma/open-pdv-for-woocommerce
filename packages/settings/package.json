@@ -1,5 +1,5 @@
 {
-  "name": "@wcpos/settings",
+  "name": "@open-pdv/settings",
   "scripts": {
     "build": "vite build",
     "dev": "vite build --watch --mode development",
@@ -13,8 +13,8 @@
     "@atlaskit/pragmatic-drag-and-drop-hitbox": "^3.0.0",
     "@tanstack/react-query": "^5.100.9",
     "@tanstack/react-router": "^1.169.2",
-    "@wcpos/i18n": "workspace:*",
-    "@wcpos/ui": "workspace:*",
+    "@open-pdv/i18n": "workspace:*",
+    "@open-pdv/ui": "workspace:*",
     "@wordpress/api-fetch": "^8",
     "@wordpress/url": "^5",
     "classnames": "^2.5.1",

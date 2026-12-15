@@ -2,10 +2,10 @@
 /**
  * Sync REST response telemetry.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 use WP_Error;
 use WP_REST_Request;

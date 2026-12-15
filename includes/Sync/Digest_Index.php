@@ -1,15 +1,15 @@
 <?php
 /**
- * WCPOS sync store component.
+ * Open PDV sync store component.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Barcode_Field;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
+use OpenPDV\Logger;
+use OpenPDV\Services\Barcode_Field;
+use OpenPDV\Services\Order_Meta_Store;
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Ported lab documentation is preserved verbatim.
 // phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Queries use internal table names and generated SQL fragments.
@@ -59,7 +59,7 @@ final class Digest_Index {
 	 * Option recording the key set the STORED digests were computed from.
 	 * Never autoloaded — read only on the scan path. See {@see digest_formula_fingerprint}.
 	 */
-	public const FORMULA_FP_OPTION = 'wcpos_integrity_digest_formula_fp';
+	public const FORMULA_FP_OPTION = 'open_pdv_integrity_digest_formula_fp';
 
 	/**
 	 * Customer usermeta folded into the digest (ADR 0015, Leg-3 phase 7). Kept small + stable —
@@ -124,7 +124,7 @@ final class Digest_Index {
 
 	/**
 	 * The postmeta keys the product/variation digest ACTUALLY covers: the legacy baseline plus
-	 * the site's configured WCPOS barcode key (mono#1234).
+	 * the site's configured Open PDV barcode key (mono#1234).
 	 *
 	 * The barcode field is merchant-configurable to any meta key, and only `_sku` /
 	 * `_global_unique_id` are baseline keys. A custom carrier key was therefore undigested:
@@ -155,7 +155,7 @@ final class Digest_Index {
 	 * set. Change the set without rebuilding and every stored digest is an old-formula value:
 	 * every bucket mismatches at once and the merchant sees a store-wide false "N records need
 	 * attention" for data that is already correct. So the set that produced the stored digests
-	 * is recorded (by {@see \WCPOS\WooCommercePOS\Sync\Integrity_Digest::rebuild}) and
+	 * is recorded (by {@see \OpenPDV\Sync\Integrity_Digest::rebuild}) and
 	 * compared on scan.
 	 */
 	public static function digest_formula_fingerprint(): string {
@@ -919,7 +919,7 @@ final class Digest_Index {
 		 * select exactly the rows the hydrated products and variations pull serves for the request being
 		 * answered; a predicate that differs from the pull makes the till prune and re-pull rows on every
 		 * reconcile. On a multi-store site (Pro) the request's store is
-		 * `\WCPOS\WooCommercePOS\Sync\Store_Scope::current()`, null when the request names no store. The
+		 * `\OpenPDV\Sync\Store_Scope::current()`, null when the request names no store. The
 		 * predicate may differ per store; the scan cache is keyed on the predicate string.
 		 *
 		 * Write it as an exclusion (`NOT EXISTS (SELECT 1 FROM … WHERE <col> = {$id_expr} AND …)`) so that
@@ -937,22 +937,22 @@ final class Digest_Index {
 		 * assumes the pull hides untranslated products; a "display as translated" site needs a predicate
 		 * that keeps them:
 		 *
-		 *     add_filter( 'wcpos_product_digest_scope_sql', function ( $scope, $id_expr ) {
+		 *     add_filter( 'open_pdv_product_digest_scope_sql', function ( $scope, $id_expr ) {
 		 *         global $wpdb;
-		 *         $lang   = my_store_language( \WCPOS\WooCommercePOS\Sync\Store_Scope::current() )
+		 *         $lang   = my_store_language( \OpenPDV\Sync\Store_Scope::current() )
 		 *             ?? apply_filters( 'wpml_default_language', null );
 		 *         if ( null === $lang || '' === $lang ) {
 		 *             return $scope;
 		 *         }
 		 *         $tr     = "{$wpdb->prefix}icl_translations";
-		 *         $clause = "NOT EXISTS (SELECT 1 FROM {$tr} wcpos_tr WHERE wcpos_tr.element_id = {$id_expr}"
-		 *             . " AND wcpos_tr.element_type IN ('post_product','post_product_variation')"
-		 *             . " AND wcpos_tr.language_code <> '" . esc_sql( $lang ) . "')"
-		 *             . " AND NOT EXISTS (SELECT 1 FROM {$wpdb->posts} wcpos_var"
-		 *             . " JOIN {$tr} wcpos_ptr ON wcpos_ptr.element_id = wcpos_var.post_parent"
-		 *             . " WHERE wcpos_var.ID = {$id_expr} AND wcpos_var.post_type = 'product_variation'"
-		 *             . " AND wcpos_ptr.element_type = 'post_product'"
-		 *             . " AND wcpos_ptr.language_code <> '" . esc_sql( $lang ) . "')";
+		 *         $clause = "NOT EXISTS (SELECT 1 FROM {$tr} open_pdv_tr WHERE open_pdv_tr.element_id = {$id_expr}"
+		 *             . " AND open_pdv_tr.element_type IN ('post_product','post_product_variation')"
+		 *             . " AND open_pdv_tr.language_code <> '" . esc_sql( $lang ) . "')"
+		 *             . " AND NOT EXISTS (SELECT 1 FROM {$wpdb->posts} open_pdv_var"
+		 *             . " JOIN {$tr} open_pdv_ptr ON open_pdv_ptr.element_id = open_pdv_var.post_parent"
+		 *             . " WHERE open_pdv_var.ID = {$id_expr} AND open_pdv_var.post_type = 'product_variation'"
+		 *             . " AND open_pdv_ptr.element_type = 'post_product'"
+		 *             . " AND open_pdv_ptr.language_code <> '" . esc_sql( $lang ) . "')";
 		 *         return '' === $scope ? $clause : "({$scope}) AND {$clause}";
 		 *     }, 10, 2 );
 		 *
@@ -961,7 +961,7 @@ final class Digest_Index {
 		 * @param string $scope   SQL predicate, default ''.
 		 * @param string $id_expr Qualified SQL expression for the product or variation ID at the call site.
 		 */
-		$predicate = apply_filters( 'wcpos_product_digest_scope_sql', '', $id_expr );
+		$predicate = apply_filters( 'open_pdv_product_digest_scope_sql', '', $id_expr );
 		if ( ! \is_string( $predicate ) || '' === trim( $predicate ) ) {
 			return '';
 		}
@@ -990,7 +990,7 @@ final class Digest_Index {
 	/**
 	 * The readable-catalog predicate over a post alias and its parent alias — a published product,
 	 * or a variation whose parent product is published. One home for the rule. The wcpos/v2 products
-	 * ID fast path ({@see \WCPOS\WooCommercePOS\API\V2\Proxy\Products_Proxy_Behavior::fast_response()}) calls it too.
+	 * ID fast path ({@see \OpenPDV\API\V2\Proxy\Products_Proxy_Behavior::fast_response()}) calls it too.
 	 */
 	public static function published_product_predicate_sql( string $post_alias, string $parent_alias ): string {
 		return "(({$post_alias}.post_type = 'product' AND {$post_alias}.post_status = 'publish')"

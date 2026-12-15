@@ -8,12 +8,12 @@
  * @copyright    2017 Smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Data;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Data;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\BitBuffer;
-use WCPOS\Vendor\chillerlan\QRCode\Common\EccLevel;
-use WCPOS\Vendor\chillerlan\QRCode\Common\MaskPattern;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Version;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\BitBuffer;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\EccLevel;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\MaskPattern;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Version;
 use function array_fill, array_map, array_reverse, count, intdiv;
 /**
  * Holds an array representation of the final QR Code that contains numerical values for later output modifications;

@@ -8,7 +8,7 @@
  * there, so attribute handling and layout bounds are kept term-for-term with
  * those files.
  *
- * Historical note: originally derived from @wcpos/printer/src/renderer/, which
+ * Historical note: originally derived from @open-pdv/printer/src/renderer/, which
  * no longer exists. Nothing in that path is a live reference.
  */
 import Mustache from 'mustache';

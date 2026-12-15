@@ -53,12 +53,12 @@ describe('Checkbox', () => {
 	// ends of the fix: the hook class here and the reset rule that keys on it.
 	it('keeps the hook class the phone-width tick rule in wp-admin-reset.css targets', () => {
 		render(<Checkbox checked onChange={() => {}} />);
-		expect(screen.getByRole('checkbox')).toHaveClass('wcpos-checkbox');
+		expect(screen.getByRole('checkbox')).toHaveClass('open-pdv-checkbox');
 		// The body of the 782px block: up to its closing brace at the start of a line.
 		const phoneBlock =
 			wpAdminReset.match(/@media screen and \(max-width: 782px\) \{([\s\S]*?)\n\}/)?.[1] ?? '';
 		expect(phoneBlock).toMatch(
-			/input\.wcpos-checkbox:checked::before\s*\{[^}]*width:\s*1\.3125rem/
+			/input\.open-pdv-checkbox:checked::before\s*\{[^}]*width:\s*1\.3125rem/
 		);
 	});
 

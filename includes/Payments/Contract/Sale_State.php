@@ -2,10 +2,10 @@
 /**
  * What may happen to a Sale now, and what money is in motion on it.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 use WC_Order;
 

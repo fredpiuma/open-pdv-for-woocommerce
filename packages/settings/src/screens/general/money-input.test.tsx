@@ -3,7 +3,7 @@ import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { MoneyInput } from '@wcpos/ui';
+import { MoneyInput } from '@open-pdv/ui';
 
 describe('MoneyInput', () => {
 	it('puts the currency inside the group and forwards decimal input props', () => {

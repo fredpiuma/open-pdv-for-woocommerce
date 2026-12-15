@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Position;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Position;
 
 /**
  * Provides a standard reusable implementation of `Positionable`.

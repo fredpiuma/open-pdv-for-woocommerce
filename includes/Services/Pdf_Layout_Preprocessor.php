@@ -34,10 +34,10 @@
  * Only the PDF render path uses this class; gallery templates and live
  * previews are never modified.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use DOMDocument;
 use DOMElement;

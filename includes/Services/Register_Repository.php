@@ -2,14 +2,14 @@
 /**
  * Register storage seam.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Where register rows live. Free binds Option_Register_Repository; Pro binds its own
- * through the `wcpos_register_repository` filter. Rows are unnormalised:
+ * through the `open_pdv_register_repository` filter. Rows are unnormalised:
  * `id, name, store_id, default_float, created_at_gmt` (`Y-m-d H:i:s`).
  */
 interface Register_Repository {

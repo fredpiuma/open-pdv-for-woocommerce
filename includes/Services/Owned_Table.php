@@ -2,13 +2,13 @@
 /**
  * Shared create-if-missing plumbing for owned tables.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Sync\Health;
+use OpenPDV\Logger;
+use OpenPDV\Sync\Health;
 
 /**
  * An Owned Table is created only when missing: DDL commits any open transaction

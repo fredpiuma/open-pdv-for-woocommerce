@@ -5,9 +5,9 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Exception;
+namespace OpenPDV\Vendor\Dompdf\Exception;
 
-use WCPOS\Vendor\Dompdf\Exception;
+use OpenPDV\Vendor\Dompdf\Exception;
 /**
  * Image exception thrown by DOMPDF
  *

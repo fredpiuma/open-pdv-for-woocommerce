@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { ShellLayout } from '@wcpos/ui';
+import { ShellLayout } from '@open-pdv/ui';
 
 describe('ShellLayout', () => {
 	it('renders the hamburger with aria-expanded bound to mobileNavOpen', () => {
@@ -56,7 +56,7 @@ describe('ShellLayout', () => {
 		expect(positions.every((p) => p >= 0)).toBe(true);
 		expect([...positions].sort((a, b) => a - b)).toEqual(positions);
 		expect(screen.getByText('Body').closest('main')?.className).toBe(
-			'wcpos:flex-1 wcpos:px-6 wcpos:py-6'
+			'openpdv:flex-1 openpdv:px-6 openpdv:py-6'
 		);
 	});
 
@@ -79,8 +79,8 @@ describe('ShellLayout', () => {
 		expect(heading.nextElementSibling).toBeNull();
 
 		const titleBar = heading.parentElement as HTMLElement;
-		expect(titleBar.className).toContain('wcpos:min-h-12');
-		expect(titleBar.className).toContain('wcpos:flex-wrap');
-		expect(titleBar.className.split(' ')).not.toContain('wcpos:h-12');
+		expect(titleBar.className).toContain('openpdv:min-h-12');
+		expect(titleBar.className).toContain('openpdv:flex-wrap');
+		expect(titleBar.className.split(' ')).not.toContain('openpdv:h-12');
 	});
 });

@@ -15,7 +15,7 @@ import useSettingsApi from '../../hooks/use-settings-api';
 import { t, Trans } from '../../translations';
 
 const GROUP_LABELS: Record<string, string> = {
-	wcpos: 'WCPOS',
+	wcpos: 'Open PDV',
 	wc: 'WooCommerce',
 	wp: 'WordPress',
 };
@@ -33,7 +33,7 @@ function isAtDefaults({ capabilities, defaults }: AccessRole) {
 }
 
 const changedDotClass =
-	'wcpos:inline-block wcpos:size-2 wcpos:rounded-full wcpos:bg-amber-500 wcpos:ml-2';
+	'openpdv:inline-block openpdv:size-2 openpdv:rounded-full openpdv:bg-amber-500 openpdv:ml-2';
 
 function Access() {
 	const { data, mutate } = useSettingsApi('access');
@@ -99,12 +99,12 @@ function Access() {
 
 	return (
 		<>
-			<div className="wcpos:p-4">
+			<div className="openpdv:p-4">
 				<Notice status="info" isDismissible={false}>
 					<Trans i18nKey="access.default_roles_warning" components={{ strong: <strong /> }} />
 				</Notice>
 			</div>
-			<div className="wcpos:sm:grid wcpos:sm:grid-cols-3 wcpos:sm:gap-4 wcpos:p-4 wcpos:pt-0">
+			<div className="openpdv:sm:grid openpdv:sm:grid-cols-3 openpdv:sm:gap-4 openpdv:p-4 openpdv:pt-0">
 				<div className="">
 					<ul>
 						{map(data, (role: AccessRole, id) => (
@@ -112,9 +112,9 @@ function Access() {
 								key={id}
 								data-testid={`access-role-${id}`}
 								className={classNames(
-									'wcpos:p-4 wcpos:mb-1 wcpos:rounded wcpos:font-medium wcpos:text-sm wcpos:hover:bg-gray-100 wcpos:cursor-pointer',
+									'openpdv:p-4 openpdv:mb-1 openpdv:rounded openpdv:font-medium openpdv:text-sm openpdv:hover:bg-gray-100 openpdv:cursor-pointer',
 									id === selected &&
-										'wcpos:bg-wp-admin-theme-color-lightest wcpos:hover:bg-wp-admin-theme-color-lightest'
+										'openpdv:bg-wp-admin-theme-color-lightest openpdv:hover:bg-wp-admin-theme-color-lightest'
 								)}
 								onClick={() => {
 									setSelected(id);
@@ -133,15 +133,15 @@ function Access() {
 					</ul>
 				</div>
 				{capabilities && (
-					<div className="wcpos:sm:col-span-2">
-						<div className="wcpos:flex wcpos:items-start wcpos:justify-between wcpos:gap-4 wcpos:mb-2">
+					<div className="openpdv:sm:col-span-2">
+						<div className="openpdv:flex openpdv:items-start openpdv:justify-between openpdv:gap-4 openpdv:mb-2">
 							<div>
-								<h2 className="wcpos:text-base wcpos:font-semibold">
+								<h2 className="openpdv:text-base openpdv:font-semibold">
 									{role?.name
 										? t('access.tasks_title_role', { role: role.name })
 										: t('access.tasks_title')}
 								</h2>
-								<p className="wcpos:text-xs wcpos:text-gray-500">
+								<p className="openpdv:text-xs openpdv:text-gray-500">
 									{!atDefaults && <span aria-hidden="true" className={changedDotClass} />}{' '}
 									{t(atDefaults ? 'access.defaults_in_use' : 'access.defaults_changed')}
 								</p>
@@ -157,7 +157,7 @@ function Access() {
 						</div>
 						<div data-testid="access-task-groups">
 							{taskGroups.map(({ task, members, allGranted, partiallyGranted, grantedCount }) => (
-								<div key={task.id} className="wcpos:flex wcpos:items-center wcpos:gap-2 wcpos:py-1">
+								<div key={task.id} className="openpdv:flex openpdv:items-center openpdv:gap-2 openpdv:py-1">
 									<Checkbox
 										data-testid={`access-task-${task.id}`}
 										label={t(task.labelKey)}
@@ -170,7 +170,7 @@ function Access() {
 									{partiallyGranted && (
 										<>
 											<span
-												className="wcpos:bg-amber-50 wcpos:text-amber-800 wcpos:border wcpos:border-amber-200 wcpos:rounded-full wcpos:px-2 wcpos:text-xs wcpos:font-semibold"
+												className="openpdv:bg-amber-50 openpdv:text-amber-800 openpdv:border openpdv:border-amber-200 openpdv:rounded-full openpdv:px-2 openpdv:text-xs openpdv:font-semibold"
 												title={t('access.task_partial_tooltip', {
 													granted: grantedCount,
 													total: members.length,
@@ -204,14 +204,14 @@ function Access() {
 							{(['grant', 'remove', 'keep'] as const).map(
 								(action) =>
 									changes[action].length > 0 && (
-										<p key={action} className="wcpos:my-2 wcpos:text-sm">
+										<p key={action} className="openpdv:my-2 openpdv:text-sm">
 											<span
 												className={classNames(
-													'wcpos:text-xs wcpos:uppercase wcpos:font-semibold wcpos:mr-2',
+													'openpdv:text-xs openpdv:uppercase openpdv:font-semibold openpdv:mr-2',
 													{
-														'wcpos:text-green-700': action === 'grant',
-														'wcpos:text-red-700': action === 'remove',
-														'wcpos:text-gray-500': action === 'keep',
+														'openpdv:text-green-700': action === 'grant',
+														'openpdv:text-red-700': action === 'remove',
+														'openpdv:text-gray-500': action === 'keep',
 													}
 												)}
 											>
@@ -226,13 +226,13 @@ function Access() {
 									individual[action].length > 0 && (
 										<p
 											key={`individual-${action}`}
-											className="wcpos:my-2 wcpos:text-sm"
+											className="openpdv:my-2 openpdv:text-sm"
 											data-testid={`access-restore-individual-${action}`}
 										>
 											<span
 												className={classNames(
-													'wcpos:text-xs wcpos:uppercase wcpos:font-semibold wcpos:mr-2',
-													action === 'grant' ? 'wcpos:text-green-700' : 'wcpos:text-red-700'
+													'openpdv:text-xs openpdv:uppercase openpdv:font-semibold openpdv:mr-2',
+													action === 'grant' ? 'openpdv:text-green-700' : 'openpdv:text-red-700'
 												)}
 											>
 												{t(`access.change_${action}`)}
@@ -241,7 +241,7 @@ function Access() {
 										</p>
 									)
 							)}
-							<div className="wcpos:flex wcpos:justify-end wcpos:gap-2 wcpos:mt-4">
+							<div className="openpdv:flex openpdv:justify-end openpdv:gap-2 openpdv:mt-4">
 								<Button onClick={() => setRestoreOpen(false)}>{t('common.cancel')}</Button>
 								<Button
 									variant="primary"
@@ -259,14 +259,14 @@ function Access() {
 						<details
 							open={advancedOpen}
 							data-testid="access-advanced"
-							className="wcpos:mt-4 wcpos:border wcpos:border-gray-200 wcpos:rounded"
+							className="openpdv:mt-4 openpdv:border openpdv:border-gray-200 openpdv:rounded"
 						>
 							<summary
 								data-testid="access-advanced-summary"
 								className={classNames(
-									'wcpos:px-3 wcpos:py-2 wcpos:text-sm wcpos:cursor-pointer wcpos:list-none',
-									'wcpos:flex wcpos:justify-between wcpos:items-center',
-									'wcpos:hover:bg-gray-50'
+									'openpdv:px-3 openpdv:py-2 openpdv:text-sm openpdv:cursor-pointer openpdv:list-none',
+									'openpdv:flex openpdv:justify-between openpdv:items-center',
+									'openpdv:hover:bg-gray-50'
 								)}
 								onClick={(event) => {
 									// Drive the disclosure from React so the raw capabilities are
@@ -277,20 +277,20 @@ function Access() {
 							>
 								<span>
 									<strong>{t('access.advanced_title')}</strong>{' '}
-									<span className="wcpos:text-xs wcpos:text-gray-500">
+									<span className="openpdv:text-xs openpdv:text-gray-500">
 										{t('access.advanced_subtitle')}
 									</span>
 								</span>
 							</summary>
 							{advancedOpen && (
-								<div className="wcpos:border-t wcpos:border-gray-200 wcpos:px-3 wcpos:py-3">
-									<p className="wcpos:text-xs wcpos:text-gray-500 wcpos:mb-3">
+								<div className="openpdv:border-t openpdv:border-gray-200 openpdv:px-3 openpdv:py-3">
+									<p className="openpdv:text-xs openpdv:text-gray-500 openpdv:mb-3">
 										{t('access.advanced_intro')}
 									</p>
 									{map(capabilities, (caps, group) => (
-										<div key={group} className="wcpos:mb-3 wcpos:last:mb-0">
+										<div key={group} className="openpdv:mb-3 openpdv:last:mb-0">
 											<h3
-												className="wcpos:text-sm wcpos:font-medium"
+												className="openpdv:text-sm openpdv:font-medium"
 												data-testid={`access-capability-group-${group}`}
 											>
 												{GROUP_LABELS[group] || group}

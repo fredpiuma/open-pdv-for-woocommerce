@@ -2,12 +2,12 @@
 /**
  * Public request-header echo probe REST API controller.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Sync\Cors;
+use OpenPDV\Sync\Cors;
 use WP_REST_Request;
 use WP_REST_Response;
 
@@ -31,7 +31,7 @@ final class Echo_Probe {
 	 *
 	 * @return array<string, string[]>
 	 */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array( 'public' => array( '/wcpos/v2/echo' ) );
 	}
 
@@ -75,7 +75,7 @@ final class Echo_Probe {
 					'wcpos_client'   => isset( $params['wcpos_client'] ) && '' !== $params['wcpos_client'],
 				),
 				// Means: this SERVER reflects announced x-wcpos-* names at
-				// preflight ({@see \WCPOS\WooCommercePOS\Rest_Cors}). It does
+				// preflight ({@see \OpenPDV\Rest_Cors}). It does
 				// NOT prove this store's preflights reach PHP — an edge that
 				// answers OPTIONS itself still blocks new headers, so a client
 				// must confirm the path with one cross-origin request carrying

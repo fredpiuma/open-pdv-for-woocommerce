@@ -2,16 +2,16 @@
 /**
  * Register resource REST controller.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Services\Register_Repository;
-use WCPOS\WooCommercePOS\Services\Store_Reach;
-use WCPOS\WooCommercePOS\Services\Pos_Order_Audit;
-use WCPOS\WooCommercePOS\Services\Provenance_Health;
-use WCPOS\WooCommercePOS\Services\Register_Store;
+use OpenPDV\Services\Register_Repository;
+use OpenPDV\Services\Store_Reach;
+use OpenPDV\Services\Pos_Order_Audit;
+use OpenPDV\Services\Provenance_Health;
+use OpenPDV\Services\Register_Store;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
@@ -62,7 +62,7 @@ class Registers_Controller extends WP_REST_Controller {
 	}
 
 	/** Settings cookie requests carry no client protocol claim. */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array( 'protocol_exempt' => array( '/wcpos/v2/registers' ) );
 	}
 
@@ -73,8 +73,8 @@ class Registers_Controller extends WP_REST_Controller {
 	 * @return bool|WP_Error
 	 */
 	public function registers_permissions_check( $request ) {
-		$capability = in_array( $request->get_method(), array( 'POST', 'PATCH', 'DELETE' ), true ) ? 'manage_woocommerce_pos' : 'access_woocommerce_pos';
-		return current_user_can( $capability ) ? true : new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot access registers.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+		$capability = in_array( $request->get_method(), array( 'POST', 'PATCH', 'DELETE' ), true ) ? 'manage_woocommerce_pos' : 'access_open_pdv';
+		return current_user_can( $capability ) ? true : new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot access registers.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -116,8 +116,8 @@ class Registers_Controller extends WP_REST_Controller {
 			$args['store_id'] = (int) $request['store_id'];
 		}
 		/** Extension filter for the register list; not an authorization seam. Store_Reach narrows the result. */
-		$filtered = apply_filters( 'wcpos_registers_list_args', $args, $request );
-		$filtered = apply_filters_deprecated( 'woocommerce_pos_registers_list_args', array( $filtered, $request ), '2.0.0', 'wcpos_registers_list_args' );
+		$filtered = apply_filters( 'open_pdv_registers_list_args', $args, $request );
+		$filtered = apply_filters_deprecated( 'open_pdv_registers_list_args', array( $filtered, $request ), '2.0.0', 'open_pdv_registers_list_args' );
 		$args = Store_Reach::for_request( $request )->narrow( $filtered );
 		return new WP_REST_Response( ( new Register_Store() )->list( $args ) );
 	}
@@ -129,8 +129,8 @@ class Registers_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function get_health( $request ) {
-		$filtered = apply_filters( 'wcpos_registers_list_args', array(), $request );
-		$filtered = apply_filters_deprecated( 'woocommerce_pos_registers_list_args', array( $filtered, $request ), '2.0.0', 'wcpos_registers_list_args' );
+		$filtered = apply_filters( 'open_pdv_registers_list_args', array(), $request );
+		$filtered = apply_filters_deprecated( 'open_pdv_registers_list_args', array( $filtered, $request ), '2.0.0', 'open_pdv_registers_list_args' );
 		$args = Store_Reach::for_request( $request )->narrow( $filtered );
 		$registers = ( new Register_Store() )->list( $args );
 		$known_ids = ( new Register_Store() )->known_ids();
@@ -138,7 +138,7 @@ class Registers_Controller extends WP_REST_Controller {
 		try {
 			return new WP_REST_Response( ( new Provenance_Health() )->report( $registers, $known_ids, $store_ids ) );
 		} catch ( \RuntimeException $e ) {
-			return new WP_Error( 'woocommerce_pos_provenance_health_failed', $e->getMessage(), array( 'status' => 500 ) );
+			return new WP_Error( 'open_pdv_provenance_health_failed', $e->getMessage(), array( 'status' => 500 ) );
 		}
 	}
 
@@ -174,7 +174,7 @@ class Registers_Controller extends WP_REST_Controller {
 						return $this->not_found();
 					}
 					if ( in_array( $row['session']['status'] ?? null, array( 'open', 'counting' ), true ) ) {
-						return new WP_Error( 'wcpos_register_session_open', __( 'Close the register session before retiring it.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+						return new WP_Error( 'open_pdv_register_session_open', __( 'Close the register session before retiring it.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 					}
 					return null;
 				}
@@ -211,11 +211,11 @@ class Registers_Controller extends WP_REST_Controller {
 						return $this->not_found();
 					}
 					/** Filter admin fields; Pro may authorize store reassignment, or refuse with a WP_Error. */
-					$fields = apply_filters( 'wcpos_register_update_fields', $fields, $row, $request );
+					$fields = apply_filters( 'open_pdv_register_update_fields', $fields, $row, $request );
 					if ( is_wp_error( $fields ) ) {
 						return $fields;
 					}
-					$fields = apply_filters_deprecated( 'woocommerce_pos_register_update_fields', array( $fields, $row, $request ), '2.0.0', 'wcpos_register_update_fields' );
+					$fields = apply_filters_deprecated( 'open_pdv_register_update_fields', array( $fields, $row, $request ), '2.0.0', 'open_pdv_register_update_fields' );
 					return new WP_REST_Response( $store->update( $id, $fields ) );
 				},
 				'Register update lock failed.'
@@ -494,16 +494,16 @@ class Registers_Controller extends WP_REST_Controller {
 	 */
 	private function invalid( string $field ): WP_Error {
 		/* translators: %s: register field name. */
-		return new WP_Error( 'rest_invalid_param', sprintf( __( 'Invalid register field: %s.', 'woocommerce-pos' ), $field ), array( 'status' => 400 ) );
+		return new WP_Error( 'rest_invalid_param', sprintf( __( 'Invalid register field: %s.', 'open-pdv-for-woocommerce' ), $field ), array( 'status' => 400 ) );
 	}
 
 	/** Missing register response. */
 	private function not_found(): WP_Error {
-		return new WP_Error( 'wcpos_register_not_found', __( 'Register not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+		return new WP_Error( 'open_pdv_register_not_found', __( 'Register not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 	}
 
 	/** Failed storage response. */
 	private function write_error(): WP_Error {
-		return new WP_Error( 'wcpos_register_write_failed', __( 'Register could not be saved.', 'woocommerce-pos' ), array( 'status' => 500 ) );
+		return new WP_Error( 'open_pdv_register_write_failed', __( 'Register could not be saved.', 'open-pdv-for-woocommerce' ), array( 'status' => 500 ) );
 	}
 }

@@ -5,10 +5,10 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Css;
+namespace OpenPDV\Vendor\Dompdf\Css;
 
-use WCPOS\Vendor\Dompdf\Frame;
-use WCPOS\Vendor\Dompdf\Helpers;
+use OpenPDV\Vendor\Dompdf\Frame;
+use OpenPDV\Vendor\Dompdf\Helpers;
 /**
  * Translates HTML 4.0 attributes into CSS rules
  *

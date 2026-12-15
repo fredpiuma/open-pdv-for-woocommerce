@@ -1,11 +1,11 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS;
+namespace OpenPDV\Vendor\Sabberworm\CSS;
 
-use WCPOS\Vendor\Sabberworm\CSS\CSSList\Document;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\ParserState;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\SourceException;
+use OpenPDV\Vendor\Sabberworm\CSS\CSSList\Document;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\ParserState;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\SourceException;
 /**
  * This class parses CSS from text into a data structure.
  */

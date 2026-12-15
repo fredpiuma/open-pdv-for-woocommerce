@@ -1,8 +1,8 @@
 <?php
 
-namespace WCPOS\Vendor\Psr\Log\Test;
+namespace OpenPDV\Vendor\Psr\Log\Test;
 
-use WCPOS\Vendor\Psr\Log\AbstractLogger;
+use OpenPDV\Vendor\Psr\Log\AbstractLogger;
 /**
  * Used for testing purposes.
  *

@@ -4,21 +4,21 @@
  *
  * @author    Paul Kilmurray <paul@kilbot.com>
  *
- * @see      http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see      https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
-use WCPOS\WooCommercePOS\Services\Font_Pack_Loader;
-use WCPOS\WooCommercePOS\Services\Receipt_Snapshot_Cleanup;
-use WCPOS\WooCommercePOS\Sync\Api as Sync_Api;
-use WCPOS\WooCommercePOS\Sync\Health as Sync_Health;
-use WCPOS\WooCommercePOS\Sync\Integrity_Digest;
-use WCPOS\WooCommercePOS\Sync\Mutation_Store;
-use WCPOS\WooCommercePOS\Services\Register_Session_Store;
-use WCPOS\WooCommercePOS\Services\Fiscal_Record_Store;
-use WCPOS\WooCommercePOS\Sync\Sync_Journal;
+use OpenPDV\Services\Font_Pack_Loader;
+use OpenPDV\Services\Receipt_Snapshot_Cleanup;
+use OpenPDV\Sync\Api as Sync_Api;
+use OpenPDV\Sync\Health as Sync_Health;
+use OpenPDV\Sync\Integrity_Digest;
+use OpenPDV\Sync\Mutation_Store;
+use OpenPDV\Services\Register_Session_Store;
+use OpenPDV\Services\Fiscal_Record_Store;
+use OpenPDV\Sync\Sync_Journal;
 use const DOING_AJAX;
 
 /**
@@ -28,7 +28,7 @@ class Activator {
 	/**
 	 * Lock name used by WP_Upgrader::create_lock().
 	 */
-	private const DB_UPGRADE_LOCK_NAME = 'woocommerce_pos_db_upgrade_lock';
+	private const DB_UPGRADE_LOCK_NAME = 'open_pdv_db_upgrade_lock';
 
 	/**
 	 * Lock TTL in seconds.
@@ -139,9 +139,9 @@ class Activator {
 	public function single_activate( bool $install_sync_schema = true, bool $full_role_sync = true ): void {
 		$role_capabilities          = self::role_capability_definition();
 		$capability_names           = $role_capabilities;
-		$capability_names['cashier'] = array_merge( array( 'access_woocommerce_pos' ), array_keys( $role_capabilities['cashier'] ) );
-		$synced                     = get_option( 'woocommerce_pos_role_caps_synced', false );
-		if ( ! $full_role_sync && false === $synced && get_option( 'woocommerce_pos_role_caps_fingerprint' ) === $this->role_caps_fingerprint() ) {
+		$capability_names['cashier'] = array_merge( array( 'access_open_pdv' ), array_keys( $role_capabilities['cashier'] ) );
+		$synced                     = get_option( 'open_pdv_role_caps_synced', false );
+		if ( ! $full_role_sync && false === $synced && get_option( 'open_pdv_role_caps_fingerprint' ) === $this->role_caps_fingerprint() ) {
 			$synced = $capability_names;
 		}
 		// An upgrade grants only capabilities new to the definition since the
@@ -204,8 +204,8 @@ class Activator {
 		if ( $roles_are_persisted && empty( $stored_roles['cashier']['capabilities'][ $obsolete_customer_create_cap ] ) ) {
 			// Snapshot first: a fingerprint that advanced past a failed snapshot
 			// write would never retry it.
-			update_option( 'woocommerce_pos_role_caps_synced', $capability_names, true );
-			update_option( 'woocommerce_pos_role_caps_fingerprint', $this->role_caps_fingerprint(), true );
+			update_option( 'open_pdv_role_caps_synced', $capability_names, true );
+			update_option( 'open_pdv_role_caps_fingerprint', $this->role_caps_fingerprint(), true );
 		}
 
 		if ( $install_sync_schema ) {
@@ -288,12 +288,12 @@ class Activator {
 
 		global $wpdb;
 		if ( null !== $previous_schema && version_compare( (string) $previous_schema, Sync_Api::SCHEMA_VERSION, '<' ) ) {
-			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}wcpos_sync_change_log" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Known legacy table name.
-			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}wcpos_sync_order_index" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Known legacy table name.
+			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}open_pdv_sync_change_log" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Known legacy table name.
+			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}open_pdv_sync_order_index" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Known legacy table name.
 			// The legacy Change_Log_Purge class is gone; its recurring cron event
 			// would otherwise survive the upgrade and fire a hook with no handler
 			// forever. Literal hook name — the constant was removed with the class.
-			wp_clear_scheduled_hook( 'wcpos_change_log_purge' );
+			wp_clear_scheduled_hook( 'open_pdv_change_log_purge' );
 		}
 	}
 
@@ -327,7 +327,7 @@ class Activator {
 			function () {
 				$message = \sprintf(
 					// translators: %s: Minimum PHP version.
-					__( '<strong>WCPOS</strong> requires PHP %s or higher. Ask your host to update PHP.', 'woocommerce-pos' ),
+					__( '<strong>Open PDV</strong> requires PHP %s or higher. Ask your host to update PHP.', 'open-pdv-for-woocommerce' ),
 					PHP_MIN_VERSION
 				);
 
@@ -350,7 +350,7 @@ class Activator {
 			function () {
 				$message = \sprintf(
 					// translators: 1: Minimum WC version, 2: Plugins URL.
-					__( '<strong>WCPOS</strong> requires WooCommerce %1$s or higher. Please <a href="%2$s">install and activate WooCommerce</a>', 'woocommerce-pos' ),
+					__( '<strong>Open PDV</strong> requires WooCommerce %1$s or higher. Please <a href="%2$s">install and activate WooCommerce</a>', 'open-pdv-for-woocommerce' ),
 					WC_MIN_VERSION,
 					admin_url( 'plugins.php' )
 				) . ' &raquo;';
@@ -371,8 +371,8 @@ class Activator {
 			return;
 		}
 
-		$message = /* translators: Plugin activation notice label. */ __( '<strong>WooCommerce REST API</strong> requires <em>pretty</em> permalinks to work correctly', 'woocommerce-pos' ) . '. ';
-		$message .= \sprintf( '<a href="%s">%s</a>', admin_url( 'options-permalink.php' ), /* translators: Plugin activation notice label. */ __( 'Enable permalinks', 'woocommerce-pos' ) ) . ' &raquo;';
+		$message = /* translators: Plugin activation notice label. */ __( '<strong>WooCommerce REST API</strong> requires <em>pretty</em> permalinks to work correctly', 'open-pdv-for-woocommerce' ) . '. ';
+		$message .= \sprintf( '<a href="%s">%s</a>', admin_url( 'options-permalink.php' ), /* translators: Plugin activation notice label. */ __( 'Enable permalinks', 'open-pdv-for-woocommerce' ) ) . ' &raquo;';
 
 		Admin\Notices::add( $message );
 	}
@@ -386,8 +386,8 @@ class Activator {
 		$sync_needs_upgrade   = Sync_Api::SCHEMA_VERSION !== get_option( Sync_Api::SCHEMA_OPTION, null );
 
 		$role_caps_fingerprint = $this->role_caps_fingerprint();
-		$role_caps_need_sync   = get_option( 'woocommerce_pos_role_caps_fingerprint' ) !== $role_caps_fingerprint
-			|| false === get_option( 'woocommerce_pos_role_caps_synced' );
+		$role_caps_need_sync   = get_option( 'open_pdv_role_caps_fingerprint' ) !== $role_caps_fingerprint
+			|| false === get_option( 'open_pdv_role_caps_synced' );
 		if ( ! $plugin_needs_upgrade && ! $sync_needs_upgrade && ! $role_caps_need_sync && ! self::update_plan_due() ) {
 			return;
 		}
@@ -401,8 +401,8 @@ class Activator {
 		$locked_sync_needs_upgrade   = Sync_Api::SCHEMA_VERSION !== get_option( Sync_Api::SCHEMA_OPTION, null );
 
 		$locked_role_caps_fingerprint = $this->role_caps_fingerprint();
-		$locked_role_caps_need_sync   = get_option( 'woocommerce_pos_role_caps_fingerprint' ) !== $locked_role_caps_fingerprint
-			|| false === get_option( 'woocommerce_pos_role_caps_synced' );
+		$locked_role_caps_need_sync   = get_option( 'open_pdv_role_caps_fingerprint' ) !== $locked_role_caps_fingerprint
+			|| false === get_option( 'open_pdv_role_caps_synced' );
 		$free_needs_upgrade = $locked_plugin_needs_upgrade || $locked_sync_needs_upgrade || $locked_role_caps_need_sync;
 		if ( ! $free_needs_upgrade && ! self::update_plan_due() ) {
 			$this->release_db_upgrade_lock();
@@ -470,10 +470,10 @@ class Activator {
 					// bumped above, so put it back too, or a failed fiscal-store install after the
 					// versioned files would never be re-detected.
 					if ( $locked_plugin_needs_upgrade ) {
-						update_option( 'woocommerce_pos_db_version', $locked_old );
+						update_option( 'open_pdv_db_version', $locked_old );
 					}
 					Logger::error(
-						'WCPOS database upgrade failed: ' . $error->getMessage(),
+						'Open PDV database upgrade failed: ' . $error->getMessage(),
 						array(
 							'exception' => \get_class( $error ),
 							// Relative to the WordPress root: names the plugin without the server's layout.
@@ -494,7 +494,7 @@ class Activator {
 					}
 				} catch ( \Throwable $error ) {
 					// The same third-party hook can throw again on this read; never fatal the request for it.
-					Logger::error( 'WCPOS sync observers not registered after the upgrade: ' . $error->getMessage(), array( 'exception' => \get_class( $error ) ) );
+					Logger::error( 'Open PDV sync observers not registered after the upgrade: ' . $error->getMessage(), array( 'exception' => \get_class( $error ) ) );
 				}
 			}
 		);
@@ -600,24 +600,24 @@ class Activator {
 				'view_woocommerce_pos_reports',
 				'manage_woocommerce_pos_closures',
 				'reassign_woocommerce_pos_sales',
-				'access_woocommerce_pos',
-				'edit_wcpos_store',
-				'read_wcpos_store',
-				'delete_wcpos_store',
-				'edit_wcpos_stores',
-				'edit_others_wcpos_stores',
-				'publish_wcpos_stores',
-				'read_private_wcpos_stores',
-				'delete_wcpos_stores',
-				'delete_private_wcpos_stores',
-				'delete_published_wcpos_stores',
-				'delete_others_wcpos_stores',
-				'edit_private_wcpos_stores',
-				'edit_published_wcpos_stores',
+				'access_open_pdv',
+				'edit_open_pdv_store',
+				'read_open_pdv_store',
+				'delete_open_pdv_store',
+				'edit_open_pdv_stores',
+				'edit_others_open_pdv_stores',
+				'publish_open_pdv_stores',
+				'read_private_open_pdv_stores',
+				'delete_open_pdv_stores',
+				'delete_private_open_pdv_stores',
+				'delete_published_open_pdv_stores',
+				'delete_others_open_pdv_stores',
+				'edit_private_open_pdv_stores',
+				'edit_published_open_pdv_stores',
 			),
 			'shop_manager'  => array(
 				'manage_woocommerce_pos',
-				'access_woocommerce_pos',
+				'access_open_pdv',
 				'manage_woocommerce_pos_cash',
 				'view_woocommerce_pos_reports',
 				'manage_woocommerce_pos_closures',
@@ -646,10 +646,10 @@ class Activator {
 		add_role(
 			'cashier',
 			/* translators: Plugin activation notice label. */
-			__( 'Cashier', 'woocommerce-pos' ),
+			__( 'Cashier', 'open-pdv-for-woocommerce' ),
 			// A missing role is created whole, access gate included, whatever
 			// subset an incremental upgrade asked to sync.
-			array_merge( array( 'access_woocommerce_pos' => true ), $cashier_capabilities )
+			array_merge( array( 'access_open_pdv' => true ), $cashier_capabilities )
 		);
 
 		$obsolete_customer_create_cap = isset( $cashier_capabilities['create_customers'] ) ? 'promote_users' : 'create_customers';
@@ -664,7 +664,7 @@ class Activator {
 		$this->add_pos_capability(
 			array(
 				'cashier' => $capabilities ?? array_merge(
-					array( 'access_woocommerce_pos' ),
+					array( 'access_open_pdv' ),
 					array_keys( $cashier_capabilities )
 				),
 			)
@@ -757,7 +757,7 @@ class Activator {
 				update_option( $latch_option, $plan['version'] );
 			} catch ( \Throwable $error ) {
 				Logger::error(
-					'WCPOS update plan ' . $latch_option . ' failed: ' . $error->getMessage(),
+					'Open PDV update plan ' . $latch_option . ' failed: ' . $error->getMessage(),
 					array(
 						'exception' => \get_class( $error ),
 						'file'      => str_replace( wp_normalize_path( ABSPATH ), '', wp_normalize_path( $error->getFile() ) ) . ':' . $error->getLine(),
@@ -843,8 +843,8 @@ class Activator {
 	private static function request_option_names(): array {
 		$names = array(
 			Sync_Api::SCHEMA_OPTION,
-			\WCPOS\WooCommercePOS\Sync\Visibility_Observer::SEED_VERSION_OPTION,
-			\WCPOS\WooCommercePOS\Sync\Config_Fingerprint::CLEANUP_VERSION_OPTION,
+			\OpenPDV\Sync\Visibility_Observer::SEED_VERSION_OPTION,
+			\OpenPDV\Sync\Config_Fingerprint::CLEANUP_VERSION_OPTION,
 			Admin\Permalink::DB_KEY,
 		);
 		foreach ( Services\Settings::instance()->sections()->all() as $section ) {

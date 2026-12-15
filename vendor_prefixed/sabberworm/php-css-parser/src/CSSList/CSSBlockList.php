@@ -1,17 +1,17 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\CSSList;
+namespace OpenPDV\Vendor\Sabberworm\CSS\CSSList;
 
-use WCPOS\Vendor\Sabberworm\CSS\CSSElement;
-use WCPOS\Vendor\Sabberworm\CSS\Property\Declaration;
-use WCPOS\Vendor\Sabberworm\CSS\Property\Selector;
-use WCPOS\Vendor\Sabberworm\CSS\RuleSet\DeclarationBlock;
-use WCPOS\Vendor\Sabberworm\CSS\RuleSet\DeclarationList;
-use WCPOS\Vendor\Sabberworm\CSS\RuleSet\RuleSet;
-use WCPOS\Vendor\Sabberworm\CSS\Value\CSSFunction;
-use WCPOS\Vendor\Sabberworm\CSS\Value\Value;
-use WCPOS\Vendor\Sabberworm\CSS\Value\ValueList;
+use OpenPDV\Vendor\Sabberworm\CSS\CSSElement;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\Declaration;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\Selector;
+use OpenPDV\Vendor\Sabberworm\CSS\RuleSet\DeclarationBlock;
+use OpenPDV\Vendor\Sabberworm\CSS\RuleSet\DeclarationList;
+use OpenPDV\Vendor\Sabberworm\CSS\RuleSet\RuleSet;
+use OpenPDV\Vendor\Sabberworm\CSS\Value\CSSFunction;
+use OpenPDV\Vendor\Sabberworm\CSS\Value\Value;
+use OpenPDV\Vendor\Sabberworm\CSS\Value\ValueList;
 /**
  * A `CSSBlockList` is a `CSSList` whose `DeclarationBlock`s are guaranteed to contain valid declaration blocks or
  * at-rules.

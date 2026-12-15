@@ -1,19 +1,19 @@
 <?php
 /**
- * WCPOS REST API class.
+ * Open PDV REST API class.
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
-use WCPOS\WooCommercePOS\API\Controller_Registry;
-use WCPOS\WooCommercePOS\Services\Auth;
-use WCPOS\WooCommercePOS\Services\Protocol_Gate;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
+use OpenPDV\API\Controller_Registry;
+use OpenPDV\Services\Auth;
+use OpenPDV\Services\Protocol_Gate;
+use OpenPDV\Sync\Collection_Rules;
 use WP_HTTP_Response;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -24,7 +24,7 @@ use WP_REST_Server;
  */
 class API {
 	/**
-	 * WCPOS REST API namespaces.
+	 * Open PDV REST API namespaces.
 	 */
 	public const ROUTE_NAMESPACES = array( 'wcpos/v1', 'wcpos/v2' );
 
@@ -57,17 +57,17 @@ class API {
 	private $auth_error = null;
 
 	/**
-	 * Flag to track whether WCPOS successfully authenticated the current request
+	 * Flag to track whether Open PDV successfully authenticated the current request
 	 * via its own Bearer token. Used to suppress errors from third-party JWT
 	 * plugins that inspected the same Authorization header but could not validate
-	 * a WCPOS-issued token with their own secret.
+	 * a OpenPDV-issued token with their own secret.
 	 *
 	 * @var bool
 	 */
-	protected $authenticated_via_wcpos = false;
+	protected $authenticated_via_open_pdv = false;
 
 	/**
-	 * WCPOS answers on rest_dispatch_request, keyed by request because rest_do_request() can nest.
+	 * Open PDV answers on rest_dispatch_request, keyed by request because rest_do_request() can nest.
 	 *
 	 * @var \SplObjectStorage
 	 */
@@ -92,7 +92,7 @@ class API {
 
 		// These filters allow changes to the WC REST API response.
 		add_filter( 'rest_dispatch_request', array( $this, 'rest_dispatch_request' ), 10, 4 );
-		add_filter( 'rest_dispatch_request', array( $this, 'rest_dispatch_wcpos_callback' ), PHP_INT_MAX, 4 );
+		add_filter( 'rest_dispatch_request', array( $this, 'rest_dispatch_open_pdv_callback' ), PHP_INT_MAX, 4 );
 		// First, so telemetry, the error reporter and every other listener see the answer the client will get.
 		add_filter( 'rest_request_after_callbacks', array( $this, 'restore_short_circuit' ), PHP_INT_MIN, 3 );
 		add_filter( 'rest_pre_dispatch', array( $this, 'rest_pre_dispatch' ), 10, 3 );
@@ -101,15 +101,15 @@ class API {
 	}
 
 	/**
-	 * Get the WCPOS REST API namespaces.
+	 * Get the Open PDV REST API namespaces.
 	 *
 	 * @return string[] REST API namespaces.
 	 */
 	public function get_route_namespaces(): array {
 		/**
-		 * Filter the list of namespaces used in the WCPOS REST API.
+		 * Filter the list of namespaces used in the Open PDV REST API.
 		 *
-		 * This filter is strictly additive: plugins can register additional WCPOS REST
+		 * This filter is strictly additive: plugins can register additional Open PDV REST
 		 * API namespaces, but the core namespaces cannot be removed — the central
 		 * permission gate must keep covering every registered core route. Controllers
 		 * remain responsible for declaring any special route classifications within
@@ -119,8 +119,8 @@ class API {
 		 *
 		 * @param string[] $namespaces REST API namespaces.
 		 */
-		$namespaces = apply_filters( 'wcpos_rest_namespaces', self::ROUTE_NAMESPACES );
-		$namespaces = apply_filters_deprecated( 'woocommerce_pos_rest_namespaces', array( $namespaces ), '2.0.0', 'wcpos_rest_namespaces' );
+		$namespaces = apply_filters( 'open_pdv_rest_namespaces', self::ROUTE_NAMESPACES );
+		$namespaces = apply_filters_deprecated( 'open_pdv_rest_namespaces', array( $namespaces ), '2.0.0', 'open_pdv_rest_namespaces' );
 
 		return array_values( array_unique( array_merge( self::ROUTE_NAMESPACES, (array) $namespaces ) ) );
 	}
@@ -145,7 +145,7 @@ class API {
 	 * Runs at priority 20, after other plugins (e.g. third-party JWT plugins at
 	 * priority 10) have had a chance to authenticate the user. If another plugin
 	 * already returned a valid user ID, we trust it. Otherwise we attempt our own
-	 * WCPOS Bearer-token authentication.
+	 * Open PDV Bearer-token authentication.
 	 *
 	 * Note: some JWT plugins pass a WP_Error through this filter when they fail to
 	 * validate a Bearer token. We treat that the same as false so we can still
@@ -171,7 +171,7 @@ class API {
 
 		$result = $this->authenticate( false );
 		if ( $result && ! is_wp_error( $result ) ) {
-			$this->authenticated_via_wcpos = true;
+			$this->authenticated_via_open_pdv = true;
 			return $result;
 		}
 
@@ -202,14 +202,14 @@ class API {
 	 */
 	public function rest_authentication_errors( $errors ) {
 		// If there is already an error from a previous filter (e.g. a JWT plugin that
-		// rejected our Bearer token), attempt WCPOS authentication before passing it
+		// rejected our Bearer token), attempt Open PDV authentication before passing it
 		// through. This covers the case where determine_current_user was skipped
 		// (WC #26847) or where the JWT plugin ran at a higher priority.
 		if ( ! empty( $errors ) ) {
 			// Only clear errors that originate from JWT authentication plugins. Errors
 			// from other mechanisms (maintenance locks, IP restrictions, etc.) should
-			// be passed through even when the WCPOS Bearer token is valid.
-			if ( $this->is_third_party_jwt_error( $errors ) && $this->ensure_authenticated_via_wcpos() ) {
+			// be passed through even when the Open PDV Bearer token is valid.
+			if ( $this->is_third_party_jwt_error( $errors ) && $this->ensure_authenticated_via_open_pdv() ) {
 				return null;
 			}
 
@@ -217,7 +217,7 @@ class API {
 		}
 
 		// check if determine_current_user has been called.
-		if ( ! $this->is_auth_checked && $this->ensure_authenticated_via_wcpos() ) {
+		if ( ! $this->is_auth_checked && $this->ensure_authenticated_via_open_pdv() ) {
 			// Authentication hadn't occurred during `determine_current_user`, but our token is valid.
 			return true;
 		}
@@ -236,7 +236,7 @@ class API {
 	 * plugins_loaded), which replaces the dispatch result with a 403.
 	 *
 	 * Priority 50: after the plugin's callback, and after our own priority-10
-	 * permission gate, whose `woocommerce_pos_rest_*` errors must pass through untouched.
+	 * permission gate, whose `open_pdv_rest_*` errors must pass through untouched.
 	 *
 	 * Unlike rest_authentication_errors(), this never switches the current user: the
 	 * priority-10 gate and the core-order audit guard have already judged the user in
@@ -253,14 +253,14 @@ class API {
 			return $result;
 		}
 
-		if ( ! $this->authenticated_via_wcpos ) {
+		if ( ! $this->authenticated_via_open_pdv ) {
 			$user_id = $this->authenticate( false );
 			if ( $user_id && ! is_wp_error( $user_id ) && get_current_user_id() === (int) $user_id ) {
-				$this->authenticated_via_wcpos = true;
+				$this->authenticated_via_open_pdv = true;
 			}
 		}
 
-		return $this->authenticated_via_wcpos ? null : $result;
+		return $this->authenticated_via_open_pdv ? null : $result;
 	}
 
 	/**
@@ -275,20 +275,20 @@ class API {
 	}
 
 	/**
-	 * Authenticate the request with its WCPOS Bearer token if that hasn't happened yet.
+	 * Authenticate the request with its Open PDV Bearer token if that hasn't happened yet.
 	 *
-	 * @return bool True when the request is authenticated via a WCPOS-issued token.
+	 * @return bool True when the request is authenticated via a OpenPDV-issued token.
 	 */
-	private function ensure_authenticated_via_wcpos(): bool {
-		if ( ! $this->authenticated_via_wcpos ) {
+	private function ensure_authenticated_via_open_pdv(): bool {
+		if ( ! $this->authenticated_via_open_pdv ) {
 			$user_id = $this->authenticate( false );
 			if ( $user_id && ! is_wp_error( $user_id ) ) {
 				wp_set_current_user( $user_id );
-				$this->authenticated_via_wcpos = true;
+				$this->authenticated_via_open_pdv = true;
 			}
 		}
 
-		return $this->authenticated_via_wcpos;
+		return $this->authenticated_via_open_pdv;
 	}
 
 	/**
@@ -301,7 +301,7 @@ class API {
 	 * @return WP_REST_Response
 	 */
 	public function rest_index( WP_REST_Response $response ): WP_REST_Response {
-		$uuid                               = wcpos_get_site_uuid();
+		$uuid                               = open_pdv_get_site_uuid();
 		$response->data['uuid']             = $uuid;
 		$response->data['wp_version']       = get_bloginfo( 'version' );
 		$response->data['wc_version']       = WC()->version;
@@ -310,7 +310,7 @@ class API {
 		// a filter added after connect reaches them here, not only at the next connect.
 		$response->data['search_meta_keys'] = Collection_Rules::client_search_meta_keys();
 
-		// Add WCPOS authentication endpoint to the response.
+		// Add Open PDV authentication endpoint to the response.
 		$response->data['authentication']['wcpos'] = array(
 			'endpoints' => array(
 				'authorization' => Template_Router::get_auth_url(),
@@ -345,7 +345,7 @@ class API {
 	 * @return mixed
 	 */
 	public function rest_pre_dispatch( $result, $server, $request ) {
-		if ( ! $this->route_classifier->in_wcpos_namespace( $request->get_route() ) ) {
+		if ( ! $this->route_classifier->in_open_pdv_namespace( $request->get_route() ) ) {
 			return $result;
 		}
 
@@ -357,10 +357,10 @@ class API {
 		// Latch the till's store scope for the whole request (pro#425). Set
 		// unconditionally — including to null — so a scope never leaks from one
 		// dispatch into the next. Inner `wc/v3` forwards do not reach this line
-		// (they are outside the WCPOS namespace), which is exactly right: the
+		// (they are outside the Open PDV namespace), which is exactly right: the
 		// OUTER request owns the scope and stamps it onto the inner ones.
-		\WCPOS\WooCommercePOS\Sync\Store_Scope::set_current(
-			\WCPOS\WooCommercePOS\Sync\Store_Scope::resolve( $request )
+		\OpenPDV\Sync\Store_Scope::set_current(
+			\OpenPDV\Sync\Store_Scope::resolve( $request )
 		);
 
 		// CORS preflights carry no credentials (browsers strip Authorization from OPTIONS),
@@ -385,7 +385,7 @@ class API {
 			}
 		}
 
-		// Baseline permission gate: POS endpoints require access_woocommerce_pos; the three
+		// Baseline permission gate: POS endpoints require access_open_pdv; the three
 		// sync admin operations instead use their route-level manage_woocommerce check.
 		// Exempt public auth, printer-token polling, and authenticated receipt denials that need
 		// the receipt-specific error code.
@@ -396,12 +396,12 @@ class API {
 		$is_sync_admin_route                 = is_user_logged_in() && current_user_can( 'manage_woocommerce' ) && $this->route_classifier->is_admin_op( $route );
 
 		if ( ! $is_public_auth_route && ! $has_route_specific_permission_error && ! $is_printer_token_route && ! $is_sync_admin_route ) {
-			if ( ! current_user_can( 'access_woocommerce_pos' ) ) {
+			if ( ! current_user_can( 'access_open_pdv' ) ) {
 				if ( ! is_user_logged_in() ) {
 					$data = array( 'status' => 401 );
 					if ( null !== $this->auth_error ) {
 						$data['reason'] = $this->auth_error->get_error_code();
-						if ( 'woocommerce_pos_auth_token_expired' !== $data['reason'] ) {
+						if ( 'open_pdv_auth_token_expired' !== $data['reason'] ) {
 							Logger::warning(
 								'POS request refused: ' . $data['reason'] . ' — ' . $this->auth_error->get_error_message(),
 								array(
@@ -414,15 +414,15 @@ class API {
 					}
 
 					return new \WP_Error(
-						'woocommerce_pos_rest_unauthorized',
-						__( 'Authentication required.', 'woocommerce-pos' ),
+						'open_pdv_rest_unauthorized',
+						__( 'Authentication required.', 'open-pdv-for-woocommerce' ),
 						$data
 					);
 				}
 
 				return new \WP_Error(
 					'woocommerce_pos_rest_forbidden',
-					__( 'You do not have permission to access the POS.', 'woocommerce-pos' ),
+					__( 'You do not have permission to access the POS.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 403 )
 				);
 			}
@@ -431,7 +431,7 @@ class API {
 		$max_length = 10000;
 
 		// The sync sub-surface speaks its own wire contract (include = raw id
-		// list validated by its controllers); the wcpos_include/exclude rewrite
+		// list validated by its controllers); the open_pdv_include/exclude rewrite
 		// below is a legacy extended-WC-controller workaround and must not
 		// mangle sync routes.
 		if ( $this->route_classifier->is_rewrite_exempt( $route ) ) {
@@ -442,7 +442,7 @@ class API {
 		$include = $request->get_param( 'include' );
 		if ( $include ) {
 			$processed_include = $this->shorten_param_array( $include, $max_length );
-			$request->set_param( 'wcpos_include', $processed_include );
+			$request->set_param( 'open_pdv_include', $processed_include );
 			unset( $request['include'] );
 		}
 
@@ -450,7 +450,7 @@ class API {
 		$exclude = $request->get_param( 'exclude' );
 		if ( $exclude ) {
 			$processed_exclude = $this->shorten_param_array( $exclude, $max_length );
-			$request->set_param( 'wcpos_exclude', $processed_exclude );
+			$request->set_param( 'open_pdv_exclude', $processed_exclude );
 			unset( $request['exclude'] );
 		}
 
@@ -458,7 +458,7 @@ class API {
 	}
 
 	/**
-	 * Add the server pressure bucket to WCPOS REST responses.
+	 * Add the server pressure bucket to Open PDV REST responses.
 	 *
 	 * @param mixed           $response REST response.
 	 * @param WP_REST_Server  $server   REST server.
@@ -472,7 +472,7 @@ class API {
 		}
 
 		try {
-			if ( ! $response instanceof WP_HTTP_Response || ! $this->route_classifier->in_wcpos_namespace( $request->get_route() ) ) {
+			if ( ! $response instanceof WP_HTTP_Response || ! $this->route_classifier->in_open_pdv_namespace( $request->get_route() ) ) {
 				return $response;
 			}
 			$pressure_bucket = API\V2\Ping::pressure_bucket();
@@ -494,12 +494,12 @@ class API {
 	 * @param string          $route           Route matched for the request.
 	 * @param array           $handler         Route handler used for the request.
 	 *
-	 * @throws \Error Any Error other than a WCPOS file missing mid-update, unchanged.
+	 * @throws \Error Any Error other than a Open PDV file missing mid-update, unchanged.
 	 *
 	 * @return mixed
 	 */
 	public function rest_dispatch_request( $dispatch_result, $request, $route, $handler ) {
-		// Only process mapped WCPOS routes.
+		// Only process mapped Open PDV routes.
 		$controller = $this->registry->controller_for_route( $route );
 		if ( null === $controller ) {
 			return $dispatch_result;
@@ -542,11 +542,11 @@ class API {
 	}
 
 	/**
-	 * Put back the answer a WCPOS controller made on rest_dispatch_request.
+	 * Put back the answer a Open PDV controller made on rest_dispatch_request.
 	 *
 	 * When a later listener nulls that answer, core runs the paginated callback and the
 	 * POS would sync one page as the whole catalogue. Runs first on
-	 * rest_request_after_callbacks, so WCPOS telemetry, the error reporter and every
+	 * rest_request_after_callbacks, so Open PDV telemetry, the error reporter and every
 	 * other listener see the restored answer and may still change it. A WP_Error or an
 	 * error-status WP_REST_Response is never replaced: a later listener refused the
 	 * request (a 429, say), or the callback failed. A 2xx is still replaced, because it
@@ -574,25 +574,25 @@ class API {
 	}
 
 	/**
-	 * Run a WCPOS route's callback at the update-window boundary.
+	 * Run a Open PDV route's callback at the update-window boundary.
 	 *
-	 * Core's respond_to_request() calls the callback with no try/catch, so a WCPOS
+	 * Core's respond_to_request() calls the callback with no try/catch, so a Open PDV
 	 * class an in-place update has moved aside fatals the request. Running last on
 	 * rest_dispatch_request, after every other listener has had its chance to
 	 * answer or halt, this calls the callback itself and answers 503 +
 	 * Retry-After for that one failure so the POS retries. Every other Error is
-	 * rethrown untouched; non-WCPOS routes are never touched.
+	 * rethrown untouched; non-OpenPDV routes are never touched.
 	 *
 	 * @param mixed           $dispatch_result Dispatch result from earlier listeners.
 	 * @param WP_REST_Request $request         Request used to generate the response.
 	 * @param string          $route           Route matched for the request.
 	 * @param array           $handler         Route handler used for the request.
 	 *
-	 * @throws \Error Any Error other than a WCPOS file missing mid-update, unchanged.
+	 * @throws \Error Any Error other than a Open PDV file missing mid-update, unchanged.
 	 *
 	 * @return mixed
 	 */
-	public function rest_dispatch_wcpos_callback( $dispatch_result, $request, $route, $handler ) {
+	public function rest_dispatch_open_pdv_callback( $dispatch_result, $request, $route, $handler ) {
 		if ( null !== $dispatch_result || null === $this->registry->controller_for_route( (string) $route ) || ! isset( $handler['callback'] ) || ! \is_callable( $handler['callback'] ) ) {
 			return $dispatch_result;
 		}
@@ -605,9 +605,9 @@ class API {
 	}
 
 	/**
-	 * The 503 for a WCPOS file missing mid-update, or the error rethrown.
+	 * The 503 for a Open PDV file missing mid-update, or the error rethrown.
 	 *
-	 * @param \Error $error Error thrown by a WCPOS route.
+	 * @param \Error $error Error thrown by a Open PDV route.
 	 *
 	 * @throws \Error The same error, when it is anything else.
 	 *

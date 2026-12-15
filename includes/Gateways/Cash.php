@@ -4,16 +4,16 @@
  *
  * @author      Paul Kilmurray <paul@kilbot.com>
  *
- * @see        https://wcpos.com
+ * @see        https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Gateways;
+namespace OpenPDV\Gateways;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Payments\Abstract_POS_Gateway;
-use WCPOS\WooCommercePOS\Services\Order_Notes;
+use OpenPDV\Payments\Abstract_POS_Gateway;
+use OpenPDV\Services\Order_Notes;
 use WP_REST_Request;
 
 /**
@@ -25,10 +25,10 @@ class Cash extends Abstract_POS_Gateway {
 	 */
 	public function __construct() {
 		$this->id          = 'pos_cash';
-		$this->title       = /* translators: POS payment gateway label shown during checkout. */ __( 'Cash', 'woocommerce-pos' );
+		$this->title       = /* translators: POS payment gateway label shown during checkout. */ __( 'Cash', 'open-pdv-for-woocommerce' );
 		$this->description = '';
-		$this->icon = apply_filters( 'wcpos_cash_icon', '' );
-		$this->icon = apply_filters_deprecated( 'woocommerce_pos_cash_icon', array( $this->icon ), '2.0.0', 'wcpos_cash_icon' );
+		$this->icon = apply_filters( 'open_pdv_cash_icon', '' );
+		$this->icon = apply_filters_deprecated( 'open_pdv_cash_icon', array( $this->icon ), '2.0.0', 'open_pdv_cash_icon' );
 		$this->has_fields  = true;
 		$this->enabled     = 'no';
 		$this->supports    = array( 'products', 'refunds' );
@@ -82,15 +82,15 @@ class Cash extends Abstract_POS_Gateway {
 		echo '
 		<div class="form-row" id="pos-cash-tendered_field" style="display: flex; justify-content: space-between;">
 			<div style="flex: 1;">
-				<label for="pos-cash-tendered" style="padding-left:0">' . /* translators: Cash checkout field label for the amount of money received from the customer. */ esc_html__( 'Amount Tendered', 'woocommerce-pos' ) . '</label>
+				<label for="pos-cash-tendered" style="padding-left:0">' . /* translators: Cash checkout field label for the amount of money received from the customer. */ esc_html__( 'Amount Tendered', 'open-pdv-for-woocommerce' ) . '</label>
 				<div class="input-group">
 					' . wp_kses_post( $left_addon ) . '
-					<input type="text" class="form-control" name="pos-cash-tendered" id="pos-cash-tendered" maxlength="20" data-numpad="cash" data-label="' . /* translators: Cash numpad label for the amount of money received from the customer. */ esc_attr__( 'Amount Tendered', 'woocommerce-pos' ) . '" data-placement="bottom" data-value="{{total}}">
+					<input type="text" class="form-control" name="pos-cash-tendered" id="pos-cash-tendered" maxlength="20" data-numpad="cash" data-label="' . /* translators: Cash numpad label for the amount of money received from the customer. */ esc_attr__( 'Amount Tendered', 'open-pdv-for-woocommerce' ) . '" data-placement="bottom" data-value="{{total}}">
 					' . wp_kses_post( $right_addon ) . '
 				</div>
 			</div>
 			<div style="flex: 1;">
-				<label style="padding-left:0">' . /* translators: Cash checkout label for money returned to the customer when the received amount exceeds the total. */ esc_html__( 'Change', 'woocommerce-pos' ) . '</label>
+				<label style="padding-left:0">' . /* translators: Cash checkout label for money returned to the customer when the received amount exceeds the total. */ esc_html__( 'Change', 'open-pdv-for-woocommerce' ) . '</label>
 				<div id="pos-cash-change-display"></div>
 			</div>';
 		wp_nonce_field( 'pos_cash_payment_nonce', 'pos_cash_payment_nonce_field' );
@@ -132,7 +132,7 @@ class Cash extends Abstract_POS_Gateway {
 	public function process_payment( $order_id ): array {
 		// Check nonce.
 		if ( ! isset( $_POST['pos_cash_payment_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['pos_cash_payment_nonce_field'] ) ), 'pos_cash_payment_nonce' ) ) {
-			wp_die( /* translators: Checkout error shown when cash nonce validation fails. */ esc_html__( 'Nonce verification failed', 'woocommerce-pos' ) );
+			wp_die( /* translators: Checkout error shown when cash nonce validation fails. */ esc_html__( 'Nonce verification failed', 'open-pdv-for-woocommerce' ) );
 		}
 
 		// get order object.
@@ -148,7 +148,7 @@ class Cash extends Abstract_POS_Gateway {
 			$order,
 			$tendered,
 			/* translators: Checkout error shown when the cash amount tendered is less than the order balance. */
-			__( 'Enter the full amount here, or use the Cash tile to take a part payment.', 'woocommerce-pos' )
+			__( 'Enter the full amount here, or use the Cash tile to take a part payment.', 'open-pdv-for-woocommerce' )
 		);
 		if ( is_wp_error( $result ) ) {
 			wc_add_notice( $result->get_error_message(), 'error' );
@@ -162,7 +162,7 @@ class Cash extends Abstract_POS_Gateway {
 		// Return thankyou redirect
 		// $redirect = add_query_arg(array(
 		// 'wcpos' => 1,
-		// ), get_home_url( null, '/wcpos-checkout/order-received/' . $order->get_id() ));.
+		// ), get_home_url( null, '/open-pdv-checkout/order-received/' . $order->get_id() ));.
 
 		return array(
 			'result'   => 'success',
@@ -171,7 +171,7 @@ class Cash extends Abstract_POS_Gateway {
 	}
 
 	/**
-	 * Record the refund and, outside WCPOS, note that no money was sent.
+	 * Record the refund and, outside Open PDV, note that no money was sent.
 	 *
 	 * @param int        $order_id Order ID.
 	 * @param float|null $amount   Refund amount.
@@ -201,9 +201,9 @@ class Cash extends Abstract_POS_Gateway {
 
 		// construct message.
 		if ( $tendered && $change ) {
-			$message = /* translators: Order note label for the cash amount received from the customer at checkout. */ __( 'Amount Tendered', 'woocommerce-pos' ) . ': ';
+			$message = /* translators: Order note label for the cash amount received from the customer at checkout. */ __( 'Amount Tendered', 'open-pdv-for-woocommerce' ) . ': ';
 			$message .= wc_price( $tendered, array( 'currency' => $order->get_currency() ) ) . '<br>';
-			$message .= /* translators: Money returned to the customer after a cash payment. */ _x( 'Change', 'Money returned from cash sale', 'woocommerce-pos' ) . ': ';
+			$message .= /* translators: Money returned to the customer after a cash payment. */ _x( 'Change', 'Money returned from cash sale', 'open-pdv-for-woocommerce' ) . ': ';
 			$message .= wc_price( $change, array( 'currency' => $order->get_currency() ) );
 		}
 
@@ -247,7 +247,7 @@ class Cash extends Abstract_POS_Gateway {
 		$result = $this->apply_tendered_payment(
 			$order,
 			$tendered,
-			__( 'Partial cash payments are not supported by the POS API checkout flow.', 'woocommerce-pos' )
+			__( 'Partial cash payments are not supported by the POS API checkout flow.', 'open-pdv-for-woocommerce' )
 		);
 		if ( is_wp_error( $result ) ) {
 			return $result;
@@ -280,15 +280,15 @@ class Cash extends Abstract_POS_Gateway {
 
 		if ( (float) $tendered < 0 ) {
 			return new \WP_Error(
-				'wcpos_invalid_tendered_amount',
+				'open_pdv_invalid_tendered_amount',
 				/* translators: Checkout validation error for the cash amount received from the customer. */
-				__( 'Tendered amount must be zero or greater.', 'woocommerce-pos' ),
+				__( 'Tendered amount must be zero or greater.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
 
 		if ( (float) $tendered < (float) $order->get_total() ) {
-			return new \WP_Error( 'wcpos_partial_cash_not_supported', $short_message, array( 'status' => 400 ) );
+			return new \WP_Error( 'open_pdv_partial_cash_not_supported', $short_message, array( 'status' => 400 ) );
 		}
 
 		$change = $tendered > $order->get_total() ? wc_format_decimal( floatval( $tendered ) - floatval( $order->get_total() ) ) : '0';

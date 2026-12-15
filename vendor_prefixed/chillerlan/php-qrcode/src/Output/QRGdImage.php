@@ -10,10 +10,10 @@
  *
  * @noinspection PhpComposerExtensionStubsInspection
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Output;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Output;
 
-use WCPOS\Vendor\chillerlan\QRCode\Data\QRMatrix;
-use WCPOS\Vendor\chillerlan\Settings\SettingsContainerInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\QRMatrix;
+use OpenPDV\Vendor\chillerlan\Settings\SettingsContainerInterface;
 use ErrorException;
 use Throwable;
 use function array_values, count, extension_loaded, imagebmp, imagecolorallocate, imagecolortransparent, imagecreatetruecolor, imagefilledellipse, imagefilledrectangle, imagegif, imagejpeg, imagepng, imagescale, imagetypes, imagewebp, intdiv, intval, is_array, is_numeric, max, min, ob_end_clean, ob_get_contents, ob_start, restore_error_handler, set_error_handler, sprintf;

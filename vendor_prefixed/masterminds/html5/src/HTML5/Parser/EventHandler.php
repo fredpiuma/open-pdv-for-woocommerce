@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Masterminds\HTML5\Parser;
+namespace OpenPDV\Vendor\Masterminds\HTML5\Parser;
 
 /**
  * Standard events for HTML5.

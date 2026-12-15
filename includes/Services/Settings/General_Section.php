@@ -2,12 +2,12 @@
 /**
  * General Settings Section.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services\Settings;
+namespace OpenPDV\Services\Settings;
 
-use WCPOS\WooCommercePOS\Services\Store_Defaults;
+use OpenPDV\Services\Store_Defaults;
 
 /**
  * The General Settings Section: store identity, POS behaviour toggles, and

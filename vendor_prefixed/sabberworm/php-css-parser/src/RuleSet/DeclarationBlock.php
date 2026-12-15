@@ -1,25 +1,25 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\RuleSet;
+namespace OpenPDV\Vendor\Sabberworm\CSS\RuleSet;
 
-use WCPOS\Vendor\Sabberworm\CSS\Comment\Comment;
-use WCPOS\Vendor\Sabberworm\CSS\Comment\CommentContainer;
-use WCPOS\Vendor\Sabberworm\CSS\CSSElement;
-use WCPOS\Vendor\Sabberworm\CSS\CSSList\CSSList;
-use WCPOS\Vendor\Sabberworm\CSS\CSSList\CSSListItem;
-use WCPOS\Vendor\Sabberworm\CSS\CSSList\KeyFrame;
-use WCPOS\Vendor\Sabberworm\CSS\OutputFormat;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\OutputException;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\ParserState;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedEOFException;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Position;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Positionable;
-use WCPOS\Vendor\Sabberworm\CSS\Property\Declaration;
-use WCPOS\Vendor\Sabberworm\CSS\Property\KeyframeSelector;
-use WCPOS\Vendor\Sabberworm\CSS\Property\Selector;
-use WCPOS\Vendor\Sabberworm\CSS\Settings;
+use OpenPDV\Vendor\Sabberworm\CSS\Comment\Comment;
+use OpenPDV\Vendor\Sabberworm\CSS\Comment\CommentContainer;
+use OpenPDV\Vendor\Sabberworm\CSS\CSSElement;
+use OpenPDV\Vendor\Sabberworm\CSS\CSSList\CSSList;
+use OpenPDV\Vendor\Sabberworm\CSS\CSSList\CSSListItem;
+use OpenPDV\Vendor\Sabberworm\CSS\CSSList\KeyFrame;
+use OpenPDV\Vendor\Sabberworm\CSS\OutputFormat;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\OutputException;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\ParserState;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedEOFException;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Position;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Positionable;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\Declaration;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\KeyframeSelector;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\Selector;
+use OpenPDV\Vendor\Sabberworm\CSS\Settings;
 /**
  * This class represents a `RuleSet` constrained by a `Selector`.
  *

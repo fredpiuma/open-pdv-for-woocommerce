@@ -5,7 +5,7 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf;
+namespace OpenPDV\Vendor\Dompdf;
 
 class Helpers
 {
@@ -738,7 +738,7 @@ class Helpers
                     $bits = (int) $meta["bits"];
                     $channels = $bits > 24 ? 4 : 3;
                 } elseif (\strpos($data, "<svg") !== \false) {
-                    $doc = new \WCPOS\Vendor\Svg\Document();
+                    $doc = new \OpenPDV\Vendor\Svg\Document();
                     if (\property_exists($doc, 'allowExternalReferences')) {
                         $doc->allowExternalReferences = \true;
                     }

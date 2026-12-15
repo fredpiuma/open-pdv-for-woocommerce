@@ -2,10 +2,10 @@
 /**
  * Products_Controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -18,11 +18,11 @@ use WC_Data;
 use WC_Product;
 use WC_Product_Variable;
 use WC_REST_Products_Controller;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Barcode_Field;
-use WCPOS\WooCommercePOS\Services\Variable_Price_Range;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
-use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
+use OpenPDV\Logger;
+use OpenPDV\Services\Barcode_Field;
+use OpenPDV\Services\Variable_Price_Range;
+use OpenPDV\Sync\Collection_Rules;
+use OpenPDV\Sync\Pos_Visibility;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -30,12 +30,12 @@ use WP_REST_Response;
 /**
  * Products controller class.
  *
- * @NOTE: methods not prefixed with wcpos_ will override WC_REST_Products_Controller methods
+ * @NOTE: methods not prefixed with open_pdv_ will override WC_REST_Products_Controller methods
  */
 class Products_Controller extends WC_REST_Products_Controller {
 	use Traits\Product_Helpers;
 	use Traits\Uuid_Handler;
-	use Traits\WCPOS_REST_API;
+	use Traits\OPEN_PDV_REST_API;
 
 	/**
 	 * Endpoint namespace.
@@ -53,16 +53,16 @@ class Products_Controller extends WC_REST_Products_Controller {
 
 	/**
 	 * Request keys the product Collection Rules plan reads on this lane
-	 * (sort, search, and the `wcpos_include`/`wcpos_exclude` id sets).
+	 * (sort, search, and the `open_pdv_include`/`open_pdv_exclude` id sets).
 	 *
 	 * @var array
 	 */
-	private const WCPOS_SORT_PARAM_MAP = array(
+	private const OPEN_PDV_SORT_PARAM_MAP = array(
 		'orderby' => 'orderby',
 		'order'   => 'order',
 		'search'  => 'search',
-		'include' => 'wcpos_include',
-		'exclude' => 'wcpos_exclude',
+		'include' => 'open_pdv_include',
+		'exclude' => 'open_pdv_exclude',
 	);
 
 	/**
@@ -70,7 +70,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 *
 	 * @var array|null
 	 */
-	protected $wcpos_parent_collection_params = null;
+	protected $open_pdv_parent_collection_params = null;
 
 	/**
 	 * Dispatch request to parent controller, or override if needed.
@@ -83,15 +83,15 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 * @return mixed $dispatch_result Dispatch result, will be used if not empty.
 	 */
 	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
-		add_filter( 'woocommerce_rest_prepare_product_object', array( $this, 'wcpos_product_response' ), 10, 3 );
-		add_filter( 'woocommerce_rest_pre_insert_product_object', array( $this, 'wcpos_pre_insert_product_object' ), 10, 3 );
+		add_filter( 'woocommerce_rest_prepare_product_object', array( $this, 'open_pdv_product_response' ), 10, 3 );
+		add_filter( 'woocommerce_rest_pre_insert_product_object', array( $this, 'open_pdv_pre_insert_product_object' ), 10, 3 );
 
 		/*
 		 * Check if the request is for all products and if the 'posts_per_page' is set to -1.
 		 * Optimised query for getting all product IDs.
 		 */
 		if ( Bulk_ID_Fast_Path::supports_request( $request ) ) {
-			return $this->wcpos_get_all_posts( $request );
+			return $this->open_pdv_get_all_posts( $request );
 		}
 
 		return $dispatch_result;
@@ -104,7 +104,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 * @return \WP_Error|\WP_REST_Response
 	 */
 	public function get_items( $request ) {
-		$plan = Collection_Rules::for_request( 'products', $request, self::WCPOS_SORT_PARAM_MAP );
+		$plan = Collection_Rules::for_request( 'products', $request, self::OPEN_PDV_SORT_PARAM_MAP );
 		return $plan->around(
 			function () use ( $request ) {
 				return parent::get_items( $request );
@@ -120,7 +120,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function create_item( $request ) {
-		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		$invalid_meta = $this->open_pdv_sanitize_meta_data_param( $request );
 		if ( is_wp_error( $invalid_meta ) ) {
 			return $invalid_meta;
 		}
@@ -136,7 +136,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function update_item( $request ) {
-		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		$invalid_meta = $this->open_pdv_sanitize_meta_data_param( $request );
 		if ( is_wp_error( $invalid_meta ) ) {
 			return $invalid_meta;
 		}
@@ -159,7 +159,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 		// Add the 'barcode' property if 'properties' exists and is an array.
 		if ( isset( $schema['properties'] ) && \is_array( $schema['properties'] ) ) {
 			$schema['properties']['barcode'] = array(
-				'description' => /* translators: REST API schema field label or error message. */ __( 'Barcode', 'woocommerce-pos' ),
+				'description' => /* translators: REST API schema field label or error message. */ __( 'Barcode', 'open-pdv-for-woocommerce' ),
 				'type'        => 'string',
 				'context'     => array( 'view', 'edit' ),
 				'readonly'    => false,
@@ -168,7 +168,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 
 		// Check for 'stock_quantity' and allow decimal.
 		// Note: 'number' is the valid JSON schema type for decimals (not 'float').
-		if ( $this->wcpos_allow_decimal_quantities() &&
+		if ( $this->open_pdv_allow_decimal_quantities() &&
 			isset( $schema['properties']['stock_quantity'] ) &&
 			\is_array( $schema['properties']['stock_quantity'] ) ) {
 			$schema['properties']['stock_quantity']['type'] = 'number';
@@ -188,7 +188,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 * @return array $params The collection parameters.
 	 */
 	public function get_collection_params() {
-		$params = $this->wcpos_get_parent_collection_params();
+		$params = $this->open_pdv_get_parent_collection_params();
 
 		// Check if 'per_page' parameter exists and has a 'minimum' key before modifying.
 		if ( isset( $params['per_page'] ) && \is_array( $params['per_page'] ) ) {
@@ -201,17 +201,17 @@ class Products_Controller extends WC_REST_Products_Controller {
 			$params['search']['sanitize_callback'] = 'rest_sanitize_request_arg';
 		}
 
-		if ( ! $this->wcpos_parent_collection_supports_param( 'brand' ) ) {
+		if ( ! $this->open_pdv_parent_collection_supports_param( 'brand' ) ) {
 			$params['brand'] = array(
-				'description'       => /* translators: REST API collection parameter description. */ __( 'Limit result set to products assigned to brand IDs or slugs, separated by commas.', 'woocommerce-pos' ),
+				'description'       => /* translators: REST API collection parameter description. */ __( 'Limit result set to products assigned to brand IDs or slugs, separated by commas.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'string',
 				'validate_callback' => 'rest_validate_request_arg',
 			);
 		}
 
-		if ( ! $this->wcpos_parent_collection_supports_param( 'brand_operator' ) ) {
+		if ( ! $this->open_pdv_parent_collection_supports_param( 'brand_operator' ) ) {
 			$params['brand_operator'] = array(
-				'description'       => /* translators: REST API collection parameter description. */ __( 'Operator to compare product brand terms.', 'woocommerce-pos' ),
+				'description'       => /* translators: REST API collection parameter description. */ __( 'Operator to compare product brand terms.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'string',
 				'enum'              => array( 'in', 'not_in', 'and' ),
 				'default'           => 'in',
@@ -219,9 +219,9 @@ class Products_Controller extends WC_REST_Products_Controller {
 			);
 		}
 
-		if ( ! $this->wcpos_parent_collection_supports_param( 'category_operator' ) ) {
+		if ( ! $this->open_pdv_parent_collection_supports_param( 'category_operator' ) ) {
 			$params['category_operator'] = array(
-				'description'       => /* translators: REST API collection parameter description. */ __( 'Operator to compare product category terms.', 'woocommerce-pos' ),
+				'description'       => /* translators: REST API collection parameter description. */ __( 'Operator to compare product category terms.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'string',
 				'enum'              => array( 'in', 'not_in', 'and' ),
 				'default'           => 'in',
@@ -229,9 +229,9 @@ class Products_Controller extends WC_REST_Products_Controller {
 			);
 		}
 
-		if ( ! $this->wcpos_parent_collection_supports_param( 'tag_operator' ) ) {
+		if ( ! $this->open_pdv_parent_collection_supports_param( 'tag_operator' ) ) {
 			$params['tag_operator'] = array(
-				'description'       => /* translators: REST API collection parameter description. */ __( 'Operator to compare product tag terms.', 'woocommerce-pos' ),
+				'description'       => /* translators: REST API collection parameter description. */ __( 'Operator to compare product tag terms.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'string',
 				'enum'              => array( 'in', 'not_in', 'and' ),
 				'default'           => 'in',
@@ -261,14 +261,14 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 *
 	 * @return WP_REST_Response $response The response object.
 	 */
-	public function wcpos_product_response( WP_REST_Response $response, WC_Product $product, WP_REST_Request $request ): WP_REST_Response {
+	public function open_pdv_product_response( WP_REST_Response $response, WC_Product $product, WP_REST_Request $request ): WP_REST_Response {
 		$data = $response->get_data();
 
 		// Add the UUID to the product response.
 		$this->maybe_add_post_uuid( $product );
 
 		// Add the barcode to the product response.
-		$data['barcode'] = $this->wcpos_get_barcode( $product );
+		$data['barcode'] = $this->open_pdv_get_barcode( $product );
 
 		// Check if the response has an image.
 		if ( isset( $data['images'] ) && ! empty( $data['images'] ) ) {
@@ -291,7 +291,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 		 */
 		if ( $product->is_type( 'variable' ) && $product instanceof WC_Product_Variable ) {
 			$minimum_price = '';
-			$price_array   = $this->wcpos_get_variable_product_price_ranges( $product, $minimum_price );
+			$price_array   = $this->open_pdv_get_variable_product_price_ranges( $product, $minimum_price );
 
 			// A simple-to-variable conversion can leave old simple price fields on the
 			// parent. Serve the current minimum, but do not pair independent regular and
@@ -320,10 +320,10 @@ class Products_Controller extends WC_REST_Products_Controller {
 		}
 
 		// Parse the meta data before returning the response.
-		$data['meta_data'] = $this->wcpos_parse_meta_data( $product );
+		$data['meta_data'] = $this->open_pdv_parse_meta_data( $product );
 
 		// Estimate response size and log if excessive.
-		$this->wcpos_estimate_response_size( $data, $product->get_id(), 'Product' );
+		$this->open_pdv_estimate_response_size( $data, $product->get_id(), 'Product' );
 
 		// Set any changes to the response data.
 		$response->set_data( $data );
@@ -347,7 +347,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 * @return array{price: array{min: string, max: string}, regular_price: array{min: string, max: string},
 	 *               sale_price: array{min: string, max: string}}
 	 */
-	private function wcpos_get_variable_product_price_ranges( WC_Product_Variable $product, ?string &$minimum_price = null ): array {
+	private function open_pdv_get_variable_product_price_ranges( WC_Product_Variable $product, ?string &$minimum_price = null ): array {
 		$computed      = Variable_Price_Range::for( $product, Variable_Price_Range::FORMAT_DECIMAL );
 		$minimum_price = $computed['minimum_price'];
 
@@ -367,7 +367,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 *
 	 * @return WC_Data|WP_Error
 	 */
-	public function wcpos_pre_insert_product_object( $object, WP_REST_Request $request, $creating ) {
+	public function open_pdv_pre_insert_product_object( $object, WP_REST_Request $request, $creating ) {
 		if ( is_wp_error( $object ) || ! $object instanceof WC_Data ) {
 			return $object;
 		}
@@ -382,15 +382,15 @@ class Products_Controller extends WC_REST_Products_Controller {
 	/**
 	 * Check whether the parent WooCommerce REST controller already supports a collection param.
 	 *
-	 * If WooCommerce adds native REST support for Store API-style product filters, WCPOS
+	 * If WooCommerce adds native REST support for Store API-style product filters, Open PDV
 	 * should defer to the parent implementation instead of adding duplicate tax queries.
 	 *
 	 * @param string $param Collection parameter name.
 	 *
 	 * @return bool
 	 */
-	protected function wcpos_parent_collection_supports_param( string $param ): bool {
-		$params = $this->wcpos_get_parent_collection_params();
+	protected function open_pdv_parent_collection_supports_param( string $param ): bool {
+		$params = $this->open_pdv_get_parent_collection_params();
 
 		return isset( $params[ $param ] );
 	}
@@ -400,12 +400,12 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 *
 	 * @return array
 	 */
-	protected function wcpos_get_parent_collection_params(): array {
-		if ( null === $this->wcpos_parent_collection_params ) {
-			$this->wcpos_parent_collection_params = parent::get_collection_params();
+	protected function open_pdv_get_parent_collection_params(): array {
+		if ( null === $this->open_pdv_parent_collection_params ) {
+			$this->open_pdv_parent_collection_params = parent::get_collection_params();
 		}
 
-		return $this->wcpos_parent_collection_params;
+		return $this->open_pdv_parent_collection_params;
 	}
 
 	/**
@@ -416,7 +416,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 *
 	 * @return array{field?:string,terms?:array<int,int|string>}
 	 */
-	protected function wcpos_get_store_api_tax_terms_from_request( WP_REST_Request $request, string $param ): array {
+	protected function open_pdv_get_store_api_tax_terms_from_request( WP_REST_Request $request, string $param ): array {
 		$value = $request->get_param( $param );
 
 		if ( empty( $value ) ) {
@@ -449,7 +449,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 *
 	 * @return string
 	 */
-	protected function wcpos_get_store_api_tax_operator( ?string $operator ): string {
+	protected function open_pdv_get_store_api_tax_operator( ?string $operator ): string {
 		$operators = array(
 			'and'    => 'AND',
 			'in'     => 'IN',
@@ -467,9 +467,9 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 *
 	 * @return array
 	 */
-	protected function wcpos_apply_store_api_tax_operator_fallbacks( array $args, WP_REST_Request $request ): array {
-		if ( ! $this->wcpos_parent_collection_supports_param( 'brand' ) ) {
-			$brand_terms = $this->wcpos_get_store_api_tax_terms_from_request( $request, 'brand' );
+	protected function open_pdv_apply_store_api_tax_operator_fallbacks( array $args, WP_REST_Request $request ): array {
+		if ( ! $this->open_pdv_parent_collection_supports_param( 'brand' ) ) {
+			$brand_terms = $this->open_pdv_get_store_api_tax_terms_from_request( $request, 'brand' );
 			if ( isset( $brand_terms['field'], $brand_terms['terms'] ) && taxonomy_exists( 'product_brand' ) ) {
 				if ( ! isset( $args['tax_query'] ) || ! \is_array( $args['tax_query'] ) ) {
 					$args['tax_query'] = array();
@@ -479,7 +479,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 					'taxonomy' => 'product_brand',
 					'field'    => $brand_terms['field'],
 					'terms'    => $brand_terms['terms'],
-					'operator' => $this->wcpos_get_store_api_tax_operator( $request->get_param( 'brand_operator' ) ),
+					'operator' => $this->open_pdv_get_store_api_tax_operator( $request->get_param( 'brand_operator' ) ),
 				);
 			}
 		}
@@ -491,7 +491,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 		$query_params       = $request->get_query_params();
 
 		foreach ( $operator_fallbacks as $param => $taxonomy ) {
-			if ( $this->wcpos_parent_collection_supports_param( $param ) || ! array_key_exists( $param, $query_params ) ) {
+			if ( $this->open_pdv_parent_collection_supports_param( $param ) || ! array_key_exists( $param, $query_params ) ) {
 				continue;
 			}
 
@@ -499,10 +499,10 @@ class Products_Controller extends WC_REST_Products_Controller {
 				continue;
 			}
 
-			$args['tax_query'] = $this->wcpos_replace_tax_query_operator_for_taxonomy(
+			$args['tax_query'] = $this->open_pdv_replace_tax_query_operator_for_taxonomy(
 				$args['tax_query'],
 				$taxonomy,
-				$this->wcpos_get_store_api_tax_operator( $request->get_param( $param ) )
+				$this->open_pdv_get_store_api_tax_operator( $request->get_param( $param ) )
 			);
 		}
 
@@ -518,7 +518,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 *
 	 * @return array
 	 */
-	protected function wcpos_replace_tax_query_operator_for_taxonomy( array $tax_query, string $taxonomy, string $operator ): array {
+	protected function open_pdv_replace_tax_query_operator_for_taxonomy( array $tax_query, string $taxonomy, string $operator ): array {
 		foreach ( $tax_query as $key => $clause ) {
 			if ( ! \is_array( $clause ) || ! isset( $clause['taxonomy'] ) || $taxonomy !== $clause['taxonomy'] ) {
 				continue;
@@ -538,7 +538,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 *
 	 * @return WP_Error|WP_REST_Response
 	 */
-	public function wcpos_get_all_posts( $request ) {
+	public function open_pdv_get_all_posts( $request ) {
 		global $wpdb;
 
 		$start_time = microtime( true );
@@ -576,7 +576,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 */
 	protected function prepare_objects_query( $request ) {
 		$args = parent::prepare_objects_query( $request );
-		$args = $this->wcpos_apply_store_api_tax_operator_fallbacks( $args, $request );
+		$args = $this->open_pdv_apply_store_api_tax_operator_fallbacks( $args, $request );
 
 		/*
 		 * The POS sorts (`sku`, `barcode`, `stock_quantity`, `stock_status`) are NOT

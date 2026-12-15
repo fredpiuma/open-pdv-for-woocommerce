@@ -1,4 +1,4 @@
-import { Footer as UIFooter } from '@wcpos/ui';
+import { Footer as UIFooter } from '@open-pdv/ui';
 
 import { t } from '../translations';
 

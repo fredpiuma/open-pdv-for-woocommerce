@@ -4,17 +4,17 @@
  *
  * @author Paul Kilmurray <paul@kilbot.com>
  *
- * @see    https://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see    https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 use Automattic\WooCommerce\StoreApi\Exceptions\NotPurchasableException;
 use Automattic\WooCommerce\StoreApi\Exceptions\RouteException;
 use WC_Product;
 use WC_Product_Variation;
-use WCPOS\WooCommercePOS\Services\Settings;
+use OpenPDV\Services\Settings;
 use WP_Query;
 
 /**
@@ -490,7 +490,7 @@ class Products {
 	 * Whether the request is a storefront rather than an operator context.
 	 */
 	private function is_storefront_request(): bool {
-		return ! ( is_admin() || wcpos_request() || $this->is_cli_request() || $this->is_operator_rest_request() );
+		return ! ( is_admin() || open_pdv_request() || $this->is_cli_request() || $this->is_operator_rest_request() );
 	}
 
 	/**
@@ -523,8 +523,8 @@ class Products {
 		 * @param bool      $hide  Whether to exclude POS Only products from this query.
 		 * @param \WP_Query $query The query being decided.
 		 */
-		$filtered = apply_filters( 'wcpos_hide_pos_only_products', $hide, $query );
-		return (bool) apply_filters_deprecated( 'woocommerce_pos_hide_pos_only_products', array( $filtered, $query ), '2.0.0', 'wcpos_hide_pos_only_products' );
+		$filtered = apply_filters( 'open_pdv_hide_pos_only_products', $hide, $query );
+		return (bool) apply_filters_deprecated( 'open_pdv_hide_pos_only_products', array( $filtered, $query ), '2.0.0', 'open_pdv_hide_pos_only_products' );
 	}
 
 	/**
@@ -630,7 +630,7 @@ class Products {
 		if ( $pos_only ) {
 			// @phpstan-ignore-next-line.
 			throw new NotPurchasableException(
-				'woocommerce_pos_product_not_purchasable',
+				'open_pdv_product_not_purchasable',
 				esc_html( $product->get_name() )
 			);
 		}

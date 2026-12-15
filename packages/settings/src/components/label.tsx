@@ -10,12 +10,12 @@ interface LabelProps {
 
 function Label({ children, tip }: LabelProps) {
 	return (
-		<div className="wcpos:flex wcpos:items-center wcpos:gap-2">
+		<div className="openpdv:flex openpdv:items-center openpdv:gap-2">
 			{children}
 			{tip && (
 				<Tooltip text={tip}>
-					<span className="wcpos:inline-flex wcpos:text-gray-300">
-						<HelpIcon className="wcpos:h-4 wcpos:w-4" fill="currentColor" />
+					<span className="openpdv:inline-flex openpdv:text-gray-300">
+						<HelpIcon className="openpdv:h-4 openpdv:w-4" fill="currentColor" />
 					</span>
 				</Tooltip>
 			)}

@@ -2,15 +2,15 @@
 /**
  * Coupon types contract controller.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_REST_Controller;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Server;
@@ -54,9 +54,9 @@ class Coupon_Types_Controller extends WC_REST_Controller {
 	 * @return bool|WP_Error
 	 */
 	public function get_items_permissions_check( $request ) {
-		return current_user_can( 'access_woocommerce_pos' )
+		return current_user_can( 'access_open_pdv' )
 			? true
-			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot view coupon types.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot view coupon types.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -84,7 +84,7 @@ class Coupon_Types_Controller extends WC_REST_Controller {
 		 *     (`coupon_lines[].discount`, `discount_tax`, `discount_total`, `total`) carry the store's amount,
 		 *     capped at what the order allows;
 		 * (2) the balance behind it is settled when the order reaches a paid status, and at no other time;
-		 * (3) it answers `wcpos_payment_pre_capture` whenever the amount it would settle is no longer the
+		 * (3) it answers `open_pdv_payment_pre_capture` whenever the amount it would settle is no longer the
 		 *     amount on the order.
 		 * A plugin that cannot keep all three must not declare the type.
 		 *
@@ -97,9 +97,9 @@ class Coupon_Types_Controller extends WC_REST_Controller {
 		 *
 		 * @param array $descriptors The declared coupon types. Default empty.
 		 */
-		$declared = apply_filters( 'wcpos_coupon_type_descriptors', array() );
+		$declared = apply_filters( 'open_pdv_coupon_type_descriptors', array() );
 		if ( ! is_array( $declared ) ) {
-			Logger::log( 'WCPOS coupon types: the wcpos_coupon_type_descriptors filter did not return a list; no types declared.' );
+			Logger::log( 'Open PDV coupon types: the open_pdv_coupon_type_descriptors filter did not return a list; no types declared.' );
 			return array();
 		}
 
@@ -108,15 +108,15 @@ class Coupon_Types_Controller extends WC_REST_Controller {
 			$type     = is_array( $entry ) && is_string( $entry['type'] ?? null ) ? $entry['type'] : null;
 			$provider = is_array( $entry ) && is_string( $entry['provider'] ?? null ) ? $entry['provider'] : null;
 			if ( ! is_array( $entry ) ) {
-				$message = 'WCPOS coupon types: dropped a declared entry that is not an object.';
+				$message = 'Open PDV coupon types: dropped a declared entry that is not an object.';
 			} elseif ( null === $type || '' === $type ) {
-				$message = 'WCPOS coupon types: dropped an entry with no type.';
+				$message = 'Open PDV coupon types: dropped an entry with no type.';
 			} elseif ( in_array( $type, array( 'percent', 'fixed_cart', 'fixed_product' ), true ) ) {
-				$message = 'WCPOS coupon types: dropped a core coupon type, which cannot be redeclared.';
+				$message = 'Open PDV coupon types: dropped a core coupon type, which cannot be redeclared.';
 			} elseif ( 'store' !== ( $entry['calc'] ?? null ) || 'none' !== ( $entry['offline'] ?? null ) ) {
-				$message = 'WCPOS coupon types: dropped a type whose calc or offline value is not supported.';
+				$message = 'Open PDV coupon types: dropped a type whose calc or offline value is not supported.';
 			} elseif ( isset( $kept[ $type ] ) ) {
-				$message = 'WCPOS coupon types: dropped a repeated type; the first declaration wins.';
+				$message = 'Open PDV coupon types: dropped a repeated type; the first declaration wins.';
 			} else {
 				$kept[ $type ] = array(
 					'type'     => $type,
@@ -142,7 +142,7 @@ class Coupon_Types_Controller extends WC_REST_Controller {
 	public function get_item_schema(): array {
 		return array(
 			'$schema'    => 'http://json-schema.org/draft-04/schema#',
-			'title'      => 'wcpos_coupon_types',
+			'title'      => 'open_pdv_coupon_types',
 			'type'       => 'object',
 			'properties' => array(
 				'schema'       => array( 'type' => 'integer' ),

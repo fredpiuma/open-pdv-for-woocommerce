@@ -5,10 +5,10 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\FrameReflower;
+namespace OpenPDV\Vendor\Dompdf\FrameReflower;
 
-use WCPOS\Vendor\Dompdf\FrameDecorator\Block as BlockFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameDecorator\ListBullet as ListBulletFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\Block as BlockFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\ListBullet as ListBulletFrameDecorator;
 /**
  * Reflows list bullets
  *

@@ -5,10 +5,10 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib\Table\Type;
+namespace OpenPDV\Vendor\FontLib\Table\Type;
 
-use WCPOS\Vendor\FontLib\Table\Table;
-use WCPOS\Vendor\FontLib\TrueType\File;
+use OpenPDV\Vendor\FontLib\Table\Table;
+use OpenPDV\Vendor\FontLib\TrueType\File;
 /**
  * `post` font table.
  *

@@ -18,13 +18,13 @@ function ErrorFallback({
 	const errorMessage = getErrorMessage(error);
 
 	return (
-		<div className="wcpos:p-6 wcpos:text-center">
-			<p className="wcpos:text-red-600 wcpos:mb-2">{t('layout.error')}</p>
-			<p className="wcpos:text-sm wcpos:text-gray-500 wcpos:mb-4">{errorMessage}</p>
+		<div className="openpdv:p-6 openpdv:text-center">
+			<p className="openpdv:text-red-600 openpdv:mb-2">{t('layout.error')}</p>
+			<p className="openpdv:text-sm openpdv:text-gray-500 openpdv:mb-4">{errorMessage}</p>
 			<button
 				type="button"
 				onClick={resetErrorBoundary}
-				className="wcpos:px-4 wcpos:py-2 wcpos:text-sm wcpos:bg-wp-admin-theme-color wcpos:text-white wcpos:border-0 wcpos:rounded wcpos:cursor-pointer"
+				className="openpdv:px-4 openpdv:py-2 openpdv:text-sm openpdv:bg-wp-admin-theme-color openpdv:text-white openpdv:border-0 openpdv:rounded openpdv:cursor-pointer"
 			>
 				{t('layout.try_again')}
 			</button>
@@ -35,11 +35,11 @@ function ErrorFallback({
 export function GalleryLayout() {
 	const { type } = useSearch({ from: '/' });
 	return (
-		<div className="wcpos:max-w-7xl">
+		<div className="openpdv:max-w-7xl">
 			<TypeTabs activeType={type} />
 
-			<div className="wcpos:mb-6">
-				<h1 className="wcpos:text-2xl wcpos:font-semibold wcpos:text-gray-900 wcpos:m-0">
+			<div className="openpdv:mb-6">
+				<h1 className="openpdv:text-2xl openpdv:font-semibold openpdv:text-gray-900 openpdv:m-0">
 					{t(
 						type === 'report'
 							? 'layout.report_title'
@@ -50,7 +50,7 @@ export function GalleryLayout() {
 									: 'layout.title'
 					)}
 				</h1>
-				<p className="wcpos:text-sm wcpos:text-gray-500 wcpos:mt-2">
+				<p className="openpdv:text-sm openpdv:text-gray-500 openpdv:mt-2">
 					{t(
 						type === 'report'
 							? 'layout.report_description'

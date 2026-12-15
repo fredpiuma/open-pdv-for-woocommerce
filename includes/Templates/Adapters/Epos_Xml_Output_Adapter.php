@@ -2,12 +2,12 @@
 /**
  * Epson ePOS-Print XML output adapter.
  *
- * @package WCPOS\WooCommercePOS\Templates\Adapters
+ * @package OpenPDV\Templates\Adapters
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Adapters;
+namespace OpenPDV\Templates\Adapters;
 
-use WCPOS\WooCommercePOS\Interfaces\Receipt_Output_Adapter_Interface;
+use OpenPDV\Interfaces\Receipt_Output_Adapter_Interface;
 
 /**
  * Epos_Xml_Output_Adapter class.

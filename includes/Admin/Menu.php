@@ -4,20 +4,20 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin;
+namespace OpenPDV\Admin;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Settings;
-use WCPOS\WooCommercePOS\Templates\Frontend;
-use const WCPOS\WooCommercePOS\PLUGIN_NAME;
-use const WCPOS\WooCommercePOS\PLUGIN_PATH;
-use const WCPOS\WooCommercePOS\PLUGIN_URL;
-use const WCPOS\WooCommercePOS\TRANSLATION_VERSION;
-use const WCPOS\WooCommercePOS\VERSION as PLUGIN_VERSION;
+use OpenPDV\Logger;
+use OpenPDV\Services\Settings;
+use OpenPDV\Templates\Frontend;
+use const OpenPDV\PLUGIN_NAME;
+use const OpenPDV\PLUGIN_PATH;
+use const OpenPDV\PLUGIN_URL;
+use const OpenPDV\TRANSLATION_VERSION;
+use const OpenPDV\VERSION as PLUGIN_VERSION;
 
 /**
  * Menu class.
@@ -94,10 +94,10 @@ class Menu {
 	 */
 	private function register_pos_admin(): void {
 		$this->toplevel_screen_id = add_menu_page(
-			/* translators: WordPress admin menu label for WCPOS. */
-			__( 'POS', 'woocommerce-pos' ),
-			/* translators: WordPress admin menu label for WCPOS. */
-			__( 'POS', 'woocommerce-pos' ),
+			/* translators: WordPress admin menu label for Open PDV. */
+			__( 'POS', 'open-pdv-for-woocommerce' ),
+			/* translators: WordPress admin menu label for Open PDV. */
+			__( 'POS', 'open-pdv-for-woocommerce' ),
 			'manage_woocommerce_pos',
 			PLUGIN_NAME,
 			array( $this, 'display_pos_redirect_page' ),
@@ -106,24 +106,24 @@ class Menu {
 
 		$this->settings_screen_id = add_submenu_page(
 			PLUGIN_NAME,
-			// translators: WordPress admin submenu label that opens WCPOS settings.
-			__( 'Settings', 'woocommerce-pos' ),
-			// translators: WordPress admin submenu label that opens WCPOS settings.
-			__( 'Settings', 'woocommerce-pos' ),
+			// translators: WordPress admin submenu label that opens Open PDV settings.
+			__( 'Settings', 'open-pdv-for-woocommerce' ),
+			// translators: WordPress admin submenu label that opens Open PDV settings.
+			__( 'Settings', 'open-pdv-for-woocommerce' ),
 			'manage_woocommerce_pos',
 			PLUGIN_NAME . '-settings',
-			array( '\WCPOS\WooCommercePOS\Admin\Settings', 'display_settings_page' )
+			array( '\OpenPDV\Admin\Settings', 'display_settings_page' )
 		);
 
 		// Template Gallery SPA page.
 		$this->gallery_screen_id = add_submenu_page(
 			PLUGIN_NAME,
-			/* translators: WordPress admin menu label for WCPOS. */
-			__( 'Templates', 'woocommerce-pos' ),
-			/* translators: WordPress admin menu label for WCPOS. */
-			__( 'Templates', 'woocommerce-pos' ),
+			/* translators: WordPress admin menu label for Open PDV. */
+			__( 'Templates', 'open-pdv-for-woocommerce' ),
+			/* translators: WordPress admin menu label for Open PDV. */
+			__( 'Templates', 'open-pdv-for-woocommerce' ),
 			'manage_woocommerce_pos',
-			'wcpos-templates',
+			'open-pdv-templates',
 			array( $this, 'render_gallery_page' )
 		);
 		add_action( 'load-' . $this->gallery_screen_id, array( $this, 'enqueue_gallery_assets' ) );
@@ -131,7 +131,7 @@ class Menu {
 		// The first submenu entry (the top-level page itself) is the POS: it opens the till.
 		global $submenu;
 		$pos_submenu       = &$submenu[ PLUGIN_NAME ];
-		$pos_submenu[0][0] = /* translators: WordPress admin submenu label that opens the POS. */ __( 'PDV', 'woocommerce-pos' );
+		$pos_submenu[0][0] = /* translators: WordPress admin submenu label that opens the POS. */ __( 'PDV', 'open-pdv-for-woocommerce' );
 		add_action( 'load-' . $this->toplevel_screen_id, array( $this, 'redirect_to_pos' ) );
 
 		/*
@@ -151,14 +151,14 @@ class Menu {
 		 * }
 		 */
 		do_action(
-			'wcpos_register_pos_admin',
+			'open_pdv_register_pos_admin',
 			array(
 				'toplevel' => $this->toplevel_screen_id,
 				'settings' => $this->settings_screen_id,
 			)
 		);
 		do_action_deprecated(
-			'woocommerce_pos_register_pos_admin',
+			'open_pdv_register_pos_admin',
 			array(
 				array(
 					'toplevel' => $this->toplevel_screen_id,
@@ -166,7 +166,7 @@ class Menu {
 				),
 			),
 			'2.0.0',
-			'wcpos_register_pos_admin'
+			'open_pdv_register_pos_admin'
 		);
 	}
 
@@ -180,7 +180,7 @@ class Menu {
 	 * Open the POS when the top-level menu entry is clicked.
 	 */
 	public function redirect_to_pos(): void {
-		wp_safe_redirect( wcpos_url() );
+		wp_safe_redirect( open_pdv_url() );
 		exit;
 	}
 
@@ -188,7 +188,7 @@ class Menu {
 	 * Render the Template Gallery SPA mount point.
 	 */
 	public function render_gallery_page(): void {
-		echo '<div class="wrap"><div id="wcpos-template-gallery"></div></div>';
+		echo '<div class="wrap"><div id="open-pdv-template-gallery"></div></div>';
 	}
 
 	/**
@@ -200,21 +200,21 @@ class Menu {
 		$dir            = $is_development ? 'build' : 'assets';
 
 		wp_enqueue_style(
-			'wcpos-template-gallery-styles',
+			'open-pdv-template-gallery-styles',
 			PLUGIN_URL . $dir . '/css/template-gallery.css',
 			array(),
 			self::asset_version( $dir . '/css/template-gallery.css' )
 		);
 
 		wp_enqueue_script(
-			'wcpos-template-gallery',
+			'open-pdv-template-gallery',
 			PLUGIN_URL . $dir . '/js/template-gallery.js',
-			array( 'react', 'react-dom', 'wp-api-fetch', \WCPOS\WooCommercePOS\Admin::API_FETCH_METHOD_PARAM_HANDLE, 'wp-url' ),
+			array( 'react', 'react-dom', 'wp-api-fetch', \OpenPDV\Admin::API_FETCH_METHOD_PARAM_HANDLE, 'wp-url' ),
 			self::asset_version( $dir . '/js/template-gallery.js' ),
 			true
 		);
 
-		wp_add_inline_script( 'wcpos-template-gallery', $this->gallery_inline_script(), 'before' );
+		wp_add_inline_script( 'open-pdv-template-gallery', $this->gallery_inline_script(), 'before' );
 	}
 
 	/**
@@ -242,10 +242,10 @@ class Menu {
 		 * @since 1.11.2
 		 *
 		 * @param string $url Preview base URL without a trailing slash.
-		 * @hook wcpos_template_gallery_preview_base_url
+		 * @hook open_pdv_template_gallery_preview_base_url
 		 */
-		$filtered = apply_filters( 'wcpos_template_gallery_preview_base_url', $url );
-		return apply_filters_deprecated( 'woocommerce_pos_template_gallery_preview_base_url', array( $filtered ), '2.0.0', 'wcpos_template_gallery_preview_base_url' );
+		$filtered = apply_filters( 'open_pdv_template_gallery_preview_base_url', $url );
+		return apply_filters_deprecated( 'open_pdv_template_gallery_preview_base_url', array( $filtered ), '2.0.0', 'open_pdv_template_gallery_preview_base_url' );
 	}
 
 	/**
@@ -255,8 +255,8 @@ class Menu {
 		$json_encode_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 
 		return \sprintf(
-			'var wcpos = wcpos || {}; wcpos.templateGallery = { isProActive: %s, adminUrl: %s, hasPosOrders: %s, previewBaseUrl: %s, displayPreviewUrl: %s }; wcpos.translationVersion = %s;',
-			wp_json_encode( wcpos_is_pro_active(), $json_encode_flags ),
+			'var openpdv = openpdv || {}; openpdv.templateGallery = { isProActive: %s, adminUrl: %s, hasPosOrders: %s, previewBaseUrl: %s, displayPreviewUrl: %s }; openpdv.translationVersion = %s;',
+			wp_json_encode( open_pdv_is_pro_active(), $json_encode_flags ),
 			wp_json_encode( untrailingslashit( admin_url() ), $json_encode_flags ),
 			wp_json_encode(
 				(bool) wc_get_orders(
@@ -264,13 +264,13 @@ class Menu {
 						'limit'       => 1,
 						'return'      => 'ids',
 						'status'      => array( 'completed', 'processing', 'on-hold', 'pending' ),
-						'created_via' => 'woocommerce-pos',
+						'created_via' => 'open-pdv-for-woocommerce',
 					)
 				),
 				$json_encode_flags
 			),
 			wp_json_encode( $this->gallery_preview_base_url(), $json_encode_flags ),
-			wp_json_encode( wcpos_display_url(), $json_encode_flags ),
+			wp_json_encode( open_pdv_display_url(), $json_encode_flags ),
 			wp_json_encode( TRANSLATION_VERSION, $json_encode_flags )
 		);
 	}
@@ -289,7 +289,7 @@ class Menu {
 			&& 'wcpos_template' === $_GET['post_type']
 			&& ! isset( $_GET['post_status'] )
 		) {
-			wp_safe_redirect( admin_url( 'admin.php?page=wcpos-templates' ) );
+			wp_safe_redirect( admin_url( 'admin.php?page=open-pdv-templates' ) );
 			exit;
 		}
 	}
@@ -306,7 +306,7 @@ class Menu {
 
 		if ( isset( $current_screen->post_type ) && 'wcpos_template' === $current_screen->post_type ) {
 			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
-			$submenu_file = 'wcpos-templates';
+			$submenu_file = 'open-pdv-templates';
 			$parent_file  = PLUGIN_NAME;
 		}
 

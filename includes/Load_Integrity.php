@@ -9,23 +9,23 @@
  * request dies with "Class not found". This class is the fallback for that
  * window and the classifier that says what happened when the fallback misses.
  *
- * It runs exactly when other WCPOS files may be missing, so it is loaded at
+ * It runs exactly when other Open PDV files may be missing, so it is loaded at
  * boot (Composer `files`) and never autoloaded. The loader itself needs nothing
  * but PHP; nothing is reported anywhere.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 /**
  * Fallback autoloader and missing-class classifier.
  */
 class Load_Integrity {
 	/**
-	 * The only namespace handled. The trailing separator keeps WooCommercePOSPro out.
+	 * The only namespace handled. The trailing separator keeps OpenPDVPro out.
 	 */
-	const PREFIX = 'WCPOS\\WooCommercePOS\\';
+	const PREFIX = 'OpenPDV\\';
 
 	/**
 	 * One wait per request before retrying a shipped class's missing or torn file,
@@ -85,7 +85,7 @@ class Load_Integrity {
 	}
 
 	/**
-	 * SPL entry point. Free until a WCPOS class misses every earlier loader.
+	 * SPL entry point. Free until a Open PDV class misses every earlier loader.
 	 *
 	 * @param string $class_name Class being loaded.
 	 */
@@ -102,7 +102,7 @@ class Load_Integrity {
 	 * @param string $class_name Class being loaded.
 	 * @param string $base_dir   includes/ directory, with a trailing slash.
 	 *
-	 * @throws \Error An error from the included file other than a missing WCPOS class.
+	 * @throws \Error An error from the included file other than a missing Open PDV class.
 	 *
 	 * @return bool Whether the class is now declared.
 	 */
@@ -127,7 +127,7 @@ class Load_Integrity {
 			} catch ( \ParseError $error ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch
 				// A torn file mid-copy: treat as a miss and retry.
 			} catch ( \Error $error ) {
-				// A WCPOS dependency of this file may be missing too; anything else is a real error.
+				// A Open PDV dependency of this file may be missing too; anything else is a real error.
 				if ( null === self::missing_class( $error->getMessage() ) ) {
 					throw $error;
 				}
@@ -160,7 +160,7 @@ class Load_Integrity {
 	}
 
 	/**
-	 * Map a WCPOS class to its PSR-4 file.
+	 * Map a Open PDV class to its PSR-4 file.
 	 *
 	 * @param string $class_name Class name.
 	 * @param string $base_dir   includes/ directory, with a trailing slash.
@@ -176,29 +176,29 @@ class Load_Integrity {
 	}
 
 	/**
-	 * Extract the WCPOS class from a "Class not found" message (PHP 7 or 8 quoting).
+	 * Extract the Open PDV class from a "Class not found" message (PHP 7 or 8 quoting).
 	 *
 	 * @param string $message Error message.
 	 *
 	 * @return string|null The missing class, or null for any other error.
 	 */
 	public static function missing_class( string $message ): ?string {
-		if ( preg_match( '/(?:Class|Interface|Trait|Enum) ["\']\\\\?(WCPOS\\\\WooCommercePOS\\\\[A-Za-z0-9_\\\\]+)["\'] not found/', $message, $matches ) ) {
+		if ( preg_match( '/(?:Class|Interface|Trait|Enum) ["\']\\\\?(OpenPDV\\\\[A-Za-z0-9_\\\\]+)["\'] not found/', $message, $matches ) ) {
 			return $matches[1];
 		}
 		return null;
 	}
 
 	/**
-	 * The WCPOS file an error is about: the PSR-4 file of a missing WCPOS class,
-	 * or a WCPOS file that failed to parse (torn mid-copy, which Composer's own
+	 * The Open PDV file an error is about: the PSR-4 file of a missing Open PDV class,
+	 * or a Open PDV file that failed to parse (torn mid-copy, which Composer's own
 	 * include throws before the fallback ever runs).
 	 *
 	 * @param string $message        Error message.
 	 * @param string $file           File the error was raised in.
 	 * @param bool   $is_parse_error Whether the error is a parse error.
 	 *
-	 * @return string|null Absolute path, or null when the error is not about a WCPOS file.
+	 * @return string|null Absolute path, or null when the error is not about a Open PDV file.
 	 */
 	public static function affected_file( string $message, string $file, bool $is_parse_error ): ?string {
 		$base       = self::base();
@@ -228,7 +228,7 @@ class Load_Integrity {
 
 		clearstatcache();
 		$maintenance = is_file( $abspath . '.maintenance' ) ? filemtime( $abspath . '.maintenance' ) : false;
-		$main_file   = \dirname( $base ) . '/woocommerce-pos.php';
+		$main_file   = \dirname( $base ) . '/open-pdv-for-woocommerce.php';
 		$disk        = is_readable( $main_file ) ? get_file_data( $main_file, array( 'Version' => 'Version' ), 'plugin' ) : array();
 		$lock        = (int) get_option( 'auto_updater.lock', 0 );
 		$upgrading   = array_filter( (array) glob( $content_dir . 'upgrade/' . $slug . '*', GLOB_NOSORT ), array( self::class, 'is_fresh' ) );
@@ -280,11 +280,11 @@ class Load_Integrity {
 	}
 
 	/**
-	 * A retryable 503 for a WCPOS file missing or torn by an update, or null for
+	 * A retryable 503 for a Open PDV file missing or torn by an update, or null for
 	 * any other error. Files that are simply missing stay an error: retrying
 	 * would never fix them.
 	 *
-	 * @param \Error $error Error thrown inside a WCPOS route.
+	 * @param \Error $error Error thrown inside a Open PDV route.
 	 *
 	 * @return \WP_REST_Response|null
 	 */
@@ -298,7 +298,7 @@ class Load_Integrity {
 	}
 
 	/**
-	 * A WCPOS route that 404s because a shipped class went missing mid-update
+	 * A Open PDV route that 404s because a shipped class went missing mid-update
 	 * (its controller was never registered) answers the retryable 503 instead.
 	 *
 	 * @param mixed            $response Response about to be served.
@@ -328,8 +328,8 @@ class Load_Integrity {
 	private static function unavailable( string $classification ): \WP_REST_Response {
 		$response = new \WP_REST_Response(
 			array(
-				'code'    => 'wcpos_updating',
-				'message' => __( 'WCPOS is being updated on this site. Please try again in a few seconds.', 'woocommerce-pos' ),
+				'code'    => 'open_pdv_updating',
+				'message' => __( 'Open PDV is being updated on this site. Please try again in a few seconds.', 'open-pdv-for-woocommerce' ),
 				'data'    => array(
 					'status'              => 503,
 					'classification'      => $classification,
@@ -344,8 +344,8 @@ class Load_Integrity {
 	}
 
 	/**
-	 * Turn WordPress's fatal-error page into a retryable 503 for a WCPOS REST
-	 * request that died on a WCPOS file an update moved aside. This covers the
+	 * Turn WordPress's fatal-error page into a retryable 503 for a Open PDV REST
+	 * request that died on a Open PDV file an update moved aside. This covers the
 	 * stages before dispatch (authentication, CORS, permission checks). The fatal
 	 * itself is untouched and still reported at shutdown.
 	 *
@@ -399,7 +399,7 @@ class Load_Integrity {
 	}
 
 	/**
-	 * The plugin directory slug that owns a copy: woocommerce-pos, or Pro's slug for its vendored copy.
+	 * The plugin directory slug that owns a copy: open-pdv-for-woocommerce, or Pro's slug for its vendored copy.
 	 *
 	 * @param string $base includes/ directory.
 	 */

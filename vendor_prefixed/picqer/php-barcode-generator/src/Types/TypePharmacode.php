@@ -1,9 +1,9 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\Helpers\BinarySequenceConverter;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\Helpers\BinarySequenceConverter;
 /*
  * Pharmacode
  * Contains digits (0 to 9)

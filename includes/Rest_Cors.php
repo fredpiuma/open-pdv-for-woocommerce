@@ -1,18 +1,18 @@
 <?php
 /**
- * WCPOS REST CORS and cache wire contract.
+ * Open PDV REST CORS and cache wire contract.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 use WP_HTTP_Response;
 use WP_REST_Request;
 use WP_REST_Server;
 
 /**
- * The single owner of the WCPOS REST wire contract.
+ * The single owner of the Open PDV REST wire contract.
  *
  * ## Why one owner
  *
@@ -30,9 +30,9 @@ use WP_REST_Server;
  * priority 10, and it publishes an ORIGIN-SPECIFIC `Access-Control-Allow-
  * Origin`. `WP_REST_Server::send_header()` calls PHP's `header()` with
  * `$replace = true`, so the last writer wins: running at 20 is what makes the
- * WCPOS `*` origin survive on the lanes that are ours, including a preflight
- * to a non-WCPOS namespace (`/wc/v3/...`) that announces a WCPOS header,
- * where API is never constructed. Everything WCPOS writes must therefore run
+ * Open PDV `*` origin survive on the lanes that are ours, including a preflight
+ * to a non-OpenPDV namespace (`/wc/v3/...`) that announces a Open PDV header,
+ * where API is never constructed. Everything Open PDV writes must therefore run
  * after 10 — and, because a later writer WINS rather than merely adds, what
  * we claim has to be exactly ours ({@see self::owns_request()}).
  * Raw byte responses echo their body from their own callback and are pushed
@@ -101,11 +101,11 @@ final class Rest_Cors {
 		'Content-MD5',              // For verifying data integrity.
 		'Content-Type',             // Specifies the media type of the resource.
 		'X-HTTP-Method-Override',   // Used to override the HTTP method.
-		'X-WCPOS',                  // Used to identify WCPOS requests.
+		'X-WCPOS',                  // Used to identify Open PDV requests.
 	);
 
 	/**
-	 * Request headers a shared cache must key WCPOS responses on.
+	 * Request headers a shared cache must key Open PDV responses on.
 	 *
 	 * Authorization keys per bearer token and X-WCPOS-Store per store scope —
 	 * the same token requesting different scopes receives store-specific
@@ -125,8 +125,8 @@ final class Rest_Cors {
 	public const MAX_AGE = '7200';
 
 	/**
-	 * WCPOS REST routes, matched case-insensitively because WP dispatches
-	 * REST routes with a case-insensitive regex: `/WCPOS/V1/...` reaches the
+	 * Open PDV REST routes, matched case-insensitively because WP dispatches
+	 * REST routes with a case-insensitive regex: `/Open PDV/V1/...` reaches the
 	 * controllers, so it must reach this contract too.
 	 */
 	private const ROUTE_PATTERN = '#^/wcpos/v\d+(?:/|$)#i';
@@ -135,7 +135,7 @@ final class Rest_Cors {
 	 * The lanes the cache contract covers: the two shipped namespaces.
 	 *
 	 * Deliberately narrower than ROUTE_PATTERN — a namespace added through
-	 * `wcpos_rest_namespaces` publishes its own response semantics,
+	 * `open_pdv_rest_namespaces` publishes its own response semantics,
 	 * and this guard has never covered it. Preflights are the exception:
 	 * every preflight this class ANSWERS gets the cache contract regardless
 	 * of lane ({@see self::rest_pre_serve_request()}), because the answer
@@ -145,7 +145,7 @@ final class Rest_Cors {
 	private const CACHE_ROUTE_PATTERN = '#^/wcpos/v[12](?:/|$)#i';
 
 	/**
-	 * The prefix every WCPOS-specific request header shares.
+	 * The prefix every OpenPDV-specific request header shares.
 	 *
 	 * A preflight carries no headers of its own, but it ANNOUNCES the ones the
 	 * real request will send in `Access-Control-Request-Headers` — the marker
@@ -201,7 +201,7 @@ final class Rest_Cors {
 	}
 
 	/**
-	 * Publish the WCPOS CORS and cache contract on a REST response.
+	 * Publish the Open PDV CORS and cache contract on a REST response.
 	 *
 	 * @param bool             $served  Whether the request has already been served.
 	 *                                  Default false.
@@ -300,7 +300,7 @@ final class Rest_Cors {
 	}
 
 	/**
-	 * Whether this request is destined for WCPOS.
+	 * Whether this request is destined for Open PDV.
 	 *
 	 * Ours is: a WCPOS-namespace route (marked or not), a marked request whatever the route
 	 * (the POS reads `wc/v3` collections too), or a preflight that ANNOUNCES
@@ -311,10 +311,10 @@ final class Rest_Cors {
 	 * priority 5 and core overwrote it at 10. At priority 20 we win, and
 	 * stamping `Access-Control-Allow-Origin: *` on another plugin's route
 	 * would break credentialed cross-origin requests that have nothing to do
-	 * with WCPOS (core pairs its origin-specific answer with
+	 * with Open PDV (core pairs its origin-specific answer with
 	 * `Access-Control-Allow-Credentials: true`, which `*` invalidates).
 	 * Preflights we do not claim keep core's answer, and they still carry the
-	 * full WCPOS allow-list: core builds that one through
+	 * full Open PDV allow-list: core builds that one through
 	 * `rest_allowed_cors_headers`, which {@see self::allowed_cors_headers()}
 	 * filters unconditionally.
 	 *
@@ -332,7 +332,7 @@ final class Rest_Cors {
 		}
 
 		// The query-var marker, for clients behind a proxy that strips custom
-		// request headers ({@see wcpos_request()}).
+		// request headers ({@see open_pdv_request()}).
 		$query_params = $request->get_query_params();
 		if ( ! empty( $query_params[ SHORT_NAME ] ) ) {
 			return true;
@@ -348,11 +348,11 @@ final class Rest_Cors {
 			return true;
 		}
 
-		return 'OPTIONS' === $request->get_method() && self::preflight_announces_wcpos( $request );
+		return 'OPTIONS' === $request->get_method() && self::preflight_announces_open_pdv( $request );
 	}
 
 	/**
-	 * Whether a preflight says the request it precedes will be a WCPOS one.
+	 * Whether a preflight says the request it precedes will be a Open PDV one.
 	 *
 	 * The browser builds `Access-Control-Request-Headers` from the headers the
 	 * real request carries, so a marked request to a route outside our
@@ -363,7 +363,7 @@ final class Rest_Cors {
 	 *
 	 * @return bool
 	 */
-	private static function preflight_announces_wcpos( WP_REST_Request $request ): bool {
+	private static function preflight_announces_open_pdv( WP_REST_Request $request ): bool {
 		foreach ( self::announced_header_names( $request ) as $header ) {
 			if ( 0 === strpos( $header, self::MARKER_HEADER_PREFIX ) ) {
 				return true;
@@ -392,7 +392,7 @@ final class Rest_Cors {
 	}
 
 	/**
-	 * Defeat shared caching of WCPOS REST responses.
+	 * Defeat shared caching of Open PDV REST responses.
 	 *
 	 * Hosting layers cache authenticated REST GETs and replay them across
 	 * users (LiteSpeed caches REST by default for 7 days with no

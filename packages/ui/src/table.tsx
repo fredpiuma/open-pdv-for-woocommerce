@@ -16,19 +16,19 @@ export type TableCellProps = React.TdHTMLAttributes<HTMLTableCellElement>;
 /**
  * Bordered table container with horizontal-scroll fallback. Renders an
  * `<table>` element; pair with `TableHeader` / `TableBody` etc. for the
- * standard chrome (gray-50 header, divider rows). `wcpos-table` is the hook
+ * standard chrome (gray-50 header, divider rows). `open-pdv-table` is the hook
  * for the scroll shadows in table.css.
  */
 function Table({ className, tableClassName, children, ...props }: TableProps) {
 	return (
 		<div
 			className={classNames(
-				'wcpos-table wcpos:overflow-x-auto wcpos:rounded-md wcpos:border wcpos:border-gray-200',
+				'open-pdv-table openpdv:overflow-x-auto openpdv:rounded-md openpdv:border openpdv:border-gray-200',
 				className
 			)}
 			{...props}
 		>
-			<table className={classNames('wcpos:w-full wcpos:text-sm', tableClassName)}>{children}</table>
+			<table className={classNames('openpdv:w-full openpdv:text-sm', tableClassName)}>{children}</table>
 		</div>
 	);
 }
@@ -61,7 +61,7 @@ const TableHeaderRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(func
 		<tr
 			ref={ref}
 			className={classNames(
-				'wcpos:bg-gray-50 wcpos:text-left wcpos:text-xs wcpos:uppercase wcpos:tracking-wide wcpos:text-gray-500',
+				'openpdv:bg-gray-50 openpdv:text-left openpdv:text-xs openpdv:uppercase openpdv:tracking-wide openpdv:text-gray-500',
 				className
 			)}
 			{...props}
@@ -78,7 +78,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(function T
 	return (
 		<tr
 			ref={ref}
-			className={classNames('wcpos:border-t wcpos:border-gray-100', className)}
+			className={classNames('openpdv:border-t openpdv:border-gray-100', className)}
 			{...props}
 		>
 			{children}
@@ -93,7 +93,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(functio
 	return (
 		<th
 			ref={ref}
-			className={classNames('wcpos:px-3 wcpos:py-2 wcpos:font-medium', className)}
+			className={classNames('openpdv:px-3 openpdv:py-2 openpdv:font-medium', className)}
 			{...props}
 		>
 			{children}
@@ -108,7 +108,7 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(functio
 	return (
 		<td
 			ref={ref}
-			className={classNames('wcpos:px-3 wcpos:py-2 wcpos:align-middle', className)}
+			className={classNames('openpdv:px-3 openpdv:py-2 openpdv:align-middle', className)}
 			{...props}
 		>
 			{children}

@@ -1,23 +1,23 @@
 <?php
 /**
- * WCPOS REST route classifier.
+ * Open PDV REST route classifier.
  *
- * @package WCPOS\WooCommercePOS\API
+ * @package OpenPDV\API
  */
 
-namespace WCPOS\WooCommercePOS\API;
+namespace OpenPDV\API;
 
 /**
- * Classifies WCPOS REST routes without applying authentication or capabilities.
+ * Classifies Open PDV REST routes without applying authentication or capabilities.
  *
  * WordPress matches REST route regexes case-insensitively (WP_REST_Server adds
  * the `i` flag), so a mixed-case path still dispatches to the real controller.
  * Every predicate here must therefore compare case-insensitively too — a
- * case-sensitive comparison would let /WCPOS/V1/... skip the permission gate.
+ * case-sensitive comparison would let /Open PDV/V1/... skip the permission gate.
  */
 final class Route_Classifier {
 	/**
-	 * WCPOS REST namespaces, stored lowercase.
+	 * Open PDV REST namespaces, stored lowercase.
 	 *
 	 * @var string[]
 	 */
@@ -41,7 +41,7 @@ final class Route_Classifier {
 	/**
 	 * Constructor.
 	 *
-	 * @param string[] $namespaces WCPOS REST namespaces.
+	 * @param string[] $namespaces Open PDV REST namespaces.
 	 */
 	public function __construct( array $namespaces ) {
 		$this->namespaces = array_map( 'strtolower', array_filter( $namespaces, 'is_string' ) );
@@ -65,11 +65,11 @@ final class Route_Classifier {
 	}
 
 	/**
-	 * Check whether a route belongs to a registered WCPOS namespace.
+	 * Check whether a route belongs to a registered Open PDV namespace.
 	 *
 	 * @param string $route REST route.
 	 */
-	public function in_wcpos_namespace( string $route ): bool {
+	public function in_open_pdv_namespace( string $route ): bool {
 		$route = strtolower( $route );
 
 		foreach ( $this->namespaces as $namespace ) {

@@ -24,7 +24,7 @@
  *
  * Glyph coverage is DejaVu Sans Mono's: Latin, Greek, Cyrillic,
  * Arabic and currency symbols, but not CJK, Hebrew or Thai. Sites needing those
- * point `wcpos_receipt_raster_font` at a face that has them — see
+ * point `open_pdv_receipt_raster_font` at a face that has them — see
  * issue #1682.
  *
  * Complex scripts are a harder limit than coverage. Placing glyphs in cells
@@ -34,14 +34,14 @@
  * cannot be done here at all; an RTL store is better served by native StarPRNT,
  * which leads the offer anyway. Tracked with the font question on #1682.
  *
- * @package WCPOS\WooCommercePOS\Templates\Thermal
+ * @package OpenPDV\Templates\Thermal
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Thermal;
+namespace OpenPDV\Templates\Thermal;
 
-use WCPOS\WooCommercePOS\Services\Font_Pack_Loader;
-use WCPOS\WooCommercePOS\Services\Local_Image_Resolver;
-use WCPOS\WooCommercePOS\Templates\Barcode_Image;
+use OpenPDV\Services\Font_Pack_Loader;
+use OpenPDV\Services\Local_Image_Resolver;
+use OpenPDV\Templates\Barcode_Image;
 
 /**
  * Raster_Thermal_Emitter class.
@@ -339,8 +339,8 @@ class Raster_Thermal_Emitter {
 		 *
 		 * @param string $path Absolute path to a .ttf file.
 		 */
-		$path = apply_filters( 'wcpos_receipt_raster_font', $bundled );
-		$path = (string) apply_filters_deprecated( 'woocommerce_pos_receipt_raster_font', array( $path ), '2.0.0', 'wcpos_receipt_raster_font' );
+		$path = apply_filters( 'open_pdv_receipt_raster_font', $bundled );
+		$path = (string) apply_filters_deprecated( 'open_pdv_receipt_raster_font', array( $path ), '2.0.0', 'open_pdv_receipt_raster_font' );
 
 		if ( '' === $path || ! is_readable( $path ) ) {
 			return is_readable( $bundled ) ? $bundled : '';

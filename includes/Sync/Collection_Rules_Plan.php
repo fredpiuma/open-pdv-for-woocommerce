@@ -1,16 +1,16 @@
 <?php
 /**
- * WCPOS collection query rules — per-request plan.
+ * Open PDV collection query rules — per-request plan.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 use Throwable;
 use WP_REST_Request;
 
-use const WCPOS\WooCommercePOS\VERSION;
+use const OpenPDV\VERSION;
 
 /**
  * One collection read's worth of Collection Rules, resolved against one request.
@@ -23,7 +23,7 @@ use const WCPOS\WooCommercePOS\VERSION;
  *
  * Every param is claimed OR forwarded, never both. A claimed param is stripped from the
  * request the proxy forwards to wc/v3 (`forwarded_params()`), so wc/v3's enum validator
- * never sees a WCPOS-only `orderby` and its own `search` handling never clobbers an id
+ * never sees a OpenPDV-only `orderby` and its own `search` handling never clobbers an id
  * set this plan has taken ownership of.
  *
  * # Two application modes
@@ -324,7 +324,7 @@ final class Collection_Rules_Plan {
 			esc_html(
 				sprintf(
 					/* translators: %s: the unrecognised Collection Rules hook key. */
-					__( 'Unknown Collection Rules hook "%s"; the value was passed through unchanged.', 'woocommerce-pos' ),
+					__( 'Unknown Collection Rules hook "%s"; the value was passed through unchanged.', 'open-pdv-for-woocommerce' ),
 					$hook
 				)
 			),
@@ -366,7 +366,7 @@ final class Collection_Rules_Plan {
 	 * testing for the presence of a specific request param, so a new `id_set`
 	 * row applies on both lanes or neither.
 	 *
-	 * Note this is deliberately narrower than `isset( $request['wcpos_include'] )`:
+	 * Note this is deliberately narrower than `isset( $request['open_pdv_include'] )`:
 	 * a present-but-empty value claims nothing. That is not a behaviour change —
 	 * both clause bodies already skip empty sets (`apply_legacy_id_sets()` iterates
 	 * `claimed_id_sets()`, `apply_hpos_filters()` guards on `array() !== $value`),
@@ -448,7 +448,7 @@ final class Collection_Rules_Plan {
 			}
 			if ( '' !== $this->search ) {
 				$vars = static function ( $vars ) {
-					$vars[] = 'wcpos_search_phrase';
+					$vars[] = 'open_pdv_search_phrase';
 					return $vars;
 				};
 				add_filter( 'woocommerce_rest_query_vars', $vars );
@@ -543,7 +543,7 @@ final class Collection_Rules_Plan {
 			if ( '' !== $this->search ) {
 				$value['s'] = $this->search;
 				// Every product/variation lane uses the same literal splitter.
-				$value['wcpos_search_phrase'] = $this->search;
+				$value['open_pdv_search_phrase'] = $this->search;
 			}
 		}
 		if ( self::HOOK_POSTS_WHERE === $hook && ! empty( $this->rules['visibility']['where_backstop'] ) ) {
@@ -949,7 +949,7 @@ final class Collection_Rules_Plan {
 		}
 
 		$rule  = $this->rules['sorts'][ $this->sort ]['posts']['meta_sort'];
-		$alias = 'wcpos_sort_meta';
+		$alias = 'open_pdv_sort_meta';
 
 		// One join per query: `posts_clauses` can run more than once for a single
 		// WP_Query when another filter re-enters it.

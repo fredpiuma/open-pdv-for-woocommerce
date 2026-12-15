@@ -1,13 +1,13 @@
 <?php
 /**
- * Opt-in WCPOS REST response envelope.
+ * Opt-in Open PDV REST response envelope.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\API as Root_API;
+use OpenPDV\API as Root_API;
 use WP_HTTP_Response;
 use WP_REST_Request;
 
@@ -21,7 +21,7 @@ final class Response_Envelope {
 	}
 
 	/**
-	 * Wrap an opted-in successful WCPOS response.
+	 * Wrap an opted-in successful Open PDV response.
 	 *
 	 * @param mixed           $response REST response.
 	 * @param mixed           $server   REST server.
@@ -40,7 +40,7 @@ final class Response_Envelope {
 			// get_raw_body() through their own rest_pre_serve_request callback;
 			// wrapping their unused JSON data would promise an envelope the
 			// client never receives.
-			|| $response instanceof \WCPOS\WooCommercePOS\API\V1\Raw_Response
+			|| $response instanceof \OpenPDV\API\V1\Raw_Response
 			// The reachability ping is deliberately dependency-free: its live
 			// fast path (Ping::maybe_serve) echoes and exits before any REST
 			// filter exists, and its payload already body-mirrors the pressure
@@ -119,9 +119,9 @@ final class Response_Envelope {
 	}
 
 	/**
-	 * Whether this is a WCPOS namespace route or explicitly marked request.
+	 * Whether this is a Open PDV namespace route or explicitly marked request.
 	 *
-	 * The marker is read from BOTH carriers, exactly as `wcpos_request()` reads
+	 * The marker is read from BOTH carriers, exactly as `open_pdv_request()` reads
 	 * it, and for the reason that helper has two: a proxy or WAF that strips
 	 * request headers deletes `X-WCPOS` in transit, which is why the client
 	 * publishes the same marker as the `wcpos` query var and sends it
@@ -159,14 +159,14 @@ final class Response_Envelope {
 		// client would find `{data,_wcpos}` where it expects an embedded record.
 		// The header carrier has no such problem — a sub-request is constructed fresh
 		// and carries no headers — which is why only this branch is gated.
-		return self::is_served_route( $route ) && \wcpos_request( 'query_var' );
+		return self::is_served_route( $route ) && \open_pdv_request( 'query_var' );
 	}
 
 	/**
 	 * Whether this route is the one WordPress is actually serving.
 	 *
 	 * `rest_route` holds the OUTER route for the whole request and, as
-	 * `wcpos_request()` documents, keeps that value during internal re-dispatches —
+	 * `open_pdv_request()` documents, keeps that value during internal re-dispatches —
 	 * which is exactly what makes it usable to tell an outer request from a
 	 * sub-request. Anything that is not the served route is a sub-request.
 	 *

@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
-import { Snackbar, SnackbarProvider, useSnackbar } from '@wcpos/ui';
+import { Snackbar, SnackbarProvider, useSnackbar } from '@open-pdv/ui';
 
 describe('Snackbar', () => {
 	afterEach(() => {
@@ -112,7 +112,7 @@ describe('Snackbar', () => {
 
 		expect(onRemove).not.toHaveBeenCalled();
 		const bar = screen.getByText("Couldn't save.").parentElement?.parentElement as HTMLElement;
-		expect(bar.className).toContain('wcpos:translate-y-0 wcpos:opacity-100');
+		expect(bar.className).toContain('openpdv:translate-y-0 openpdv:opacity-100');
 	});
 
 	it('restarts auto-dismiss when reused with the same message', () => {
@@ -268,6 +268,6 @@ describe('SnackbarProvider', () => {
 		);
 
 		// No snackbar is shown, so the only status region is the provider's slot.
-		expect(screen.getByRole('status')).toHaveClass('wcpos:z-[9993]');
+		expect(screen.getByRole('status')).toHaveClass('openpdv:z-[9993]');
 	});
 });

@@ -9,13 +9,13 @@
  * @copyright    2021 Smiley
  * @license      Apache-2.0
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Decoder;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Decoder;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\BitBuffer;
-use WCPOS\Vendor\chillerlan\QRCode\Common\EccLevel;
-use WCPOS\Vendor\chillerlan\QRCode\Common\MaskPattern;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Version;
-use WCPOS\Vendor\chillerlan\QRCode\Data\QRMatrix;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\BitBuffer;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\EccLevel;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\MaskPattern;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Version;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\QRMatrix;
 use function property_exists;
 /**
  * Encapsulates the result of decoding a matrix of bits. This typically

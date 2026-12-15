@@ -2,10 +2,10 @@
 /**
  * POS stock validation.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WC_Order;
 use WC_Order_Item_Product;
@@ -60,7 +60,7 @@ class Stock_Validator {
 			return $order;
 		}
 
-		if ( ! \wcpos_request() || ! Settings::instance()->prevent_overselling_enabled() ) {
+		if ( ! \open_pdv_request() || ! Settings::instance()->prevent_overselling_enabled() ) {
 			return $order;
 		}
 
@@ -78,7 +78,7 @@ class Stock_Validator {
 	 * @return WC_Order|WP_Error
 	 */
 	public function validate_checkout( WC_Order $order ) {
-		if ( ! \wcpos_request() || ! Settings::instance()->prevent_overselling_enabled() ) {
+		if ( ! \open_pdv_request() || ! Settings::instance()->prevent_overselling_enabled() ) {
 			return $order;
 		}
 
@@ -383,7 +383,7 @@ class Stock_Validator {
 			'wcpos_insufficient_stock',
 			\sprintf(
 				/* translators: %d: Number of order line items without enough stock. */
-				__( 'Cannot complete order: %d item(s) exceed available stock.', 'woocommerce-pos' ),
+				__( 'Cannot complete order: %d item(s) exceed available stock.', 'open-pdv-for-woocommerce' ),
 				\count( $failures )
 			),
 			array(
@@ -659,10 +659,10 @@ class Stock_Validator {
 	 */
 	private function exempt_statuses(): array {
 		$statuses = apply_filters(
-			'wcpos_stock_validation_exempt_statuses',
+			'open_pdv_stock_validation_exempt_statuses',
 			array( 'pos-open', 'pos-partial', 'pending', 'auto-draft', 'checkout-draft', 'draft', 'cancelled', 'refunded', 'failed', 'trash' )
 		);
-		$statuses = apply_filters_deprecated( 'woocommerce_pos_stock_validation_exempt_statuses', array( $statuses ), '2.0.0', 'wcpos_stock_validation_exempt_statuses' );
+		$statuses = apply_filters_deprecated( 'open_pdv_stock_validation_exempt_statuses', array( $statuses ), '2.0.0', 'open_pdv_stock_validation_exempt_statuses' );
 
 		return $statuses;
 	}

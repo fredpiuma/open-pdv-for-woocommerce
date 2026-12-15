@@ -7,10 +7,10 @@
  * using post_parent__in for posts storage and HPOS's parent_order_id mapping.
  * The sort hook pins the ID tiebreak so tied refund dates have stable pagination.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Proxy
+ * @package OpenPDV\API\V2\Proxy
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Proxy;
+namespace OpenPDV\API\V2\Proxy;
 
 /**
  * Applies refund read permissions, parent filtering and stable sorting in scope.

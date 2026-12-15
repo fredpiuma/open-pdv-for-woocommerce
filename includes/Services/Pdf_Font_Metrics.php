@@ -2,14 +2,14 @@
 /**
  * Unicode font aliases for receipt PDFs.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\Vendor\Dompdf\Dompdf;
-use WCPOS\Vendor\Dompdf\FontMetrics;
-use WCPOS\Vendor\Dompdf\Options;
+use OpenPDV\Vendor\Dompdf\Dompdf;
+use OpenPDV\Vendor\Dompdf\FontMetrics;
+use OpenPDV\Vendor\Dompdf\Options;
 
 /**
  * Dompdf font lookup that never resolves text to a PDF core font.

@@ -1,5 +1,5 @@
 {
-  "name": "@wcpos/ui",
+  "name": "@open-pdv/ui",
   "private": true,
   "scripts": {
     "lint": "eslint src"

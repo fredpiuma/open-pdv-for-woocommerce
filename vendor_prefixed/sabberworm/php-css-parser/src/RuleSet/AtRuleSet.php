@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\RuleSet;
+namespace OpenPDV\Vendor\Sabberworm\CSS\RuleSet;
 
-use WCPOS\Vendor\Sabberworm\CSS\OutputFormat;
-use WCPOS\Vendor\Sabberworm\CSS\Property\AtRule;
+use OpenPDV\Vendor\Sabberworm\CSS\OutputFormat;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\AtRule;
 /**
  * This class represents rule sets for generic at-rules which are not covered by specific classes, i.e., not
  * `@import`, `@charset` or `@media`.

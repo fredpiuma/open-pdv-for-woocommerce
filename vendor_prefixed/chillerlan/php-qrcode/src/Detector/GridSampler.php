@@ -9,10 +9,10 @@
  * @copyright    2021 Smiley
  * @license      Apache-2.0
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Detector;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Detector;
 
-use WCPOS\Vendor\chillerlan\QRCode\Data\QRMatrix;
-use WCPOS\Vendor\chillerlan\QRCode\Decoder\BitMatrix;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\QRMatrix;
+use OpenPDV\Vendor\chillerlan\QRCode\Decoder\BitMatrix;
 use function array_fill, count, intdiv, sprintf;
 /**
  * Implementations of this class can, given locations of finder patterns for a QR code in an

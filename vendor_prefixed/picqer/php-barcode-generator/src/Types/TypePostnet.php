@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
 /*
  * POSTNET and PLANET barcodes.
@@ -10,8 +10,8 @@ namespace WCPOS\Vendor\Picqer\Barcode\Types;
  *     DDDDD-DDDD.
  * @param $planet (boolean) if true print the PLANET barcode, otherwise print POSTNET
  */
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\BarcodeBar;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\BarcodeBar;
 class TypePostnet implements TypeInterface
 {
     protected $barlen = [0 => [2, 2, 1, 1, 1], 1 => [1, 1, 1, 2, 2], 2 => [1, 1, 2, 1, 2], 3 => [1, 1, 2, 2, 1], 4 => [1, 2, 1, 1, 2], 5 => [1, 2, 1, 2, 1], 6 => [1, 2, 2, 1, 1], 7 => [2, 1, 1, 1, 2], 8 => [2, 1, 1, 2, 1], 9 => [2, 1, 2, 1, 1]];

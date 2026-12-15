@@ -2,16 +2,16 @@
 /**
  * Provider webhook settlement writer.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Logger;
+use OpenPDV\Sync\Pos_Uuid;
 use WP_Error;
 
 /** Reconciles provider confirmations, including webhooks preceding offline replay. */
@@ -22,7 +22,7 @@ class Settlement {
 	public const PARK_MAX = 200;
 	/** Zero cannot be an order ID; reuse the existing lock for shared-option mutations. */
 	private const PARK_LOCK_ID = 0;
-	private const OPTION = 'wcpos_pending_settlements';
+	private const OPTION = 'open_pdv_pending_settlements';
 	/**
 	 * Shared instance.
 	 *
@@ -48,7 +48,7 @@ class Settlement {
 	public function settle( string $payment_id, array $patch ) {
 		$payment_id = strtolower( $payment_id );
 		if ( ! Pos_Uuid::is_uuid( $payment_id ) ) {
-			return new WP_Error( 'rest_invalid_param', __( 'Payment id must be a UUID.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new WP_Error( 'rest_invalid_param', __( 'Payment id must be a UUID.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 		$patch = array_intersect_key( $patch, array_flip( array( 'provider_refs', 'receipt', 'status', 'expires_at', 'amount', 'currency', 'event_id', 'authorized_at_gmt' ) ) );
 		$order_id = $this->find_order( $payment_id );
@@ -65,7 +65,7 @@ class Settlement {
 					$previous = $pending[ $payment_id ]['patch'] ?? array();
 					$transition = Ledger::instance()->apply_transition( $previous + array( 'status' => 'pending' ), $patch );
 					if ( is_wp_error( $transition ) ) {
-						Logger::log( sprintf( 'WCPOS parked settlement %s: %s', $payment_id, $transition->get_error_message() ) );
+						Logger::log( sprintf( 'Open PDV parked settlement %s: %s', $payment_id, $transition->get_error_message() ) );
 						return $transition;
 					}
 					$pending[ $payment_id ] = array(
@@ -89,7 +89,7 @@ class Settlement {
 			function () use ( $order_id, $payment_id, $patch ) {
 				$order = wc_get_order( $order_id );
 				if ( ! $order instanceof WC_Order ) {
-					return new WP_Error( 'wcpos_order_not_found', __( 'Order not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+					return new WP_Error( 'open_pdv_order_not_found', __( 'Order not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 				}
 				return $this->apply( $order, $payment_id, $patch );
 			}
@@ -160,7 +160,7 @@ class Settlement {
 	private function apply( WC_Order $order, string $payment_id, array $patch ) {
 		$result = Ledger::instance()->apply_result( $order, $payment_id, $patch );
 		if ( is_wp_error( $result ) ) {
-			Logger::log( sprintf( 'WCPOS settlement %s: %s', $payment_id, $result->get_error_message() ) );
+			Logger::log( sprintf( 'Open PDV settlement %s: %s', $payment_id, $result->get_error_message() ) );
 			return $result;
 		}
 		return true;
@@ -193,6 +193,6 @@ class Settlement {
 		if ( get_option( self::OPTION, array() ) === $pending || update_option( self::OPTION, $pending, false ) ) {
 			return true;
 		}
-		return new WP_Error( 'wcpos_settlement_not_saved', __( 'Could not save the pending payment confirmation.', 'woocommerce-pos' ), array( 'status' => 500 ) );
+		return new WP_Error( 'open_pdv_settlement_not_saved', __( 'Could not save the pending payment confirmation.', 'open-pdv-for-woocommerce' ), array( 'status' => 500 ) );
 	}
 }

@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name:       WCPOS – Point of Sale for WooCommerce
- * Plugin URI:        https://wordpress.org/plugins/woocommerce-pos/
- * Description:       A simple front-end for taking WooCommerce orders at the Point of Sale. Requires <a href="http://wordpress.org/plugins/woocommerce/">WooCommerce</a>.
- * Version:           2.0.11
- * Author:            kilbot
- * Author URI:        http://wcpos.com
- * Text Domain:       woocommerce-pos
- * License:           GPL-3.0+
- * License URI:       http://www.gnu.org/licenses/gpl-3.0.txt
+ * Plugin Name:       Open PDV for WooCommerce
+ * Plugin URI:        https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/
+ * Description:       Ponto de venda (PDV) livre para WooCommerce, com todos os recursos liberados, sem licença, sem telemetria e sem conexões externas. Requer WooCommerce.
+ * Version:           1.0.0
+ * Author:            Frederico de Castro
+ * Author URI:        https://www.fredericodecastro.com.br
+ * Text Domain:       open-pdv-for-woocommerce
+ * License:           GPL-3.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Domain Path:       /languages
  * Requires at least: 5.6
  * Tested up to:      7.2
@@ -17,15 +17,17 @@
  * WC tested up to:   11.3.1
  * WC requires at least: 9.0
  *
- * @see      http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * Derivado do WCPOS – Point of Sale for WooCommerce 2.0.11 (GPL-3.0-or-later),
+ * de Paul Kilmurray (kilbot). Veja CREDITS.md.
+ *
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 // Define plugin constants (use define() with checks to avoid conflicts when Pro plugin is active).
 if ( ! \defined( __NAMESPACE__ . '\VERSION' ) ) {
-	\define( __NAMESPACE__ . '\VERSION', '2.0.11' );
+	\define( __NAMESPACE__ . '\VERSION', '1.0.0' );
 }
 
 /*
@@ -48,13 +50,13 @@ if ( ! \defined( __NAMESPACE__ . '\TRANSLATION_VERSION' ) ) {
 	\define( __NAMESPACE__ . '\TRANSLATION_VERSION', '2026.12.2' );
 }
 if ( ! \defined( __NAMESPACE__ . '\PLUGIN_NAME' ) ) {
-	\define( __NAMESPACE__ . '\PLUGIN_NAME', 'woocommerce-pos' );
+	\define( __NAMESPACE__ . '\PLUGIN_NAME', 'open-pdv-for-woocommerce' );
 }
 if ( ! \defined( __NAMESPACE__ . '\SHORT_NAME' ) ) {
 	\define( __NAMESPACE__ . '\SHORT_NAME', 'wcpos' );
 }
 if ( ! \defined( __NAMESPACE__ . '\PLUGIN_FILE' ) ) {
-	\define( __NAMESPACE__ . '\PLUGIN_FILE', plugin_basename( __FILE__ ) ); // 'woocommerce-pos/woocommerce-pos.php'
+	\define( __NAMESPACE__ . '\PLUGIN_FILE', plugin_basename( __FILE__ ) ); // 'open-pdv-for-woocommerce/open-pdv-for-woocommerce.php'
 }
 if ( ! \defined( __NAMESPACE__ . '\PLUGIN_PATH' ) ) {
 	\define( __NAMESPACE__ . '\PLUGIN_PATH', trailingslashit( plugin_dir_path( __FILE__ ) ) );
@@ -77,7 +79,7 @@ if ( ! class_exists( Bootstrap::class ) || ! class_exists( Activator::class ) ||
 		function (): void {
 			?>
 			<div class="notice notice-error">
-				<p><?php esc_html_e( 'The WCPOS plugin failed to load correctly.', 'woocommerce-pos' ); ?></p>
+				<p><?php esc_html_e( 'The Open PDV plugin failed to load correctly.', 'open-pdv-for-woocommerce' ); ?></p>
 			</div>
 			<?php
 		}

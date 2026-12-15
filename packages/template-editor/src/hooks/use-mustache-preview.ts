@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 
-import { renderLogiclessPreview } from '@wcpos/thermal-utils';
+import { renderLogiclessPreview } from '@open-pdv/thermal-utils';
 
 export function useMustachePreview(
 	template: string,

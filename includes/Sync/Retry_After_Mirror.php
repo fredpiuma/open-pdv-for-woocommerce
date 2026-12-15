@@ -2,16 +2,16 @@
 /**
  * Retry-After response body mirror.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\API as Root_API;
+use OpenPDV\API as Root_API;
 use WP_HTTP_Response;
 use WP_REST_Request;
 
-/** Mirrors Retry-After into WCPOS REST error bodies. */
+/** Mirrors Retry-After into Open PDV REST error bodies. */
 final class Retry_After_Mirror {
 	/** Register the response filter once. */
 	public static function register_hooks(): void {
@@ -43,7 +43,7 @@ final class Retry_After_Mirror {
 	}
 
 	/**
-	 * Mirror Retry-After for WCPOS error responses.
+	 * Mirror Retry-After for Open PDV error responses.
 	 *
 	 * @param mixed           $response REST response.
 	 * @param mixed           $server   REST server.
@@ -64,7 +64,7 @@ final class Retry_After_Mirror {
 		if (
 			! isset( $headers['retry-after'] )
 			&& 503 === $response->get_status()
-			&& 'wcpos_sync_unavailable' === ( $data['code'] ?? null )
+			&& 'open_pdv_sync_unavailable' === ( $data['code'] ?? null )
 			&& Health::RETRY_AFTER_SECONDS === ( $data['data']['retry_after_seconds'] ?? null )
 		) {
 			$response->header( 'Retry-After', (string) Health::RETRY_AFTER_SECONDS );
@@ -87,7 +87,7 @@ final class Retry_After_Mirror {
 		return $response;
 	}
 	/**
-	 * Whether this is a WCPOS namespace route or explicitly marked request.
+	 * Whether this is a Open PDV namespace route or explicitly marked request.
 	 *
 	 * @param WP_REST_Request $request REST request.
 	 * @param string          $route   Normalized REST route.

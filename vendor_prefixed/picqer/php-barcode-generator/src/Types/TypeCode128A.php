@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
 /*
  * C128 barcodes.

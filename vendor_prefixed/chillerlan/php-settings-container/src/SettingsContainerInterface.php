@@ -9,7 +9,7 @@
  * @license      MIT
  */
 declare (strict_types=1);
-namespace WCPOS\Vendor\chillerlan\Settings;
+namespace OpenPDV\Vendor\chillerlan\Settings;
 
 use JsonSerializable;
 /**

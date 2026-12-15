@@ -2,23 +2,23 @@
 /**
  * Session and cash movement REST resources.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Services\Store_Reach;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Auth;
-use WCPOS\WooCommercePOS\Services\Cash_Movement_Store;
-use WCPOS\WooCommercePOS\Services\Closure_Store;
-use WCPOS\WooCommercePOS\Services\Credential_Lockout;
-use WCPOS\WooCommercePOS\Services\Pos_Order_Audit;
-use WCPOS\WooCommercePOS\Services\Register_Session_Store;
-use WCPOS\WooCommercePOS\Services\Session_Figures;
-use WCPOS\WooCommercePOS\Services\Session_Carry;
-use WCPOS\WooCommercePOS\Services\Register_Store;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Services\Store_Reach;
+use OpenPDV\Logger;
+use OpenPDV\Services\Auth;
+use OpenPDV\Services\Cash_Movement_Store;
+use OpenPDV\Services\Closure_Store;
+use OpenPDV\Services\Credential_Lockout;
+use OpenPDV\Services\Pos_Order_Audit;
+use OpenPDV\Services\Register_Session_Store;
+use OpenPDV\Services\Session_Figures;
+use OpenPDV\Services\Session_Carry;
+use OpenPDV\Services\Register_Store;
+use OpenPDV\Sync\Pos_Uuid;
 use WP_Error;
 use WP_REST_Response;
 
@@ -59,7 +59,7 @@ class Sessions_Controller extends \WP_REST_Controller {
 	}
 
 	/** Queue replay and cookie requests do not need a protocol claim. */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array( 'protocol_exempt' => array( '/wcpos/v2/sessions', '/wcpos/v2/movements' ) );
 	}
 
@@ -69,7 +69,7 @@ class Sessions_Controller extends \WP_REST_Controller {
 	 * @return bool|WP_Error
 	 */
 	public function permissions_check( $request ) {
-		return current_user_can( 'POST' === $request->get_method() ? 'manage_woocommerce_pos_cash' : 'access_woocommerce_pos' ) ? true : $this->error( 'rest_forbidden', rest_authorization_required_code() );
+		return current_user_can( 'POST' === $request->get_method() ? 'manage_woocommerce_pos_cash' : 'access_open_pdv' ) ? true : $this->error( 'rest_forbidden', rest_authorization_required_code() );
 	}
 
 	/** Dispatch the two thin resources, surfacing storage failures.
@@ -96,8 +96,8 @@ class Sessions_Controller extends \WP_REST_Controller {
 			if ( $movement ) {
 				// Out of reach answers exactly as absent: no replay, then the missing session's own answers.
 				$known = ( new Register_Session_Store() )->get( strtolower( $request['session_id'] ) );
-				$session = apply_filters( 'wcpos_session_row', $known, $request );
-				$session = apply_filters_deprecated( 'woocommerce_pos_session_row', array( $session, $request ), '2.0.0', 'wcpos_session_row' );
+				$session = apply_filters( 'open_pdv_session_row', $known, $request );
+				$session = apply_filters_deprecated( 'open_pdv_session_row', array( $session, $request ), '2.0.0', 'open_pdv_session_row' );
 				if ( ! $session || ! Store_Reach::for_request( $request )->admits( $session['store_id'] ) ) {
 					$session = null;
 				}
@@ -105,8 +105,8 @@ class Sessions_Controller extends \WP_REST_Controller {
 			// A movement is keyed by (session, uuid): its replay is looked up in the body's session.
 			$existing = $movement ? ( $known && ! $session ? null : $store->get( strtolower( $request['session_id'] ), $request['id'] ) ) : $store->get( $request['id'] );
 			/** Filter a directly addressed session or movement row on the write routes; nothing hooks it today. Read routes are checked by Store_Reach. */
-			$row = apply_filters( 'wcpos_session_row', $existing, $request );
-			$row = apply_filters_deprecated( 'woocommerce_pos_session_row', array( $row, $request ), '2.0.0', 'wcpos_session_row' );
+			$row = apply_filters( 'open_pdv_session_row', $existing, $request );
+			$row = apply_filters_deprecated( 'open_pdv_session_row', array( $row, $request ), '2.0.0', 'open_pdv_session_row' );
 			// A directly addressed session must be in the request's store reach.
 			if ( $row && ! $movement && ! Store_Reach::for_request( $request )->admits( $row['store_id'] ) ) {
 				return $this->error( 'wcpos_session_not_found', 404 );
@@ -141,7 +141,7 @@ class Sessions_Controller extends \WP_REST_Controller {
 			);
 			return is_wp_error( $result ) ? $result : new WP_REST_Response( $this->visible_row( $result ), 201 );
 		} catch ( \RuntimeException $error ) {
-			return $this->error( 'POST' === $request->get_method() ? 'wcpos_session_write_failed' : 'wcpos_session_read_failed', 500 );
+			return $this->error( 'POST' === $request->get_method() ? 'open_pdv_session_write_failed' : 'open_pdv_session_read_failed', 500 );
 		}
 	}
 
@@ -252,8 +252,8 @@ class Sessions_Controller extends \WP_REST_Controller {
 			}
 			$args['register_id'] = strtolower( $request['register_id'] );
 		}
-		$filtered = apply_filters( 'wcpos_sessions_list_args', $args, $request );
-		$filtered = apply_filters_deprecated( 'woocommerce_pos_sessions_list_args', array( $filtered, $request ), '2.0.0', 'wcpos_sessions_list_args' );
+		$filtered = apply_filters( 'open_pdv_sessions_list_args', $args, $request );
+		$filtered = apply_filters_deprecated( 'open_pdv_sessions_list_args', array( $filtered, $request ), '2.0.0', 'open_pdv_sessions_list_args' );
 		return new WP_REST_Response( array_map( array( $this, 'visible_row' ), $store->list( Store_Reach::for_request( $request )->narrow( $filtered ) ) ) );
 	}
 
@@ -324,7 +324,7 @@ class Sessions_Controller extends \WP_REST_Controller {
 	 */
 	private function approve( $request, array $row, Register_Session_Store $store ) {
 		if ( 'counting' !== $row['status'] ) {
-			return $this->error( 'wcpos_session_transition_refused', 409 );
+			return $this->error( 'open_pdv_session_transition_refused', 409 );
 		}
 		if ( ! is_string( $request['username'] ) || ! is_string( $request['password'] ) ) {
 			return $this->error( 'wcpos_override_refused', 403 );
@@ -372,7 +372,7 @@ class Sessions_Controller extends \WP_REST_Controller {
 			'closed' => array(),
 		);
 		if ( ! in_array( $status, $allowed[ $row['status'] ], true ) ) {
-			return $this->error( 'wcpos_session_transition_refused', 409 );
+			return $this->error( 'open_pdv_session_transition_refused', 409 );
 		}
 		if ( ! Pos_Order_Audit::is_valid_till_value( '_wcpos_sale_time', $request['at'] ) ) {
 			return $this->error( 'rest_invalid_param', 400, 'at' );
@@ -425,7 +425,7 @@ class Sessions_Controller extends \WP_REST_Controller {
 			return $this->error( 'rest_invalid_param', 400, 'reason' );
 		}
 		if ( ! $session || ! ( new Cash_Movement_Store() )->accepts( $session, gmdate( 'Y-m-d H:i:s', strtotime( $request['created_at'] ) ) ) ) {
-			return $this->error( 'wcpos_session_not_open', 409 );
+			return $this->error( 'open_pdv_session_not_open', 409 );
 		}
 		$amount = $this->decimal( $request['amount'] );
 		$paid = in_array( $request['type'], array( 'paid_in', 'paid_out' ), true );
@@ -500,8 +500,8 @@ class Sessions_Controller extends \WP_REST_Controller {
 		$data = array( 'status' => $status );
 		if ( null !== $field ) {
 			/* translators: %s: name of the request field that was rejected. */
-			$data['params'] = array( $field => sprintf( __( 'Invalid parameter: %s', 'woocommerce-pos' ), $field ) );
+			$data['params'] = array( $field => sprintf( __( 'Invalid parameter: %s', 'open-pdv-for-woocommerce' ), $field ) );
 		}
-		return new WP_Error( $code, __( 'The session request could not be completed.', 'woocommerce-pos' ), $data );
+		return new WP_Error( $code, __( 'The session request could not be completed.', 'open-pdv-for-woocommerce' ), $data );
 	}
 }

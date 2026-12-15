@@ -1,13 +1,13 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Services\Barcode_Field;
+use OpenPDV\Services\Barcode_Field;
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Ported lab documentation is preserved verbatim.
 
@@ -16,7 +16,7 @@ use WCPOS\WooCommercePOS\Services\Barcode_Field;
  * close Scenario 1 (settings-change staleness), the gap ADR 0005's three-tier
  * hybrid is STRUCTURALLY blind to.
  *
- * THE PROBLEM. A global WCPOS/WooCommerce SETTING change alters the *served
+ * THE PROBLEM. A global Open PDV/WooCommerce SETTING change alters the *served
  * representation* of MANY records without bumping any record's `date_modified`
  * and without touching any record's storage. The canonical case: an admin flips
  * which meta key is the POS "barcode" field (`_sku` -> `_global_unique_id`).
@@ -62,14 +62,14 @@ final class Config_Fingerprint {
 	 * and lives inside the range the sweep deletes would erase its own latch and
 	 * re-run forever.
 	 */
-	public const CLEANUP_VERSION_OPTION = 'woocommerce_pos_sync_config_fingerprint_cleanup_version';
+	public const CLEANUP_VERSION_OPTION = 'open_pdv_sync_config_fingerprint_cleanup_version';
 
 	/**
 	 * Where the removed PROACTIVE snapshot used to be stored, per collection. The
 	 * write half is gone (its only reader was deleted first); the rows it left in
 	 * `wp_options` on existing installs are swept by maybe_cleanup_legacy_options().
 	 */
-	private const LEGACY_PROACTIVE_OPTION_PREFIX = 'woocommerce_pos_sync_config_fp_';
+	private const LEGACY_PROACTIVE_OPTION_PREFIX = 'open_pdv_sync_config_fp_';
 
 	/**
 	 * Raw barcode META key -> synced-doc PAYLOAD field name, for the mappings the
@@ -296,12 +296,12 @@ final class Config_Fingerprint {
 
 	/**
 	 * One-time sweep of the orphaned proactive-snapshot options. An install that ran
-	 * the old settings-save hook still has `woocommerce_pos_sync_config_fp_<collection>` rows
+	 * the old settings-save hook still has `open_pdv_sync_config_fp_<collection>` rows
 	 * in `wp_options` that NOTHING reads. Deleting the writer left the data behind;
 	 * this removes it on the next upgrade.
 	 *
 	 * Deletes by EXACT key over the known COLLECTIONS rather than a
-	 * `LIKE 'woocommerce_pos_sync_config_fp_%'` scan: the namespace is a closed set, so the
+	 * `LIKE 'open_pdv_sync_config_fp_%'` scan: the namespace is a closed set, so the
 	 * exact-key form needs no $wpdb query and cannot collide with a future option that
 	 * happens to share the prefix. Only the barcode collections were ever written, so
 	 * sweeping the now-universal membership (nine collections since #1756) costs a

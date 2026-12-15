@@ -17,7 +17,7 @@ describe.each([
 
 	it('renders grouped rows, subtotals, totals and identity without raw fields', () => {
 		const html = render(template, fixture);
-		for (const text of ['Sales report', 'By payment method', 'Coffee Monster', 'Front till · Session 42', 'Card payments', 'Cash payments', 'Visa', 'Mastercard', 'Morning cash', 'Afternoon cash', '£90.00', '£95.00', '£185.00', 'Total', '15 Sept 2026 17:00', 'WCPOS']) expect(html).toContain(text);
+		for (const text of ['Sales report', 'By payment method', 'Coffee Monster', 'Front till · Session 42', 'Card payments', 'Cash payments', 'Visa', 'Mastercard', 'Morning cash', 'Afternoon cash', '£90.00', '£95.00', '£185.00', 'Total', '15 Sept 2026 17:00', 'Open PDV']) expect(html).toContain(text);
 		expect(html).not.toMatch(/undefined|\{\{|\d+\.\d{4}|payment_method|generated_at/);
 		if (file.endsWith('.xml')) {
 			const root = document.createElement('div');

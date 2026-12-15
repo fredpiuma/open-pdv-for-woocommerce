@@ -2,10 +2,10 @@
 /**
  * Coupons_Controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -13,11 +13,11 @@ if ( ! class_exists( 'WC_REST_Coupons_Controller' ) ) {
 	return;
 }
 
-use WCPOS\WooCommercePOS\Services\Permission_Rules;
+use OpenPDV\Services\Permission_Rules;
 use Exception;
 use WC_Coupon;
 use WC_REST_Coupons_Controller;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -31,7 +31,7 @@ use WP_REST_Response;
  */
 class Coupons_Controller extends WC_REST_Coupons_Controller {
 	use Traits\Uuid_Handler;
-	use Traits\WCPOS_REST_API;
+	use Traits\OPEN_PDV_REST_API;
 
 	/**
 	 * Endpoint namespace.
@@ -45,7 +45,7 @@ class Coupons_Controller extends WC_REST_Coupons_Controller {
 	 *
 	 * @var WP_REST_Request
 	 */
-	protected $wcpos_request;
+	protected $open_pdv_request;
 
 	/**
 	 * Read coupons with the POS grant scoped to this handler.
@@ -85,7 +85,7 @@ class Coupons_Controller extends WC_REST_Coupons_Controller {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function create_item( $request ) {
-		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		$invalid_meta = $this->open_pdv_sanitize_meta_data_param( $request );
 		if ( is_wp_error( $invalid_meta ) ) {
 			return $invalid_meta;
 		}
@@ -101,7 +101,7 @@ class Coupons_Controller extends WC_REST_Coupons_Controller {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function update_item( $request ) {
-		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		$invalid_meta = $this->open_pdv_sanitize_meta_data_param( $request );
 		if ( is_wp_error( $invalid_meta ) ) {
 			return $invalid_meta;
 		}
@@ -119,9 +119,9 @@ class Coupons_Controller extends WC_REST_Coupons_Controller {
 	 * @return mixed
 	 */
 	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
-		$this->wcpos_request = $request;
+		$this->open_pdv_request = $request;
 
-		add_filter( 'woocommerce_rest_prepare_shop_coupon_object', array( $this, 'wcpos_coupon_response' ), 10, 3 );
+		add_filter( 'woocommerce_rest_prepare_shop_coupon_object', array( $this, 'open_pdv_coupon_response' ), 10, 3 );
 		// The post-date touch that used to be installed here is now registered
 		// unconditionally at plugins_loaded (Sync\Coupon_Modified_Date), so it also
 		// covers wp-admin/WP-CLI/third-party coupon saves this dispatch never saw.
@@ -131,7 +131,7 @@ class Coupons_Controller extends WC_REST_Coupons_Controller {
 		 * Optimised query for getting all coupon IDs.
 		 */
 		if ( Bulk_ID_Fast_Path::supports_request( $request ) ) {
-			return $this->wcpos_get_all_posts( $request );
+			return $this->open_pdv_get_all_posts( $request );
 		}
 
 		return $dispatch_result;
@@ -197,12 +197,12 @@ class Coupons_Controller extends WC_REST_Coupons_Controller {
 			$args['orderby'] = 'title';
 		}
 
-		if ( ! empty( $request['wcpos_include'] ) ) {
-			$args['post__in'] = array_map( 'intval', (array) $request['wcpos_include'] );
+		if ( ! empty( $request['open_pdv_include'] ) ) {
+			$args['post__in'] = array_map( 'intval', (array) $request['open_pdv_include'] );
 		}
 
-		if ( ! empty( $request['wcpos_exclude'] ) ) {
-			$args['post__not_in'] = array_map( 'intval', (array) $request['wcpos_exclude'] );
+		if ( ! empty( $request['open_pdv_exclude'] ) ) {
+			$args['post__not_in'] = array_map( 'intval', (array) $request['open_pdv_exclude'] );
 		}
 
 		return $args;
@@ -217,7 +217,7 @@ class Coupons_Controller extends WC_REST_Coupons_Controller {
 	 *
 	 * @return WP_REST_Response
 	 */
-	public function wcpos_coupon_response( WP_REST_Response $response, WC_Coupon $coupon, WP_REST_Request $request ): WP_REST_Response {
+	public function open_pdv_coupon_response( WP_REST_Response $response, WC_Coupon $coupon, WP_REST_Request $request ): WP_REST_Response {
 		$data = $response->get_data();
 
 		// Add the UUID to the coupon response.
@@ -225,10 +225,10 @@ class Coupons_Controller extends WC_REST_Coupons_Controller {
 		$this->maybe_add_coupon_uuid( $coupon );
 
 		// Parse the meta data before returning the response.
-		$data['meta_data'] = $this->wcpos_parse_meta_data( $coupon );
+		$data['meta_data'] = $this->open_pdv_parse_meta_data( $coupon );
 
 		// Estimate response size and log if excessive.
-		$this->wcpos_estimate_response_size( $data, $coupon->get_id(), 'Coupon' );
+		$this->open_pdv_estimate_response_size( $data, $coupon->get_id(), 'Coupon' );
 
 		// Set changes to the response data.
 		$response->set_data( $data );
@@ -255,7 +255,7 @@ class Coupons_Controller extends WC_REST_Coupons_Controller {
 	 *
 	 * @return WP_REST_Response|WP_Error
 	 */
-	public function wcpos_get_all_posts( $request ) {
+	public function open_pdv_get_all_posts( $request ) {
 		global $wpdb;
 
 		$start_time    = microtime( true );

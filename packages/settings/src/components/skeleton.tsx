@@ -1,4 +1,4 @@
-import { Skeleton } from '@wcpos/ui';
+import { Skeleton } from '@open-pdv/ui';
 
 import { t } from '../translations';
 
@@ -9,23 +9,23 @@ export { Skeleton };
  */
 export function FormSkeleton({ rows = 5 }: { rows?: number }) {
 	return (
-		<div className="wcpos:pb-4 wcpos:mb-4" role="status" aria-label={t('common.loading')}>
-			<div className="wcpos:space-y-0">
+		<div className="openpdv:pb-4 openpdv:mb-4" role="status" aria-label={t('common.loading')}>
+			<div className="openpdv:space-y-0">
 				{Array.from({ length: rows }).map((_, i) => (
 					<div
 						key={i}
-						className="wcpos:flex wcpos:flex-col wcpos:sm:flex-row wcpos:sm:items-center wcpos:gap-1 wcpos:sm:gap-3 wcpos:py-2.5"
+						className="openpdv:flex openpdv:flex-col openpdv:sm:flex-row openpdv:sm:items-center openpdv:gap-1 openpdv:sm:gap-3 openpdv:py-2.5"
 					>
 						{/* Label area — some rows have labels, some don't */}
 						{i % 2 === 0 && (
-							<div className="wcpos:sm:w-[30%] wcpos:sm:max-w-[200px] wcpos:shrink-0">
-								<Skeleton className="wcpos:h-4" width={`${60 + ((i * 17) % 40)}%`} />
+							<div className="openpdv:sm:w-[30%] openpdv:sm:max-w-[200px] openpdv:shrink-0">
+								<Skeleton className="openpdv:h-4" width={`${60 + ((i * 17) % 40)}%`} />
 							</div>
 						)}
 						{/* Control area */}
-						<div className="wcpos:flex-1 wcpos:min-w-0">
+						<div className="openpdv:flex-1 openpdv:min-w-0">
 							<Skeleton
-								className="wcpos:h-5"
+								className="openpdv:h-5"
 								width={i % 2 === 0 ? '200px' : `${40 + ((i * 23) % 30)}%`}
 							/>
 						</div>
@@ -43,31 +43,31 @@ export function CardGridSkeleton({ cards = 4 }: { cards?: number }) {
 	return (
 		<div role="status" aria-label={t('common.loading')}>
 			{/* Search bar skeleton */}
-			<div className="wcpos:mb-4">
-				<Skeleton className="wcpos:h-9 wcpos:w-full wcpos:rounded-md" />
+			<div className="openpdv:mb-4">
+				<Skeleton className="openpdv:h-9 openpdv:w-full openpdv:rounded-md" />
 			</div>
 			{/* Category tabs skeleton */}
-			<div className="wcpos:flex wcpos:gap-2 wcpos:mb-6">
+			<div className="openpdv:flex openpdv:gap-2 openpdv:mb-6">
 				{Array.from({ length: 3 }).map((_, i) => (
-					<Skeleton key={i} className="wcpos:h-7 wcpos:rounded-full" width={`${60 + i * 20}px`} />
+					<Skeleton key={i} className="openpdv:h-7 openpdv:rounded-full" width={`${60 + i * 20}px`} />
 				))}
 			</div>
 			{/* Card grid skeleton */}
-			<div className="wcpos:grid wcpos:grid-cols-1 wcpos:sm:grid-cols-2 wcpos:gap-4">
+			<div className="openpdv:grid openpdv:grid-cols-1 openpdv:sm:grid-cols-2 openpdv:gap-4">
 				{Array.from({ length: cards }).map((_, i) => (
 					<div
 						key={i}
-						className="wcpos:border wcpos:border-gray-200 wcpos:rounded-lg wcpos:p-4 wcpos:space-y-3"
+						className="openpdv:border openpdv:border-gray-200 openpdv:rounded-lg openpdv:p-4 openpdv:space-y-3"
 					>
-						<div className="wcpos:flex wcpos:items-center wcpos:gap-3">
-							<Skeleton className="wcpos:h-10 wcpos:w-10 wcpos:rounded-lg wcpos:shrink-0" />
-							<div className="wcpos:flex-1 wcpos:space-y-2">
-								<Skeleton className="wcpos:h-4" width="60%" />
-								<Skeleton className="wcpos:h-3" width="40%" />
+						<div className="openpdv:flex openpdv:items-center openpdv:gap-3">
+							<Skeleton className="openpdv:h-10 openpdv:w-10 openpdv:rounded-lg openpdv:shrink-0" />
+							<div className="openpdv:flex-1 openpdv:space-y-2">
+								<Skeleton className="openpdv:h-4" width="60%" />
+								<Skeleton className="openpdv:h-3" width="40%" />
 							</div>
 						</div>
-						<Skeleton className="wcpos:h-3" width="90%" />
-						<Skeleton className="wcpos:h-3" width="70%" />
+						<Skeleton className="openpdv:h-3" width="90%" />
+						<Skeleton className="openpdv:h-3" width="70%" />
 					</div>
 				))}
 			</div>
@@ -82,21 +82,21 @@ export function ListSkeleton({ rows = 8 }: { rows?: number }) {
 	return (
 		<div role="status" aria-label={t('common.loading')}>
 			{/* Filter bar */}
-			<div className="wcpos:flex wcpos:gap-2 wcpos:mb-4">
+			<div className="openpdv:flex openpdv:gap-2 openpdv:mb-4">
 				{Array.from({ length: 3 }).map((_, i) => (
-					<Skeleton key={i} className="wcpos:h-7 wcpos:rounded-full" width={`${50 + i * 15}px`} />
+					<Skeleton key={i} className="openpdv:h-7 openpdv:rounded-full" width={`${50 + i * 15}px`} />
 				))}
 			</div>
 			{/* List items */}
-			<div className="wcpos:space-y-1">
+			<div className="openpdv:space-y-1">
 				{Array.from({ length: rows }).map((_, i) => (
 					<div
 						key={i}
-						className="wcpos:flex wcpos:items-center wcpos:gap-3 wcpos:border wcpos:border-gray-200 wcpos:rounded-md wcpos:px-3 wcpos:py-2"
+						className="openpdv:flex openpdv:items-center openpdv:gap-3 openpdv:border openpdv:border-gray-200 openpdv:rounded-md openpdv:px-3 openpdv:py-2"
 					>
-						<Skeleton className="wcpos:h-5 wcpos:rounded wcpos:shrink-0" width="55px" />
-						<Skeleton className="wcpos:h-3 wcpos:shrink-0" width="130px" />
-						<Skeleton className="wcpos:h-3 wcpos:flex-1" width={`${50 + ((i * 19) % 40)}%`} />
+						<Skeleton className="openpdv:h-5 openpdv:rounded openpdv:shrink-0" width="55px" />
+						<Skeleton className="openpdv:h-3 openpdv:shrink-0" width="130px" />
+						<Skeleton className="openpdv:h-3 openpdv:flex-1" width={`${50 + ((i * 19) % 40)}%`} />
 					</div>
 				))}
 			</div>
@@ -110,26 +110,26 @@ export function ListSkeleton({ rows = 8 }: { rows?: number }) {
 export function AccessSkeleton() {
 	return (
 		<div role="status" aria-label={t('common.loading')}>
-			<div className="wcpos:p-4">
-				<Skeleton className="wcpos:h-10 wcpos:w-full wcpos:rounded-md" />
+			<div className="openpdv:p-4">
+				<Skeleton className="openpdv:h-10 openpdv:w-full openpdv:rounded-md" />
 			</div>
-			<div className="wcpos:sm:grid wcpos:sm:grid-cols-3 wcpos:sm:gap-4 wcpos:p-4 wcpos:pt-0">
+			<div className="openpdv:sm:grid openpdv:sm:grid-cols-3 openpdv:sm:gap-4 openpdv:p-4 openpdv:pt-0">
 				{/* Role list */}
 				<div>
-					<div className="wcpos:space-y-1">
+					<div className="openpdv:space-y-1">
 						{Array.from({ length: 5 }).map((_, i) => (
-							<Skeleton key={i} className="wcpos:h-9 wcpos:rounded" />
+							<Skeleton key={i} className="openpdv:h-9 openpdv:rounded" />
 						))}
 					</div>
 				</div>
 				{/* Capability checkboxes */}
 				<div>
-					<Skeleton className="wcpos:h-5 wcpos:mb-3" width="80px" />
-					<div className="wcpos:space-y-2">
+					<Skeleton className="openpdv:h-5 openpdv:mb-3" width="80px" />
+					<div className="openpdv:space-y-2">
 						{Array.from({ length: 6 }).map((_, i) => (
-							<div key={i} className="wcpos:flex wcpos:items-center wcpos:gap-2">
-								<Skeleton className="wcpos:h-4 wcpos:w-4 wcpos:rounded wcpos:shrink-0" />
-								<Skeleton className="wcpos:h-3" width={`${60 + ((i * 17) % 30)}%`} />
+							<div key={i} className="openpdv:flex openpdv:items-center openpdv:gap-2">
+								<Skeleton className="openpdv:h-4 openpdv:w-4 openpdv:rounded openpdv:shrink-0" />
+								<Skeleton className="openpdv:h-3" width={`${60 + ((i * 17) % 30)}%`} />
 							</div>
 						))}
 					</div>
@@ -144,46 +144,46 @@ export function AccessSkeleton() {
  */
 export function SessionsSkeleton() {
 	return (
-		<div className="wcpos:p-4" role="status" aria-label={t('common.loading')}>
-			<Skeleton className="wcpos:h-10 wcpos:w-full wcpos:rounded-md wcpos:mb-3" />
-			<div className="wcpos:grid wcpos:grid-cols-[minmax(0,18rem)_1fr] wcpos:gap-4">
-				<div className="wcpos:space-y-2 wcpos:border-r wcpos:border-gray-200 wcpos:pr-4">
-					<Skeleton className="wcpos:h-8 wcpos:w-full wcpos:rounded-md" />
+		<div className="openpdv:p-4" role="status" aria-label={t('common.loading')}>
+			<Skeleton className="openpdv:h-10 openpdv:w-full openpdv:rounded-md openpdv:mb-3" />
+			<div className="openpdv:grid openpdv:grid-cols-[minmax(0,18rem)_1fr] openpdv:gap-4">
+				<div className="openpdv:space-y-2 openpdv:border-r openpdv:border-gray-200 openpdv:pr-4">
+					<Skeleton className="openpdv:h-8 openpdv:w-full openpdv:rounded-md" />
 					{Array.from({ length: 4 }).map((_, i) => (
 						<div
 							key={i}
-							className="wcpos:flex wcpos:items-center wcpos:gap-3 wcpos:px-3 wcpos:py-2"
+							className="openpdv:flex openpdv:items-center openpdv:gap-3 openpdv:px-3 openpdv:py-2"
 						>
-							<Skeleton className="wcpos:h-10 wcpos:w-10 wcpos:shrink-0 wcpos:rounded-full" />
-							<div className="wcpos:flex-1 wcpos:space-y-1">
-								<Skeleton className="wcpos:h-4" width="60%" />
-								<Skeleton className="wcpos:h-3" width="40%" />
+							<Skeleton className="openpdv:h-10 openpdv:w-10 openpdv:shrink-0 openpdv:rounded-full" />
+							<div className="openpdv:flex-1 openpdv:space-y-1">
+								<Skeleton className="openpdv:h-4" width="60%" />
+								<Skeleton className="openpdv:h-3" width="40%" />
 							</div>
-							<Skeleton className="wcpos:h-5 wcpos:w-6 wcpos:rounded-full" />
+							<Skeleton className="openpdv:h-5 openpdv:w-6 openpdv:rounded-full" />
 						</div>
 					))}
 				</div>
-				<div className="wcpos:space-y-3">
-					<div className="wcpos:flex wcpos:items-center wcpos:gap-3 wcpos:border-b wcpos:border-gray-200 wcpos:pb-3">
-						<Skeleton className="wcpos:h-12 wcpos:w-12 wcpos:shrink-0 wcpos:rounded-full" />
-						<div className="wcpos:flex-1 wcpos:space-y-1">
-							<Skeleton className="wcpos:h-5" width="40%" />
-							<Skeleton className="wcpos:h-3" width="30%" />
+				<div className="openpdv:space-y-3">
+					<div className="openpdv:flex openpdv:items-center openpdv:gap-3 openpdv:border-b openpdv:border-gray-200 openpdv:pb-3">
+						<Skeleton className="openpdv:h-12 openpdv:w-12 openpdv:shrink-0 openpdv:rounded-full" />
+						<div className="openpdv:flex-1 openpdv:space-y-1">
+							<Skeleton className="openpdv:h-5" width="40%" />
+							<Skeleton className="openpdv:h-3" width="30%" />
 						</div>
-						<Skeleton className="wcpos:h-8 wcpos:rounded" width="120px" />
+						<Skeleton className="openpdv:h-8 openpdv:rounded" width="120px" />
 					</div>
 					{Array.from({ length: 3 }).map((_, i) => (
 						<div
 							key={i}
-							className="wcpos:flex wcpos:items-start wcpos:gap-3 wcpos:rounded-md wcpos:border wcpos:border-gray-200 wcpos:p-3"
+							className="openpdv:flex openpdv:items-start openpdv:gap-3 openpdv:rounded-md openpdv:border openpdv:border-gray-200 openpdv:p-3"
 						>
-							<Skeleton className="wcpos:h-10 wcpos:w-10 wcpos:shrink-0 wcpos:rounded-md" />
-							<div className="wcpos:flex-1 wcpos:space-y-1">
-								<Skeleton className="wcpos:h-4" width="50%" />
-								<Skeleton className="wcpos:h-3" width="70%" />
-								<Skeleton className="wcpos:h-8 wcpos:rounded wcpos:mt-2" width="100%" />
+							<Skeleton className="openpdv:h-10 openpdv:w-10 openpdv:shrink-0 openpdv:rounded-md" />
+							<div className="openpdv:flex-1 openpdv:space-y-1">
+								<Skeleton className="openpdv:h-4" width="50%" />
+								<Skeleton className="openpdv:h-3" width="70%" />
+								<Skeleton className="openpdv:h-8 openpdv:rounded openpdv:mt-2" width="100%" />
 							</div>
-							<Skeleton className="wcpos:h-7 wcpos:rounded" width="80px" />
+							<Skeleton className="openpdv:h-7 openpdv:rounded" width="80px" />
 						</div>
 					))}
 				</div>

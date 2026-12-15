@@ -4,17 +4,17 @@
  *
  * Surfaces POS log entries for the settings screen.
  *
- * @package WCPOS\WooCommercePOS\API\V1
+ * @package OpenPDV\API\V1
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
 
-use const WCPOS\WooCommercePOS\SHORT_NAME;
+use const OpenPDV\SHORT_NAME;
 
 /**
  * Logs controller class.
@@ -24,7 +24,7 @@ class Logs extends WP_REST_Controller {
 	/**
 	 * User meta key for last-viewed timestamp.
 	 */
-	const LAST_VIEWED_META_KEY = '_wcpos_logs_last_viewed';
+	const LAST_VIEWED_META_KEY = '_open_pdv_logs_last_viewed';
 
 	/**
 	 * Route namespace.
@@ -50,7 +50,7 @@ class Logs extends WP_REST_Controller {
 	 *
 	 * @return array<string, string[]> Route classifications.
 	 */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array(
 			'protocol_exempt' => array( "/{$this->namespace}/{$this->rest_base}" ),
 		);
@@ -61,7 +61,7 @@ class Logs extends WP_REST_Controller {
 	 *
 	 * @var string
 	 */
-	const CORE_SOURCE = 'woocommerce-pos';
+	const CORE_SOURCE = 'open-pdv-for-woocommerce';
 
 	/**
 	 * Register routes.
@@ -160,7 +160,7 @@ class Logs extends WP_REST_Controller {
 	/**
 	 * Build the list of log sources the UI may filter by.
 	 *
-	 * Always includes the core `woocommerce-pos` source. Each installed
+	 * Always includes the core `open-pdv-for-woocommerce` source. Each installed
 	 * catalog extension that declares a `log_source` adds an entry so its logs
 	 * can be inspected alongside the core plugin's.
 	 *
@@ -170,7 +170,7 @@ class Logs extends WP_REST_Controller {
 		$sources = array(
 			array(
 				'source'       => self::CORE_SOURCE,
-				'name'         => 'WCPOS',
+				'name'         => 'Open PDV',
 				'requires_pro' => false,
 				'is_core'      => true,
 			),
@@ -216,8 +216,8 @@ class Logs extends WP_REST_Controller {
 			}
 
 			// Anchor on "{source}-YYYY-MM-DD-" so we don't over-match when one
-			// source is a prefix of another (e.g. "woocommerce-pos" vs
-			// "woocommerce-pos-foo").
+			// source is a prefix of another (e.g. "open-pdv-for-woocommerce" vs
+			// "open-pdv-for-woocommerce-foo").
 			$pattern = '/^' . preg_quote( $source, '/' ) . '-\d{4}-\d{2}-\d{2}-/';
 
 			foreach ( $matched as $file ) {
@@ -294,8 +294,8 @@ class Logs extends WP_REST_Controller {
 		 *
 		 * @param string|null $type 'file' or 'database', or null for auto-detection.
 		 */
-		$type = apply_filters( 'wcpos_log_handler_type', null );
-		$type = apply_filters_deprecated( 'woocommerce_pos_log_handler_type', array( $type ), '2.0.0', 'wcpos_log_handler_type' );
+		$type = apply_filters( 'open_pdv_log_handler_type', null );
+		$type = apply_filters_deprecated( 'open_pdv_log_handler_type', array( $type ), '2.0.0', 'open_pdv_log_handler_type' );
 		if ( $type ) {
 			return $type;
 		}
@@ -562,7 +562,7 @@ class Logs extends WP_REST_Controller {
 	 */
 	private function get_file_unread_counts( ?int $last_viewed_ts ): array {
 		$log_dir = trailingslashit( wp_upload_dir()['basedir'] ) . 'wc-logs/';
-		$files   = glob( $log_dir . 'woocommerce-pos-*.log' );
+		$files   = glob( $log_dir . 'open-pdv-for-woocommerce-*.log' );
 
 		$counts       = array(
 			'error' => 0,
@@ -643,7 +643,7 @@ class Logs extends WP_REST_Controller {
 		if ( ! current_user_can( 'manage_woocommerce_pos' ) ) {
 			return new \WP_Error(
 				'rest_forbidden',
-				__( 'You do not have permission to view logs.', 'woocommerce-pos' ),
+				__( 'You do not have permission to view logs.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}

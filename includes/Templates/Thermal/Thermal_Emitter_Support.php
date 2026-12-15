@@ -1,11 +1,11 @@
 <?php
 /**
- * Shared AST walking and byte-emitter text support for WCPOS.
+ * Shared AST walking and byte-emitter text support for Open PDV.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Thermal;
+namespace OpenPDV\Templates\Thermal;
 
 /**
  * Private emitter helpers; encoding and printer state stay with each emitter.
@@ -41,7 +41,7 @@ trait Thermal_Emitter_Support {
 
 		$drawer = array(
 			'type'      => 'drawer',
-			'connector' => \WCPOS\WooCommercePOS\Services\Print_Job_Service::normalize_drawer_connector( (string) ( $this->options['drawer_connector'] ?? 'pin2' ) ),
+			'connector' => \OpenPDV\Services\Print_Job_Service::normalize_drawer_connector( (string) ( $this->options['drawer_connector'] ?? 'pin2' ) ),
 		);
 
 		for ( $i = count( $nodes ) - 1; $i >= 0; $i-- ) {

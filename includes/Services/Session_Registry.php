@@ -2,12 +2,12 @@
 /**
  * Session registry.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 use const DAY_IN_SECONDS;
 use const MINUTE_IN_SECONDS;
 
@@ -18,13 +18,13 @@ final class Session_Registry {
 	/**
 	 * User meta key for refresh-token sessions.
 	 */
-	public const META_KEY = '_woocommerce_pos_refresh_tokens';
+	public const META_KEY = '_open_pdv_refresh_tokens';
 
 	/**
 	 * Maximum number of refresh-token sessions retained per user.
 	 *
 	 * Refresh tokens live for weeks and every entry carries a user agent plus parsed
-	 * device info, so without a cap the `_woocommerce_pos_refresh_tokens` row grows until
+	 * device info, so without a cap the `_open_pdv_refresh_tokens` row grows until
 	 * `get_user_meta()` can no longer unserialize it inside the PHP memory limit.
 	 *
 	 * This is a ceiling on ACCUMULATED CLUTTER, never a limit on how many devices may be
@@ -65,14 +65,14 @@ final class Session_Registry {
 	 *
 	 * Activity is recorded OUTSIDE the session row on purpose. Writing it into the row
 	 * meant every authenticated request did a read-modify-write of the whole
-	 * `_woocommerce_pos_refresh_tokens` array, which is neither atomic nor cheap: a
+	 * `_open_pdv_refresh_tokens` array, which is neither atomic nor cheap: a
 	 * request overlapping a login, logout or revoke for the same user could write back a
 	 * stale copy and erase the concurrent change — losing a session that had just been
 	 * issued, so the new client worked until its access token expired and was then refused
 	 * a refresh. Four parallel E2E shards on one cashier do exactly that. A per-session key
 	 * cannot collide with another session's write, and reading it costs no row load at all.
 	 */
-	private const SESSION_SEEN_TRANSIENT_PREFIX = 'wcpos_session_seen_';
+	private const SESSION_SEEN_TRANSIENT_PREFIX = 'open_pdv_session_seen_';
 
 	/**
 	 * Byte ceiling on the stored session row before it is discarded UNREAD.
@@ -90,9 +90,9 @@ final class Session_Registry {
 	public const MAX_SESSIONS_ROW_BYTES = 6291456;
 
 	/**
-	 * Browser label for WCPOS app sessions; rows stored earlier keep their old label.
+	 * Browser label for Open PDV app sessions; rows stored earlier keep their old label.
 	 */
-	private const APP_BROWSER_LABEL = 'WCPOS';
+	private const APP_BROWSER_LABEL = 'Open PDV';
 
 	/**
 	 * How many times a session-row write re-reads and retries before it gives up.
@@ -138,7 +138,7 @@ final class Session_Registry {
 	 */
 	public function record( int $user_id, string $jti, int $expires, Session_Context $context ): ?array {
 		// BEFORE the read: a pre-cap row can be too large to load, and this is the first
-		// point in the login flow where WCPOS knows the user id.
+		// point in the login flow where Open PDV knows the user id.
 		$this->discard_oversized_row( $user_id );
 
 		// Capture session metadata.
@@ -173,7 +173,7 @@ final class Session_Registry {
 				$device_info['build'] = $build;
 			}
 
-			// Set browser to the WCPOS app label for native apps.
+			// Set browser to the Open PDV app label for native apps.
 			if ( 'web' !== $platform ) {
 				$device_info['browser'] = self::APP_BROWSER_LABEL;
 			}
@@ -548,7 +548,7 @@ final class Session_Registry {
 
 		Logger::warning(
 			sprintf(
-				'Gave up writing the WCPOS session row for user %d after %d attempt(s); the change was not saved.',
+				'Gave up writing the Open PDV session row for user %d after %d attempt(s); the change was not saved.',
 				$user_id,
 				min( $attempt, self::MAX_ROW_WRITE_ATTEMPTS )
 			)
@@ -606,7 +606,7 @@ final class Session_Registry {
 
 		Logger::warning(
 			sprintf(
-				'Discarded an unreadable WCPOS session row for user %d (%d bytes, ceiling %d). The row was too large to load safely, so every POS session for this user has been logged out once; it is rebuilt, capped, on this login.',
+				'Discarded an unreadable Open PDV session row for user %d (%d bytes, ceiling %d). The row was too large to load safely, so every POS session for this user has been logged out once; it is rebuilt, capped, on this login.',
 				$user_id,
 				$bytes,
 				self::MAX_SESSIONS_ROW_BYTES
@@ -773,36 +773,36 @@ final class Session_Registry {
 			return $device_info;
 		}
 
-		// Detect WCPOS apps first (custom identifiers)
-		// Check for Electron app (including just "WooCommercePOS" in user agent with Electron).
-		if ( preg_match( '/Electron/i', $user_agent ) && preg_match( '/WooCommercePOS|WCPOS/i', $user_agent ) ) {
+		// Detect Open PDV apps first (custom identifiers)
+		// Check for Electron app (including just "OpenPDV" in user agent with Electron).
+		if ( preg_match( '/Electron/i', $user_agent ) && preg_match( '/OpenPDV|Open PDV/i', $user_agent ) ) {
 			$device_info['app_type']    = 'electron_app';
 			$device_info['browser']     = self::APP_BROWSER_LABEL;
 			$device_info['device_type'] = 'desktop';
-			// Try to extract WooCommercePOS version.
-			if ( preg_match( '/WooCommercePOS[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
+			// Try to extract OpenPDV version.
+			if ( preg_match( '/OpenPDV[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
 				$device_info['browser_version'] = $matches[1];
-			} elseif ( preg_match( '/WCPOS[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
+			} elseif ( preg_match( '/Open PDV[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
 				$device_info['browser_version'] = $matches[1];
 			}
-		} elseif ( preg_match( '/WCPOS[-_]?iOS|WooCommercePOS[-_]?iOS/i', $user_agent ) ) {
+		} elseif ( preg_match( '/Open PDV[-_]?iOS|OpenPDV[-_]?iOS/i', $user_agent ) ) {
 			$device_info['app_type']     = 'ios_app';
 			$device_info['browser']      = self::APP_BROWSER_LABEL;
 			// Default to tablet unless explicitly detected as phone.
 			$device_info['device_type']  = preg_match( '/iphone|ipod/i', $user_agent ) ? 'mobile' : 'tablet';
-			if ( preg_match( '/WCPOS[-_]?iOS[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
+			if ( preg_match( '/Open PDV[-_]?iOS[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
 				$device_info['browser_version'] = $matches[1];
-			} elseif ( preg_match( '/WooCommercePOS[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
+			} elseif ( preg_match( '/OpenPDV[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
 				$device_info['browser_version'] = $matches[1];
 			}
-		} elseif ( preg_match( '/WCPOS[-_]?Android|WooCommercePOS[-_]?Android/i', $user_agent ) ) {
+		} elseif ( preg_match( '/Open PDV[-_]?Android|OpenPDV[-_]?Android/i', $user_agent ) ) {
 			$device_info['app_type']     = 'android_app';
 			$device_info['browser']      = self::APP_BROWSER_LABEL;
 			// Default to tablet unless explicitly detected as mobile.
 			$device_info['device_type']  = preg_match( '/mobile/i', $user_agent ) && ! preg_match( '/tablet/i', $user_agent ) ? 'mobile' : 'tablet';
-			if ( preg_match( '/WCPOS[-_]?Android[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
+			if ( preg_match( '/Open PDV[-_]?Android[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
 				$device_info['browser_version'] = $matches[1];
-			} elseif ( preg_match( '/WooCommercePOS[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
+			} elseif ( preg_match( '/OpenPDV[\/\s]([0-9.]+)/i', $user_agent, $matches ) ) {
 				$device_info['browser_version'] = $matches[1];
 			}
 		}
@@ -818,7 +818,7 @@ final class Session_Registry {
 			}
 		}
 
-		// Detect browser (skip if we already detected a WCPOS app).
+		// Detect browser (skip if we already detected a Open PDV app).
 		if ( self::APP_BROWSER_LABEL !== $device_info['browser'] ) {
 			if ( preg_match( '/MSIE|Trident/i', $user_agent ) ) {
 				$device_info['browser'] = 'Internet Explorer';

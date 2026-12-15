@@ -2,13 +2,13 @@
 /**
  * Canonical variable-product price range.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WC_Product_Variable;
-use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
+use OpenPDV\Sync\Pos_Visibility;
 
 /**
  * THE variable-product price range.
@@ -29,13 +29,13 @@ use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
  * Canonical semantics (all lanes):
  *
  * - Children come from WooCommerce's own visible-children resolution (which applies
- *   the store's hide-hidden / hide-out-of-stock rules), MINUS the WCPOS `online_only`
+ *   the store's hide-hidden / hide-out-of-stock rules), MINUS the Open PDV `online_only`
  *   variations, which are hidden from the POS and must not leak a price into the range.
  * - Prices are read per child in EDIT context and pushed through WooCommerce's six
  *   variation-price filters — the three per-variation ones
  *   (`woocommerce_variation_prices_{price,regular_price,sale_price}`) and the three
  *   min/max ones (`woocommerce_get_variation_{price,regular_price,sale_price}`).
- *   Extensions that reprice variations (WCPOS Pro's store pricing among them) hook
+ *   Extensions that reprice variations (Open PDV Pro's store pricing among them) hook
  *   exactly these.
  * - Children are read DIRECTLY, never via `get_variation_prices()`, whose
  *   `wc_var_prices_*` transient goes stale the moment a child price changes
@@ -198,7 +198,7 @@ final class Variable_Price_Range {
 	 * The visible child variation ids, minus the ones hidden from the POS.
 	 *
 	 * WooCommerce's visible-children resolution applies the store's WEB visibility
-	 * rules, NOT the WCPOS `online_only` exclusion — a child hidden from the POS
+	 * rules, NOT the Open PDV `online_only` exclusion — a child hidden from the POS
 	 * would otherwise leak its price into the served range. The subtraction is gated
 	 * on the feature toggle inside Pos_Visibility, which returns an empty list when
 	 * the toggle is off.

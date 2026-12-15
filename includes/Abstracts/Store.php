@@ -5,11 +5,11 @@
  * @package WooCommerce\POS\Abstracts
  */
 
-namespace WCPOS\WooCommercePOS\Abstracts;
+namespace OpenPDV\Abstracts;
 
-use WCPOS\WooCommercePOS\Services\Receipt_I18n_Labels;
-use WCPOS\WooCommercePOS\Services\Settings;
-use WCPOS\WooCommercePOS\Services\Store_Defaults;
+use OpenPDV\Services\Receipt_I18n_Labels;
+use OpenPDV\Services\Settings;
+use OpenPDV\Services\Store_Defaults;
 use WC_Countries;
 use function wc_format_country_state_string;
 
@@ -99,7 +99,7 @@ class Store extends \WC_Data {
 		$this->set_wordpress_settings();
 		$this->set_woocommerce_general_settings();
 		$this->set_woocommerce_tax_settings();
-		$this->set_woocommerce_pos_settings();
+		$this->set_open_pdv_settings();
 		$this->set_pro_property_defaults();
 	}
 
@@ -169,9 +169,9 @@ class Store extends \WC_Data {
 	}
 
 	/**
-	 * Set WCPOS settings.
+	 * Set Open PDV settings.
 	 */
-	public function set_woocommerce_pos_settings() {
+	public function set_open_pdv_settings() {
 		$this->set_prop( 'default_customer', Settings::instance()->default_customer_id() );
 		$this->set_prop( 'default_customer_is_cashier', Settings::instance()->default_customer_is_cashier() );
 		$general = Settings::instance()->get_general_settings();
@@ -514,7 +514,7 @@ class Store extends \WC_Data {
 	 *
 	 * These properties are fully customizable in the Pro version,
 	 * but in the free version we derive sensible defaults via
-	 * Store_Defaults: WCPOS general settings → WC POS core options
+	 * Store_Defaults: Open PDV general settings → WC POS core options
 	 * → WordPress / WooCommerce fallbacks.
 	 */
 	protected function set_pro_property_defaults() {

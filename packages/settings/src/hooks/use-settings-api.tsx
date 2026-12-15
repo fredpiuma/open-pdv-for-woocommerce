@@ -2,7 +2,7 @@ import { useQueryClient, useSuspenseQuery, useMutation } from '@tanstack/react-q
 import apiFetch from '@wordpress/api-fetch';
 import { merge, cloneDeep, get, isPlainObject } from 'lodash';
 
-import { useSnackbar } from '@wcpos/ui';
+import { useSnackbar } from '@open-pdv/ui';
 
 import useNotices from '../hooks/use-notices';
 

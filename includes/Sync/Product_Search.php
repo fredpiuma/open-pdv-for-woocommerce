@@ -2,10 +2,10 @@
 /**
  * Shared product search SQL filters.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 /**
  * Keeps v1 and v2 product search fields identical.
@@ -22,7 +22,7 @@ final class Product_Search {
 	 */
 	public static function posts_search( string $search, array $q, array $rule ): string {
 		global $wpdb;
-		$phrase = $q['wcpos_search_phrase'] ?? null;
+		$phrase = $q['open_pdv_search_phrase'] ?? null;
 		if ( empty( $search ) && null === $phrase ) {
 			return $search;
 		}
@@ -45,7 +45,7 @@ final class Product_Search {
 			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table names come from $wpdb; $meta_placeholders is a generated list of %s placeholders, and the keys themselves are passed to prepare() as arguments.
 			$search_conditions[] = $wpdb->prepare(
 				"( {$wpdb->posts}.post_title LIKE %s OR EXISTS (
-					SELECT 1 FROM {$wpdb->postmeta} AS wcpos_search_meta WHERE wcpos_search_meta.post_id = {$wpdb->posts}.ID AND wcpos_search_meta.meta_key IN ($meta_placeholders) AND wcpos_search_meta.meta_value LIKE %s
+					SELECT 1 FROM {$wpdb->postmeta} AS open_pdv_search_meta WHERE open_pdv_search_meta.post_id = {$wpdb->posts}.ID AND open_pdv_search_meta.meta_key IN ($meta_placeholders) AND open_pdv_search_meta.meta_value LIKE %s
 				) )",
 				array_merge( array( $term ), $meta_fields, array( $term ) )
 			);
@@ -107,7 +107,7 @@ final class Product_Search {
 		$keys = $rule['posts']['meta'];
 		return $wpdb->prepare(
 			'MIN(CASE WHEN pm1.meta_key IN (' . implode( ', ', array_fill( 0, count( $keys ), '%s' ) ) . ') AND pm1.meta_value = %s THEN 0 ELSE 1 END) ASC',
-			array_merge( $keys, array( trim( (string) ( $q['wcpos_search_phrase'] ?? $q['s'] ) ) ) )
+			array_merge( $keys, array( trim( (string) ( $q['open_pdv_search_phrase'] ?? $q['s'] ) ) ) )
 		) . ', ' . ( '' === trim( $orderby ) ? "{$wpdb->posts}.ID DESC" : $orderby );
 	}
 
@@ -122,7 +122,7 @@ final class Product_Search {
 	public static function variation_posts_search( string $search, array $q, array $rule ) {
 		global $wpdb;
 
-		$phrase = $q['wcpos_search_phrase'] ?? null;
+		$phrase = $q['open_pdv_search_phrase'] ?? null;
 		if ( empty( $search ) && null === $phrase ) {
 			return $search; // skip processing - no search term in query.
 		}
@@ -151,7 +151,7 @@ final class Product_Search {
 			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table names come from $wpdb; $meta_placeholders is a generated list of %s placeholders, and the keys themselves are passed to prepare() as arguments.
 			$search_conditions[] = $wpdb->prepare(
 				"EXISTS (
-					SELECT 1 FROM {$wpdb->postmeta} AS wcpos_search_meta WHERE wcpos_search_meta.post_id = {$wpdb->posts}.ID AND wcpos_search_meta.meta_key IN ($meta_placeholders) AND wcpos_search_meta.meta_value LIKE %s
+					SELECT 1 FROM {$wpdb->postmeta} AS open_pdv_search_meta WHERE open_pdv_search_meta.post_id = {$wpdb->posts}.ID AND open_pdv_search_meta.meta_key IN ($meta_placeholders) AND open_pdv_search_meta.meta_value LIKE %s
 				)",
 				array_merge( $meta_fields, array( $term ) )
 			);
@@ -183,7 +183,7 @@ final class Product_Search {
 		}
 		if ( '' !== $search && '' === $sku ) {
 			unset( $args['s'] );
-			$args['wcpos_variation_search'] = true;
+			$args['open_pdv_variation_search'] = true;
 			$carriers = array( 'relation' => 'AND' );
 			$terms    = Collection_Rules::search_terms( trim( $search ) );
 			// Like the product lanes, collapse an over-cap list to the whole phrase.
@@ -218,7 +218,7 @@ final class Product_Search {
 	 */
 	public static function variation_groupby( string $groupby, array $q ): string {
 		global $wpdb;
-		return ! empty( $q['wcpos_variation_search'] ) ? "{$wpdb->posts}.ID" : $groupby;
+		return ! empty( $q['open_pdv_variation_search'] ) ? "{$wpdb->posts}.ID" : $groupby;
 	}
 
 	/**
@@ -228,6 +228,6 @@ final class Product_Search {
 	 * @return bool
 	 */
 	private static function is_searching( array $q ): bool {
-		return '' !== (string) ( $q['wcpos_search_phrase'] ?? $q['s'] ?? '' );
+		return '' !== (string) ( $q['open_pdv_search_phrase'] ?? $q['s'] ?? '' );
 	}
 }

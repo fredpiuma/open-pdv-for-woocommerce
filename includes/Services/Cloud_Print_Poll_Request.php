@@ -10,10 +10,10 @@
  * body comes off the public poll route, so every field is untrusted and any of
  * them can be absent, mistyped, or hostile.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Cloud_Print_Poll_Request class.

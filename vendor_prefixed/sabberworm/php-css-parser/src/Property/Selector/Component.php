@@ -1,9 +1,9 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Property\Selector;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Property\Selector;
 
-use WCPOS\Vendor\Sabberworm\CSS\Renderable;
+use OpenPDV\Vendor\Sabberworm\CSS\Renderable;
 /**
  * This interface is for a class that represents a part of a selector which is either a compound selector (or a simple
  * selector, which is effectively a compound selector without any compounding) or a selector combinator.

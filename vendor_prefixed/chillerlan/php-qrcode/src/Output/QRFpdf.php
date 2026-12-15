@@ -9,11 +9,11 @@
  *
  * @see https://github.com/chillerlan/php-qrcode/pull/49
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Output;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Output;
 
-use WCPOS\Vendor\chillerlan\QRCode\Data\QRMatrix;
-use WCPOS\Vendor\chillerlan\Settings\SettingsContainerInterface;
-use WCPOS\Vendor\FPDF;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\QRMatrix;
+use OpenPDV\Vendor\chillerlan\Settings\SettingsContainerInterface;
+use OpenPDV\Vendor\FPDF;
 use function array_values, class_exists, count, intval, is_array, is_numeric, max, min;
 /**
  * QRFpdf output module (requires fpdf)

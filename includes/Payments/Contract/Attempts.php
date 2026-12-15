@@ -2,15 +2,15 @@
 /**
  * The one writer of an order's gateway attempts.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /**
  * Owns `_wcpos_gateway_attempts` (ADR 0040 rule 7): every attempt a submit sent, its detail, its fate and the
@@ -168,7 +168,7 @@ final class Attempts {
 				$d->attempt( (string) $id, 'paid' );
 			} elseif ( $covers && null !== $entry['awaiting'] ) {
 				$d->attempt( (string) $id, 'superseded' );
-				Logger::warning( sprintf( 'WCPOS gateway attempt %s on order #%d superseded by the payments that cover it; invoice cancellation is unavailable for gateway submissions.', $id, $d->order()->get_id() ) );
+				Logger::warning( sprintf( 'Open PDV gateway attempt %s on order #%d superseded by the payments that cover it; invoice cancellation is unavailable for gateway submissions.', $id, $d->order()->get_id() ) );
 			} elseif ( $lands && null !== $entry['awaiting'] ) {
 				$d->attempt( (string) $id, 'sent', array( 'awaiting' => null ) );
 			}
@@ -230,7 +230,7 @@ final class Attempts {
 		$patches = array_diff_key( self::clearing( $order ), array( strtolower( $current ) => true ) );
 		foreach ( $patches as $id => $patch ) {
 			$patches[ $id ]['fate'] = 'sent' === $patch['fate'] ? 'superseded' : $patch['fate'];
-			Logger::warning( sprintf( 'WCPOS gateway attempt %s on order #%d superseded by a payment; invoice cancellation is unavailable for gateway submissions.', $id, $order->get_id() ) );
+			Logger::warning( sprintf( 'Open PDV gateway attempt %s on order #%d superseded by a payment; invoice cancellation is unavailable for gateway submissions.', $id, $order->get_id() ) );
 		}
 		if ( $patches ) {
 			self::store( $order, $patches );
@@ -260,7 +260,7 @@ final class Attempts {
 			// Not Order_Meta_Store::fresh(): status and total stay this request's copy, read exactly so, because a `paid` mint
 			// is what the gateway took when the sale was marked paid (Test_Completion_Stamp::
 			// test_deferred_gateway_completion_mints_what_the_gateway_took_after_another_request_changed_the_order).
-			\WCPOS\WooCommercePOS\Services\Order_Meta_Store::forget_datastore_cache( $id );
+			\OpenPDV\Services\Order_Meta_Store::forget_datastore_cache( $id );
 			$fresh = wc_get_order( $id );
 			if ( $fresh instanceof WC_Order ) {
 				$fresh->read_meta_data( true );
@@ -339,7 +339,7 @@ final class Attempts {
 			if ( $flagged ) {
 				$title = Descriptor_Builder::instance()->get( $entry['method_id'] )['title'] ?? $entry['method_id'];
 				/* translators: 1: attempt id, 2: payment method title. */
-				$written->order->add_order_note( sprintf( __( 'WCPOS payment attempt %1$s: the outcome is unknown and %2$s cannot say whether money was taken. Check the payment with the provider, then cancel the attempt at the POS if nothing was charged.', 'woocommerce-pos' ), $entry['id'], $title ) );
+				$written->order->add_order_note( sprintf( __( 'Open PDV payment attempt %1$s: the outcome is unknown and %2$s cannot say whether money was taken. Check the payment with the provider, then cancel the attempt at the POS if nothing was charged.', 'open-pdv-for-woocommerce' ), $entry['id'], $title ) );
 			}
 			return 'captured' === $status ? Ledger::instance()->find( $written->order, $entry['id'] ) : null;
 		} finally {
@@ -376,7 +376,7 @@ final class Attempts {
 			);
 		} catch ( \Throwable $error ) {
 			// The mint's own error already names the payment for a human.
-			Logger::warning( sprintf( 'WCPOS could not keep the unrecorded payment %s on order #%d for the resolver: %s', $id, $order->get_id(), $error->getMessage() ) );
+			Logger::warning( sprintf( 'Open PDV could not keep the unrecorded payment %s on order #%d for the resolver: %s', $id, $order->get_id(), $error->getMessage() ) );
 		}
 	}
 
@@ -420,7 +420,7 @@ final class Attempts {
 					Ledger::MODE_HOLD
 				);
 			},
-			__( 'Clearing the awaiting-customer state', 'woocommerce-pos' )
+			__( 'Clearing the awaiting-customer state', 'open-pdv-for-woocommerce' )
 		);
 	}
 
@@ -435,7 +435,7 @@ final class Attempts {
 			if ( 'sent' === $fate && strtolower( $current ) !== $id ) {
 				$d->attempt( (string) $id, 'superseded', array( 'awaiting' => null ) );
 				// Gateway capture has no invoice-cancellation operation (unlike provider void).
-				Logger::warning( sprintf( 'WCPOS gateway attempt %s on order #%d superseded; invoice cancellation is unavailable for gateway submissions.', $id, $d->order()->get_id() ) );
+				Logger::warning( sprintf( 'Open PDV gateway attempt %s on order #%d superseded; invoice cancellation is unavailable for gateway submissions.', $id, $d->order()->get_id() ) );
 			}
 		}
 	}

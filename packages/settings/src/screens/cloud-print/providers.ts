@@ -5,7 +5,7 @@ import type { TemplateEngine } from '../../hooks/use-receipt-templates';
  * A small square badge rendered next to a provider name.
  *
  * `mark` is the short glyph/initials shown inside the badge; `className` holds
- * the `wcpos:`-prefixed Tailwind utilities for its background/text colour.
+ * the `openpdv:`-prefixed Tailwind utilities for its background/text colour.
  */
 export interface ProviderBadge {
 	mark: string;
@@ -37,14 +37,14 @@ export interface ProviderMeta {
 export const PROVIDERS: Record<CloudProvider, ProviderMeta> = {
 	'star-cloudprnt': {
 		label: 'Star CloudPRNT',
-		badge: { mark: '★', className: 'wcpos:bg-blue-500 wcpos:text-white' },
+		badge: { mark: '★', className: 'openpdv:bg-blue-500 openpdv:text-white' },
 		isPolling: true,
 		pollEndpoint: 'cloudprnt',
 		templateEngines: 'thermal',
 	},
 	'epson-sdp': {
 		label: 'Epson Server Direct Print',
-		badge: { mark: 'E', className: 'wcpos:bg-blue-900 wcpos:text-white' },
+		badge: { mark: 'E', className: 'openpdv:bg-blue-900 openpdv:text-white' },
 		isPolling: true,
 		pollEndpoint: 'epson-sdp',
 		templateEngines: 'thermal',

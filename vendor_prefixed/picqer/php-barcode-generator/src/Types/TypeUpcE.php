@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
 /*
  * EAN13 and UPC-A barcodes.

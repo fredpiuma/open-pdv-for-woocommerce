@@ -8,10 +8,10 @@
  * @copyright    2015 Smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Data;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Data;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\BitBuffer;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Mode;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\BitBuffer;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Mode;
 use function chr, ord;
 /**
  * 8-bit Byte mode, ISO-8859-1 or UTF-8

@@ -2,12 +2,12 @@
 /**
  * Create identity proof shared by fresh writes and poisoned retries.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Interfaces\Collection_Writer_Interface;
+use OpenPDV\Interfaces\Collection_Writer_Interface;
 use WP_Error;
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Lifecycle docblocks are intentionally concise.

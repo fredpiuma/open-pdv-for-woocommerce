@@ -1,6 +1,6 @@
 import { useLinkProps, useMatchRoute } from '@tanstack/react-router';
 
-import { Chip, NavItem } from '@wcpos/ui';
+import { Chip, NavItem } from '@open-pdv/ui';
 
 interface SeverityBadge {
 	error?: number;
@@ -35,7 +35,7 @@ export function RouteNavItem({ to, label, badge, onClick }: RouteNavItemProps) {
 		if (error <= 0 && warning <= 0) return null;
 
 		return (
-			<span className="wcpos:inline-flex wcpos:items-center wcpos:gap-1">
+			<span className="openpdv:inline-flex openpdv:items-center openpdv:gap-1">
 				{error > 0 && (
 					<Chip variant="critical" shape="round" size="xs">
 						{error}

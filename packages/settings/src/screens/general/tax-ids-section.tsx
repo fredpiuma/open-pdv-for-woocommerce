@@ -12,7 +12,7 @@ import {
 	TableHeader,
 	TableHeaderRow,
 	TableRow,
-} from '@wcpos/ui';
+} from '@open-pdv/ui';
 
 import { Combobox, type ComboboxOption } from '../../components/ui';
 import useSettingsApi from '../../hooks/use-settings-api';
@@ -90,9 +90,9 @@ function effectiveKey(override: string | undefined, composed: string, defaultKey
 
 function SourceBadge({ source }: { source: Source }) {
 	const styles: Record<Source, string> = {
-		plugin: 'wcpos:bg-green-50 wcpos:text-green-800 wcpos:border-green-200',
-		default: 'wcpos:bg-gray-100 wcpos:text-gray-700 wcpos:border-gray-200',
-		override: 'wcpos:bg-amber-50 wcpos:text-amber-800 wcpos:border-amber-200',
+		plugin: 'openpdv:bg-green-50 openpdv:text-green-800 openpdv:border-green-200',
+		default: 'openpdv:bg-gray-100 openpdv:text-gray-700 openpdv:border-gray-200',
+		override: 'openpdv:bg-amber-50 openpdv:text-amber-800 openpdv:border-amber-200',
 	};
 	const labels: Record<Source, string> = {
 		plugin: t('tax_ids.source_plugin'),
@@ -102,7 +102,7 @@ function SourceBadge({ source }: { source: Source }) {
 	return (
 		<span
 			className={classNames(
-				'wcpos:inline-flex wcpos:items-center wcpos:px-2 wcpos:py-0.5 wcpos:rounded wcpos:text-[11px] wcpos:font-medium wcpos:uppercase wcpos:tracking-wide wcpos:border',
+				'openpdv:inline-flex openpdv:items-center openpdv:px-2 openpdv:py-0.5 openpdv:rounded openpdv:text-[11px] openpdv:font-medium openpdv:uppercase openpdv:tracking-wide openpdv:border',
 				styles[source]
 			)}
 		>
@@ -123,35 +123,35 @@ function DetectionBanner({ plugins, overrideCount }: DetectionBannerProps) {
 	return (
 		<div
 			className={classNames(
-				'wcpos:p-3 wcpos:rounded wcpos:mb-3 wcpos:border-l-[3px]',
+				'openpdv:p-3 openpdv:rounded openpdv:mb-3 openpdv:border-l-[3px]',
 				detected
-					? 'wcpos:bg-blue-50 wcpos:border-l-wp-admin-theme-color'
-					: 'wcpos:bg-gray-50 wcpos:border-l-gray-400'
+					? 'openpdv:bg-blue-50 openpdv:border-l-wp-admin-theme-color'
+					: 'openpdv:bg-gray-50 openpdv:border-l-gray-400'
 			)}
 		>
-			<div className="wcpos:flex wcpos:items-start wcpos:gap-2">
+			<div className="openpdv:flex openpdv:items-start openpdv:gap-2">
 				<span
 					className={classNames(
-						'wcpos:inline-flex wcpos:items-center wcpos:px-2 wcpos:py-0.5 wcpos:rounded wcpos:text-[11px] wcpos:font-medium wcpos:uppercase wcpos:tracking-wide wcpos:border wcpos:mt-0.5 wcpos:flex-shrink-0',
+						'openpdv:inline-flex openpdv:items-center openpdv:px-2 openpdv:py-0.5 openpdv:rounded openpdv:text-[11px] openpdv:font-medium openpdv:uppercase openpdv:tracking-wide openpdv:border openpdv:mt-0.5 openpdv:flex-shrink-0',
 						detected
-							? 'wcpos:bg-green-50 wcpos:text-green-800 wcpos:border-green-200'
-							: 'wcpos:bg-gray-100 wcpos:text-gray-700 wcpos:border-gray-200'
+							? 'openpdv:bg-green-50 openpdv:text-green-800 openpdv:border-green-200'
+							: 'openpdv:bg-gray-100 openpdv:text-gray-700 openpdv:border-gray-200'
 					)}
 				>
 					{detected ? `✓ ${t('tax_ids.banner_auto_detected')}` : t('tax_ids.banner_no_plugin')}
 				</span>
-				<div className="wcpos:flex-1 wcpos:text-sm">
+				<div className="openpdv:flex-1 openpdv:text-sm">
 					{detected ? (
 						<>
-							<div className="wcpos:font-normal">
+							<div className="openpdv:font-normal">
 								<Trans
 									i18nKey="tax_ids.banner_installed"
 									count={detectedNames.length}
 									values={{ names: detectedNames.join(', ') }}
-									components={{ plugins: <span className="wcpos:font-medium" /> }}
+									components={{ plugins: <span className="openpdv:font-medium" /> }}
 								/>
 							</div>
-							<div className="wcpos:text-xs wcpos:text-gray-600 wcpos:mt-1">
+							<div className="openpdv:text-xs openpdv:text-gray-600 openpdv:mt-1">
 								{t('tax_ids.banner_detected_explainer')}
 								{overrideCount > 0 && (
 									<> {t('tax_ids.banner_overrides_active', { count: overrideCount })}</>
@@ -160,8 +160,8 @@ function DetectionBanner({ plugins, overrideCount }: DetectionBannerProps) {
 						</>
 					) : (
 						<>
-							<div className="wcpos:font-medium">{t('tax_ids.banner_no_plugin_title')}</div>
-							<div className="wcpos:text-xs wcpos:text-gray-600 wcpos:mt-1">
+							<div className="openpdv:font-medium">{t('tax_ids.banner_no_plugin_title')}</div>
+							<div className="openpdv:text-xs openpdv:text-gray-600 openpdv:mt-1">
 								{t('tax_ids.banner_no_plugin_explainer')}
 							</div>
 						</>
@@ -193,11 +193,11 @@ function OverrideRow({
 	const source = resolveSource(type, override, composed, defaultKey);
 
 	return (
-		<TableRow className={classNames(source === 'override' && 'wcpos:bg-amber-50/40')}>
-			<TableCell className="wcpos:font-medium wcpos:text-gray-900">
+		<TableRow className={classNames(source === 'override' && 'openpdv:bg-amber-50/40')}>
+			<TableCell className="openpdv:font-medium openpdv:text-gray-900">
 				{TAX_ID_TYPE_LABELS[type] ?? type}
 			</TableCell>
-			<TableCell className="wcpos:font-mono wcpos:text-xs wcpos:text-gray-600">{inUse}</TableCell>
+			<TableCell className="openpdv:font-mono openpdv:text-xs openpdv:text-gray-600">{inUse}</TableCell>
 			<TableCell>
 				<SourceBadge source={source} />
 			</TableCell>
@@ -208,7 +208,7 @@ function OverrideRow({
 					onChange={(value) => onCommit(type, value.trim(), defaultKey)}
 					allowCustomValue
 					placeholder={t('tax_ids.write_map_use_default')}
-					className="wcpos:font-mono wcpos:text-xs"
+					className="openpdv:font-mono openpdv:text-xs"
 					aria-label={`${TAX_ID_TYPE_LABELS[type] ?? type} ${t('tax_ids.col_override')}`}
 				/>
 			</TableCell>
@@ -263,38 +263,38 @@ export function TaxIdsSection() {
 	}, [detection.composed_write_map, detection.default_write_map]);
 
 	return (
-		<div className="wcpos:mt-4">
-			<h4 className="wcpos:text-sm wcpos:font-semibold wcpos:text-gray-900 wcpos:m-0 wcpos:mb-1">
+		<div className="openpdv:mt-4">
+			<h4 className="openpdv:text-sm openpdv:font-semibold openpdv:text-gray-900 openpdv:m-0 openpdv:mb-1">
 				{t('tax_ids.section_title')}
 			</h4>
-			<p className="wcpos:text-sm wcpos:text-gray-500 wcpos:mb-3">
+			<p className="openpdv:text-sm openpdv:text-gray-500 openpdv:mb-3">
 				{t('tax_ids.section_intro')}
 			</p>
 
 			<DetectionBanner plugins={detection.plugins} overrideCount={overrideCount} />
 
-			<details className="wcpos:border wcpos:border-gray-200 wcpos:rounded">
+			<details className="openpdv:border openpdv:border-gray-200 openpdv:rounded">
 				<summary
 					className={classNames(
-						'wcpos:px-3 wcpos:py-2 wcpos:text-sm wcpos:cursor-pointer wcpos:list-none',
-						'wcpos:flex wcpos:justify-between wcpos:items-center',
-						'wcpos:hover:bg-gray-50'
+						'openpdv:px-3 openpdv:py-2 openpdv:text-sm openpdv:cursor-pointer openpdv:list-none',
+						'openpdv:flex openpdv:justify-between openpdv:items-center',
+						'openpdv:hover:bg-gray-50'
 					)}
 				>
 					<span>
 						<strong>{t('tax_ids.advanced_title')}</strong>{' '}
-						<span className="wcpos:text-xs wcpos:text-gray-500">
+						<span className="openpdv:text-xs openpdv:text-gray-500">
 							{t('tax_ids.advanced_subtitle')}
 						</span>
 					</span>
 					{overrideCount > 0 && (
-						<span className="wcpos:text-xs wcpos:text-gray-500">
+						<span className="openpdv:text-xs openpdv:text-gray-500">
 							{t('tax_ids.advanced_override_count', { count: overrideCount })}
 						</span>
 					)}
 				</summary>
-				<div className="wcpos:border-t wcpos:border-gray-200 wcpos:px-3 wcpos:py-3">
-					<p className="wcpos:text-xs wcpos:text-gray-500 wcpos:mb-3">
+				<div className="openpdv:border-t openpdv:border-gray-200 openpdv:px-3 openpdv:py-3">
+					<p className="openpdv:text-xs openpdv:text-gray-500 openpdv:mb-3">
 						{t('tax_ids.advanced_intro')}
 					</p>
 					<Table>
@@ -320,14 +320,14 @@ export function TaxIdsSection() {
 							))}
 						</TableBody>
 					</Table>
-					<div className="wcpos:mt-3 wcpos:text-xs wcpos:text-gray-500 wcpos:flex wcpos:flex-wrap wcpos:gap-x-3 wcpos:gap-y-1 wcpos:items-center">
-						<span className="wcpos:flex wcpos:items-center wcpos:gap-1.5">
+					<div className="openpdv:mt-3 openpdv:text-xs openpdv:text-gray-500 openpdv:flex openpdv:flex-wrap openpdv:gap-x-3 openpdv:gap-y-1 openpdv:items-center">
+						<span className="openpdv:flex openpdv:items-center openpdv:gap-1.5">
 							<SourceBadge source="plugin" /> {t('tax_ids.legend_plugin')}
 						</span>
-						<span className="wcpos:flex wcpos:items-center wcpos:gap-1.5">
+						<span className="openpdv:flex openpdv:items-center openpdv:gap-1.5">
 							<SourceBadge source="default" /> {t('tax_ids.legend_built_in')}
 						</span>
-						<span className="wcpos:flex wcpos:items-center wcpos:gap-1.5">
+						<span className="openpdv:flex openpdv:items-center openpdv:gap-1.5">
 							<SourceBadge source="override" /> {t('tax_ids.legend_custom')}
 						</span>
 					</div>

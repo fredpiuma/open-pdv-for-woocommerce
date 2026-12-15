@@ -2,13 +2,13 @@
 /**
  * POS Only implies WooCommerce catalog visibility "Hidden".
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 use WC_Product;
-use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
+use OpenPDV\Sync\Pos_Visibility;
 
 /**
  * Keeps WooCommerce's catalog visibility in step with the POS Only set (#1862).
@@ -28,7 +28,7 @@ use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
  *
  * A product in {@see Pos_Visibility::pos_only_ids()} has catalog visibility
  * equal to its filtered forced value (default `hidden`), unless the filter returns
- * null to leave it alone. The catalog visibility it had before WCPOS forced it is recorded in
+ * null to leave it alone. The catalog visibility it had before Open PDV forced it is recorded in
  * {@see PRIOR_META} and put back when the product leaves the set; a product that
  * a merchant explicitly hid gets `hidden` back. If no prior value was recorded,
  * `visible` is the fallback — a product moving online should be on the shop,
@@ -56,7 +56,7 @@ use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
  *
  * # Lifecycle
  *
- * The forced value is WooCommerce state that outlives WCPOS, so deactivation
+ * The forced value is WooCommerce state that outlives Open PDV, so deactivation
  * restores every POS Only product ({@see restore_all()}) — before this
  * invariant, deactivating made them visible again by removing the query
  * filter, and that must stay true — and activation, which also runs once per
@@ -69,11 +69,11 @@ use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
  */
 final class Catalog_Visibility {
 	/**
-	 * Catalog visibility a product had before WCPOS forced it hidden.
+	 * Catalog visibility a product had before Open PDV forced it hidden.
 	 *
 	 * @var string
 	 */
-	public const PRIOR_META = '_woocommerce_pos_prior_catalog_visibility';
+	public const PRIOR_META = '_open_pdv_prior_catalog_visibility';
 
 	/**
 	 * Per-option snapshots of the POS Only set taken before a write; keyed by
@@ -150,11 +150,11 @@ final class Catalog_Visibility {
 		 * Any other return value is treated as hidden.
 		 *
 		 * @since 2.0.0
-		 * @param string     $visibility The catalog visibility WCPOS is about to force. Default 'hidden'.
+		 * @param string     $visibility The catalog visibility Open PDV is about to force. Default 'hidden'.
 		 * @param WC_Product $product    The product entering or already in the POS Only set.
 		 */
-		$visibility = apply_filters( 'wcpos_pos_only_catalog_visibility', 'hidden', $product );
-		$visibility = apply_filters_deprecated( 'woocommerce_pos_pos_only_catalog_visibility', array( $visibility, $product ), '2.0.0', 'wcpos_pos_only_catalog_visibility' );
+		$visibility = apply_filters( 'open_pdv_pos_only_catalog_visibility', 'hidden', $product );
+		$visibility = apply_filters_deprecated( 'open_pdv_pos_only_catalog_visibility', array( $visibility, $product ), '2.0.0', 'open_pdv_pos_only_catalog_visibility' );
 		if ( null === $visibility ) {
 			return null;
 		}
@@ -208,7 +208,7 @@ final class Catalog_Visibility {
 			$product->delete_meta_data( self::PRIOR_META );
 			$changed = true;
 		}
-		// The value WCPOS forced is whatever the filter says now. A product forced
+		// The value Open PDV forced is whatever the filter says now. A product forced
 		// before the filter later opted it out has a prior but no current forced
 		// value to compare against, so the recorded prior wins outright: the filter
 		// has handed the catalog visibility back to the merchant.
@@ -231,7 +231,7 @@ final class Catalog_Visibility {
 	 *
 	 * Runs on the same save, so no extra write and no ordering dependency on the
 	 * writer. A product ENTERING the set is not here yet when the edit screen
-	 * saves it (WCPOS writes the option after WooCommerce's save), which is what
+	 * saves it (Open PDV writes the option after WooCommerce's save), which is what
 	 * lets the transition path record the merchant's real prior value.
 	 *
 	 * @param mixed $product The product being saved.

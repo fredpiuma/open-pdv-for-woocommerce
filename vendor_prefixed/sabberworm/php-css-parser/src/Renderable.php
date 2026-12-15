@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS;
+namespace OpenPDV\Vendor\Sabberworm\CSS;
 
 interface Renderable
 {

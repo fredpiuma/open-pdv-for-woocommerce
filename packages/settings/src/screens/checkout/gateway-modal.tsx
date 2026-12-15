@@ -63,19 +63,19 @@ function GatewayModal({ gateway, mappingOptions = [], mutate, closeModal }: Gate
 	);
 
 	return (
-		<Modal open onClose={() => closeModal()} title={gateway.title} className="wcpos:max-w-md">
+		<Modal open onClose={() => closeModal()} title={gateway.title} className="openpdv:max-w-md">
 			<Notice status="info" isDismissible={false}>
 				<Trans
 					i18nKey="checkout.gateway_settings_pos_only"
 					components={{
 						a: settingsLink,
-						// Translations made before 2.0.1 still use <link>; drop once wcpos/translations has none.
+						// Translations made before 2.0.1 still use <link>; drop once openpdv/translations has none.
 						link: settingsLink,
 					}}
 				/>
 			</Notice>
-			<div className="wcpos:py-2">
-				<label htmlFor="title" className="wcpos:block wcpos:mb-1 wcpos:font-medium wcpos:text-sm">
+			<div className="openpdv:py-2">
+				<label htmlFor="title" className="openpdv:block openpdv:mb-1 openpdv:font-medium openpdv:text-sm">
 					{t('common.title')}
 				</label>
 				<input
@@ -86,13 +86,13 @@ function GatewayModal({ gateway, mappingOptions = [], mutate, closeModal }: Gate
 					type="text"
 					value={title}
 					onChange={handleChange}
-					className="wcpos:w-full wcpos:p-2 wcpos:rounded wcpos:border wcpos:border-gray-300 wcpos:focus:border-wp-admin-theme-color"
+					className="openpdv:w-full openpdv:p-2 openpdv:rounded openpdv:border openpdv:border-gray-300 openpdv:focus:border-wp-admin-theme-color"
 				/>
 			</div>
-			<div className="wcpos:py-2">
+			<div className="openpdv:py-2">
 				<label
 					htmlFor="description"
-					className="wcpos:block wcpos:mb-1 wcpos:font-medium wcpos:text-sm"
+					className="openpdv:block openpdv:mb-1 openpdv:font-medium openpdv:text-sm"
 				>
 					{t('common.description')}
 				</label>
@@ -101,14 +101,14 @@ function GatewayModal({ gateway, mappingOptions = [], mutate, closeModal }: Gate
 					name="description"
 					value={description}
 					onChange={handleChange}
-					className="wcpos:w-full wcpos:h-20 wcpos:p-2 wcpos:rounded wcpos:border wcpos:border-gray-300 wcpos:focus:border-wp-admin-theme-color"
+					className="openpdv:w-full openpdv:h-20 openpdv:p-2 openpdv:rounded openpdv:border openpdv:border-gray-300 openpdv:focus:border-wp-admin-theme-color"
 				/>
 			</div>
 			{gateway.kind === 'cash' && (
-				<div className="wcpos:py-2">
+				<div className="openpdv:py-2">
 					<label
 						htmlFor="rounding_increment"
-						className="wcpos:block wcpos:mb-1 wcpos:font-medium wcpos:text-sm"
+						className="openpdv:block openpdv:mb-1 openpdv:font-medium openpdv:text-sm"
 					>
 						{t('checkout.rounding')}
 					</label>
@@ -117,7 +117,7 @@ function GatewayModal({ gateway, mappingOptions = [], mutate, closeModal }: Gate
 						name="rounding_increment"
 						value={roundingIncrement}
 						onChange={(event) => setRoundingIncrement(event.target.value)}
-						className="wcpos:w-full wcpos:py-2 wcpos:pl-2 wcpos:pr-6 wcpos:rounded wcpos:border wcpos:border-gray-300 wcpos:focus:border-wp-admin-theme-color"
+						className="openpdv:w-full openpdv:py-2 openpdv:pl-2 openpdv:pr-6 openpdv:rounded openpdv:border openpdv:border-gray-300 openpdv:focus:border-wp-admin-theme-color"
 					>
 						<option value="">{t('checkout.no_rounding')}</option>
 						{['0.05', '0.10', '0.25', '0.50', '1', '5', '10'].map((increment) => (
@@ -126,14 +126,14 @@ function GatewayModal({ gateway, mappingOptions = [], mutate, closeModal }: Gate
 							</option>
 						))}
 					</select>
-					<p className="wcpos:text-sm wcpos:text-gray-500">{t('checkout.rounding_tip')}</p>
+					<p className="openpdv:text-sm openpdv:text-gray-500">{t('checkout.rounding_tip')}</p>
 				</div>
 			)}
 			{isMappable && (
-				<div className="wcpos:py-2">
+				<div className="openpdv:py-2">
 					<label
 						htmlFor="mapped_gateway"
-						className="wcpos:block wcpos:mb-1 wcpos:font-medium wcpos:text-sm"
+						className="openpdv:block openpdv:mb-1 openpdv:font-medium openpdv:text-sm"
 					>
 						{t('checkout.mapped_gateway', 'Report sales as')}
 					</label>
@@ -142,7 +142,7 @@ function GatewayModal({ gateway, mappingOptions = [], mutate, closeModal }: Gate
 						name="mapped_gateway"
 						value={mappedGateway}
 						onChange={(event) => setMappedGateway(event.target.value)}
-						className="wcpos:w-full wcpos:py-2 wcpos:pl-2 wcpos:pr-6 wcpos:rounded wcpos:border wcpos:border-gray-300 wcpos:focus:border-wp-admin-theme-color"
+						className="openpdv:w-full openpdv:py-2 openpdv:pl-2 openpdv:pr-6 openpdv:rounded openpdv:border openpdv:border-gray-300 openpdv:focus:border-wp-admin-theme-color"
 					>
 						<option value="">{t('checkout.mapped_gateway_none', 'Keep this payment method')}</option>
 						{mappingOptions.map((option) => (
@@ -151,7 +151,7 @@ function GatewayModal({ gateway, mappingOptions = [], mutate, closeModal }: Gate
 							</option>
 						))}
 					</select>
-					<p className="wcpos:text-sm wcpos:text-gray-500">
+					<p className="openpdv:text-sm openpdv:text-gray-500">
 						{t(
 							'checkout.mapped_gateway_tip',
 							'Orders paid this way are saved with the selected WooCommerce payment method, so your WooCommerce reports group them with the same method used at the online checkout.'
@@ -159,7 +159,7 @@ function GatewayModal({ gateway, mappingOptions = [], mutate, closeModal }: Gate
 					</p>
 				</div>
 			)}
-			<div className="wcpos:text-right wcpos:pt-4 wcpos:flex wcpos:justify-end wcpos:gap-2">
+			<div className="openpdv:text-right openpdv:pt-4 openpdv:flex openpdv:justify-end openpdv:gap-2">
 				<Button onClick={closeModal}>{t('common.cancel')}</Button>
 				<Button variant="primary" onClick={handleSave}>
 					{t('common.save')}

@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import apiFetch from '@wordpress/api-fetch';
 
-import { Chip, type ChipVariant } from '@wcpos/ui';
+import { Chip, type ChipVariant } from '@open-pdv/ui';
 
 import { PROVIDERS } from './providers';
 import { t } from '../../translations';

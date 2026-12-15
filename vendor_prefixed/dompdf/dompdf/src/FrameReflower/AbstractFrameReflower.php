@@ -5,21 +5,21 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\FrameReflower;
+namespace OpenPDV\Vendor\Dompdf\FrameReflower;
 
-use WCPOS\Vendor\Dompdf\Css\Content\Attr;
-use WCPOS\Vendor\Dompdf\Css\Content\CloseQuote;
-use WCPOS\Vendor\Dompdf\Css\Content\Counter;
-use WCPOS\Vendor\Dompdf\Css\Content\Counters;
-use WCPOS\Vendor\Dompdf\Css\Content\NoCloseQuote;
-use WCPOS\Vendor\Dompdf\Css\Content\NoOpenQuote;
-use WCPOS\Vendor\Dompdf\Css\Content\OpenQuote;
-use WCPOS\Vendor\Dompdf\Css\Content\StringPart;
-use WCPOS\Vendor\Dompdf\Dompdf;
-use WCPOS\Vendor\Dompdf\Frame;
-use WCPOS\Vendor\Dompdf\Frame\Factory;
-use WCPOS\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameDecorator\Block;
+use OpenPDV\Vendor\Dompdf\Css\Content\Attr;
+use OpenPDV\Vendor\Dompdf\Css\Content\CloseQuote;
+use OpenPDV\Vendor\Dompdf\Css\Content\Counter;
+use OpenPDV\Vendor\Dompdf\Css\Content\Counters;
+use OpenPDV\Vendor\Dompdf\Css\Content\NoCloseQuote;
+use OpenPDV\Vendor\Dompdf\Css\Content\NoOpenQuote;
+use OpenPDV\Vendor\Dompdf\Css\Content\OpenQuote;
+use OpenPDV\Vendor\Dompdf\Css\Content\StringPart;
+use OpenPDV\Vendor\Dompdf\Dompdf;
+use OpenPDV\Vendor\Dompdf\Frame;
+use OpenPDV\Vendor\Dompdf\Frame\Factory;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\Block;
 /**
  * Base reflower class
  *

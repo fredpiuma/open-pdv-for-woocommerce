@@ -2,10 +2,10 @@
 /**
  * Stores API.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -14,8 +14,8 @@ if ( ! class_exists( 'WP_REST_Controller' ) ) {
 }
 
 use Exception;
-use WCPOS\WooCommercePOS\Abstracts\Store;
-use const WCPOS\WooCommercePOS\SHORT_NAME;
+use OpenPDV\Abstracts\Store;
+use const OpenPDV\SHORT_NAME;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
@@ -74,7 +74,7 @@ class Stores extends WP_REST_Controller {
 	 */
 	public function get_items( $request ) {
 		try {
-			$stores = wcpos_get_stores();
+			$stores = open_pdv_get_stores();
 
 			$response = array();
 			foreach ( $stores as $store ) {
@@ -89,8 +89,8 @@ class Stores extends WP_REST_Controller {
 			return $response;
 		} catch ( Exception $e ) {
 			return new \WP_Error(
-				'woocommerce_pos_store_retrieval_failed',
-				esc_html__( 'Failed to retrieve store data', 'woocommerce-pos' ),
+				'open_pdv_store_retrieval_failed',
+				esc_html__( 'Failed to retrieve store data', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -104,13 +104,13 @@ class Stores extends WP_REST_Controller {
 	 * @return WP_Error|WP_REST_Response Response object on success, or WP_Error object on failure.
 	 */
 	public function get_item( $request ) {
-		$store = wcpos_get_store( $request['id'] );
+		$store = open_pdv_get_store( $request['id'] );
 
 		if ( ! $store ) {
 			return new \WP_Error(
-				'woocommerce_pos_store_not_found',
+				'open_pdv_store_not_found',
 				/* translators: REST API schema field label or error message. */
-				esc_html__( 'Store not found', 'woocommerce-pos' ),
+				esc_html__( 'Store not found', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -143,8 +143,8 @@ class Stores extends WP_REST_Controller {
 		 * @param Store              $store      Store object.
 		 * @param WP_REST_Request    $request    Request object.
 		 */
-		$filtered = apply_filters( 'wcpos_rest_prepare_store', $response, $store, $request );
-		return apply_filters_deprecated( 'woocommerce_pos_rest_prepare_store', array( $filtered, $store, $request ), '2.0.0', 'wcpos_rest_prepare_store' );
+		$filtered = apply_filters( 'open_pdv_rest_prepare_store', $response, $store, $request );
+		return apply_filters_deprecated( 'open_pdv_rest_prepare_store', array( $filtered, $store, $request ), '2.0.0', 'open_pdv_rest_prepare_store' );
 	}
 
 	/**
@@ -156,7 +156,7 @@ class Stores extends WP_REST_Controller {
 		if ( ! is_user_logged_in() ) {
 			return new \WP_Error(
 				'woocommerce_pos_rest_forbidden',
-				esc_html__( 'You do not have permissions to view this data.', 'woocommerce-pos' ),
+				esc_html__( 'You do not have permissions to view this data.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}

@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Rule;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Rule;
 
-use WCPOS\Vendor\Sabberworm\CSS\Property\Declaration;
-use function WCPOS\Vendor\Safe\class_alias;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\Declaration;
+use function OpenPDV\Vendor\Safe\class_alias;
 // @phpstan-ignore function.impossibleType
 if (!\class_exists(Rule::class, \false) && !\interface_exists(Rule::class, \false)) {
     class_alias(Declaration::class, Rule::class);

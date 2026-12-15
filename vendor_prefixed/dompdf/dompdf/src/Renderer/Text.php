@@ -5,10 +5,10 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Renderer;
+namespace OpenPDV\Vendor\Dompdf\Renderer;
 
-use WCPOS\Vendor\Dompdf\Adapter\CPDF;
-use WCPOS\Vendor\Dompdf\Frame;
+use OpenPDV\Vendor\Dompdf\Adapter\CPDF;
+use OpenPDV\Vendor\Dompdf\Frame;
 /**
  * Renders text frames
  *

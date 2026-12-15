@@ -1,9 +1,9 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Helpers;
+namespace OpenPDV\Vendor\Picqer\Barcode\Helpers;
 
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\BarcodeBar;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\BarcodeBar;
 /**
  * Convert binary barcode sequence string to Barcode representation.
  */

@@ -5,11 +5,11 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Positioner;
+namespace OpenPDV\Vendor\Dompdf\Positioner;
 
-use WCPOS\Vendor\Dompdf\Exception;
-use WCPOS\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameDecorator\Table;
+use OpenPDV\Vendor\Dompdf\Exception;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\Table;
 /**
  * Positions table cells
  *

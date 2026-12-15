@@ -28,7 +28,7 @@ export interface TaskGroup {
 
 /** A capability resolved against the API response. */
 export interface TaskGroupMember {
-	/** API group the capability lives in, e.g. `wcpos` or `wc`. */
+	/** API group the capability lives in, e.g. `openpdv` or `wc`. */
 	group: string;
 	/** Raw capability name. */
 	name: string;
@@ -48,7 +48,7 @@ export const TASK_GROUPS: TaskGroup[] = [
 	{
 		id: 'use_pos',
 		labelKey: 'access.task_use_pos',
-		capabilities: ['access_woocommerce_pos'],
+		capabilities: ['access_open_pdv'],
 	},
 	{
 		id: 'manage_settings',

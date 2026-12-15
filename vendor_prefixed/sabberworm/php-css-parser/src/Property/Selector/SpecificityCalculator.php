@@ -1,9 +1,9 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Property\Selector;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Property\Selector;
 
-use function WCPOS\Vendor\Safe\preg_match_all;
+use function OpenPDV\Vendor\Safe\preg_match_all;
 /**
  * Utility class to calculate the specificity of a CSS selector.
  *

@@ -1,11 +1,11 @@
 <?php
 /**
- * Ordered WCPOS bootstrap hook installation.
+ * Ordered Open PDV bootstrap hook installation.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 /** Installs rows declared by Init::hook_rows(); registrars keep their own internals. */
 final class Hook_Manifest {

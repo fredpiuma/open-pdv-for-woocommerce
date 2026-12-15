@@ -2,10 +2,10 @@
 /**
  * Cashier API.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -14,9 +14,9 @@ if ( ! class_exists( 'WP_REST_Controller' ) ) {
 }
 
 use Exception;
-use WCPOS\WooCommercePOS\Abstracts\Store;
-use WCPOS\WooCommercePOS\Services\Cashier as CashierService;
-use const WCPOS\WooCommercePOS\SHORT_NAME;
+use OpenPDV\Abstracts\Store;
+use OpenPDV\Services\Cashier as CashierService;
+use const OpenPDV\SHORT_NAME;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
@@ -56,7 +56,7 @@ class Cashier extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'check_cashier_permissions' ),
 				'args'                => array(
 					'id' => array(
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Unique identifier for the cashier (WordPress user ID).', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Unique identifier for the cashier (WordPress user ID).', 'open-pdv-for-woocommerce' ),
 						'type'        => 'integer',
 						'required'    => true,
 					),
@@ -74,7 +74,7 @@ class Cashier extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'check_cashier_permissions' ),
 				'args'                => array(
 					'id' => array(
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Unique identifier for the cashier (WordPress user ID).', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Unique identifier for the cashier (WordPress user ID).', 'open-pdv-for-woocommerce' ),
 						'type'        => 'integer',
 						'required'    => true,
 					),
@@ -92,12 +92,12 @@ class Cashier extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'check_cashier_permissions' ),
 				'args'                => array(
 					'id' => array(
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Unique identifier for the cashier (WordPress user ID).', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Unique identifier for the cashier (WordPress user ID).', 'open-pdv-for-woocommerce' ),
 						'type'        => 'integer',
 						'required'    => true,
 					),
 					'store_id' => array(
-						'description' => __( 'Unique identifier for the store.', 'woocommerce-pos' ),
+						'description' => __( 'Unique identifier for the store.', 'open-pdv-for-woocommerce' ),
 						'type'        => 'integer',
 						'required'    => true,
 					),
@@ -119,9 +119,9 @@ class Cashier extends WP_REST_Controller {
 		// Check if user is authenticated.
 		if ( ! is_user_logged_in() ) {
 			return new WP_Error(
-				'woocommerce_pos_rest_unauthorized',
+				'open_pdv_rest_unauthorized',
 				/* translators: REST API schema field label or error message. */
-				__( 'Authentication required.', 'woocommerce-pos' ),
+				__( 'Authentication required.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 401 )
 			);
 		}
@@ -133,9 +133,9 @@ class Cashier extends WP_REST_Controller {
 		$user = get_user_by( 'id', $requested_id );
 		if ( ! $user ) {
 			return new WP_Error(
-				'woocommerce_pos_cashier_not_found',
+				'open_pdv_cashier_not_found',
 				/* translators: REST API schema field label or error message. */
-				__( 'Cashier not found.', 'woocommerce-pos' ),
+				__( 'Cashier not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -146,7 +146,7 @@ class Cashier extends WP_REST_Controller {
 		if ( ! $cashier_service->has_cashier_permissions( $user ) ) {
 			return new WP_Error(
 				'woocommerce_pos_rest_forbidden',
-				__( 'User does not have POS cashier permissions.', 'woocommerce-pos' ),
+				__( 'User does not have POS cashier permissions.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -155,7 +155,7 @@ class Cashier extends WP_REST_Controller {
 		if ( ! $cashier_service->validate_cashier_access( $current_user_id, $requested_id ) ) {
 			return new WP_Error(
 				'woocommerce_pos_rest_forbidden',
-				__( 'You can only access your own cashier data.', 'woocommerce-pos' ),
+				__( 'You can only access your own cashier data.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -176,9 +176,9 @@ class Cashier extends WP_REST_Controller {
 
 		if ( ! $user ) {
 			return new WP_Error(
-				'woocommerce_pos_cashier_not_found',
+				'open_pdv_cashier_not_found',
 				/* translators: REST API schema field label or error message. */
-				__( 'Cashier not found.', 'woocommerce-pos' ),
+				__( 'Cashier not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -193,8 +193,8 @@ class Cashier extends WP_REST_Controller {
 		 * @param WP_User         $user    User object.
 		 * @param WP_REST_Request $request Request object.
 		 */
-		$data = apply_filters( 'wcpos_rest_prepare_cashier', $data, $user, $request );
-		$data = apply_filters_deprecated( 'woocommerce_pos_rest_prepare_cashier', array( $data, $user, $request ), '2.0.0', 'wcpos_rest_prepare_cashier' );
+		$data = apply_filters( 'open_pdv_rest_prepare_cashier', $data, $user, $request );
+		$data = apply_filters_deprecated( 'open_pdv_rest_prepare_cashier', array( $data, $user, $request ), '2.0.0', 'open_pdv_rest_prepare_cashier' );
 
 		return rest_ensure_response( $data );
 	}
@@ -212,9 +212,9 @@ class Cashier extends WP_REST_Controller {
 
 		if ( ! $user ) {
 			return new WP_Error(
-				'woocommerce_pos_cashier_not_found',
+				'open_pdv_cashier_not_found',
 				/* translators: REST API schema field label or error message. */
-				__( 'Cashier not found.', 'woocommerce-pos' ),
+				__( 'Cashier not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -236,8 +236,8 @@ class Cashier extends WP_REST_Controller {
 			return $response;
 		} catch ( Exception $e ) {
 			return new WP_Error(
-				'woocommerce_pos_stores_retrieval_failed',
-				__( 'Failed to retrieve store data.', 'woocommerce-pos' ),
+				'open_pdv_stores_retrieval_failed',
+				__( 'Failed to retrieve store data.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -257,9 +257,9 @@ class Cashier extends WP_REST_Controller {
 		$user = get_user_by( 'id', $user_id );
 		if ( ! $user ) {
 			return new WP_Error(
-				'woocommerce_pos_cashier_not_found',
+				'open_pdv_cashier_not_found',
 				/* translators: REST API schema field label or error message. */
-				__( 'Cashier not found.', 'woocommerce-pos' ),
+				__( 'Cashier not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -269,8 +269,8 @@ class Cashier extends WP_REST_Controller {
 
 		if ( ! $store ) {
 			return new WP_Error(
-				'woocommerce_pos_store_not_found',
-				__( 'Store not found or not accessible by this cashier.', 'woocommerce-pos' ),
+				'open_pdv_store_not_found',
+				__( 'Store not found or not accessible by this cashier.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -300,7 +300,7 @@ class Cashier extends WP_REST_Controller {
 		 * @param Store           $store   Store object.
 		 * @param WP_REST_Request $request Request object.
 		 */
-		$filtered = apply_filters( 'wcpos_rest_prepare_store', $data, $store, $request );
-		return apply_filters_deprecated( 'woocommerce_pos_rest_prepare_store', array( $filtered, $store, $request ), '2.0.0', 'wcpos_rest_prepare_store' );
+		$filtered = apply_filters( 'open_pdv_rest_prepare_store', $data, $store, $request );
+		return apply_filters_deprecated( 'open_pdv_rest_prepare_store', array( $filtered, $store, $request ), '2.0.0', 'open_pdv_rest_prepare_store' );
 	}
 }

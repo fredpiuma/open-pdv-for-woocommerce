@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { generateBarcodeSvg, renderThermalPreview } from '@wcpos/thermal-utils';
+import { generateBarcodeSvg, renderThermalPreview } from '@open-pdv/thermal-utils';
 
 describe('barcode SVG generation', () => {
 	it('uses QR defaults for normalized QR types', () => {

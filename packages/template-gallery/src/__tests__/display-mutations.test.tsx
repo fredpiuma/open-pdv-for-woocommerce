@@ -9,7 +9,7 @@ import { useInstallGalleryTemplate } from '../hooks/use-gallery-templates';
 import { useSetActiveTemplate } from '../hooks/use-templates';
 
 const { addSnackbar } = vi.hoisted(() => ({ addSnackbar: vi.fn() }));
-vi.mock('@wcpos/ui', () => ({ useSnackbar: () => ({ addSnackbar }) }));
+vi.mock('@open-pdv/ui', () => ({ useSnackbar: () => ({ addSnackbar }) }));
 vi.mock('../translations', () => ({ t: (key: string) => key }));
 
 describe('display mutations', () => {

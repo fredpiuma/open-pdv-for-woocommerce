@@ -2,14 +2,14 @@
 /**
  * WooCommerce Tax (automated taxes) integration.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Integrations;
+namespace OpenPDV\Integrations;
 
 use WC_Abstract_Order;
 use WC_Order;
-use WCPOS\WooCommercePOS\Services\Order_Write_Intent;
+use OpenPDV\Services\Order_Write_Intent;
 
 /**
  * Keep WooCommerce Tax from restoring stale tax lines onto open POS orders.
@@ -19,12 +19,12 @@ use WCPOS\WooCommercePOS\Services\Order_Write_Intent;
  * `woocommerce_order_before_calculate_taxes` and writes them back on
  * `woocommerce_order_after_calculate_totals`, rebasing the order total on the
  * old tax. Its premise is that a placed order's tax is a record of what was
- * charged. An open till order is not: every WCPOS save of a `pos-open` order can
+ * charged. An open till order is not: every Open PDV save of a `pos-open` order can
  * change the line items, and WooCommerce's REST controller recalculates totals
  * for them. With the snapshot restored, the server answers with the previous
  * save's tax while the POS has computed tax for the current lines, and the
  * client shows the totals-disagree banner. See
- * https://github.com/wcpos/woocommerce-pos/issues/1896.
+ * https://github.com/wcpos/open-pdv-for-woocommerce/issues/1896.
  *
  * The plugin primes TaxJar rates only from the cart and wp-admin, while POS
  * writes arrive through REST. Prime rates for the current order before WooCommerce
@@ -32,7 +32,7 @@ use WCPOS\WooCommercePOS\Services\Order_Write_Intent;
  *
  * The plugin has no filter and no status gate, and its integration object is
  * held privately by its loader, so its callbacks are located on the hooks
- * themselves. When a WCPOS request recalculates an order that is open, or that
+ * themselves. When a Open PDV request recalculates an order that is open, or that
  * the request is putting back into an open status, both of the plugin's
  * callbacks are unhooked for that one recalculation and hooked again as soon as
  * it finishes. Paid orders and non-POS requests keep the plugin's behaviour.
@@ -118,7 +118,7 @@ class WooCommerce_Tax {
 		// A leftover suspension would hide the plugin's callbacks from the lookup below.
 		$this->restore_suspended();
 
-		if ( ! $order instanceof WC_Abstract_Order || ! \wcpos_request() || ! $this->is_open_pos_order( $order ) ) {
+		if ( ! $order instanceof WC_Abstract_Order || ! \open_pdv_request() || ! $this->is_open_pos_order( $order ) ) {
 			return;
 		}
 		$callbacks = $this->find_plugin_callbacks( self::BEFORE_HOOK, self::PLUGIN_CALLBACKS[ self::BEFORE_HOOK ] );
@@ -172,10 +172,10 @@ class WooCommerce_Tax {
 			}
 			add_filter( 'woocommerce_services_override_tax_rate', array( $this, 'preserve_tax_rate_order' ), PHP_INT_MAX, 3 );
 			if ( false === $taxjar->calculate_tax( $options ) ) {
-				\WCPOS\WooCommercePOS\Logger::log( 'WooCommerce Tax returned no rates for the POS order', array( 'order_id' => $order->get_id() ) );
+				\OpenPDV\Logger::log( 'WooCommerce Tax returned no rates for the POS order', array( 'order_id' => $order->get_id() ) );
 			}
 		} catch ( \Throwable $e ) {
-			\WCPOS\WooCommercePOS\Logger::warning(
+			\OpenPDV\Logger::warning(
 				'WooCommerce Tax rate priming failed',
 				array(
 					'order_id' => $order->get_id(),
@@ -265,7 +265,7 @@ class WooCommerce_Tax {
 		// about this order, so a suspension never outlives one recalculation.
 		$this->restore_suspended();
 
-		if ( ! $order instanceof WC_Abstract_Order || ! $this->is_open_pos_order( $order ) || ! \wcpos_request() ) {
+		if ( ! $order instanceof WC_Abstract_Order || ! $this->is_open_pos_order( $order ) || ! \open_pdv_request() ) {
 			return;
 		}
 

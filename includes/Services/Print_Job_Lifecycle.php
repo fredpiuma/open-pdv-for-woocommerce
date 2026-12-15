@@ -2,13 +2,13 @@
 /**
  * Shared polling claim conversation.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Interfaces\Poll_Provider_Adapter_Interface;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Interfaces\Poll_Provider_Adapter_Interface;
+use OpenPDV\Logger;
 
 /**
  * Protocol adapters own bytes; this service owns the order of job transitions.

@@ -1,15 +1,15 @@
 <?php
 /**
- * WCPOS Orders Class
+ * Open PDV Orders Class
  * Extends WooCommerce Orders.
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 use WC_Abstract_Order;
 use WC_Coupon;
@@ -22,8 +22,8 @@ use WC_Discounts;
 use WC_Product;
 use WC_Product_Simple;
 use WC_Tax;
-use WCPOS\WooCommercePOS\Payments\Gateway_Contract;
-use WCPOS\WooCommercePOS\Payments\Paid_Date_Suppression;
+use OpenPDV\Payments\Gateway_Contract;
+use OpenPDV\Payments\Paid_Date_Suppression;
 
 /**
  * Orders Class
@@ -40,7 +40,7 @@ class Orders {
 	private const MYPARCEL_CALLER_FRAMES = 10;
 
 	/**
-	 * WCPOS's own two order statuses, without the wc- prefix: "is this one of ours?".
+	 * Open PDV's own two order statuses, without the wc- prefix: "is this one of ours?".
 	 *
 	 * @var string[]
 	 */
@@ -121,8 +121,8 @@ class Orders {
 	 * @return array
 	 */
 	public function wc_order_statuses( array $order_statuses ): array {
-		$order_statuses['wc-pos-open']    = /* translators: POS order status label. */ _x( 'POS - Open', 'Order status', 'woocommerce-pos' );
-		$order_statuses['wc-pos-partial'] = _x( 'POS - Partial Payment', 'Order status', 'woocommerce-pos' );
+		$order_statuses['wc-pos-open']    = /* translators: POS order status label. */ _x( 'POS - Open', 'Order status', 'open-pdv-for-woocommerce' );
+		$order_statuses['wc-pos-partial'] = _x( 'POS - Partial Payment', 'Order status', 'open-pdv-for-woocommerce' );
 
 		return $order_statuses;
 	}
@@ -190,7 +190,7 @@ class Orders {
 	}
 
 	/**
-	 * Treat the WCPOS statuses as "pending" wherever core asks.
+	 * Treat the Open PDV statuses as "pending" wherever core asks.
 	 *
 	 * The wc_get_is_pending_statuses() function is what the order-pay page, the Store API and
 	 * WooPayments' duplicate-prevention use to decide that stock is already held;
@@ -205,7 +205,7 @@ class Orders {
 	}
 
 	/**
-	 * Let Stripe finish asynchronous payments on WCPOS orders.
+	 * Let Stripe finish asynchronous payments on Open PDV orders.
 	 *
 	 * Stripe refuses 3DS returns, redirect methods and webhook completions for any
 	 * order outside this list (default: pending, failed) — the money is taken and
@@ -235,7 +235,7 @@ class Orders {
 	}
 
 	/**
-	 * Append the WCPOS statuses to a status list without duplicating them.
+	 * Append the Open PDV statuses to a status list without duplicating them.
 	 *
 	 * @param array $statuses Statuses without the wc- prefix.
 	 *
@@ -265,7 +265,7 @@ class Orders {
 	 * @return string
 	 */
 	public function payment_complete_order_status( string $status, int $id, WC_Abstract_Order $order ): string {
-		if ( wcpos_request() || wcpos_is_pos_order( $order ) ) {
+		if ( open_pdv_request() || open_pdv_is_pos_order( $order ) ) {
 			$configured = $this->normalize_status( $this->get_gateway_order_status( $order->get_payment_method() ), $status );
 
 			if (
@@ -290,7 +290,7 @@ class Orders {
 	 * @return string
 	 */
 	public function offline_process_payment_order_status( string $status, WC_Abstract_Order $order ): string {
-		if ( ! wcpos_request() ) {
+		if ( ! open_pdv_request() ) {
 			return $status;
 		}
 
@@ -298,7 +298,7 @@ class Orders {
 			return $status;
 		}
 
-		if ( ! wcpos_is_pos_order( $order ) ) {
+		if ( ! open_pdv_is_pos_order( $order ) ) {
 			return $status;
 		}
 
@@ -494,13 +494,13 @@ class Orders {
 	 * @return array
 	 */
 	public function apply_unpaid_gateway_order_status( $result, $order_id ) {
-		if ( ! wcpos_request() ) {
+		if ( ! open_pdv_request() ) {
 			return $result;
 		}
 
 		$order = wc_get_order( $order_id );
 
-		if ( ! $order instanceof WC_Order || ! wcpos_is_pos_order( $order ) ) {
+		if ( ! $order instanceof WC_Order || ! open_pdv_is_pos_order( $order ) ) {
 			return $result;
 		}
 
@@ -553,7 +553,7 @@ class Orders {
 			$order->update_status(
 				$status,
 				/* translators: %s: payment gateway title. */
-				sprintf( __( 'Order status set by %s; no payment was taken at the till.', 'woocommerce-pos' ), $order->get_payment_method_title() )
+				sprintf( __( 'Order status set by %s; no payment was taken at the till.', 'open-pdv-for-woocommerce' ), $order->get_payment_method_title() )
 			);
 		} finally {
 			// Must come off even if a status-change handler throws: left in place it
@@ -761,7 +761,7 @@ class Orders {
 	 * @return string The configured order status (may include wc- prefix).
 	 */
 	private function get_gateway_order_status( string $gateway_id ): string {
-		$gateway_settings = wcpos_get_settings( 'payment_gateways' );
+		$gateway_settings = open_pdv_get_settings( 'payment_gateways' );
 
 		if (
 			is_array( $gateway_settings )
@@ -783,7 +783,7 @@ class Orders {
 	 * @return array
 	 */
 	public function hidden_order_itemmeta( array $meta_keys ): array {
-		return array_merge( $meta_keys, array( '_woocommerce_pos_uuid', '_woocommerce_pos_tax_status', '_woocommerce_pos_data' ) );
+		return array_merge( $meta_keys, array( '_woocommerce_pos_uuid', '_open_pdv_tax_status', '_woocommerce_pos_data' ) );
 	}
 
 	/**
@@ -819,7 +819,7 @@ class Orders {
 			// safely apply POS price context directly. Shape-tolerant read: the
 			// storage may hold the historical JSON string or a native array
 			// (after a typed sync push lands through wc/v3).
-			$pos_data = \WCPOS\WooCommercePOS\Sync\Meta_Normalizer::decode_to_array( $pos_data_json );
+			$pos_data = \OpenPDV\Sync\Meta_Normalizer::decode_to_array( $pos_data_json );
 			if ( \is_array( $pos_data ) ) {
 				if ( isset( $pos_data['price'] ) ) {
 					$product->set_price( $pos_data['price'] );
@@ -853,7 +853,7 @@ class Orders {
 			return $product;
 		}
 
-		$pos_data = \WCPOS\WooCommercePOS\Sync\Meta_Normalizer::decode_to_array( $pos_data_json );
+		$pos_data = \OpenPDV\Sync\Meta_Normalizer::decode_to_array( $pos_data_json );
 		if ( ! \is_array( $pos_data ) ) {
 			return $product;
 		}
@@ -884,7 +884,7 @@ class Orders {
 	 */
 	public function coupon_get_items_to_validate( array $items, WC_Discounts $discounts ): array {
 		$object = $discounts->get_object();
-		if ( ! $object instanceof WC_Order || ! wcpos_is_pos_order( $object ) ) {
+		if ( ! $object instanceof WC_Order || ! open_pdv_is_pos_order( $object ) ) {
 			return $items;
 		}
 
@@ -1084,13 +1084,13 @@ class Orders {
 		$product    = $product ? $product : $item->get_product();
 
 		$filtered = apply_filters(
-			'wcpos_item_is_on_sale',
+			'open_pdv_item_is_on_sale',
 			$is_on_sale,
 			$product,
 			$item,
 			$pos_data
 		);
-		return (bool) apply_filters_deprecated( 'woocommerce_pos_item_is_on_sale', array( $filtered, $product, $item, $pos_data ), '2.0.0', 'wcpos_item_is_on_sale' );
+		return (bool) apply_filters_deprecated( 'open_pdv_item_is_on_sale', array( $filtered, $product, $item, $pos_data ), '2.0.0', 'open_pdv_item_is_on_sale' );
 	}
 
 	/**
@@ -1106,7 +1106,7 @@ class Orders {
 			return null;
 		}
 
-		return \WCPOS\WooCommercePOS\Sync\Meta_Normalizer::decode_to_array( $pos_data_json );
+		return \OpenPDV\Sync\Meta_Normalizer::decode_to_array( $pos_data_json );
 	}
 
 	/**
@@ -1118,7 +1118,7 @@ class Orders {
 	 * @return array
 	 */
 	public function get_tax_location( $args, WC_Abstract_Order $order ) {
-		if ( ! wcpos_is_pos_order( $order ) ) {
+		if ( ! open_pdv_is_pos_order( $order ) ) {
 			return $args;
 		}
 
@@ -1187,8 +1187,8 @@ class Orders {
 		// override over-declares VAT on tax-inclusive stores. The plan of record
 		// is migrating till discounts to virtual percent coupons; see
 		// .claude/research/2026-08-06-wc-negative-fee-tax.md.
-		// wcpos_is_pos_order() safely returns false for any non-order input.
-		if ( ! wcpos_is_pos_order( $fee_item->get_order() ) && ! wcpos_request() ) {
+		// open_pdv_is_pos_order() safely returns false for any non-order input.
+		if ( ! open_pdv_is_pos_order( $fee_item->get_order() ) && ! open_pdv_request() ) {
 			return;
 		}
 
@@ -1219,7 +1219,7 @@ class Orders {
 
 		foreach ( $meta_data as $meta ) {
 			if ( '_woocommerce_pos_data' === $meta->key ) {
-				$pos_data = \WCPOS\WooCommercePOS\Sync\Meta_Normalizer::decode_to_array( $meta->value );
+				$pos_data = \OpenPDV\Sync\Meta_Normalizer::decode_to_array( $meta->value );
 
 				if ( null !== $pos_data ) {
 					if ( isset( $pos_data['tax_status'] ) && 'none' == $pos_data['tax_status'] ) {
@@ -1242,7 +1242,7 @@ class Orders {
 		register_post_status(
 			'wc-pos-open',
 			array(
-				'label'                     => /* translators: POS order status label. */ _x( 'POS - Open', 'Order status', 'woocommerce-pos' ),
+				'label'                     => /* translators: POS order status label. */ _x( 'POS - Open', 'Order status', 'open-pdv-for-woocommerce' ),
 				'public'                    => true,
 				'exclude_from_search'       => false,
 				'show_in_admin_all_list'    => true,
@@ -1251,7 +1251,7 @@ class Orders {
 				'label_count'               => _n_noop(
 					'POS - Open <span class="count">(%s)</span>',
 					'POS - Open <span class="count">(%s)</span>',
-					'woocommerce-pos'
+					'open-pdv-for-woocommerce'
 				),
 			)
 		);
@@ -1260,7 +1260,7 @@ class Orders {
 		register_post_status(
 			'wc-pos-partial',
 			array(
-				'label'                     => _x( 'POS - Partial Payment', 'Order status', 'woocommerce-pos' ),
+				'label'                     => _x( 'POS - Partial Payment', 'Order status', 'open-pdv-for-woocommerce' ),
 				'public'                    => true,
 				'exclude_from_search'       => false,
 				'show_in_admin_all_list'    => true,
@@ -1269,7 +1269,7 @@ class Orders {
 				'label_count'               => _n_noop(
 					'POS - Partial Payment <span class="count">(%s)</span>',
 					'POS - Partial Payment <span class="count">(%s)</span>',
-					'woocommerce-pos'
+					'open-pdv-for-woocommerce'
 				),
 			)
 		);
@@ -1297,7 +1297,7 @@ class Orders {
 	 * MyParcel's PDK caches products by id and treats the key "0" as "no key",
 	 * so the ID-0 misc product fatals its order push. It handles `false`, and it
 	 * exposes no filter around order lines, so MyParcel gets WooCommerce's own
-	 * answer. Remove when the PDK fix ships (woocommerce-pos#2468).
+	 * answer. Remove when the PDK fix ships (open-pdv-for-woocommerce#2468).
 	 *
 	 * @return bool
 	 */

@@ -2,12 +2,12 @@
 /**
  * Order post-date touch for meta-only CPT saves.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
+use OpenPDV\Services\Order_Meta_Store;
 
 /**
  * Advance stale CPT order post dates after meta-only saves.

@@ -29,9 +29,9 @@ export interface CountrySelectProps {
 }
 
 const TRIGGER_CLASSES =
-	'wcpos:flex wcpos:w-full wcpos:items-center wcpos:justify-between wcpos:gap-2 wcpos:rounded-md wcpos:border wcpos:border-gray-300 wcpos:bg-white wcpos:px-2.5 wcpos:py-1.5 wcpos:text-left wcpos:text-sm wcpos:shadow-xs wcpos:focus:outline-none wcpos:focus:ring-2 wcpos:focus:ring-wp-admin-theme-color wcpos:focus:border-wp-admin-theme-color';
+	'openpdv:flex openpdv:w-full openpdv:items-center openpdv:justify-between openpdv:gap-2 openpdv:rounded-md openpdv:border openpdv:border-gray-300 openpdv:bg-white openpdv:px-2.5 openpdv:py-1.5 openpdv:text-left openpdv:text-sm openpdv:shadow-xs openpdv:focus:outline-none openpdv:focus:ring-2 openpdv:focus:ring-wp-admin-theme-color openpdv:focus:border-wp-admin-theme-color';
 
-const TRIGGER_DISABLED_CLASSES = 'wcpos:bg-gray-50 wcpos:text-gray-500 wcpos:cursor-not-allowed';
+const TRIGGER_DISABLED_CLASSES = 'openpdv:bg-gray-50 openpdv:text-gray-500 openpdv:cursor-not-allowed';
 
 function normalize(text: string): string {
 	return text.toLowerCase();
@@ -252,12 +252,12 @@ export function CountrySelect({
 				onKeyDown={handleTriggerKeyDown}
 				className={classNames(TRIGGER_CLASSES, disabled && TRIGGER_DISABLED_CLASSES, className)}
 			>
-				<span className={classNames('wcpos:truncate', !selectedLabel && 'wcpos:text-gray-500')}>
+				<span className={classNames('openpdv:truncate', !selectedLabel && 'openpdv:text-gray-500')}>
 					{selectedLabel || placeholder || ''}
 				</span>
 				<svg
 					aria-hidden="true"
-					className="wcpos:h-4 wcpos:w-4 wcpos:text-gray-400 wcpos:shrink-0"
+					className="openpdv:h-4 openpdv:w-4 openpdv:text-gray-400 openpdv:shrink-0"
 					viewBox="0 0 20 20"
 					fill="currentColor"
 				>
@@ -272,10 +272,10 @@ export function CountrySelect({
 				ReactDOM.createPortal(
 					<div
 						ref={popoverRef}
-						className="wcpos:fixed wcpos:z-[99999] wcpos:rounded-md wcpos:border wcpos:border-gray-200 wcpos:bg-white wcpos:shadow-lg"
+						className="openpdv:fixed openpdv:z-[99999] openpdv:rounded-md openpdv:border openpdv:border-gray-200 openpdv:bg-white openpdv:shadow-lg"
 						style={{ top: coords.top, left: coords.left, width: coords.width }}
 					>
-						<div className="wcpos:p-2 wcpos:border-b wcpos:border-gray-100">
+						<div className="openpdv:p-2 openpdv:border-b openpdv:border-gray-100">
 							<input
 								ref={filterRef}
 								type="text"
@@ -287,7 +287,7 @@ export function CountrySelect({
 								onChange={(event) => setFilter(event.target.value)}
 								onKeyDown={handleFilterKeyDown}
 								placeholder={searchPlaceholder}
-								className="wcpos:block wcpos:w-full wcpos:rounded wcpos:border wcpos:border-gray-300 wcpos:bg-white wcpos:px-2 wcpos:py-1 wcpos:text-sm wcpos:focus:outline-none wcpos:focus:ring-2 wcpos:focus:ring-wp-admin-theme-color wcpos:focus:border-wp-admin-theme-color"
+								className="openpdv:block openpdv:w-full openpdv:rounded openpdv:border openpdv:border-gray-300 openpdv:bg-white openpdv:px-2 openpdv:py-1 openpdv:text-sm openpdv:focus:outline-none openpdv:focus:ring-2 openpdv:focus:ring-wp-admin-theme-color openpdv:focus:border-wp-admin-theme-color"
 							/>
 						</div>
 						<ul
@@ -295,7 +295,7 @@ export function CountrySelect({
 							id={listboxId}
 							role="listbox"
 							aria-label={ariaLabel}
-							className="wcpos:m-0 wcpos:max-h-60 wcpos:list-none wcpos:overflow-auto wcpos:p-1"
+							className="openpdv:m-0 openpdv:max-h-60 openpdv:list-none openpdv:overflow-auto openpdv:p-1"
 						>
 							{filteredOptions.map((option, index) => {
 								const isActive = index === activeIndex;
@@ -311,23 +311,23 @@ export function CountrySelect({
 										onMouseEnter={() => setActiveIndex(index)}
 										onClick={() => commit(option.value)}
 										className={classNames(
-											'wcpos:flex wcpos:cursor-pointer wcpos:items-center wcpos:gap-2 wcpos:rounded wcpos:px-2 wcpos:py-1 wcpos:text-sm',
+											'openpdv:flex openpdv:cursor-pointer openpdv:items-center openpdv:gap-2 openpdv:rounded openpdv:px-2 openpdv:py-1 openpdv:text-sm',
 											option.isClear
-												? 'wcpos:text-gray-500'
-												: 'wcpos:justify-between wcpos:text-gray-700',
-											isActive && 'wcpos:bg-gray-100',
+												? 'openpdv:text-gray-500'
+												: 'openpdv:justify-between openpdv:text-gray-700',
+											isActive && 'openpdv:bg-gray-100',
 											isSelected &&
 												(option.isClear
-													? 'wcpos:font-medium wcpos:text-gray-700'
-													: 'wcpos:font-medium')
+													? 'openpdv:font-medium openpdv:text-gray-700'
+													: 'openpdv:font-medium')
 										)}
 									>
 										{option.isClear ? (
-											<span className="wcpos:truncate">{option.label}</span>
+											<span className="openpdv:truncate">{option.label}</span>
 										) : (
 											<>
-												<span className="wcpos:truncate">{option.label}</span>
-												<span className="wcpos:text-xs wcpos:text-gray-400">{option.value}</span>
+												<span className="openpdv:truncate">{option.label}</span>
+												<span className="openpdv:text-xs openpdv:text-gray-400">{option.value}</span>
 											</>
 										)}
 									</li>
@@ -336,7 +336,7 @@ export function CountrySelect({
 							{filteredCountries.length === 0 && (
 								<li
 									role="presentation"
-									className="wcpos:px-2 wcpos:py-2 wcpos:text-sm wcpos:text-gray-500"
+									className="openpdv:px-2 openpdv:py-2 openpdv:text-sm openpdv:text-gray-500"
 								>
 									{noResultsLabel ?? 'No results'}
 								</li>

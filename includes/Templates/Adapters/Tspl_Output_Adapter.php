@@ -2,12 +2,12 @@
 /**
  * TSPL output adapter.
  *
- * @package WCPOS\WooCommercePOS\Templates\Adapters
+ * @package OpenPDV\Templates\Adapters
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Adapters;
+namespace OpenPDV\Templates\Adapters;
 
-use WCPOS\WooCommercePOS\Interfaces\Receipt_Output_Adapter_Interface;
+use OpenPDV\Interfaces\Receipt_Output_Adapter_Interface;
 
 /**
  * Tspl_Output_Adapter class.
@@ -39,7 +39,7 @@ class Tspl_Output_Adapter implements Receipt_Output_Adapter_Interface {
 			'DIRECTION 1',
 			'CLS',
 			'TEXT 30,30,"0",0,1,1,"' . $this->sanitize_text( $store_name ) . '"',
-			'TEXT 30,55,"0",0,1,1,"WCPOS RECEIPT"',
+			'TEXT 30,55,"0",0,1,1,"Open PDV RECEIPT"',
 			'TEXT 30,80,"0",0,1,1,"Order #' . $this->sanitize_text( $order_number ) . '"',
 			'TEXT 30,130,"0",0,1,1,"Total ' . wc_format_decimal( $total, wc_get_price_decimals() ) . '"',
 		);

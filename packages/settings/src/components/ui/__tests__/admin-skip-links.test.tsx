@@ -1,4 +1,4 @@
-import { installAdminSkipLinks } from '@wcpos/ui';
+import { installAdminSkipLinks } from '@open-pdv/ui';
 
 describe('installAdminSkipLinks', () => {
 	let uninstall: (() => void) | undefined;

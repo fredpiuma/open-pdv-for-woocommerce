@@ -1,29 +1,29 @@
 <?php
 /**
- * WCPOS_REST_API.
+ * OPEN_PDV_REST_API.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1\Traits;
+namespace OpenPDV\API\V1\Traits;
 
 use WC_Data;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Barcode_Field;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
-use WCPOS\WooCommercePOS\Services\Pos_Order_Audit;
-use WCPOS\WooCommercePOS\Services\Settings;
-use WCPOS\WooCommercePOS\Sync\Meta_Normalizer;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
-use WCPOS\WooCommercePOS\Sync\Response_Telemetry;
+use OpenPDV\Logger;
+use OpenPDV\Services\Barcode_Field;
+use OpenPDV\Services\Order_Meta_Store;
+use OpenPDV\Services\Pos_Order_Audit;
+use OpenPDV\Services\Settings;
+use OpenPDV\Sync\Meta_Normalizer;
+use OpenPDV\Sync\Pos_Uuid;
+use OpenPDV\Sync\Response_Telemetry;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * Shared helpers for all WCPOS REST API controllers.
+ * Shared helpers for all Open PDV REST API controllers.
  */
-trait WCPOS_REST_API {
+trait OPEN_PDV_REST_API {
 	/**
 	 * Drop malformed meta_data entries from a create/update request.
 	 *
@@ -54,7 +54,7 @@ trait WCPOS_REST_API {
 	 *
 	 * @return WP_Error|null WP_Error for a malformed POS uuid entry, null otherwise.
 	 */
-	protected function wcpos_sanitize_meta_data_param( WP_REST_Request $request ) {
+	protected function open_pdv_sanitize_meta_data_param( WP_REST_Request $request ) {
 		if ( ! isset( $request['meta_data'] ) || ! \is_array( $request['meta_data'] ) ) {
 			return null;
 		}
@@ -64,8 +64,8 @@ trait WCPOS_REST_API {
 			$key = \is_array( $meta ) && isset( $meta['key'] ) && \is_scalar( $meta['key'] ) ? (string) $meta['key'] : null;
 			if ( '_woocommerce_pos_uuid' === $key && ( ! isset( $meta['value'] ) || ! Pos_Uuid::is_uuid( $meta['value'] ) ) ) {
 				return new WP_Error(
-					'woocommerce_pos_rest_invalid_uuid',
-					__( 'Invalid _woocommerce_pos_uuid meta_data value.', 'woocommerce-pos' ),
+					'open_pdv_rest_invalid_uuid',
+					__( 'Invalid _woocommerce_pos_uuid meta_data value.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 400 )
 				);
 			}
@@ -87,7 +87,7 @@ trait WCPOS_REST_API {
 	 *
 	 * @return array An array of associative arrays with post information.
 	 */
-	public function wcpos_format_all_posts_response( $results ) {
+	public function open_pdv_format_all_posts_response( $results ) {
 		/**
 		 * Performance notes:
 		 * - Using a generator is faster than array_map when dealing with large datasets.
@@ -123,7 +123,7 @@ trait WCPOS_REST_API {
 	 *
 	 * @return array
 	 */
-	public function wcpos_parse_meta_data( WC_Data $object ): array {
+	public function open_pdv_parse_meta_data( WC_Data $object ): array {
 		$raw_meta  = $object->get_meta_data();
 		$meta_data = array();
 		$dropped   = false;
@@ -155,7 +155,7 @@ trait WCPOS_REST_API {
 		}
 
 		// Monitor meta count and log if thresholds exceeded.
-		$this->wcpos_monitor_meta_count( $object, $raw_meta );
+		$this->open_pdv_monitor_meta_count( $object, $raw_meta );
 
 		return $meta_data;
 	}
@@ -168,7 +168,7 @@ trait WCPOS_REST_API {
 	 * @param WC_Data $object   The WC_Data object.
 	 * @param array   $raw_meta Array of WC_Meta_Data objects.
 	 */
-	private function wcpos_monitor_meta_count( WC_Data $object, array $raw_meta ): void {
+	private function open_pdv_monitor_meta_count( WC_Data $object, array $raw_meta ): void {
 		static $logged_ids = array();
 
 		$count = \count( $raw_meta );
@@ -180,24 +180,24 @@ trait WCPOS_REST_API {
 			return;
 		}
 
-		$warning_threshold = apply_filters( 'wcpos_meta_data_warning_threshold', 50 );
-		$warning_threshold = (int) apply_filters_deprecated( 'woocommerce_pos_meta_data_warning_threshold', array( $warning_threshold ), '2.0.0', 'wcpos_meta_data_warning_threshold' );
-		$error_threshold = apply_filters( 'wcpos_meta_data_error_threshold', 500 );
-		$error_threshold = (int) apply_filters_deprecated( 'woocommerce_pos_meta_data_error_threshold', array( $error_threshold ), '2.0.0', 'wcpos_meta_data_error_threshold' );
-		$include_top_keys = apply_filters( 'wcpos_meta_data_log_top_keys', false, $object, $count );
-		$include_top_keys = (bool) apply_filters_deprecated( 'woocommerce_pos_meta_data_log_top_keys', array( $include_top_keys, $object, $count ), '2.0.0', 'wcpos_meta_data_log_top_keys' );
-		$context           = $include_top_keys ? 'Top meta keys: ' . $this->wcpos_get_top_meta_keys( $raw_meta ) : null;
+		$warning_threshold = apply_filters( 'open_pdv_meta_data_warning_threshold', 50 );
+		$warning_threshold = (int) apply_filters_deprecated( 'open_pdv_meta_data_warning_threshold', array( $warning_threshold ), '2.0.0', 'open_pdv_meta_data_warning_threshold' );
+		$error_threshold = apply_filters( 'open_pdv_meta_data_error_threshold', 500 );
+		$error_threshold = (int) apply_filters_deprecated( 'open_pdv_meta_data_error_threshold', array( $error_threshold ), '2.0.0', 'open_pdv_meta_data_error_threshold' );
+		$include_top_keys = apply_filters( 'open_pdv_meta_data_log_top_keys', false, $object, $count );
+		$include_top_keys = (bool) apply_filters_deprecated( 'open_pdv_meta_data_log_top_keys', array( $include_top_keys, $object, $count ), '2.0.0', 'open_pdv_meta_data_log_top_keys' );
+		$context           = $include_top_keys ? 'Top meta keys: ' . $this->open_pdv_get_top_meta_keys( $raw_meta ) : null;
 
 		if ( $count >= $error_threshold ) {
 			$logged_ids[ $key ] = true;
-			$type               = $this->wcpos_get_object_type_label( $object );
+			$type               = $this->open_pdv_get_object_type_label( $object );
 			Logger::error(
 				"{$type} #{$id} has {$count} meta_data entries (threshold: {$error_threshold}). This is likely causing performance issues.",
 				$context
 			);
 		} elseif ( $count >= $warning_threshold ) {
 			$logged_ids[ $key ] = true;
-			$type               = $this->wcpos_get_object_type_label( $object );
+			$type               = $this->open_pdv_get_object_type_label( $object );
 			Logger::warning(
 				"{$type} #{$id} has {$count} meta_data entries (threshold: {$warning_threshold}). This may indicate plugin meta bloat.",
 				$context
@@ -212,7 +212,7 @@ trait WCPOS_REST_API {
 	 *
 	 * @return string
 	 */
-	private function wcpos_get_object_type_label( WC_Data $object ): string {
+	private function open_pdv_get_object_type_label( WC_Data $object ): string {
 		if ( $object instanceof \WC_Order ) {
 			return 'Order';
 		}
@@ -236,7 +236,7 @@ trait WCPOS_REST_API {
 	 *
 	 * @return string Formatted string like "_yoast_seo (12), _elementor_data (8), ..."
 	 */
-	private function wcpos_get_top_meta_keys( array $raw_meta ): string {
+	private function open_pdv_get_top_meta_keys( array $raw_meta ): string {
 		$counts = array();
 		foreach ( $raw_meta as $meta ) {
 			$meta_key = $meta->key;
@@ -265,7 +265,7 @@ trait WCPOS_REST_API {
 	 * @param int    $id   The object ID.
 	 * @param string $type The object type label (e.g. 'Product', 'Order').
 	 */
-	public function wcpos_estimate_response_size( array $data, int $id, string $type ): void {
+	public function open_pdv_estimate_response_size( array $data, int $id, string $type ): void {
 		static $logged_ids = array();
 
 		$key = $type . '_' . $id;
@@ -285,10 +285,10 @@ trait WCPOS_REST_API {
 			}
 		}
 
-		$warning_threshold = apply_filters( 'wcpos_response_size_warning_threshold', 100000 );
-		$warning_threshold = (int) apply_filters_deprecated( 'woocommerce_pos_response_size_warning_threshold', array( $warning_threshold ), '2.0.0', 'wcpos_response_size_warning_threshold' );
-		$error_threshold = apply_filters( 'wcpos_response_size_error_threshold', 500000 );
-		$error_threshold = (int) apply_filters_deprecated( 'woocommerce_pos_response_size_error_threshold', array( $error_threshold ), '2.0.0', 'wcpos_response_size_error_threshold' );
+		$warning_threshold = apply_filters( 'open_pdv_response_size_warning_threshold', 100000 );
+		$warning_threshold = (int) apply_filters_deprecated( 'open_pdv_response_size_warning_threshold', array( $warning_threshold ), '2.0.0', 'open_pdv_response_size_warning_threshold' );
+		$error_threshold = apply_filters( 'open_pdv_response_size_error_threshold', 500000 );
+		$error_threshold = (int) apply_filters_deprecated( 'open_pdv_response_size_error_threshold', array( $error_threshold ), '2.0.0', 'open_pdv_response_size_error_threshold' );
 
 		if ( $estimated_size >= $error_threshold ) {
 			$logged_ids[ $key ] = true;
@@ -314,7 +314,7 @@ trait WCPOS_REST_API {
 	 *
 	 * @return int The meta count.
 	 */
-	public function wcpos_preflight_meta_count( int $object_id, string $object_type = 'post' ): int {
+	public function open_pdv_preflight_meta_count( int $object_id, string $object_type = 'post' ): int {
 		global $wpdb;
 
 		switch ( $object_type ) {
@@ -352,7 +352,7 @@ trait WCPOS_REST_API {
 	 *
 	 * @return array Array of meta entries in WC REST format [{id, key, value}, ...].
 	 */
-	public function wcpos_get_essential_meta( int $object_id, string $object_type = 'post', array $extra_keys = array() ): array {
+	public function open_pdv_get_essential_meta( int $object_id, string $object_type = 'post', array $extra_keys = array() ): array {
 		global $wpdb;
 
 		// Base essential key present for all object types.
@@ -452,7 +452,7 @@ trait WCPOS_REST_API {
 	 *
 	 * @return bool
 	 */
-	public function wcpos_allow_decimal_quantities() {
+	public function open_pdv_allow_decimal_quantities() {
 		return Settings::instance()->decimal_qty_enabled();
 	}
 

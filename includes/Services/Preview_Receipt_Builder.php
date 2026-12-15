@@ -5,12 +5,12 @@
  * Generates realistic sample receipt data for template gallery/editor
  * previews using the store's actual WooCommerce settings.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Abstracts\Store;
+use OpenPDV\Abstracts\Store;
 
 /**
  * Preview_Receipt_Builder class.
@@ -525,8 +525,8 @@ class Preview_Receipt_Builder {
 	 */
 	public static function apply_receipt_data_filter( array $data ): array {
 		$order = new \WC_Order();
-		$filtered = apply_filters( 'wcpos_receipt_data', $data, $order, 'preview' );
-		return (array) apply_filters_deprecated( 'woocommerce_pos_receipt_data', array( $filtered, $order, 'preview' ), '2.0.0', 'wcpos_receipt_data' );
+		$filtered = apply_filters( 'open_pdv_receipt_data', $data, $order, 'preview' );
+		return (array) apply_filters_deprecated( 'open_pdv_receipt_data', array( $filtered, $order, 'preview' ), '2.0.0', 'open_pdv_receipt_data' );
 	}
 
 	/**
@@ -541,9 +541,9 @@ class Preview_Receipt_Builder {
 	 * @return array Complete receipt data array.
 	 */
 	public function sample( $pos_store = null ): array {
-		$resolved_store = null === $pos_store ? wcpos_get_store() : $pos_store;
+		$resolved_store = null === $pos_store ? open_pdv_get_store() : $pos_store;
 		if ( ! \is_object( $resolved_store ) ) {
-			$resolved_store = wcpos_get_store();
+			$resolved_store = open_pdv_get_store();
 		}
 		$this->store_resolver = new Receipt_Store_Resolver( \is_object( $resolved_store ) ? $resolved_store : new Store() );
 		$currency             = $this->resolve_currency();
@@ -655,13 +655,13 @@ class Preview_Receipt_Builder {
 		$fee_excl      = 2.50;
 		$fee_tax       = round( $fee_excl * $tax_rate / 100, $dp );
 		$fee_incl      = $fee_excl + $fee_tax;
-		$fee_label     = /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Gift Wrapping', 'woocommerce-pos' );
+		$fee_label     = /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Gift Wrapping', 'open-pdv-for-woocommerce' );
 
 		// Shipping (excl tax).
 		$shipping_excl     = 10.00;
 		$shipping_tax      = round( $shipping_excl * $tax_rate / 100, $dp );
 		$shipping_incl     = $shipping_excl + $shipping_tax;
-		$shipping_label    = /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Flat Rate Shipping', 'woocommerce-pos' );
+		$shipping_label    = /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Flat Rate Shipping', 'open-pdv-for-woocommerce' );
 
 		// Discount: 10% of line items excl total.
 		$discount_rate  = 10.0;
@@ -670,7 +670,7 @@ class Preview_Receipt_Builder {
 		$discount_incl  = $discount_excl + $discount_tax;
 		$discount_label = strtr(
 			/* translators: %s: discount percentage */
-			__( 'Summer Sale (%s%%)', 'woocommerce-pos' ),
+			__( 'Summer Sale (%s%%)', 'open-pdv-for-woocommerce' ),
 			array(
 				'%1$s' => (string) (int) $discount_rate,
 				'%s'   => (string) (int) $discount_rate,
@@ -736,10 +736,10 @@ class Preview_Receipt_Builder {
 			'id'            => 1234,
 			'number'        => '1234',
 			'currency'      => $currency,
-			'customer_note' => __( 'Please gift wrap this order. Thank you!', 'woocommerce-pos' ),
+			'customer_note' => __( 'Please gift wrap this order. Thank you!', 'open-pdv-for-woocommerce' ),
 			'wc_status'     => 'completed',
 			'status_label'  => wc_get_order_status_name( 'completed' ),
-			'created_via'   => 'woocommerce-pos',
+			'created_via'   => 'open-pdv-for-woocommerce',
 			'created'       => Receipt_Date_Formatter::from_timestamp( $created_timestamp, $date_timezone, $date_locale ),
 			'paid'          => Receipt_Date_Formatter::from_timestamp( $paid_timestamp, $date_timezone, $date_locale ),
 			'completed'     => Receipt_Date_Formatter::from_timestamp( $completed_timestamp, $date_timezone, $date_locale ),
@@ -814,7 +814,7 @@ class Preview_Receipt_Builder {
 		$payments = array(
 			Receipt_Sections::payment(
 				'pos_cash',
-				/* translators: Sample receipt label or value used in receipt template previews. */ __( 'Cash', 'woocommerce-pos' ),
+				/* translators: Sample receipt label or value used in receipt template previews. */ __( 'Cash', 'open-pdv-for-woocommerce' ),
 				$total_incl,
 				'',
 				$tendered,
@@ -841,16 +841,16 @@ class Preview_Receipt_Builder {
 				'tax_agency_code'   => 'SAMPLE',
 				'signed_at'         => gmdate( 'Y-m-d\TH:i:s\Z' ),
 				'signature_excerpt' => 'A1B2',
-				'document_label'    => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Tax Receipt', 'woocommerce-pos' ),
+				'document_label'    => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Tax Receipt', 'open-pdv-for-woocommerce' ),
 				'is_reprint'        => false,
 				'reprint_count'     => 0,
 				'extra_fields'      => array(
 					array(
-						'label' => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Tax ID', 'woocommerce-pos' ),
+						'label' => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Tax ID', 'open-pdv-for-woocommerce' ),
 						'value' => 'XX-1234567',
 					),
 					array(
-						'label' => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Auth Code', 'woocommerce-pos' ),
+						'label' => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Auth Code', 'open-pdv-for-woocommerce' ),
 						'value' => 'ABC-789',
 					),
 				),
@@ -862,8 +862,8 @@ class Preview_Receipt_Builder {
 				'order'              => $order,
 				'store'              => $store,
 				'software'           => array(
-					'name' => 'WCPOS',
-					'plugin_version' => \WCPOS\WooCommercePOS\VERSION,
+					'name' => 'Open PDV',
+					'plugin_version' => \OpenPDV\VERSION,
 					'app_version' => '1.8.7',
 					'app_build' => '42',
 					'platform' => 'ios',
@@ -908,9 +908,9 @@ class Preview_Receipt_Builder {
 					'5' => array( '10:00', '16:00' ),
 					'6' => array(),
 				),
-				'personal_notes'          => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Thank you for shopping with us! We appreciate your business.', 'woocommerce-pos' ),
-				'policies_and_conditions' => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Returns accepted within 30 days with original receipt. Items must be unused and in original packaging.', 'woocommerce-pos' ),
-				'footer_imprint'          => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Thank you for your purchase!', 'woocommerce-pos' ),
+				'personal_notes'          => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Thank you for shopping with us! We appreciate your business.', 'open-pdv-for-woocommerce' ),
+				'policies_and_conditions' => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Returns accepted within 30 days with original receipt. Items must be unused and in original packaging.', 'open-pdv-for-woocommerce' ),
+				'footer_imprint'          => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Thank you for your purchase!', 'open-pdv-for-woocommerce' ),
 			)
 		);
 	}
@@ -1227,7 +1227,7 @@ class Preview_Receipt_Builder {
 
 		$default = array(
 			'rate'  => self::FALLBACK_TAX_RATE,
-			'label' => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Tax', 'woocommerce-pos' ),
+			'label' => /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Tax', 'open-pdv-for-woocommerce' ),
 			'code'  => '1',
 		);
 
@@ -1252,7 +1252,7 @@ class Preview_Receipt_Builder {
 
 			return array(
 				'rate'  => (float) $first_rate['rate'],
-				'label' => $first_rate['label'] ? $first_rate['label'] : /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Tax', 'woocommerce-pos' ),
+				'label' => $first_rate['label'] ? $first_rate['label'] : /* translators: Sample receipt label or value used in receipt template previews. */ __( 'Tax', 'open-pdv-for-woocommerce' ),
 				'code'  => (string) $rate_id,
 			);
 		}

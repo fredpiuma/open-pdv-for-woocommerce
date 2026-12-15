@@ -30,21 +30,21 @@ export function ShellLayout({
 	children,
 }: ShellLayoutProps) {
 	return (
-		<div className="wcpos:flex-1 wcpos:flex wcpos:bg-white">
+		<div className="openpdv:flex-1 openpdv:flex openpdv:bg-white">
 			{sidebar}
 
-			<div className="wcpos:flex-1 wcpos:flex wcpos:flex-col wcpos:min-w-0">
+			<div className="openpdv:flex-1 openpdv:flex openpdv:flex-col openpdv:min-w-0">
 				{/* Title bar */}
-				<div className="wcpos:flex wcpos:items-center wcpos:px-6 wcpos:border-b wcpos:border-gray-200 wcpos:shrink-0 wcpos:min-h-12 wcpos:flex-wrap">
+				<div className="openpdv:flex openpdv:items-center openpdv:px-6 openpdv:border-b openpdv:border-gray-200 openpdv:shrink-0 openpdv:min-h-12 openpdv:flex-wrap">
 					<button
 						type="button"
 						aria-label={menuLabel}
 						aria-expanded={mobileNavOpen}
 						onClick={onToggleMobileNav}
-						className="wcpos:lg:hidden wcpos:p-2 wcpos:mr-2 wcpos:rounded-md wcpos:text-gray-600 wcpos:hover:bg-gray-100"
+						className="openpdv:lg:hidden openpdv:p-2 openpdv:mr-2 openpdv:rounded-md openpdv:text-gray-600 openpdv:hover:bg-gray-100"
 					>
 						<svg
-							className="wcpos:h-5 wcpos:w-5"
+							className="openpdv:h-5 openpdv:w-5"
 							fill="none"
 							viewBox="0 0 24 24"
 							stroke="currentColor"
@@ -60,7 +60,7 @@ export function ShellLayout({
 					{title}
 				</div>
 
-				<main className="wcpos:flex-1 wcpos:px-6 wcpos:py-6">{children}</main>
+				<main className="openpdv:flex-1 openpdv:px-6 openpdv:py-6">{children}</main>
 
 				{footer}
 			</div>

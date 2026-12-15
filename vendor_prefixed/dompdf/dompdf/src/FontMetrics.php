@@ -5,10 +5,10 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf;
+namespace OpenPDV\Vendor\Dompdf;
 
-use WCPOS\Vendor\Dompdf\Css\Style;
-use WCPOS\Vendor\FontLib\Font;
+use OpenPDV\Vendor\Dompdf\Css\Style;
+use OpenPDV\Vendor\FontLib\Font;
 /**
  * The font metrics class
  *

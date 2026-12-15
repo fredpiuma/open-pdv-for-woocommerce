@@ -6,7 +6,7 @@ export function useContentSync() {
 	const getTextarea = useCallback(() => {
 		if (!textareaRef.current) {
 			textareaRef.current = document.getElementById(
-				'wcpos-template-content'
+				'open-pdv-template-content'
 			) as HTMLTextAreaElement;
 		}
 		return textareaRef.current;

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 
-import { buildPreviewFrameHtml, renderThermalPreview } from '@wcpos/thermal-utils';
-import { PreviewViewport, type PreviewPaperWidth } from '@wcpos/ui';
+import { buildPreviewFrameHtml, renderThermalPreview } from '@open-pdv/thermal-utils';
+import { PreviewViewport, type PreviewPaperWidth } from '@open-pdv/ui';
 
 import { useThermalPreview } from '../hooks/use-thermal-preview';
 import { t } from '../translations';
@@ -35,7 +35,7 @@ export function buildThermalPreviewSrcDoc({
 }
 
 export function getThermalPreviewBodyClassName(): string {
-	return 'wcpos:flex wcpos:flex-1 wcpos:min-h-0 wcpos:flex-col wcpos:p-0 wcpos:bg-gray-50';
+	return 'openpdv:flex openpdv:flex-1 openpdv:min-h-0 openpdv:flex-col openpdv:p-0 openpdv:bg-gray-50';
 }
 
 export function getThermalPreviewIframeStyle(): CSSProperties {
@@ -71,9 +71,9 @@ export function ThermalPreview({
 	});
 
 	return (
-		<div className="wcpos:border wcpos:border-gray-200 wcpos:bg-white wcpos:flex wcpos:flex-col wcpos:rounded-lg wcpos:overflow-hidden">
-			<div className="wcpos:flex wcpos:items-center wcpos:justify-between wcpos:px-3 wcpos:py-2 wcpos:border-b wcpos:border-gray-200 wcpos:bg-gray-50">
-				<span className="wcpos:text-xs wcpos:font-semibold wcpos:text-gray-500 wcpos:uppercase">
+		<div className="openpdv:border openpdv:border-gray-200 openpdv:bg-white openpdv:flex openpdv:flex-col openpdv:rounded-lg openpdv:overflow-hidden">
+			<div className="openpdv:flex openpdv:items-center openpdv:justify-between openpdv:px-3 openpdv:py-2 openpdv:border-b openpdv:border-gray-200 openpdv:bg-gray-50">
+				<span className="openpdv:text-xs openpdv:font-semibold openpdv:text-gray-500 openpdv:uppercase">
 					{t('editor.thermal_preview')}
 				</span>
 				{sourcePicker}

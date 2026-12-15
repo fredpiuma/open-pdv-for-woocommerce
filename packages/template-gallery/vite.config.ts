@@ -55,7 +55,7 @@ export default defineConfig(({ mode }) => {
 			target: 'es2022',
 			lib: {
 				entry: path.resolve(__dirname, 'src/index.tsx'),
-				name: 'WCPOSTemplateGallery',
+				name: 'OpenPDVTemplateGallery',
 				formats: ['iife'],
 				fileName: () => 'js/template-gallery.js',
 				cssFileName: 'css/template-gallery',

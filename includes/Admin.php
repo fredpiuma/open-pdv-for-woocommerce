@@ -5,24 +5,24 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com.au>
  *
- * @see     http://www.wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
-use WCPOS\WooCommercePOS\Admin\Font_Pack_Notice;
-use WCPOS\WooCommercePOS\Admin\Notices;
-use WCPOS\WooCommercePOS\Admin\Orders\HPOS_List_Orders;
-use WCPOS\WooCommercePOS\Admin\Orders\HPOS_Single_Order;
-use WCPOS\WooCommercePOS\Admin\Orders\List_Orders;
-use WCPOS\WooCommercePOS\Admin\Orders\Single_Order;
-use WCPOS\WooCommercePOS\Admin\Permalink;
-use WCPOS\WooCommercePOS\Admin\Plugins;
-use WCPOS\WooCommercePOS\Admin\Products\List_Products;
-use WCPOS\WooCommercePOS\Admin\Products\Single_Product;
-use WCPOS\WooCommercePOS\Admin\Settings;
-use WCPOS\WooCommercePOS\Admin\Templates\Single_Template;
+use OpenPDV\Admin\Font_Pack_Notice;
+use OpenPDV\Admin\Notices;
+use OpenPDV\Admin\Orders\HPOS_List_Orders;
+use OpenPDV\Admin\Orders\HPOS_Single_Order;
+use OpenPDV\Admin\Orders\List_Orders;
+use OpenPDV\Admin\Orders\Single_Order;
+use OpenPDV\Admin\Permalink;
+use OpenPDV\Admin\Plugins;
+use OpenPDV\Admin\Products\List_Products;
+use OpenPDV\Admin\Products\Single_Product;
+use OpenPDV\Admin\Settings;
+use OpenPDV\Admin\Templates\Single_Template;
 use WP_Screen;
 
 /**
@@ -35,7 +35,7 @@ class Admin {
 	 * Pro references this handle by its string value, guarded by
 	 * wp_script_is( ..., 'registered' ), so the value is a compatibility contract.
 	 */
-	public const API_FETCH_METHOD_PARAM_HANDLE = 'wcpos-api-fetch-method-param';
+	public const API_FETCH_METHOD_PARAM_HANDLE = 'open-pdv-api-fetch-method-param';
 
 	/**
 	 * POS Menu IDs.
@@ -67,7 +67,7 @@ class Admin {
 		// Self-heals a version bump whose upgrade never reached woocommerce_init, which
 		// Activator::version_check() documents as permanent. Gated on an option, so this is a
 		// version comparison on every admin load and nothing more.
-		add_action( 'admin_init', array( '\WCPOS\WooCommercePOS\Templates\Gallery_Update_Status', 'maintain' ) );
+		add_action( 'admin_init', array( '\OpenPDV\Templates\Gallery_Update_Status', 'maintain' ) );
 		add_action( 'admin_init', array( $this, 'register_scripts' ) );
 		add_action( 'current_screen', array( $this, 'current_screen' ) );
 
@@ -93,7 +93,7 @@ class Admin {
 	}
 
 	/**
-	 * Register the shared admin scripts that WCPOS bundles depend on.
+	 * Register the shared admin scripts that Open PDV bundles depend on.
 	 *
 	 * The api-fetch shim routes PUT/PATCH/DELETE through POST + `?_method=`
 	 * so wp-admin mutations survive hosts that 403 the bare verbs or the
@@ -121,7 +121,7 @@ class Admin {
 			'settings' => $menu->settings_screen_id,
 		);
 
-		// Add the settings screen using the WCPOS menu ID.
+		// Add the settings screen using the Open PDV menu ID.
 		$this->screen_handlers[ $this->menu_ids['settings'] ] = Settings::class;
 	}
 
@@ -132,9 +132,9 @@ class Admin {
 	 */
 	public function current_screen( $current_screen ): void {
 		/**
-		 * Filters the screen handlers for WCPOS admin screens.
+		 * Filters the screen handlers for Open PDV admin screens.
 		 *
-		 * @hook wcpos_admin_screen_handlers
+		 * @hook open_pdv_admin_screen_handlers
 		 *
 		 * @since 1.4.10
 		 *
@@ -142,8 +142,8 @@ class Admin {
 		 *                                  Handler can be a class name or a callback array.
 		 * @param WP_Screen $current_screen The current WP_Screen object being loaded in the admin.
 		 */
-		$handlers = apply_filters( 'wcpos_admin_screen_handlers', $this->screen_handlers, $current_screen );
-		$handlers = apply_filters_deprecated( 'woocommerce_pos_admin_screen_handlers', array( $handlers, $current_screen ), '2.0.0', 'wcpos_admin_screen_handlers' );
+		$handlers = apply_filters( 'open_pdv_admin_screen_handlers', $this->screen_handlers, $current_screen );
+		$handlers = apply_filters_deprecated( 'open_pdv_admin_screen_handlers', array( $handlers, $current_screen ), '2.0.0', 'open_pdv_admin_screen_handlers' );
 
 		// Check if the current screen has a handler.
 		if ( isset( $handlers[ $current_screen->id ] ) ) {

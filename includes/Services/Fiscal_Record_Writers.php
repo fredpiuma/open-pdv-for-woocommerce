@@ -2,19 +2,19 @@
 /**
  * Fiscal history observers.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WC_Order;
 use WC_Order_Refund;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Payments\Contract\Completion_History;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Payments\Contract\Money;
-use WCPOS\WooCommercePOS\Payments\Contract\Order_Lock;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Logger;
+use OpenPDV\Payments\Contract\Completion_History;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Payments\Contract\Money;
+use OpenPDV\Payments\Contract\Order_Lock;
+use OpenPDV\Sync\Pos_Uuid;
 
 /** Writes history only; never changes order or payment state. */
 final class Fiscal_Record_Writers {
@@ -49,13 +49,13 @@ final class Fiscal_Record_Writers {
 	private const CORRECTION_PARK_PREFIX = 'tender_correction:';
 
 	/** WP-Cron hook that retries a refund's late check after its register was held by a close. */
-	public const REFUND_RETRY_HOOK = 'wcpos_fiscal_refund_retry';
+	public const REFUND_RETRY_HOOK = 'open_pdv_fiscal_refund_retry';
 
 	/** WP-Cron hook that retries a reallocation after its register was held by a close. */
-	public const ALLOCATION_RETRY_HOOK = 'wcpos_fiscal_allocation_retry';
+	public const ALLOCATION_RETRY_HOOK = 'open_pdv_fiscal_allocation_retry';
 
 	/** WP-Cron hook that retries a tender correction's late check after its register was held by a close. */
-	public const CORRECTION_RETRY_HOOK = 'wcpos_fiscal_correction_retry';
+	public const CORRECTION_RETRY_HOOK = 'open_pdv_fiscal_correction_retry';
 
 	/** A close holds its register for seconds, so a minute later it has committed or failed. */
 	private const LATE_RETRY_DELAY_SECONDS = 60;
@@ -82,14 +82,14 @@ final class Fiscal_Record_Writers {
 	/** Arm observers when the order services become ready. */
 	private function __construct() {
 		$this->store = new Fiscal_Record_Store();
-		add_action( 'wcpos_sale_completed', array( $this, 'handle_sale_completed' ), 10, 2 );
-		add_action( 'wcpos_payment_voided', array( $this, 'handle_void' ), 10, 4 );
+		add_action( 'open_pdv_sale_completed', array( $this, 'handle_sale_completed' ), 10, 2 );
+		add_action( 'open_pdv_payment_voided', array( $this, 'handle_void' ), 10, 4 );
 		add_action( 'woocommerce_order_status_cancelled', array( $this, 'handle_cancellation' ), 10, 2 );
-		add_action( 'wcpos_refund_allocated', array( $this, 'handle_allocation' ), 10, 4 );
+		add_action( 'open_pdv_refund_allocated', array( $this, 'handle_allocation' ), 10, 4 );
 		add_action( 'woocommerce_order_refunded', array( $this, 'handle_refund' ), 10, 2 );
 		add_action( self::REFUND_RETRY_HOOK, array( $this, 'handle_refund' ), 10, 3 );
 		add_action( self::ALLOCATION_RETRY_HOOK, array( $this, 'retry_allocation' ), 10, 5 );
-		add_action( 'wcpos_payment_corrected', array( $this, 'handle_correction' ), 10, 4 );
+		add_action( 'open_pdv_payment_corrected', array( $this, 'handle_correction' ), 10, 4 );
 		add_action( self::CORRECTION_RETRY_HOOK, array( $this, 'retry_correction' ), 10, 3 );
 	}
 
@@ -124,7 +124,7 @@ final class Fiscal_Record_Writers {
 		}
 		if ( ! in_array( $type, array( 'reattribution', 'sale_day_correction' ), true ) ) {
 			/* translators: %s: fiscal record type (sale, refund, void, cancellation). */
-			$order->add_order_note( sprintf( __( 'POS fiscal %s record could not be written; it will need recovery.', 'woocommerce-pos' ), $type ) );
+			$order->add_order_note( sprintf( __( 'POS fiscal %s record could not be written; it will need recovery.', 'open-pdv-for-woocommerce' ), $type ) );
 		}
 		/**
 		 * Fires when a write-once fiscal record could not be inserted.
@@ -133,8 +133,8 @@ final class Fiscal_Record_Writers {
 		 * @param WC_Order $order  Order.
 		 * @param array    $fields Record fields as offered to the store.
 		 */
-		do_action( 'wcpos_fiscal_record_failed', $type, $order, $fields );
-		do_action_deprecated( 'woocommerce_pos_fiscal_record_failed', array( $type, $order, $fields ), '2.0.0', 'wcpos_fiscal_record_failed' );
+		do_action( 'open_pdv_fiscal_record_failed', $type, $order, $fields );
+		do_action_deprecated( 'open_pdv_fiscal_record_failed', array( $type, $order, $fields ), '2.0.0', 'open_pdv_fiscal_record_failed' );
 		return false;
 	}
 
@@ -324,7 +324,7 @@ final class Fiscal_Record_Writers {
 			return;
 		}
 		self::unpark( $fresh, $completion_id );
-		$fresh->add_order_note( __( 'POS fiscal sale record recovered.', 'woocommerce-pos' ) );
+		$fresh->add_order_note( __( 'POS fiscal sale record recovered.', 'open-pdv-for-woocommerce' ) );
 		if ( null !== $entry ) {
 			$this->record_sale_safely( $fresh, $entry ); // The row exists now: only its late correction runs.
 		}
@@ -419,7 +419,7 @@ final class Fiscal_Record_Writers {
 	/**
 	 * The payments sweep's retry of one order, under its order lock (#2378): insert what is parked, then
 	 * build the standing completion's sale record when it never landed (the request died between the
-	 * entry's save and `wcpos_sale_completed`, or the build threw), as record_sale() would have then.
+	 * entry's save and `open_pdv_sale_completed`, or the build threw), as record_sale() would have then.
 	 * The store is read first and record() replays by the completion id, so one completion never gets
 	 * two records; a reopened or legacy completion is never built. It ends by writing the order's owed
 	 * tender-correction late_sale records (recover_corrections()).
@@ -457,7 +457,7 @@ final class Fiscal_Record_Writers {
 			return;
 		}
 		if ( null !== $this->store->find_sale( $fresh->get_id(), $standing['id'] ) ) {
-			$fresh->add_order_note( __( 'POS fiscal sale record recovered.', 'woocommerce-pos' ) );
+			$fresh->add_order_note( __( 'POS fiscal sale record recovered.', 'open-pdv-for-woocommerce' ) );
 		}
 	}
 
@@ -473,9 +473,9 @@ final class Fiscal_Record_Writers {
 		} catch ( \Throwable $error ) {
 			Logger::log( 'Fiscal sale record failed: ' . $error->getMessage() );
 			/* translators: %s: fiscal record type (sale, refund, void, cancellation). */
-			$order->add_order_note( sprintf( __( 'POS fiscal %s record could not be written; it will need recovery.', 'woocommerce-pos' ), 'sale' ) );
-			do_action( 'wcpos_fiscal_record_failed', 'sale', $order, array() );
-			do_action_deprecated( 'woocommerce_pos_fiscal_record_failed', array( 'sale', $order, array() ), '2.0.0', 'wcpos_fiscal_record_failed' );
+			$order->add_order_note( sprintf( __( 'POS fiscal %s record could not be written; it will need recovery.', 'open-pdv-for-woocommerce' ), 'sale' ) );
+			do_action( 'open_pdv_fiscal_record_failed', 'sale', $order, array() );
+			do_action_deprecated( 'open_pdv_fiscal_record_failed', array( 'sale', $order, array() ), '2.0.0', 'open_pdv_fiscal_record_failed' );
 		}
 	}
 
@@ -824,7 +824,7 @@ final class Fiscal_Record_Writers {
 				$order_id,
 				(string) $provenance['session_id'],
 				function () use ( $order, $refund_id, $provenance ): void {
-					// The close stamps `_wcpos_closure` on the refund: read it now, not as loaded before the lock.
+					// The close stamps `_open_pdv_closure` on the refund: read it now, not as loaded before the lock.
 					$fresh = wc_get_order( $refund_id );
 					if ( ! $fresh instanceof WC_Order_Refund ) {
 						return;
@@ -833,7 +833,7 @@ final class Fiscal_Record_Writers {
 					$closure = $provenance['session_id'] ? ( new Closure_Store() )->for_session( $provenance['session_id'] ) : null;
 					$record  = $this->store->find_refund( $order->get_id(), $refund_id );
 					// A refund the closure counted (or a replay of one) is not late.
-					if ( $closure && $record && ! Session_Figures::counted( $fresh->get_meta( '_wcpos_closure', true ), $closure ) ) {
+					if ( $closure && $record && ! Session_Figures::counted( $fresh->get_meta( '_open_pdv_closure', true ), $closure ) ) {
 						$this->record_late_arrival( $order, $fresh, $provenance, $record, $closure );
 					}
 				}
@@ -857,7 +857,7 @@ final class Fiscal_Record_Writers {
 	 * @param WC_Order $order Order.
 	 */
 	private function is_register_sale( WC_Order $order ): bool {
-		return wcpos_is_pos_order( $order ) || ! Completion_History::of( $order )->is_empty();
+		return open_pdv_is_pos_order( $order ) || ! Completion_History::of( $order )->is_empty();
 	}
 
 	/**
@@ -903,15 +903,15 @@ final class Fiscal_Record_Writers {
 			/**
 			 * Enrich the numbered, label-free document before storage.
 			 *
-			 * Runs under wcpos_fiscal_sequence_lock (five-second wait,
+			 * Runs under open_pdv_fiscal_sequence_lock (five-second wait,
 			 * shared by all record types): local computation only, no
 			 * network I/O. Submit asynchronously after the row exists.
 			 *
 			 * @param array $snapshot Fiscal document.
 			 * @param int   $order_id Order ID.
 			 */
-			$enriched = apply_filters( 'wcpos_fiscal_snapshot_enrich', $snapshot, $order_id );
-			$enriched = apply_filters_deprecated( 'woocommerce_pos_fiscal_snapshot_enrich', array( $enriched, $order_id ), '2.0.0', 'wcpos_fiscal_snapshot_enrich' );
+			$enriched = apply_filters( 'open_pdv_fiscal_snapshot_enrich', $snapshot, $order_id );
+			$enriched = apply_filters_deprecated( 'open_pdv_fiscal_snapshot_enrich', array( $enriched, $order_id ), '2.0.0', 'open_pdv_fiscal_snapshot_enrich' );
 			return is_array( $enriched ) ? $enriched : $snapshot;
 		};
 		return $fields;
@@ -994,8 +994,8 @@ final class Fiscal_Record_Writers {
 	 */
 	private function fail_quietly( string $type, WC_Order $order, WC_Order_Refund $refund, \Throwable $error ): void {
 		Logger::log( 'Fiscal ' . $type . ' record failed: ' . $error->getMessage() );
-		do_action( 'wcpos_fiscal_record_failed', $type, $order, array( 'refund_id' => $refund->get_id() ) );
-		do_action_deprecated( 'woocommerce_pos_fiscal_record_failed', array( $type, $order, array( 'refund_id' => $refund->get_id() ) ), '2.0.0', 'wcpos_fiscal_record_failed' );
+		do_action( 'open_pdv_fiscal_record_failed', $type, $order, array( 'refund_id' => $refund->get_id() ) );
+		do_action_deprecated( 'open_pdv_fiscal_record_failed', array( $type, $order, array( 'refund_id' => $refund->get_id() ) ), '2.0.0', 'open_pdv_fiscal_record_failed' );
 	}
 
 	/** Provenance for a refund's records: the refund's own stamp and its session's store.
@@ -1088,7 +1088,7 @@ final class Fiscal_Record_Writers {
 				$order->get_id(),
 				$session_id,
 				function () use ( $order, $row, $refund, $amount, $session_id ): void {
-					// The close stamps `_wcpos_closure` on the refund: read it now, not as loaded before the lock.
+					// The close stamps `_open_pdv_closure` on the refund: read it now, not as loaded before the lock.
 					$fresh = wc_get_order( $refund->get_id() );
 					if ( $fresh instanceof WC_Order_Refund ) {
 						Order_Meta_Store::reread_meta( $fresh );
@@ -1172,9 +1172,9 @@ final class Fiscal_Record_Writers {
 					}
 					if ( null === $written ) {
 						// Only the sweep retries it now (the parked entry selects the order): tell a human once.
-						$order->add_order_note( __( 'POS fiscal tender correction record could not be written; it will need recovery.', 'woocommerce-pos' ) );
-						do_action( 'wcpos_fiscal_record_failed', 'late_sale', $order, $context );
-						do_action_deprecated( 'woocommerce_pos_fiscal_record_failed', array( 'late_sale', $order, $context ), '2.0.0', 'wcpos_fiscal_record_failed' );
+						$order->add_order_note( __( 'POS fiscal tender correction record could not be written; it will need recovery.', 'open-pdv-for-woocommerce' ) );
+						do_action( 'open_pdv_fiscal_record_failed', 'late_sale', $order, $context );
+						do_action_deprecated( 'open_pdv_fiscal_record_failed', array( 'late_sale', $order, $context ), '2.0.0', 'open_pdv_fiscal_record_failed' );
 					}
 					$fresh = wc_get_order( $order->get_id() );
 					if ( $fresh instanceof WC_Order ) {
@@ -1398,7 +1398,7 @@ final class Fiscal_Record_Writers {
 		$provenance = $this->refund_provenance( $order, $refund );
 		// A refund the closure did not count is a late arrival whose record projects the live
 		// allocations: recover that record if its insert failed, and never write a reallocation.
-		if ( ! Session_Figures::counted( $refund->get_meta( '_wcpos_closure', true ), $closure ) ) {
+		if ( ! Session_Figures::counted( $refund->get_meta( '_open_pdv_closure', true ), $closure ) ) {
 			if ( ! $this->store->find_by_source( 'late_refund', 'refund:' . $refund->get_id() ) ) {
 				$this->record_late_arrival( $order, $refund, $provenance, $record, $closure );
 			}

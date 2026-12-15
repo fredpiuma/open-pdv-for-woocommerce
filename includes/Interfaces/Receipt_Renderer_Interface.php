@@ -2,10 +2,10 @@
 /**
  * Receipt renderer interface.
  *
- * @package WCPOS\WooCommercePOS\Interfaces
+ * @package OpenPDV\Interfaces
  */
 
-namespace WCPOS\WooCommercePOS\Interfaces;
+namespace OpenPDV\Interfaces;
 
 use WC_Abstract_Order;
 

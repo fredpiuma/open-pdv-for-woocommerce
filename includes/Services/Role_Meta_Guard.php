@@ -2,10 +2,10 @@
 /**
  * Customer role meta protection.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Roles and levels change only through the WP_User role APIs.

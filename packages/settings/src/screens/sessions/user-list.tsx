@@ -34,10 +34,10 @@ function UserList({
 	}, [users, filter]);
 
 	return (
-		<div className="wcpos:flex wcpos:h-full wcpos:flex-col">
-			<div className="wcpos:relative wcpos:mb-2">
+		<div className="openpdv:flex openpdv:h-full openpdv:flex-col">
+			<div className="openpdv:relative openpdv:mb-2">
 				<SearchIcon
-					className="wcpos:pointer-events-none wcpos:absolute wcpos:left-2 wcpos:top-1/2 wcpos:h-4 wcpos:w-4 wcpos:-translate-y-1/2 wcpos:fill-current wcpos:text-gray-400"
+					className="openpdv:pointer-events-none openpdv:absolute openpdv:left-2 openpdv:top-1/2 openpdv:h-4 openpdv:w-4 openpdv:-translate-y-1/2 openpdv:fill-current openpdv:text-gray-400"
 					aria-hidden="true"
 					focusable="false"
 				/>
@@ -46,12 +46,12 @@ function UserList({
 					onChange={(event) => setFilter(event.target.value)}
 					placeholder={t('sessions.filter_users')}
 					aria-label={t('sessions.filter_users')}
-					className="wcpos:pl-8"
+					className="openpdv:pl-8"
 				/>
 			</div>
-			<div className="wcpos:flex-1 wcpos:overflow-y-auto wcpos:space-y-1 wcpos:pr-1">
+			<div className="openpdv:flex-1 openpdv:overflow-y-auto openpdv:space-y-1 openpdv:pr-1">
 				{filtered.length === 0 ? (
-					<div className="wcpos:py-6 wcpos:text-center wcpos:text-xs wcpos:text-gray-500">
+					<div className="openpdv:py-6 openpdv:text-center openpdv:text-xs openpdv:text-gray-500">
 						{filter.trim() ? t('sessions.no_users_match') : t('sessions.no_other_users')}
 					</div>
 				) : (

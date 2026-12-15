@@ -5,7 +5,7 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib;
+namespace OpenPDV\Vendor\FontLib;
 
 /**
  * Encoding map used to map a code point to a Unicode char.

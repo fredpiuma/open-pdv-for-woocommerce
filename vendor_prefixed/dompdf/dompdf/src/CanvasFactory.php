@@ -5,7 +5,7 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf;
+namespace OpenPDV\Vendor\Dompdf;
 
 /**
  * Create canvas instances
@@ -38,21 +38,21 @@ class CanvasFactory
             $class .= "_Adapter";
         } else {
             if (($backend === "auto" || $backend === "pdflib") && \class_exists("PDFLib", \false)) {
-                $class = "WCPOS\\Vendor\\Dompdf\\Adapter\\PDFLib";
+                $class = "OpenPDV\\Vendor\\Dompdf\\Adapter\\PDFLib";
             } else {
                 if (\class_exists($backend, \false)) {
                     $class = $backend;
                 } elseif ($backend === "gd" && \extension_loaded('gd')) {
-                    $class = "WCPOS\\Vendor\\Dompdf\\Adapter\\GD";
+                    $class = "OpenPDV\\Vendor\\Dompdf\\Adapter\\GD";
                 } else {
-                    $class = "WCPOS\\Vendor\\Dompdf\\Adapter\\CPDF";
+                    $class = "OpenPDV\\Vendor\\Dompdf\\Adapter\\CPDF";
                 }
             }
         }
         $instance = new $class($paper, $orientation, $dompdf);
         $class_interfaces = \class_implements($class, \false);
-        if (!$class_interfaces || !\in_array("WCPOS\\Vendor\\Dompdf\\Canvas", $class_interfaces)) {
-            $class = "WCPOS\\Vendor\\Dompdf\\Adapter\\CPDF";
+        if (!$class_interfaces || !\in_array("OpenPDV\\Vendor\\Dompdf\\Canvas", $class_interfaces)) {
+            $class = "OpenPDV\\Vendor\\Dompdf\\Adapter\\CPDF";
             $instance = new $class($paper, $orientation, $dompdf);
         }
         return $instance;

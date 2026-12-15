@@ -2,10 +2,10 @@
 /**
  * Receipt output adapter interface.
  *
- * @package WCPOS\WooCommercePOS\Interfaces
+ * @package OpenPDV\Interfaces
  */
 
-namespace WCPOS\WooCommercePOS\Interfaces;
+namespace OpenPDV\Interfaces;
 
 /**
  * Receipt_Output_Adapter_Interface interface.

@@ -1,19 +1,19 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\RuleSet;
+namespace OpenPDV\Vendor\Sabberworm\CSS\RuleSet;
 
-use WCPOS\Vendor\Sabberworm\CSS\Comment\CommentContainer;
-use WCPOS\Vendor\Sabberworm\CSS\CSSElement;
-use WCPOS\Vendor\Sabberworm\CSS\CSSList\CSSListItem;
-use WCPOS\Vendor\Sabberworm\CSS\OutputFormat;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\ParserState;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedEOFException;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Position;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Positionable;
-use WCPOS\Vendor\Sabberworm\CSS\Property\Declaration;
-use WCPOS\Vendor\Sabberworm\CSS\ShortClassNameProvider;
+use OpenPDV\Vendor\Sabberworm\CSS\Comment\CommentContainer;
+use OpenPDV\Vendor\Sabberworm\CSS\CSSElement;
+use OpenPDV\Vendor\Sabberworm\CSS\CSSList\CSSListItem;
+use OpenPDV\Vendor\Sabberworm\CSS\OutputFormat;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\ParserState;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedEOFException;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Position;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Positionable;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\Declaration;
+use OpenPDV\Vendor\Sabberworm\CSS\ShortClassNameProvider;
 /**
  * This class is a container for individual `Declaration`s.
  *

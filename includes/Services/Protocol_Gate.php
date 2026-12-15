@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS client protocol gate.
+ * Open PDV client protocol gate.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WP_REST_Request;
 use WP_REST_Response;
@@ -20,7 +20,7 @@ final class Protocol_Gate {
 	 * Return an update-required response, or null when the request may proceed.
 	 *
 	 * Only a POS-client request can be told to update: every shipped client
-	 * carries the WCPOS marker (`X-WCPOS: 1`, or its `wcpos=1` query twin on
+	 * carries the Open PDV marker (`X-WCPOS: 1`, or its `wcpos=1` query twin on
 	 * hosts that strip headers), and a request without one is not a client —
 	 * "update required" would be the wrong answer for it. Route carve-outs are
 	 * the caller's decision (`Route_Classifier::is_protocol_exempt()`).
@@ -40,12 +40,12 @@ final class Protocol_Gate {
 		$response = new WP_REST_Response(
 			array(
 				'code'    => self::ERROR_CODE,
-				'message' => __( 'This store requires a newer version of WCPOS.', 'woocommerce-pos' ),
+				'message' => __( 'This store requires a newer version of Open PDV.', 'open-pdv-for-woocommerce' ),
 				'data'    => array(
 					'status'          => 426,
 					'min_protocol'    => self::MIN_PROTOCOL,
 					'server_protocol' => self::SERVER_PROTOCOL,
-					'plugin_version'  => \WCPOS\WooCommercePOS\VERSION,
+					'plugin_version'  => \OpenPDV\VERSION,
 				),
 			),
 			426
@@ -56,7 +56,7 @@ final class Protocol_Gate {
 	}
 
 	/**
-	 * Whether the request carries the WCPOS client marker on either channel.
+	 * Whether the request carries the Open PDV client marker on either channel.
 	 *
 	 * Read off the request object ONLY, never the ambient globals: the served
 	 * request's `?wcpos=1` is already on its query params, and the ambient
@@ -65,7 +65,7 @@ final class Protocol_Gate {
 	 * nested request inherits the ambient marker but not the outer request's
 	 * protocol signal, so consulting it would refuse a nested dispatch made on
 	 * behalf of a current client — the hazard `Sync\Response_Envelope`
-	 * documents for its own marker check. (`wcpos_request( 'header' )` is no
+	 * documents for its own marker check. (`open_pdv_request( 'header' )` is no
 	 * alternative either: it reads the SAPI headers, which a dispatched
 	 * request does not populate.)
 	 *

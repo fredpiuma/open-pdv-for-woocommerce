@@ -1,13 +1,13 @@
 <?php
 /**
- * WCPOS sync wire normalization.
+ * Open PDV sync wire normalization.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /**
  * Normalizes structured meta values before sync documents are hashed or emitted.
@@ -56,18 +56,18 @@ final class Meta_Normalizer {
 	 * Register the shared pre-stamping normalization seams.
 	 */
 	public static function register_hooks(): void {
-		add_filter( 'wcpos_sync_proxy_response', array( __CLASS__, 'normalize' ), 5 );
-		add_filter( 'wcpos_sync_serialized_product', array( __CLASS__, 'normalize' ), 5 );
-		add_filter( 'wcpos_sync_serialized_order', array( __CLASS__, 'normalize' ), 5 );
+		add_filter( 'open_pdv_sync_proxy_response', array( __CLASS__, 'normalize' ), 5 );
+		add_filter( 'open_pdv_sync_serialized_product', array( __CLASS__, 'normalize' ), 5 );
+		add_filter( 'open_pdv_sync_serialized_order', array( __CLASS__, 'normalize' ), 5 );
 	}
 
 	/**
 	 * Unregister the shared pre-stamping normalization seams.
 	 */
 	public static function unregister_hooks(): void {
-		remove_filter( 'wcpos_sync_proxy_response', array( __CLASS__, 'normalize' ), 5 );
-		remove_filter( 'wcpos_sync_serialized_product', array( __CLASS__, 'normalize' ), 5 );
-		remove_filter( 'wcpos_sync_serialized_order', array( __CLASS__, 'normalize' ), 5 );
+		remove_filter( 'open_pdv_sync_proxy_response', array( __CLASS__, 'normalize' ), 5 );
+		remove_filter( 'open_pdv_sync_serialized_product', array( __CLASS__, 'normalize' ), 5 );
+		remove_filter( 'open_pdv_sync_serialized_order', array( __CLASS__, 'normalize' ), 5 );
 	}
 
 	/**
@@ -258,7 +258,7 @@ final class Meta_Normalizer {
 		self::$oversized_logged[ $key ] = true;
 		Logger::warning(
 			sprintf(
-				'WCPOS sync: dropped oversized meta "%s" (meta id %d) from the POS payload; the stored value exceeds %d nodes or %d bytes and cannot be served to the POS.',
+				'Open PDV sync: dropped oversized meta "%s" (meta id %d) from the POS payload; the stored value exceeds %d nodes or %d bytes and cannot be served to the POS.',
 				$key,
 				$meta_id,
 				self::OVERSIZED_META_NODE_LIMIT,

@@ -23,20 +23,20 @@ export interface AvatarProps {
 }
 
 const SIZE_CLASSES: Record<AvatarSize, string> = {
-	sm: 'wcpos:w-8 wcpos:h-8 wcpos:text-xs',
-	md: 'wcpos:w-10 wcpos:h-10 wcpos:text-sm',
-	lg: 'wcpos:w-12 wcpos:h-12 wcpos:text-base',
+	sm: 'openpdv:w-8 openpdv:h-8 openpdv:text-xs',
+	md: 'openpdv:w-10 openpdv:h-10 openpdv:text-sm',
+	lg: 'openpdv:w-12 openpdv:h-12 openpdv:text-base',
 };
 
 const STATUS_DOT_SIZE: Record<AvatarSize, string> = {
-	sm: 'wcpos:w-2.5 wcpos:h-2.5',
-	md: 'wcpos:w-3 wcpos:h-3',
-	lg: 'wcpos:w-3.5 wcpos:h-3.5',
+	sm: 'openpdv:w-2.5 openpdv:h-2.5',
+	md: 'openpdv:w-3 openpdv:h-3',
+	lg: 'openpdv:w-3.5 openpdv:h-3.5',
 };
 
 const RING_CLASSES: Record<AvatarRing, string> = {
-	none: 'wcpos:ring-1 wcpos:ring-gray-200',
-	brand: 'wcpos:ring-2 wcpos:ring-wp-admin-theme-color',
+	none: 'openpdv:ring-1 openpdv:ring-gray-200',
+	brand: 'openpdv:ring-2 openpdv:ring-wp-admin-theme-color',
 };
 
 /**
@@ -75,12 +75,12 @@ export function Avatar({
 	}, [src]);
 
 	return (
-		<span className={classNames('wcpos:relative wcpos:inline-flex wcpos:shrink-0', className)}>
+		<span className={classNames('openpdv:relative openpdv:inline-flex openpdv:shrink-0', className)}>
 			<span
 				className={classNames(
-					'wcpos:inline-flex wcpos:items-center wcpos:justify-center',
-					'wcpos:rounded-full wcpos:overflow-hidden wcpos:select-none',
-					'wcpos:bg-gray-100 wcpos:text-gray-700 wcpos:font-semibold',
+					'openpdv:inline-flex openpdv:items-center openpdv:justify-center',
+					'openpdv:rounded-full openpdv:overflow-hidden openpdv:select-none',
+					'openpdv:bg-gray-100 openpdv:text-gray-700 openpdv:font-semibold',
 					SIZE_CLASSES[size],
 					RING_CLASSES[ring]
 				)}
@@ -91,7 +91,7 @@ export function Avatar({
 					<img
 						src={src}
 						alt={name}
-						className="wcpos:w-full wcpos:h-full wcpos:object-cover"
+						className="openpdv:w-full openpdv:h-full openpdv:object-cover"
 						onError={() => setHasError(true)}
 					/>
 				) : (
@@ -101,8 +101,8 @@ export function Avatar({
 			{status === 'active' && (
 				<span
 					className={classNames(
-						'wcpos:absolute wcpos:-bottom-0.5 wcpos:-right-0.5',
-						'wcpos:rounded-full wcpos:bg-green-500 wcpos:ring-2 wcpos:ring-white',
+						'openpdv:absolute openpdv:-bottom-0.5 openpdv:-right-0.5',
+						'openpdv:rounded-full openpdv:bg-green-500 openpdv:ring-2 openpdv:ring-white',
 						STATUS_DOT_SIZE[size]
 					)}
 					role="status"

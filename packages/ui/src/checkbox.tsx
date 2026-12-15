@@ -34,15 +34,15 @@ export function Checkbox({
 	}, [indeterminate, props.checked]);
 
 	return (
-		<div className={classNames('wcpos:flex wcpos:items-center wcpos:gap-2', className)}>
+		<div className={classNames('openpdv:flex openpdv:items-center openpdv:gap-2', className)}>
 			<input
 				ref={inputRef}
 				id={inputId}
 				type="checkbox"
 				className={classNames(
-					// `wcpos-checkbox` is the hook for the phone-width tick fix in wp-admin-reset.css.
-					'wcpos-checkbox wcpos:h-4 wcpos:w-4 wcpos:rounded wcpos:border-gray-300 wcpos:text-wp-admin-theme-color wcpos:focus:ring-wp-admin-theme-color',
-					disabled ? 'wcpos:opacity-50 wcpos:cursor-not-allowed' : 'wcpos:cursor-pointer'
+					// `open-pdv-checkbox` is the hook for the phone-width tick fix in wp-admin-reset.css.
+					'open-pdv-checkbox openpdv:h-4 openpdv:w-4 openpdv:rounded openpdv:border-gray-300 openpdv:text-wp-admin-theme-color openpdv:focus:ring-wp-admin-theme-color',
+					disabled ? 'openpdv:opacity-50 openpdv:cursor-not-allowed' : 'openpdv:cursor-pointer'
 				)}
 				disabled={disabled}
 				{...props}
@@ -51,8 +51,8 @@ export function Checkbox({
 				<label
 					htmlFor={inputId}
 					className={classNames(
-						'wcpos:text-sm wcpos:text-gray-700',
-						disabled ? 'wcpos:opacity-50 wcpos:cursor-not-allowed' : 'wcpos:cursor-pointer'
+						'openpdv:text-sm openpdv:text-gray-700',
+						disabled ? 'openpdv:opacity-50 openpdv:cursor-not-allowed' : 'openpdv:cursor-pointer'
 					)}
 				>
 					{label}

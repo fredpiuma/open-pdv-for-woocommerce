@@ -1,1 +1,1 @@
-export { TextArea, type TextAreaProps } from '@wcpos/ui';
+export { TextArea, type TextAreaProps } from '@open-pdv/ui';

@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Value;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Value;
 
 /**
  * This class is used to represent all multivalued rules like `font: bold 12px/3 Helvetica, Verdana, sans-serif;`

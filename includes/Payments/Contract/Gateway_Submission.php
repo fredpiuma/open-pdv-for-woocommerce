@@ -2,19 +2,19 @@
 /**
  * Full-order gateway submission.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Payments\Gateway_Contract;
-use WCPOS\WooCommercePOS\Payments\Paid_Date_Suppression;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
-use WCPOS\WooCommercePOS\Services\Stock_Validator;
+use OpenPDV\Logger;
+use OpenPDV\Payments\Gateway_Contract;
+use OpenPDV\Payments\Paid_Date_Suppression;
+use OpenPDV\Services\Order_Meta_Store;
+use OpenPDV\Services\Stock_Validator;
 use WP_Error;
 
 /** Reads what a Woo gateway did, within the route's existing order lock. */
@@ -49,13 +49,13 @@ class Gateway_Submission {
 	 */
 	public static function submit( WC_Order $order, array $descriptor, string $attempt_id, array $values, ?Money_Command $command = null ) {
 		if ( 'gateway' !== $descriptor['capture']['mode'] ) {
-			return new WP_Error( 'wcpos_capture_mode_unsupported', __( 'Payment capture mode is unsupported.', 'woocommerce-pos' ), array( 'status' => 501 ) );
+			return new WP_Error( 'wcpos_capture_mode_unsupported', __( 'Payment capture mode is unsupported.', 'open-pdv-for-woocommerce' ), array( 'status' => 501 ) );
 		}
 		if ( ! wp_is_uuid( $attempt_id ) ) {
-			return new WP_Error( 'rest_invalid_param', __( 'Attempt ID must be a UUID.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new WP_Error( 'rest_invalid_param', __( 'Attempt ID must be a UUID.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
-		if ( ! wcpos_is_pos_order( $order ) ) {
-			return new WP_Error( 'wcpos_invalid_transition', __( 'Only POS orders take a gateway submission.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+		if ( ! open_pdv_is_pos_order( $order ) ) {
+			return new WP_Error( 'wcpos_invalid_transition', __( 'Only POS orders take a gateway submission.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		$attempt_id = strtolower( $attempt_id );
 		$ledger     = Ledger::instance();
@@ -77,7 +77,7 @@ class Gateway_Submission {
 			if ( null !== $sent ) {
 				return new WP_Error(
 					'wcpos_payment_in_flight',
-					__( 'An earlier payment attempt on this order has no outcome yet.', 'woocommerce-pos' ),
+					__( 'An earlier payment attempt on this order has no outcome yet.', 'open-pdv-for-woocommerce' ),
 					array(
 						'status'     => 409,
 						'attempt_id' => $sent['id'],
@@ -106,12 +106,12 @@ class Gateway_Submission {
 		}
 		if ( in_array( $fate, array( 'cancelled', 'superseded' ), true ) ) {
 			// The till undid or replaced this send; a late retry must not send again.
-			return new WP_Error( 'wcpos_payment_conflict', __( 'This attempt was cancelled or superseded at the till.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new WP_Error( 'wcpos_payment_conflict', __( 'This attempt was cancelled or superseded at the till.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		// Only a NEW attempt needs the method enabled: a replay above answers what already
 		// happened, even after the merchant has switched the method off.
 		if ( empty( $descriptor['pos_enabled'] ) ) {
-			return new WP_Error( 'wcpos_payment_method_disabled', __( 'Payment method is not enabled for the POS.', 'woocommerce-pos' ), array( 'status' => 403 ) );
+			return new WP_Error( 'wcpos_payment_method_disabled', __( 'Payment method is not enabled for the POS.', 'open-pdv-for-woocommerce' ), array( 'status' => 403 ) );
 		}
 		// A new attempt needs an open sale; a replay above has already answered what happened (§4.2).
 		$closed = $ledger->accepts_tender( $order );
@@ -119,16 +119,16 @@ class Gateway_Submission {
 			return $closed;
 		}
 		if ( 0 === Money::minor( $ledger->balance( $order, $rows ) ) ) {
-			return new WP_Error( 'wcpos_order_already_paid', __( 'Order is already paid.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new WP_Error( 'wcpos_order_already_paid', __( 'Order is already paid.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		foreach ( $rows as $row ) {
 			if ( in_array( $row['status'], Ledger::LIVE_STATUSES, true ) ) {
-				return new WP_Error( 'wcpos_payment_conflict', __( 'Order already has a live payment.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+				return new WP_Error( 'wcpos_payment_conflict', __( 'Order already has a live payment.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 			}
 		}
 		$gateway = Descriptor_Builder::instance()->gateway( $descriptor['id'] );
 		if ( ! $gateway ) {
-			return new WP_Error( 'wcpos_payment_method_not_found', __( 'Payment method not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'wcpos_payment_method_not_found', __( 'Payment method not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		$components = $descriptor['fields']['components'] ?? array();
 		$errors     = self::validate_values( $components, $values );
@@ -204,7 +204,7 @@ class Gateway_Submission {
 			$notices = self::take_error_notices();
 			if ( ! $notices && false === $valid ) {
 				// WooCommerce gates processing on the boolean too; a silent false still refuses.
-				return self::invalid_fields( array( '_form' => array( __( 'The payment method rejected the details entered.', 'woocommerce-pos' ) ) ) );
+				return self::invalid_fields( array( '_form' => array( __( 'The payment method rejected the details entered.', 'open-pdv-for-woocommerce' ) ) ) );
 			}
 			if ( $notices ) {
 				$errors = array();
@@ -287,16 +287,16 @@ class Gateway_Submission {
 			if ( $threw ) {
 				// A gateway that throws instead of adding a notice still owes the operator a reason.
 				$detail = '' === $detail ? $threw->getMessage() : $detail;
-				Logger::warning( sprintf( 'WCPOS gateway attempt %s on order #%d: %s threw %s: %s', $attempt_id, $order->get_id(), $descriptor['id'], get_class( $threw ), $threw->getMessage() ) );
+				Logger::warning( sprintf( 'Open PDV gateway attempt %s on order #%d: %s threw %s: %s', $attempt_id, $order->get_id(), $descriptor['id'], get_class( $threw ), $threw->getMessage() ) );
 			}
 			if ( $threw && $dispatch_started ) {
 				// The attempt stays `sent`, awaiting no one: tell staff where it stands and how to clear it.
 				/* translators: 1: attempt id, 2: payment method title. */
-				$order->add_order_note( sprintf( __( 'WCPOS payment attempt %1$s: %2$s failed after the payment was sent. Check with the provider whether money was taken, then cancel the attempt at the POS.', 'woocommerce-pos' ), $attempt_id, $descriptor['title'] ) );
+				$order->add_order_note( sprintf( __( 'Open PDV payment attempt %1$s: %2$s failed after the payment was sent. Check with the provider whether money was taken, then cancel the attempt at the POS.', 'open-pdv-for-woocommerce' ), $attempt_id, $descriptor['title'] ) );
 			}
 			return new WP_Error(
 				'wcpos_provider_error',
-				__( 'The payment provider failed.', 'woocommerce-pos' ),
+				__( 'The payment provider failed.', 'open-pdv-for-woocommerce' ),
 				array(
 					'status' => 502,
 					'detail' => $detail,
@@ -308,20 +308,20 @@ class Gateway_Submission {
 			// A hosted checkout: the gateway wants the browser to go somewhere the till cannot
 			// follow. Nothing was sent and nothing was taken, so say so rather than stamp "sent".
 			self::undo( $order, $previous_method, $attempt_id, 'cancelled', $command_id );
-			Logger::warning( sprintf( 'WCPOS gateway attempt %s on order #%d: %s answered a redirect to %s; refused.', $attempt_id, $order->get_id(), $descriptor['id'], $elsewhere ) );
+			Logger::warning( sprintf( 'Open PDV gateway attempt %s on order #%d: %s answered a redirect to %s; refused.', $attempt_id, $order->get_id(), $descriptor['id'], $elsewhere ) );
 			return new WP_Error(
 				'wcpos_provider_error',
-				__( 'The payment provider failed.', 'woocommerce-pos' ),
+				__( 'The payment provider failed.', 'open-pdv-for-woocommerce' ),
 				array(
 					'status' => 502,
 					/* translators: %s: the host the gateway wanted to redirect the browser to. */
-					'detail' => sprintf( __( 'This payment method wants to open %s in a browser, which the POS cannot follow.', 'woocommerce-pos' ), $elsewhere ),
+					'detail' => sprintf( __( 'This payment method wants to open %s in a browser, which the POS cannot follow.', 'open-pdv-for-woocommerce' ), $elsewhere ),
 				)
 			);
 		}
 		if ( $malformed ) {
 			// The listener saw money move; a bad return value does not un-take it.
-			Logger::warning( sprintf( 'WCPOS gateway attempt %s on order #%d: %s paid the order but returned %s; recording anyway.', $attempt_id, $order->get_id(), $descriptor['id'], $threw ? get_class( $threw ) : 'a non-success result' ) );
+			Logger::warning( sprintf( 'Open PDV gateway attempt %s on order #%d: %s paid the order but returned %s; recording anyway.', $attempt_id, $order->get_id(), $descriptor['id'], $threw ? get_class( $threw ) : 'a non-success result' ) );
 		}
 		$order = wc_get_order( $order->get_id() );
 		$row   = null;
@@ -376,7 +376,7 @@ class Gateway_Submission {
 				throw $error;
 			}
 			/* translators: 1: the gateway's verb label (e.g. "Send invoice"), 2: the order status the merchant stored for this gateway. */
-			$order->add_order_note( sprintf( __( 'Settled via POS: %1$s on %2$s', 'woocommerce-pos' ), $verb['label'], wc_get_order_status_name( $settled_status ) ) );
+			$order->add_order_note( sprintf( __( 'Settled via POS: %1$s on %2$s', 'open-pdv-for-woocommerce' ), $verb['label'], wc_get_order_status_name( $settled_status ) ) );
 		} else {
 			try {
 				// The entry kept the command's provenance at open(): a callback completing the order later names this register.
@@ -392,10 +392,10 @@ class Gateway_Submission {
 				throw $error;
 			}
 			/* translators: 1: the gateway's verb label (e.g. "Send invoice"), 2: the destination the cashier entered. */
-			$order->add_order_note( sprintf( __( 'Sent via POS: %1$s (%2$s)', 'woocommerce-pos' ), $verb['label'], (string) ( Attempts::of( $order )->awaiting()['destination'] ?? '' ) ) );
+			$order->add_order_note( sprintf( __( 'Sent via POS: %1$s (%2$s)', 'open-pdv-for-woocommerce' ), $verb['label'], (string) ( Attempts::of( $order )->awaiting()['destination'] ?? '' ) ) );
 		}
 		$outcome = $paid ? 'recorded' : ( $settled ? 'settled' : 'sent' );
-		Logger::log( sprintf( 'WCPOS gateway attempt %s on order #%d: %s via %s by cashier #%d (verb %s)', $attempt_id, $order->get_id(), $outcome, $descriptor['id'], get_current_user_id(), $verb['kind'] ) );
+		Logger::log( sprintf( 'Open PDV gateway attempt %s on order #%d: %s via %s by cashier #%d (verb %s)', $attempt_id, $order->get_id(), $outcome, $descriptor['id'], get_current_user_id(), $verb['kind'] ) );
 		return array(
 			'outcome' => $outcome,
 			'payment' => $row,
@@ -413,9 +413,9 @@ class Gateway_Submission {
 	 * @param Ledger_Persistence_Exception $error      The failed write.
 	 */
 	private static function stranded( WC_Order $order, string $attempt_id, string $title, Ledger_Persistence_Exception $error ): void {
-		Logger::error( sprintf( 'WCPOS gateway attempt %s on order #%d: %s answered, but its outcome was not stored: %s', $attempt_id, $order->get_id(), $title, $error->getMessage() ), array( 'order_id' => $order->get_id() ) );
+		Logger::error( sprintf( 'Open PDV gateway attempt %s on order #%d: %s answered, but its outcome was not stored: %s', $attempt_id, $order->get_id(), $title, $error->getMessage() ), array( 'order_id' => $order->get_id() ) );
 		/* translators: 1: attempt id, 2: payment method title. */
-		$order->add_order_note( sprintf( __( 'WCPOS payment attempt %1$s: %2$s answered, but the POS could not record it. Check the order with the provider, then cancel the attempt at the POS.', 'woocommerce-pos' ), $attempt_id, $title ) );
+		$order->add_order_note( sprintf( __( 'Open PDV payment attempt %1$s: %2$s answered, but the POS could not record it. Check the order with the provider, then cancel the attempt at the POS.', 'open-pdv-for-woocommerce' ), $attempt_id, $title ) );
 	}
 
 	/**
@@ -444,7 +444,7 @@ class Gateway_Submission {
 		if ( $stranded && ( $order->is_paid() || $order->get_date_paid( 'edit' ) ) && Money::minor( Ledger::instance()->paid( $rows ) ) < Money::minor( $order->get_total() ) ) {
 			// The gateway paid but no row records it: cancelling would reopen the sale for a second charge.
 			/* translators: %s: attempt id. */
-			return new WP_Error( 'wcpos_invalid_transition', sprintf( __( 'Payment attempt %s may already have been paid by the gateway; reconcile the payment before cancelling it.', 'woocommerce-pos' ), strtolower( $attempt_id ) ), array( 'status' => 409 ) );
+			return new WP_Error( 'wcpos_invalid_transition', sprintf( __( 'Payment attempt %s may already have been paid by the gateway; reconcile the payment before cancelling it.', 'open-pdv-for-woocommerce' ), strtolower( $attempt_id ) ), array( 'status' => 409 ) );
 		}
 		// Every attempt the sweep flags has exactly one exit, this staff clear, which never attributes or removes money: a
 		// stranded send on a sale its rows already cover, or a lost payment WooCommerce never recorded (the refusal above
@@ -452,20 +452,20 @@ class Gateway_Submission {
 		$covered = Money::minor( $order->get_total() ) > 0 && Money::minor( Ledger::instance()->paid( $rows ) ) >= Money::minor( $order->get_total() );
 		$closing = $stranded && null !== $log->get( $attempt_id )['attention_at_gmt'] && ( $covered || $lost );
 		if ( ! $closing && ( ( ! $stamp && ! $stranded ) || $lost || array_filter( $rows, static fn( $row ) => in_array( $row['status'], Ledger::COUNTING_STATUSES, true ) ) ) ) {
-			return new WP_Error( 'wcpos_invalid_transition', __( 'This invoice cannot be cancelled.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new WP_Error( 'wcpos_invalid_transition', __( 'This invoice cannot be cancelled.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		if ( $stamp && ( $stamp['method_id'] ?? null ) !== $descriptor['id'] ) {
-			return new WP_Error( 'wcpos_invalid_transition', __( 'The invoice was sent by a different payment method.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new WP_Error( 'wcpos_invalid_transition', __( 'The invoice was sent by a different payment method.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		if ( $stamp && strtolower( $attempt_id ) !== ( $stamp['attempt_id'] ?? null ) ) {
 			// A stale cancel (an older send, or another till's view) must not undo a newer send.
-			return new WP_Error( 'wcpos_payment_conflict', __( 'A newer invoice has been sent for this order.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new WP_Error( 'wcpos_payment_conflict', __( 'A newer invoice has been sent for this order.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		$attempt_id = strtolower( $attempt_id );
 		// A stranded attempt on the status the gateway settles on: the sale it settled is not reopened.
 		$settled = $stranded && $order->has_status( ( new Gateway_Contract() )->get_settled_order_status( $descriptor['id'] ) );
 		/* translators: 1: the payment method title, 2: the cashier's reason. */
-		$note    = trim( sprintf( __( 'Cancelled via POS: %1$s. %2$s', 'woocommerce-pos' ), $descriptor['title'], $reason ) );
+		$note    = trim( sprintf( __( 'Cancelled via POS: %1$s. %2$s', 'open-pdv-for-woocommerce' ), $descriptor['title'], $reason ) );
 		$written = null;
 		try {
 			$written = Ledger::instance()->write(
@@ -482,7 +482,7 @@ class Gateway_Submission {
 				$command
 			);
 		} catch ( Ledger_Persistence_Exception $error ) {
-			Logger::error( sprintf( 'WCPOS gateway attempt %s on order #%d: the cancel was not stored whole: %s', $attempt_id, $order->get_id(), $error->getMessage() ), array( 'order_id' => $order->get_id() ) );
+			Logger::error( sprintf( 'Open PDV gateway attempt %s on order #%d: the cancel was not stored whole: %s', $attempt_id, $order->get_id(), $error->getMessage() ), array( 'order_id' => $order->get_id() ) );
 		}
 		// The write reads back the attempt, the command's entry and the status.
 		if ( null === $written ) {
@@ -490,7 +490,7 @@ class Gateway_Submission {
 				// Withdrawn so the retry re-enters cancel() rather than replaying an incomplete one.
 				self::undo( $order, null, null, null, $command->id() );
 			}
-			throw new Ledger_Persistence_Exception( 'WCPOS gateway cancel was not persisted.' );
+			throw new Ledger_Persistence_Exception( 'Open PDV gateway cancel was not persisted.' );
 		}
 		if ( $settled ) {
 			$written->order->add_order_note( $note );
@@ -499,7 +499,7 @@ class Gateway_Submission {
 			$cashier = null === $command ? 0 : (int) ( $command->origin()->for_entry( $written->order, 1 )['cashier'] ?? 0 );
 			$user    = get_userdata( $cashier > 0 ? $cashier : get_current_user_id() );
 			/* translators: 1: attempt id, 2: the staff member's display name, 3: the cashier's reason. */
-			$written->order->add_order_note( trim( sprintf( __( 'WCPOS payment attempt %1$s closed at the POS by %2$s: nothing more was charged, and the sale\'s payments already cover it. %3$s', 'woocommerce-pos' ), $attempt_id, $user ? $user->display_name : __( 'an unknown user', 'woocommerce-pos' ), $reason ) ) );
+			$written->order->add_order_note( trim( sprintf( __( 'Open PDV payment attempt %1$s closed at the POS by %2$s: nothing more was charged, and the sale\'s payments already cover it. %3$s', 'open-pdv-for-woocommerce' ), $attempt_id, $user ? $user->display_name : __( 'an unknown user', 'open-pdv-for-woocommerce' ), $reason ) ) );
 		}
 		return array( 'order' => Ledger::instance()->summary( $written->order ) );
 	}
@@ -590,7 +590,7 @@ class Gateway_Submission {
 			$state = Attempts::of( $stored )->get( (string) $attempt_id )['fate'] ?? null;
 			$fated = null === $attempt_id || $fate === $state;
 			$gone  = null === $command_id || null === Command_Log::find( $stored, array(), $command_id );
-			Logger::error( sprintf( 'WCPOS gateway attempt %s on order #%d: its cleanup did not land (attempt %s: %s, command entry removed: %s): %s; the attempt needs manual reconciliation before this method is retried on the order.', (string) $attempt_id, $order->get_id(), $fate ?? 'withdrawn', wp_json_encode( $fated ), wp_json_encode( $gone ), $error->getMessage() ), array( 'order_id' => $order->get_id() ) );
+			Logger::error( sprintf( 'Open PDV gateway attempt %s on order #%d: its cleanup did not land (attempt %s: %s, command entry removed: %s): %s; the attempt needs manual reconciliation before this method is retried on the order.', (string) $attempt_id, $order->get_id(), $fate ?? 'withdrawn', wp_json_encode( $fated ), wp_json_encode( $gone ), $error->getMessage() ), array( 'order_id' => $order->get_id() ) );
 		}
 	}
 
@@ -627,20 +627,20 @@ class Gateway_Submission {
 			$value = $values[ $id ] ?? null;
 			if ( 'checkbox' === $component['component'] ) {
 				if ( null !== $value && ! is_bool( $value ) ) {
-					$errors[ $id ] = __( 'This field must be true or false.', 'woocommerce-pos' );
+					$errors[ $id ] = __( 'This field must be true or false.', 'open-pdv-for-woocommerce' );
 				}
 				continue;
 			}
 			if ( null !== $value && ! is_string( $value ) ) {
-				$errors[ $id ] = __( 'This field must be text.', 'woocommerce-pos' );
+				$errors[ $id ] = __( 'This field must be text.', 'open-pdv-for-woocommerce' );
 				continue;
 			}
 			if ( ! empty( $component['required'] ) && ( null === $value || '' === trim( $value ) ) ) {
-				$errors[ $id ] = __( 'This field is required.', 'woocommerce-pos' );
+				$errors[ $id ] = __( 'This field is required.', 'open-pdv-for-woocommerce' );
 				continue;
 			}
 			if ( 'select' === $component['component'] && null !== $value && '' !== $value && ! in_array( $value, wp_list_pluck( $component['options'], 'value' ), true ) ) {
-				$errors[ $id ] = __( 'Choose one of the listed options.', 'woocommerce-pos' );
+				$errors[ $id ] = __( 'Choose one of the listed options.', 'open-pdv-for-woocommerce' );
 			}
 		}
 		return $errors;
@@ -654,7 +654,7 @@ class Gateway_Submission {
 	private static function invalid_fields( array $errors ): WP_Error {
 		return new WP_Error(
 			'wcpos_fields_invalid',
-			__( 'Check the payment fields.', 'woocommerce-pos' ),
+			__( 'Check the payment fields.', 'open-pdv-for-woocommerce' ),
 			array(
 				'status' => 400,
 				'errors' => $errors,

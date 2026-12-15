@@ -8,9 +8,9 @@
  * @copyright    2015 Smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Common;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Common;
 
-use WCPOS\Vendor\chillerlan\QRCode\QRCodeException;
+use OpenPDV\Vendor\chillerlan\QRCode\QRCodeException;
 use function count, floor, min;
 /**
  * Holds the raw binary data

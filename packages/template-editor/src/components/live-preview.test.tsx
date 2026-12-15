@@ -17,7 +17,7 @@ describe('LivePreview helpers', () => {
 			'<div style="display:flex"><span>A</span><span>B</span></div>'
 		);
 
-		expect(srcDoc).toContain('wcpos-preview-paper');
+		expect(srcDoc).toContain('open-pdv-preview-paper');
 		expect(srcDoc).toContain('width:210mm');
 		expect(srcDoc).toContain('display:flex');
 	});

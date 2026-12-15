@@ -3,7 +3,7 @@ import { RouterProvider } from '@tanstack/react-router';
 import { createRoot } from 'react-dom/client';
 import { ErrorBoundary } from 'react-error-boundary';
 
-import { SnackbarProvider } from '@wcpos/ui';
+import { SnackbarProvider } from '@open-pdv/ui';
 
 import { getErrorMessage } from './get-error-message';
 import { queryClient } from './query-client';
@@ -15,7 +15,7 @@ function Root() {
 	return (
 		<ErrorBoundary
 			fallbackRender={({ error }) => (
-				<div className="wcpos:p-6 wcpos:text-red-600">
+				<div className="openpdv:p-6 openpdv:text-red-600">
 					<h2>Template Gallery failed to load</h2>
 					<pre>{getErrorMessage(error)}</pre>
 				</div>
@@ -30,7 +30,7 @@ function Root() {
 	);
 }
 
-const el = document.getElementById('wcpos-template-gallery');
+const el = document.getElementById('open-pdv-template-gallery');
 if (el) {
 	el.classList.add('template-gallery-root');
 	createRoot(el).render(<Root />);

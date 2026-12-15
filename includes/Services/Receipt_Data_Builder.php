@@ -2,19 +2,19 @@
 /**
  * Receipt data builder service.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Sync\Pos_Uuid;
 use DateTimeZone;
-use WCPOS\WooCommercePOS\Abstracts\Store;
-use WCPOS\WooCommercePOS\Gateways;
-use WCPOS\WooCommercePOS\Payments\Contract\Completion_History;
-use WCPOS\WooCommercePOS\Payments\Contract\Descriptor_Builder;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Payments\Contract\Money;
+use OpenPDV\Abstracts\Store;
+use OpenPDV\Gateways;
+use OpenPDV\Payments\Contract\Completion_History;
+use OpenPDV\Payments\Contract\Descriptor_Builder;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Payments\Contract\Money;
 use WC_Abstract_Order;
 
 /**
@@ -89,7 +89,7 @@ class Receipt_Data_Builder {
 		}
 		$labels['cashier_name'] = $labels['cashier_name'] ?? ( is_user_logged_in() ? wp_get_current_user()->display_name : '' );
 		$row['breakdowns']['labels'] = $labels;
-		$store = wcpos_get_store( (int) ( $row['store_id'] ?? 0 ) );
+		$store = open_pdv_get_store( (int) ( $row['store_id'] ?? 0 ) );
 		$resolver = new Receipt_Store_Resolver( is_object( $store ) ? $store : new Store() );
 		$i18n = Receipt_I18n_Labels::get_labels( $resolver->resolve_locale() );
 		$row['has_sales'] = isset( $row['period_sales_total'] ) || isset( $row['period_refunds_total'] ) || isset( $row['breakdowns']['transaction_count'] ) || isset( $row['breakdowns']['refund_count'] );
@@ -234,8 +234,8 @@ class Receipt_Data_Builder {
 			'presentation_hints' => $hints,
 			'register' => $register,
 			'software' => array(
-				'name' => 'WCPOS',
-				'plugin_version' => $row['software_version'] ?? \WCPOS\WooCommercePOS\VERSION,
+				'name' => 'Open PDV',
+				'plugin_version' => $row['software_version'] ?? \OpenPDV\VERSION,
 			),
 			'order' => array(
 				'currency' => $currency,
@@ -247,8 +247,8 @@ class Receipt_Data_Builder {
 		$identity = array_intersect_key( $fiscal, array_flip( array( 'document_type', 'document_label', 'receipt_number', 'sequence', 'immutable_id' ) ) );
 		$printed = array_intersect_key( $row, array_flip( array( 'id', 'number', 'printed_number' ) ) );
 		$order = new \WC_Order();
-		$data = apply_filters( 'wcpos_receipt_data', $data, $order, $xreport ? 'xreport' : 'closure' );
-		$data = (array) apply_filters_deprecated( 'woocommerce_pos_receipt_data', array( $data, $order, $xreport ? 'xreport' : 'closure' ), '2.0.0', 'wcpos_receipt_data' );
+		$data = apply_filters( 'open_pdv_receipt_data', $data, $order, $xreport ? 'xreport' : 'closure' );
+		$data = (array) apply_filters_deprecated( 'open_pdv_receipt_data', array( $data, $order, $xreport ? 'xreport' : 'closure' ), '2.0.0', 'open_pdv_receipt_data' );
 		// The identity is core-owned, as on the refund path: an extension cannot restate the
 		// document type or the closure's number. Its other fiscal additions are kept.
 		$data['fiscal'] = array_merge( (array) ( $data['fiscal'] ?? array() ), $identity );
@@ -289,7 +289,7 @@ class Receipt_Data_Builder {
 	 * @param array  $core Producer's report and top-level extras.
 	 */
 	public function build_report_document( string $key, string $title, array $scope, array $core ): array {
-		$resolver = new Receipt_Store_Resolver( wcpos_get_store( $scope['store_id'] ) );
+		$resolver = new Receipt_Store_Resolver( open_pdv_get_store( $scope['store_id'] ) );
 		$timezone = new DateTimeZone( $scope['timezone'] );
 		$locale = $resolver->resolve_locale();
 		$document_scope = array_intersect_key( $scope, array_flip( array( 'mode', 'store_id', 'register_id', 'register_name', 'business_day', 'session_id', 'session_number' ) ) );
@@ -307,7 +307,7 @@ class Receipt_Data_Builder {
 				$document_scope[ $field ] = Receipt_Date_Formatter::from_timestamp( $instant->getTimestamp(), $timezone, $locale );
 			}
 			/* translators: %s: closed session number. */
-			$document_scope['label'] = sprintf( __( 'Session %s', 'woocommerce-pos' ), $scope['session_number'] );
+			$document_scope['label'] = sprintf( __( 'Session %s', 'open-pdv-for-woocommerce' ), $scope['session_number'] );
 		}
 		$report = array_intersect_key( $core['report'] ?? array(), array_flip( array( 'subtitle', 'group_by', 'columns', 'column_count', 'rows', 'groups', 'totals', 'count', 'has_groups', 'has_rows', 'generated_at', 'is_partial', 'partial_reason' ) ) );
 		$user = wp_get_current_user();
@@ -333,8 +333,8 @@ class Receipt_Data_Builder {
 				),
 				'cashier' => array( 'id' => (int) $user->ID ),
 				'software' => array(
-					'name' => 'WCPOS',
-					'plugin_version' => \WCPOS\WooCommercePOS\VERSION,
+					'name' => 'Open PDV',
+					'plugin_version' => \OpenPDV\VERSION,
 				),
 				'fiscal' => array(
 					'document_type' => 'report',
@@ -359,8 +359,8 @@ class Receipt_Data_Builder {
 				'name' => (string) ( $user->display_name ?? '' ),
 			),
 			'software' => array(
-				'name' => 'WCPOS',
-				'plugin_version' => \WCPOS\WooCommercePOS\VERSION,
+				'name' => 'Open PDV',
+				'plugin_version' => \OpenPDV\VERSION,
 			),
 			'fiscal' => $fiscal,
 			'i18n' => Receipt_I18n_Labels::get_labels( $locale ),
@@ -430,10 +430,10 @@ class Receipt_Data_Builder {
 		 *
 		 * @since 2.0.0
 		 *
-		 * @hook wcpos_report_data
+		 * @hook open_pdv_report_data
 		 */
-		$data = apply_filters( 'wcpos_report_data', $data, $key, $scope );
-		$data = (array) apply_filters_deprecated( 'woocommerce_pos_report_data', array( $data, $key, $scope ), '2.0.0', 'wcpos_report_data' );
+		$data = apply_filters( 'open_pdv_report_data', $data, $key, $scope );
+		$data = (array) apply_filters_deprecated( 'open_pdv_report_data', array( $data, $key, $scope ), '2.0.0', 'open_pdv_report_data' );
 
 		// Restored for the same reason the closure path restores its identity, and covering what a
 		// template prints rather than only what `fiscal` records: the key and title name the
@@ -530,19 +530,19 @@ class Receipt_Data_Builder {
 		$order_store_id         = (int) $order->get_meta( '_pos_store' );
 		$missing_order_store_id = 0;
 		if ( null === $pos_store ) {
-			$pos_store = $order_store_id > 0 ? wcpos_get_store(
+			$pos_store = $order_store_id > 0 ? open_pdv_get_store(
 				$order_store_id,
 				array(
 					'status' => array( 'publish', 'trash' ),
 				)
-			) : wcpos_get_store();
+			) : open_pdv_get_store();
 
 			if ( $order_store_id > 0 && ! \is_object( $pos_store ) ) {
 				$missing_order_store_id = $order_store_id;
 			}
 		}
 		if ( ! \is_object( $pos_store ) && 0 === $missing_order_store_id ) {
-			$pos_store = wcpos_get_store();
+			$pos_store = open_pdv_get_store();
 		}
 		if ( ! \is_object( $pos_store ) ) {
 			$pos_store = $missing_order_store_id > 0 ? new \stdClass() : new Store();
@@ -613,7 +613,7 @@ class Receipt_Data_Builder {
 		if ( $missing_order_store_id > 0 ) {
 			$store_fallbacks['id'] = $missing_order_store_id;
 			// translators: %d: Historical POS store ID that no longer exists.
-			$store_fallbacks['name'] = sprintf( __( 'Store #%d', 'woocommerce-pos' ), $missing_order_store_id );
+			$store_fallbacks['name'] = sprintf( __( 'Store #%d', 'open-pdv-for-woocommerce' ), $missing_order_store_id );
 		}
 
 		$store = $store_resolver->build_store_section( $store_fallbacks );
@@ -633,7 +633,7 @@ class Receipt_Data_Builder {
 		$customer_name = trim( $order->get_formatted_billing_full_name() );
 
 		if ( ! $customer_id && '' === $customer_name ) {
-			$customer_name = /* translators: Short WCPOS UI label; keep concise. */ __( 'Guest', 'woocommerce-pos' );
+			$customer_name = /* translators: Short Open PDV UI label; keep concise. */ __( 'Guest', 'open-pdv-for-woocommerce' );
 		}
 
 		$tax_ids = ( new Tax_Id_Reader() )->read_for_order( $order );
@@ -772,9 +772,9 @@ class Receipt_Data_Builder {
 			$intent = Quick_Discount::intent_from_item( $coupon_item );
 			if ( $intent ) {
 				$discount_type = $intent['discount_type'];
-				$label = 'fixed_cart' === $discount_type ? __( 'Discount', 'woocommerce-pos' ) : sprintf(
+				$label = 'fixed_cart' === $discount_type ? __( 'Discount', 'open-pdv-for-woocommerce' ) : sprintf(
 					/* translators: %s: Discount percentage. */
-					__( 'Discount (%s%%)', 'woocommerce-pos' ),
+					__( 'Discount (%s%%)', 'open-pdv-for-woocommerce' ),
 					wc_format_decimal( $intent['amount'], '', true )
 				);
 			} else {
@@ -889,8 +889,8 @@ class Receipt_Data_Builder {
 			'name' => $register_row['name'] ?? ( '' !== $register_id ? $registers->display_name( $register_id ) : '' ),
 		);
 		$software = array(
-			'name'           => 'WCPOS',
-			'plugin_version' => \WCPOS\WooCommercePOS\VERSION,
+			'name'           => 'Open PDV',
+			'plugin_version' => \OpenPDV\VERSION,
 			'app_version'    => (string) $order->get_meta( '_wcpos_app_version' ),
 			'app_build'      => (string) $order->get_meta( '_wcpos_app_build' ),
 			'platform'       => '',
@@ -902,7 +902,7 @@ class Receipt_Data_Builder {
 			$sale_timezone = $date_timezone;
 		}
 		$sale_time = strtotime( (string) ( null === $till ? $order->get_meta( '_wcpos_sale_time' ) : $till['sale_time'] ) );
-		$received_at = strtotime( (string) $order->get_meta( '_wcpos_sale_received_gmt' ) );
+		$received_at = strtotime( (string) $order->get_meta( '_open_pdv_sale_received_gmt' ) );
 		$sale_counter = null === $till ? $order->get_meta( '_wcpos_sale_counter' ) : (string) $till['counter'];
 
 		$fiscal = Receipt_Payload_Assembler::fiscal(
@@ -996,16 +996,16 @@ class Receipt_Data_Builder {
 		 *
 		 * @since 1.10.8
 		 *
-		 * @hook wcpos_receipt_data
+		 * @hook open_pdv_receipt_data
 		 */
-		$data = apply_filters( 'wcpos_receipt_data', $data, $order, $mode );
-		$data = (array) apply_filters_deprecated( 'woocommerce_pos_receipt_data', array( $data, $order, $mode ), '2.0.0', 'wcpos_receipt_data' );
+		$data = apply_filters( 'open_pdv_receipt_data', $data, $order, $mode );
+		$data = (array) apply_filters_deprecated( 'open_pdv_receipt_data', array( $data, $order, $mode ), '2.0.0', 'open_pdv_receipt_data' );
 
 		// Frozen identity on live builds (roadmap#243): when a snapshot exists, the
 		// fiscal identity is copied from it, never rebuilt. Applied AFTER the filter
 		// so an extension that recomputes a QR or a label live cannot overwrite what
 		// was captured at the sale; enrichment belongs in the snapshot
-		// (`wcpos_fiscal_snapshot_enrich`). Order details and provenance
+		// (`open_pdv_fiscal_snapshot_enrich`). Order details and provenance
 		// stay live. A 1.3 snapshot without a key keeps the live value.
 		if ( 'live' === $mode ) {
 			$records  = new Fiscal_Record_Store();
@@ -1043,14 +1043,14 @@ class Receipt_Data_Builder {
 		// The document identifies where the refund was made: the provenance the record writer
 		// resolved (its session's store, its register), or the sale's when the refund carries none.
 		$store_id = (int) ( $provenance['store_id'] ?? 0 );
-		$pos_store = $store_id > 0 ? wcpos_get_store( $store_id, array( 'status' => array( 'publish', 'trash' ) ) ) : null;
+		$pos_store = $store_id > 0 ? open_pdv_get_store( $store_id, array( 'status' => array( 'publish', 'trash' ) ) ) : null;
 		$store_missing = $store_id > 0 && ! \is_object( $pos_store );
 		// A deleted refund store keeps its id on the document, the way a deleted order store does.
 		$data = $this->build_data( $order, $store_missing ? new \stdClass() : ( \is_object( $pos_store ) ? $pos_store : null ) );
 		if ( $store_missing ) {
 			$data['store']['id'] = $store_id;
 			/* translators: %d: store ID. */
-			$data['store']['name'] = sprintf( __( 'Store #%d', 'woocommerce-pos' ), $store_id );
+			$data['store']['name'] = sprintf( __( 'Store #%d', 'open-pdv-for-woocommerce' ), $store_id );
 		}
 		$register_id = (string) ( $provenance['register_id'] ?? $refund->get_meta( '_wcpos_register', true ) );
 		if ( Pos_Uuid::is_uuid( $register_id ) ) {
@@ -1105,8 +1105,8 @@ class Receipt_Data_Builder {
 		}
 		unset( $tax );
 		$data['has_tax_summary'] = ! empty( $data['tax_summary'] );
-		$allocations = $refund->get_meta( '_wcpos_refund_allocations', true );
-		if ( ! $refund->meta_exists( '_wcpos_refund_allocations' ) ) {
+		$allocations = $refund->get_meta( '_open_pdv_refund_allocations', true );
+		if ( ! $refund->meta_exists( '_open_pdv_refund_allocations' ) ) {
 			$counting = Ledger::effective_rows( Ledger::instance()->read( $order ) );
 			$allocations = 1 === count( $counting ) ? array(
 				array(
@@ -1182,8 +1182,8 @@ class Receipt_Data_Builder {
 		);
 		$data['fiscal']['corrects'] = $corrects;
 		$identity = array_intersect_key( $data['fiscal'], array_flip( array( 'document_type', 'document_label', 'receipt_number', 'sequence', 'immutable_id', 'corrects' ) ) );
-		$data = apply_filters( 'wcpos_receipt_data', $data, $order, 'refund' );
-		$data = (array) apply_filters_deprecated( 'woocommerce_pos_receipt_data', array( $data, $order, 'refund' ), '2.0.0', 'wcpos_receipt_data' );
+		$data = apply_filters( 'open_pdv_receipt_data', $data, $order, 'refund' );
+		$data = (array) apply_filters_deprecated( 'open_pdv_receipt_data', array( $data, $order, 'refund' ), '2.0.0', 'open_pdv_receipt_data' );
 		// The minted identity is core-owned: an extension unaware of the refund mode
 		// cannot rewrite it after the number and the row are fixed.
 		$data['fiscal']         = array_merge( (array) ( $data['fiscal'] ?? array() ), $identity );
@@ -1296,7 +1296,7 @@ class Receipt_Data_Builder {
 	 */
 	private function get_pos_price_data( \WC_Order_Item_Product $item ): ?array {
 		$raw  = $item->get_meta( '_woocommerce_pos_data', true );
-		$data = \WCPOS\WooCommercePOS\Sync\Meta_Normalizer::decode_to_array( $raw );
+		$data = \OpenPDV\Sync\Meta_Normalizer::decode_to_array( $raw );
 		if (
 			! \is_array( $data )
 			|| ! isset( $data['price'], $data['regular_price'], $data['tax_status'] )

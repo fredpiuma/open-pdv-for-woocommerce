@@ -2,15 +2,15 @@
 /**
  * Where and when a completion happened, as its caller knows it.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Services\Pos_Order_Audit;
+use OpenPDV\Services\Pos_Order_Audit;
 
 /**
  * The origin `Completion_Stamp::append()` names a completion entry from (ADR 0040 rule 1): the provenance a

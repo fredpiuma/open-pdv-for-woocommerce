@@ -8,7 +8,7 @@
  * @copyright    2016 Smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Output;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Output;
 
 use function is_string, preg_match, strip_tags, trim;
 /**

@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode;
+namespace OpenPDV\Vendor\Picqer\Barcode;
 
 class BarcodeGeneratorHTML extends BarcodeGenerator
 {

@@ -2,16 +2,16 @@
 /**
  * Legacy order-pay payment passthrough.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
 use WC_Payment_Gateway;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /** Gates POS order-pay gateways and mints the server-owned ledger row for legacy webview payments. */
 class Webview_Passthrough {
@@ -61,7 +61,7 @@ class Webview_Passthrough {
 	 * @param WC_Payment_Gateway|null $gateway Chosen gateway; null when unknown.
 	 */
 	private static function refuses( WC_Order $order, ?WC_Payment_Gateway $gateway ): bool {
-		$counting = wcpos_is_pos_order( $order ) ? array_filter( Ledger::instance()->read( $order ), static fn( $row ) => in_array( $row['status'] ?? '', Ledger::COUNTING_STATUSES, true ) ) : array();
+		$counting = open_pdv_is_pos_order( $order ) ? array_filter( Ledger::instance()->read( $order ), static fn( $row ) => in_array( $row['status'] ?? '', Ledger::COUNTING_STATUSES, true ) ) : array();
 		// The descriptor carries the effective mode: provider-scoped, and webview when no handler serves the filtered one.
 		$mode = $counting && $gateway ? ( Descriptor_Builder::instance()->get( $gateway->id )['capture']['mode'] ?? '' ) : '';
 		return $counting && ! in_array( $mode, array( 'server', 'device' ), true );
@@ -90,7 +90,7 @@ class Webview_Passthrough {
 	 */
 	public static function drop_full_total_gateways( $gateways ) {
 		$order = is_array( $gateways ) ? self::order_pay_order() : null;
-		return $order ? array_filter( $gateways, static fn( $gateway ) => $gateway instanceof WC_Payment_Gateway && ! self::refuses( $order, $gateway ) && ! ( wcpos_is_pos_order( $order ) && self::off_the_pay_page( $gateway ) ) ) : $gateways;
+		return $order ? array_filter( $gateways, static fn( $gateway ) => $gateway instanceof WC_Payment_Gateway && ! self::refuses( $order, $gateway ) && ! ( open_pdv_is_pos_order( $order ) && self::off_the_pay_page( $gateway ) ) ) : $gateways;
 	}
 
 	/**
@@ -106,7 +106,7 @@ class Webview_Passthrough {
 
 	/** The refusal shown on the pay page. */
 	private static function refusal(): string {
-		return __( 'This sale has a payment recorded at the till. Finish it at the till.', 'woocommerce-pos' );
+		return __( 'This sale has a payment recorded at the till. Finish it at the till.', 'open-pdv-for-woocommerce' );
 	}
 
 	/**
@@ -123,10 +123,10 @@ class Webview_Passthrough {
 	public static function on_before_pay_action( $order ): void {
 		$method_id = isset( $_POST['payment_method'] ) ? sanitize_text_field( wp_unslash( $_POST['payment_method'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce verified the pay nonce before this action.
 		$gateway   = Descriptor_Builder::instance()->gateway( (string) $method_id );
-		$off_page  = $order instanceof WC_Order && wcpos_is_pos_order( $order ) && self::off_the_pay_page( $gateway );
+		$off_page  = $order instanceof WC_Order && open_pdv_is_pos_order( $order ) && self::off_the_pay_page( $gateway );
 		$refused   = $order instanceof WC_Order && self::refuses( $order, $gateway );
 		if ( $off_page ) {
-			wc_add_notice( __( 'This payment method is taken at the till.', 'woocommerce-pos' ), 'error' );
+			wc_add_notice( __( 'This payment method is taken at the till.', 'open-pdv-for-woocommerce' ), 'error' );
 		} elseif ( $refused ) {
 			// An error notice is WooCommerce's own stop: pay_action() never calls process_payment() with one queued.
 			wc_add_notice( self::refusal(), 'error' );
@@ -169,7 +169,7 @@ class Webview_Passthrough {
 			return;
 		}
 
-		if ( wcpos_is_pos_order( $order ) ) {
+		if ( open_pdv_is_pos_order( $order ) ) {
 			$live_methods = array();
 			foreach ( Ledger::instance()->read( $order ) as $row ) {
 				if ( in_array( $row['status'] ?? '', Ledger::LIVE_STATUSES, true ) ) {
@@ -177,7 +177,7 @@ class Webview_Passthrough {
 				}
 			}
 			if ( $live_methods && ! in_array( $order->get_payment_method(), $live_methods, true ) ) {
-				Logger::log( sprintf( 'Skipped WCPOS webview payment for order #%d: live ledger rows use a different payment method.', $order->get_id() ) );
+				Logger::log( sprintf( 'Skipped Open PDV webview payment for order #%d: live ledger rows use a different payment method.', $order->get_id() ) );
 			}
 		}
 
@@ -212,12 +212,12 @@ class Webview_Passthrough {
 	 * @param string $to       New order status.
 	 */
 	public static function on_status_changed( $order_id, $from, $to ): void {
-		if ( ! wcpos_request() || self::$paying_order_id !== (int) $order_id ) {
+		if ( ! open_pdv_request() || self::$paying_order_id !== (int) $order_id ) {
 			return;
 		}
 		// Only a paid status is money. BACS and cheque land on-hold where the merchant
 		// configures it that way, and on-hold means "awaiting payment", not a captured
-		// row. wc_get_is_paid_statuses() carries anything a site filters in; WCPOS's own
+		// row. wc_get_is_paid_statuses() carries anything a site filters in; Open PDV's own
 		// pos-open and pos-partial are deliberately not among them.
 		if ( ! in_array( (string) $to, wc_get_is_paid_statuses(), true ) ) {
 			return;
@@ -239,7 +239,7 @@ class Webview_Passthrough {
 	 */
 	private static function defer_mint( WC_Order $order, array $overrides ): void {
 		$id = $order->get_id();
-		if ( ! wcpos_is_pos_order( $order ) || Ledger::is_writing( $id ) || Gateway_Submission::is_submitting( $id ) ) {
+		if ( ! open_pdv_is_pos_order( $order ) || Ledger::is_writing( $id ) || Gateway_Submission::is_submitting( $id ) ) {
 			return; // The ledger's own write, or the submit, records this payment itself.
 		}
 		$overrides += array( 'id' => self::payment_id( $order ) );
@@ -253,11 +253,11 @@ class Webview_Passthrough {
 				return; // mint() already logged and left a recovery note.
 			} catch ( \Throwable $error ) {
 				// Anything else is unexpected: record it once.
-				Logger::error( sprintf( 'WCPOS webview payment hook failed on order #%d: %s', $id, $error->getMessage() ), array( 'order_id' => $id ) );
+				Logger::error( sprintf( 'Open PDV webview payment hook failed on order #%d: %s', $id, $error->getMessage() ), array( 'order_id' => $id ) );
 				return;
 			}
 		};
-		Ledger::defer( $id, $work, __( 'Recording the payment WooCommerce took', 'woocommerce-pos' ) );
+		Ledger::defer( $id, $work, __( 'Recording the payment WooCommerce took', 'open-pdv-for-woocommerce' ) );
 		Completion_Stamp::defer( $id, self::is_paying( $id ) );
 	}
 
@@ -269,7 +269,7 @@ class Webview_Passthrough {
 	 * @throws Ledger_Persistence_Exception When the ledger cannot be saved.
 	 */
 	public static function mint( WC_Order $order, array $overrides = array() ): ?array {
-		if ( ! wcpos_is_pos_order( $order ) ) {
+		if ( ! open_pdv_is_pos_order( $order ) ) {
 			return null;
 		}
 		$ledger = Ledger::instance();
@@ -314,11 +314,11 @@ class Webview_Passthrough {
 			$reference = '' !== (string) $transaction_id ? $transaction_id : ( $row['id'] ?? $overrides['id'] ?? $method_id );
 			$amount    = $row['amount'] ?? $overrides['amount'] ?? '?';
 			$currency  = $row['currency'] ?? $overrides['currency'] ?? '?';
-			Logger::error( sprintf( 'WCPOS payment %s (%s %s) captured but not recorded in the ledger on order #%d; reconcile manually: %s', $reference, $amount, $currency, $order->get_id(), $error->getMessage() ), array( 'order_id' => $order->get_id() ) );
+			Logger::error( sprintf( 'Open PDV payment %s (%s %s) captured but not recorded in the ledger on order #%d; reconcile manually: %s', $reference, $amount, $currency, $order->get_id(), $error->getMessage() ), array( 'order_id' => $order->get_id() ) );
 			try {
-				$order->add_order_note( sprintf( 'WCPOS: payment %s (%s %s) captured but not recorded in the ledger; reconcile manually.', $reference, $amount, $currency ) );
+				$order->add_order_note( sprintf( 'Open PDV: payment %s (%s %s) captured but not recorded in the ledger; reconcile manually.', $reference, $amount, $currency ) );
 			} catch ( \Throwable $note_error ) {
-				Logger::error( sprintf( 'WCPOS could not add the unrecorded-payment note on order #%d: %s', $order->get_id(), $note_error->getMessage() ) );
+				Logger::error( sprintf( 'Open PDV could not add the unrecorded-payment note on order #%d: %s', $order->get_id(), $note_error->getMessage() ) );
 			}
 			// Kept as an unresolved attempt, the sweep's resolver mints the row (ADR 0040 rule 7).
 			Attempts::strand( $order, strtolower( (string) ( $row['id'] ?? $overrides['id'] ?? wp_generate_uuid4() ) ), $method_id );

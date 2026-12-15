@@ -2,7 +2,7 @@
 /**
  * POS template.
  *
- * This template can be overridden by copying it to yourtheme/woocommerce-pos/pos.php.
+ * This template can be overridden by copying it to yourtheme/open-pdv-for-woocommerce/pos.php.
  * HOWEVER, this is not recommended , don't be surprised if your POS breaks
  */
 
@@ -11,7 +11,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title><?php /* translators: Document title shown for the POS page. */ esc_html_e( 'Point of Sale', 'woocommerce-pos' ); ?> - <?php echo esc_html( bloginfo( 'name' ) ); ?></title>
+	<title><?php /* translators: Document title shown for the POS page. */ esc_html_e( 'Point of Sale', 'open-pdv-for-woocommerce' ); ?> - <?php echo esc_html( bloginfo( 'name' ) ); ?></title>
 	<meta charset="utf-8"/>
 
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -19,18 +19,18 @@
 	<meta name="theme-color" content="#F0F4F8">
 	<meta name="mobile-web-app-capable" content="yes">
 
-	<link rel="icon" href="<?php echo esc_attr( WCPOS\WooCommercePOS\PLUGIN_URL ); ?>assets/img/favicon.ico">
+	<link rel="icon" href="<?php echo esc_attr( OpenPDV\PLUGIN_URL ); ?>assets/img/favicon.ico">
 	<link rel="icon" type="image/png" sizes="32x32"
-		  href="<?php echo esc_attr( WCPOS\WooCommercePOS\PLUGIN_URL ); ?>assets/img/favicon-32x32.png">
+		  href="<?php echo esc_attr( OpenPDV\PLUGIN_URL ); ?>assets/img/favicon-32x32.png">
 	<link rel="icon" type="image/png" sizes="16x16"
-		  href="<?php echo esc_attr( WCPOS\WooCommercePOS\PLUGIN_URL ); ?>assets/img/favicon-16x16.png">
+		  href="<?php echo esc_attr( OpenPDV\PLUGIN_URL ); ?>assets/img/favicon-16x16.png">
 	<link rel="apple-touch-icon" sizes="180x180"
-		  href="<?php echo esc_attr( WCPOS\WooCommercePOS\PLUGIN_URL ); ?>assets/img/apple-touch-icon.png">
+		  href="<?php echo esc_attr( OpenPDV\PLUGIN_URL ); ?>assets/img/apple-touch-icon.png">
 
 	<!-- IE 10 Metro tile icon -->
 	<meta name="msapplication-TileColor" content="#1C2B44">
 	<meta name="msapplication-TileImage"
-		  content="<?php echo esc_attr( WCPOS\WooCommercePOS\PLUGIN_URL ); ?>assets/img/icon-256x256.png">
+		  content="<?php echo esc_attr( OpenPDV\PLUGIN_URL ); ?>assets/img/icon-256x256.png">
 
 	<style>
 		/**
@@ -100,18 +100,18 @@
 		}
 	</style>
 
-	<?php do_action( 'wcpos_head' ); ?>
+	<?php do_action( 'open_pdv_head' ); ?>
 </head>
 <body>
 
 <div id="root">
 	<div id="splash">
-		<img src="<?php echo esc_attr( WCPOS\WooCommercePOS\PLUGIN_URL ); ?>assets/img/wcpos-icon.svg"
-			 alt="WCPOS"/>
+		<img src="<?php echo esc_attr( OpenPDV\PLUGIN_URL ); ?>assets/img/open-pdv-icon.svg"
+			 alt="Open PDV"/>
 	</div>
 </div>
 
 </body>
-<?php do_action( 'wcpos_footer' ); ?>
+<?php do_action( 'open_pdv_footer' ); ?>
 
 </html>

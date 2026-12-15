@@ -10,7 +10,7 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
 	const message = get(error, 'message', 'Unknown error');
 
 	return (
-		<div className="wcpos:p-4">
+		<div className="openpdv:p-4">
 			<Notice status="error" onRemove={resetErrorBoundary}>
 				<p>
 					{t('common.something_went_wrong')}: <code>{message}</code>

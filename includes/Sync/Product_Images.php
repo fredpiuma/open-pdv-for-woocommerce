@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 /**
  * Serves medium product images across catalog read surfaces.
@@ -38,7 +38,7 @@ final class Product_Images {
 		// `images` array, and its `src` is the FULL SIZE file. Without this branch the medium
 		// downsizing silently stops applying to variations and every till pulls full-resolution
 		// originals (#1710). Mirrors what the v1 lane has always done in
-		// `API\V1\Product_Variations_Controller::wcpos_variation_response()`.
+		// `API\V1\Product_Variations_Controller::open_pdv_variation_response()`.
 		if ( isset( $record['image'] ) && \is_array( $record['image'] ) && isset( $record['image']['id'] ) ) {
 			$medium = image_downsize( (int) $record['image']['id'], 'medium' );
 			if ( $medium ) {

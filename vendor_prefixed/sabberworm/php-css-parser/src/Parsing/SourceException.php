@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Parsing;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Parsing;
 
-use WCPOS\Vendor\Sabberworm\CSS\Position\Position;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Positionable;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Position;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Positionable;
 class SourceException extends \Exception implements Positionable
 {
     use Position;

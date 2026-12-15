@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS;
+namespace OpenPDV\Vendor\Sabberworm\CSS;
 
 /**
  * Provides a method to obtain the short name of the instantiated class (i.e. without namespace prefix).

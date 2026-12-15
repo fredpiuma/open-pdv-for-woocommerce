@@ -8,7 +8,7 @@ import useSettingsApi from './use-settings-api';
 
 const apiFetchMock = vi.fn();
 vi.mock('@wordpress/api-fetch', () => ({ default: (...args: unknown[]) => apiFetchMock(...args) }));
-vi.mock('@wcpos/ui', () => ({
+vi.mock('@open-pdv/ui', () => ({
 	useSnackbar: () => ({ addSnackbar: vi.fn(), removeSnackbar: vi.fn() }),
 }));
 

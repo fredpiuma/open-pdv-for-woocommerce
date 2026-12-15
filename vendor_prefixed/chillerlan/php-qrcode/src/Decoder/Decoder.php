@@ -9,21 +9,21 @@
  * @copyright    2021 Smiley
  * @license      Apache-2.0
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Decoder;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Decoder;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\BitBuffer;
-use WCPOS\Vendor\chillerlan\QRCode\Common\EccLevel;
-use WCPOS\Vendor\chillerlan\QRCode\Common\LuminanceSourceInterface;
-use WCPOS\Vendor\chillerlan\QRCode\Common\MaskPattern;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Mode;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Version;
-use WCPOS\Vendor\chillerlan\QRCode\Data\AlphaNum;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Byte;
-use WCPOS\Vendor\chillerlan\QRCode\Data\ECI;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Hanzi;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Kanji;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Number;
-use WCPOS\Vendor\chillerlan\QRCode\Detector\Detector;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\BitBuffer;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\EccLevel;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\LuminanceSourceInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\MaskPattern;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Mode;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Version;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\AlphaNum;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Byte;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\ECI;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Hanzi;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Kanji;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Number;
+use OpenPDV\Vendor\chillerlan\QRCode\Detector\Detector;
 use Throwable;
 use function chr, str_replace;
 /**

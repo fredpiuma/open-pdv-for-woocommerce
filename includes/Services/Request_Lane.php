@@ -2,14 +2,14 @@
 /**
  * Classify the current request into the lane that decides which POS services it needs.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Admin\Permalink;
+use OpenPDV\Admin\Permalink;
 
-use const WCPOS\WooCommercePOS\SHORT_NAME;
+use const OpenPDV\SHORT_NAME;
 
 /**
  * One classifier for "what kind of request is this?", computed once per request.
@@ -59,8 +59,8 @@ final class Request_Lane {
 			 *
 			 * @param string $lane One of the Request_Lane constants.
 			 */
-			self::$lane = (string) apply_filters( 'wcpos_request_lane', self::detect() );
-			self::$lane = (string) apply_filters_deprecated( 'woocommerce_pos_request_lane', array( self::$lane ), '2.0.0', 'wcpos_request_lane' );
+			self::$lane = (string) apply_filters( 'open_pdv_request_lane', self::detect() );
+			self::$lane = (string) apply_filters_deprecated( 'open_pdv_request_lane', array( self::$lane ), '2.0.0', 'open_pdv_request_lane' );
 		}
 		return self::$lane;
 	}
@@ -95,7 +95,7 @@ final class Request_Lane {
 		if ( is_admin() ) {
 			return self::ADMIN;
 		}
-		if ( \function_exists( 'wcpos_request' ) && wcpos_request() ) {
+		if ( \function_exists( 'open_pdv_request' ) && open_pdv_request() ) {
 			return self::POS;
 		}
 		$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only inspected for a prefix.
@@ -115,7 +115,7 @@ final class Request_Lane {
 			$path = (string) substr( $path, \strlen( untrailingslashit( $home_path ) ) );
 		}
 		$slug = Permalink::get_slug();
-		if ( 1 === preg_match( '#^/(?:index\.php/)?(' . preg_quote( $slug, '#' ) . '|wcpos-[a-z-]+)(/|$)#i', $path ) ) {
+		if ( 1 === preg_match( '#^/(?:index\.php/)?(' . preg_quote( $slug, '#' ) . '|open-pdv-[a-z-]+)(/|$)#i', $path ) ) {
 			return self::POS;
 		}
 		return self::STOREFRONT;

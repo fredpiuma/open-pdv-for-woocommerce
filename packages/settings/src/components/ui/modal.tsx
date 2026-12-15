@@ -1,1 +1,1 @@
-export { Modal, type ModalProps } from '@wcpos/ui';
+export { Modal, type ModalProps } from '@open-pdv/ui';

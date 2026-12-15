@@ -2,15 +2,15 @@
 /**
  * Base class for manual POS gateways that report under another WooCommerce gateway.
  *
- * @package WCPOS\WooCommercePOS\Payments
+ * @package OpenPDV\Payments
  */
 
-namespace WCPOS\WooCommercePOS\Payments;
+namespace OpenPDV\Payments;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Services\Settings\Payment_Gateways_Section;
+use OpenPDV\Services\Settings\Payment_Gateways_Section;
 use WP_REST_Request;
 
 /**

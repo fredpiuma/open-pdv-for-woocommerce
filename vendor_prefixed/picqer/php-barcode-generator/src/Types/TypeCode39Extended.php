@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
 /*
  * CODE 39 - ANSI MH10.8M-1983 - USD-3 - 3 of 9.

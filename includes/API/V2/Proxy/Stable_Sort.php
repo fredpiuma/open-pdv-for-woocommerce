@@ -2,10 +2,10 @@
 /**
  * Stable secondary sort keys for the catalog proxy.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Proxy
+ * @package OpenPDV\API\V2\Proxy
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Proxy;
+namespace OpenPDV\API\V2\Proxy;
 
 /**
  * Pins a deterministic id tiebreak under mutable, tie-prone sort keys.

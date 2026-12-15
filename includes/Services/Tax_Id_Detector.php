@@ -4,19 +4,19 @@
  *
  * Detects which third-party tax-ID plugin (if any) is active on the site and
  * builds a per-type "write map" — for each Tax_Id_Types type, the meta key that
- * WCPOS should write to. Order of precedence:
+ * Open PDV should write to. Order of precedence:
  *
  *   1. Detected active third-party plugin (recognised by basename + populated keys).
  *   2. Populated-key scan over recent orders (when no plugin is recognised).
- *   3. WCPOS sensible defaults (see Tax_Id_Settings::default_write_map()).
+ *   3. Open PDV sensible defaults (see Tax_Id_Settings::default_write_map()).
  *
  * The result is consumed by Tax_Id_Writer. Pure-logic helpers are exposed as
  * statics so the heuristics are unit-testable without WordPress.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Tax_Id_Detector class.
@@ -143,7 +143,7 @@ class Tax_Id_Detector {
 	 * Build the per-type write map by combining detection signals with defaults.
 	 *
 	 * Precedence (later entries overwrite earlier):
-	 *   1. WCPOS defaults
+	 *   1. Open PDV defaults
 	 *   2. Inferred from populated-key scan (if any)
 	 *   3. Active plugin claims
 	 *   4. User overrides (passed in)

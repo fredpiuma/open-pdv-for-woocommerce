@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Comment;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Comment;
 
 /**
  * Provides a standard reusable implementation of `Commentable`.

@@ -2,16 +2,16 @@
 /**
  * Payment methods contract controller.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_REST_Controller;
-use WCPOS\WooCommercePOS\Payments\Contract\Descriptor_Builder;
-use WCPOS\WooCommercePOS\Payments\Contract\Capture_Mode_Registry;
+use OpenPDV\Payments\Contract\Descriptor_Builder;
+use OpenPDV\Payments\Contract\Capture_Mode_Registry;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Server;
@@ -65,9 +65,9 @@ class Payment_Methods_Controller extends WC_REST_Controller {
 	 * @return bool|\WP_Error
 	 */
 	public function get_items_permissions_check( $request ) {
-		return current_user_can( 'access_woocommerce_pos' )
+		return current_user_can( 'access_open_pdv' )
 			? true
-			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot view payment methods.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot view payment methods.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -94,7 +94,7 @@ class Payment_Methods_Controller extends WC_REST_Controller {
 	public function bootstrap_permissions_check( $request ) {
 		return current_user_can( 'publish_shop_orders' )
 			? true
-			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot bootstrap payment methods.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot bootstrap payment methods.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -107,19 +107,19 @@ class Payment_Methods_Controller extends WC_REST_Controller {
 		$builder = Descriptor_Builder::instance();
 		$descriptor = $builder->get( (string) $request['id'] );
 		if ( ! $descriptor ) {
-			return new WP_Error( 'wcpos_payment_method_not_found', __( 'Payment method not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'wcpos_payment_method_not_found', __( 'Payment method not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		// Bootstrap only supplies provider material for the device connection.
 		$capture = Descriptor_Builder::capture_entry( $descriptor, 'device' ) ?? $descriptor['capture'];
 		$handler = Capture_Mode_Registry::instance()->resolve( $capture['mode'], $capture['provider'] );
 		if ( ! $handler ) {
-			return new WP_Error( 'wcpos_capture_mode_unsupported', __( 'Payment capture mode is unsupported.', 'woocommerce-pos' ), array( 'status' => 501 ) );
+			return new WP_Error( 'wcpos_capture_mode_unsupported', __( 'Payment capture mode is unsupported.', 'open-pdv-for-woocommerce' ), array( 'status' => 501 ) );
 		}
 		$params = $request->get_json_params();
 		$params = is_array( $params ) ? $params : $request->get_body_params();
 		$context = $params['context'] ?? array();
 		if ( ! is_array( $context ) ) {
-			return new WP_Error( 'rest_invalid_param', __( 'Payment context must be an object.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new WP_Error( 'rest_invalid_param', __( 'Payment context must be an object.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 		$result = $handler->bootstrap( $builder->gateway( $descriptor['id'] ), $context );
 		return is_wp_error( $result ) ? $result : rest_ensure_response( $result );
@@ -146,7 +146,7 @@ class Payment_Methods_Controller extends WC_REST_Controller {
 
 		return array(
 			'$schema'    => 'http://json-schema.org/draft-04/schema#',
-			'title'      => 'wcpos_payment_methods',
+			'title'      => 'open_pdv_payment_methods',
 			'type'       => 'object',
 			'properties' => array(
 				'schema'   => array( 'type' => 'integer' ),

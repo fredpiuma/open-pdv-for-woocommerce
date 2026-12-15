@@ -2,12 +2,12 @@
 /**
  * Customer search SQL, built from the Collection_Rules declaration.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Services\Tax_Id_Reader;
+use OpenPDV\Services\Tax_Id_Reader;
 
 /**
  * The ONE builder of the customer search WHERE fragment (monorepo#2411).
@@ -15,7 +15,7 @@ use WCPOS\WooCommercePOS\Services\Tax_Id_Reader;
  * Both lanes — the wcpos/v1 controller and the wcpos/v2 proxy — append this to their
  * WP_User_Query, so what a cashier can find never depends on which lane the till used.
  * The field list is `Collection_Rules::rules('customers')['search']` (filterable through
- * `wcpos_search_fields`); the per-site tax-ID meta keys join it at query time.
+ * `open_pdv_search_fields`); the per-site tax-ID meta keys join it at query time.
  */
 final class Customer_Search {
 	/** The users columns a declaration may name; any other entry is ignored. */
@@ -59,7 +59,7 @@ final class Customer_Search {
 			$phone  = '';
 			$digits = Order_Search::phone_digits( $term );
 			if ( '' !== $digits ) {
-				$phone = " OR ( wcpos_search_meta.meta_key IN ($phone_key_placeholders) AND " . Order_Search::phone_digits_expression( 'wcpos_search_meta.meta_value' ) . ' LIKE %s )';
+				$phone = " OR ( open_pdv_search_meta.meta_key IN ($phone_key_placeholders) AND " . Order_Search::phone_digits_expression( 'open_pdv_search_meta.meta_value' ) . ' LIKE %s )';
 				$args  = array_merge( $args, $phone_keys, array( '%' . $digits . '%' ) );
 			}
 
@@ -68,10 +68,10 @@ final class Customer_Search {
 				"( {$user_fields}
 					OR EXISTS (
 						SELECT 1
-						FROM {$wpdb->usermeta} AS wcpos_search_meta
-						WHERE wcpos_search_meta.user_id = {$wpdb->users}.ID
-							AND ( ( wcpos_search_meta.meta_key IN ($meta_key_placeholders)
-							AND wcpos_search_meta.meta_value LIKE %s ){$phone} )
+						FROM {$wpdb->usermeta} AS open_pdv_search_meta
+						WHERE open_pdv_search_meta.user_id = {$wpdb->users}.ID
+							AND ( ( open_pdv_search_meta.meta_key IN ($meta_key_placeholders)
+							AND open_pdv_search_meta.meta_value LIKE %s ){$phone} )
 					)
 				)",
 				$args

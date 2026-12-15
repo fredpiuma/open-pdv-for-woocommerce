@@ -84,9 +84,9 @@ export function GalleryGrid() {
 	);
 
 	const adminUrl =
-		(window as any).wcpos?.templateGallery?.adminUrl ?? `${window.location.origin}/wp-admin`;
+		(window as any).openpdv?.templateGallery?.adminUrl ?? `${window.location.origin}/wp-admin`;
 
-	const isProActive = Boolean((window as any).wcpos?.templateGallery?.isProActive);
+	const isProActive = Boolean((window as any).openpdv?.templateGallery?.isProActive);
 
 	// Find the template being previewed
 	const previewTemplate =
@@ -133,20 +133,20 @@ export function GalleryGrid() {
 	})();
 
 	return (
-		<div className="wcpos:flex wcpos:flex-col wcpos:gap-6">
+		<div className="openpdv:flex openpdv:flex-col openpdv:gap-6">
 			{/* Your Templates section */}
 			<section>
 				{type === 'display' && !isProActive && (
-					<p className="wcpos:text-sm wcpos:text-gray-500">
+					<p className="openpdv:text-sm openpdv:text-gray-500">
 						{t('gallery.display_needs_pro')}
 					</p>
 				)}
-				<div className="wcpos:flex wcpos:items-center wcpos:gap-3 wcpos:mb-3">
-					<h2 className="wcpos:text-base wcpos:font-medium wcpos:text-gray-700 wcpos:m-0">
+				<div className="openpdv:flex openpdv:items-center openpdv:gap-3 openpdv:mb-3">
+					<h2 className="openpdv:text-base openpdv:font-medium openpdv:text-gray-700 openpdv:m-0">
 						{t('gallery.your_templates')}
 					</h2>
 					<a
-						href={`${adminUrl}/post-new.php?post_type=wcpos_template${type !== 'receipt' ? `&wcpos_type=${type}` : ''}`}
+						href={`${adminUrl}/post-new.php?post_type=wcpos_template${type !== 'receipt' ? `&open_pdv_type=${type}` : ''}`}
 						className="page-title-action"
 					>
 						{t('gallery.add_new')}
@@ -173,13 +173,13 @@ export function GalleryGrid() {
 			{/* Template Gallery section */}
 			{galleryTemplates.length > 0 && (
 				<section>
-					<h2 className="wcpos:text-base wcpos:font-medium wcpos:text-gray-700 wcpos:m-0">
+					<h2 className="openpdv:text-base openpdv:font-medium openpdv:text-gray-700 openpdv:m-0">
 						{t('gallery.template_gallery')}
 					</h2>
-					<p className="wcpos:text-sm wcpos:text-gray-500 wcpos:mt-1 wcpos:mb-3">
+					<p className="openpdv:text-sm openpdv:text-gray-500 openpdv:mt-1 openpdv:mb-3">
 						{t('gallery.description')}
 					</p>
-					<div className="wcpos:flex wcpos:gap-6">
+					<div className="openpdv:flex openpdv:gap-6">
 						<FilterSidebar
 							filters={filters}
 							showOutputFilters={type !== 'display'}
@@ -206,7 +206,7 @@ export function GalleryGrid() {
 									))}
 								</div>
 							) : (
-								<p className="wcpos:text-sm wcpos:text-gray-400 wcpos:py-4">
+								<p className="openpdv:text-sm openpdv:text-gray-400 openpdv:py-4">
 									{t('gallery.no_matches')}
 								</p>
 							)}

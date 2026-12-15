@@ -2,15 +2,15 @@
 /**
  * Sync status REST API controller.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Sync\Api;
-use WCPOS\WooCommercePOS\Sync\Endpoint_Permissions;
-use WCPOS\WooCommercePOS\Sync\Health;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Sync\Api;
+use OpenPDV\Sync\Endpoint_Permissions;
+use OpenPDV\Sync\Health;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -56,7 +56,7 @@ final class Status_Controller extends WP_REST_Controller {
 	 *
 	 * @return array<string, string[]> Route classifications.
 	 */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array( 'protocol_exempt' => array( '/wcpos/v2/status' ) );
 	}
 

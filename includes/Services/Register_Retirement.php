@@ -2,10 +2,10 @@
 /**
  * Optional register retirement contract.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /** Repositories supporting retirement keep names for history. */
 interface Register_Retirement {

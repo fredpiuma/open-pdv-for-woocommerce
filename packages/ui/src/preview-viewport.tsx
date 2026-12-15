@@ -129,9 +129,9 @@ export function PreviewViewport({
 			}
 			// Zero the UA body margin and hide overflow so the measurement
 			// reflects the document itself, not a transient scrollbar.
-			if (!doc.getElementById('wcpos-preview-reset')) {
+			if (!doc.getElementById('open-pdv-preview-reset')) {
 				const style = doc.createElement('style');
-				style.id = 'wcpos-preview-reset';
+				style.id = 'open-pdv-preview-reset';
 				style.textContent = 'html,body{margin:0;padding:0;overflow:hidden;}';
 				doc.head?.appendChild(style);
 			}
@@ -209,21 +209,21 @@ export function PreviewViewport({
 	};
 
 	const buttonClass =
-		'wcpos:flex wcpos:h-7 wcpos:w-7 wcpos:cursor-pointer wcpos:items-center wcpos:justify-center wcpos:border-0 wcpos:bg-transparent wcpos:text-base wcpos:leading-none wcpos:text-gray-700 wcpos:hover:bg-gray-100 wcpos:disabled:cursor-default wcpos:disabled:text-gray-300 wcpos:disabled:hover:bg-transparent';
+		'openpdv:flex openpdv:h-7 openpdv:w-7 openpdv:cursor-pointer openpdv:items-center openpdv:justify-center openpdv:border-0 openpdv:bg-transparent openpdv:text-base openpdv:leading-none openpdv:text-gray-700 openpdv:hover:bg-gray-100 openpdv:disabled:cursor-default openpdv:disabled:text-gray-300 openpdv:disabled:hover:bg-transparent';
 
 	return (
 		<div
 			className={classNames(
-				'wcpos:relative wcpos:flex wcpos:min-h-0 wcpos:flex-1 wcpos:flex-col wcpos:rounded wcpos:border wcpos:border-gray-200 wcpos:bg-gray-100',
+				'openpdv:relative openpdv:flex openpdv:min-h-0 openpdv:flex-1 openpdv:flex-col openpdv:rounded openpdv:border openpdv:border-gray-200 openpdv:bg-gray-100',
 				className
 			)}
 			{...props}
 		>
 			{/* A row of its own, so the controls never sit over the paper's corner. */}
-			<div className="wcpos:flex wcpos:shrink-0 wcpos:justify-end wcpos:px-2 wcpos:pt-2">
+			<div className="openpdv:flex openpdv:shrink-0 openpdv:justify-end openpdv:px-2 openpdv:pt-2">
 				<div
 					data-testid="preview-viewport-zoom-controls"
-					className="wcpos:inline-flex wcpos:items-stretch wcpos:overflow-hidden wcpos:rounded-md wcpos:border wcpos:border-gray-300 wcpos:bg-white/95 wcpos:shadow-sm"
+					className="openpdv:inline-flex openpdv:items-stretch openpdv:overflow-hidden openpdv:rounded-md openpdv:border openpdv:border-gray-300 openpdv:bg-white/95 openpdv:shadow-sm"
 				>
 					<button
 						type="button"
@@ -237,7 +237,7 @@ export function PreviewViewport({
 					</button>
 					<span
 						data-testid="preview-viewport-zoom-value"
-						className="wcpos:inline-flex wcpos:min-w-[44px] wcpos:items-center wcpos:justify-center wcpos:border-l wcpos:border-r wcpos:border-gray-200 wcpos:px-2 wcpos:text-xs wcpos:tabular-nums wcpos:text-gray-700"
+						className="openpdv:inline-flex openpdv:min-w-[44px] openpdv:items-center openpdv:justify-center openpdv:border-l openpdv:border-r openpdv:border-gray-200 openpdv:px-2 openpdv:text-xs openpdv:tabular-nums openpdv:text-gray-700"
 						role="status"
 						aria-label={`Zoom ${zoom}%`}
 						aria-live="polite"
@@ -259,11 +259,11 @@ export function PreviewViewport({
 			<div
 				ref={scrollAreaRef}
 				data-testid="preview-viewport-scroll-area"
-				className="wcpos:min-h-0 wcpos:flex-1 wcpos:overflow-auto wcpos:p-4"
+				className="openpdv:min-h-0 openpdv:flex-1 openpdv:overflow-auto openpdv:p-4"
 			>
 				<div
 					data-testid="preview-viewport-canvas-frame"
-					className="wcpos:mx-auto wcpos:overflow-hidden"
+					className="openpdv:mx-auto openpdv:overflow-hidden"
 					style={{
 						width: canvasW * scale,
 						height: canvasH * scale,

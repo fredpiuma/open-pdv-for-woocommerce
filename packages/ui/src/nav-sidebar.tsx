@@ -44,28 +44,28 @@ export function NavSidebar({
 		<aside
 			aria-label={ariaLabel}
 			className={[
-				'wcpos:w-56 wcpos:shrink-0 wcpos:border-r wcpos:border-gray-200 wcpos:bg-gray-50 wcpos:flex wcpos:flex-col',
+				'openpdv:w-56 openpdv:shrink-0 openpdv:border-r openpdv:border-gray-200 openpdv:bg-gray-50 openpdv:flex openpdv:flex-col',
 				// Visibility flips after the slide-out, so a closed overlay leaves the tab order.
-				overlay ? 'wcpos:transition-[margin,visibility]' : 'wcpos:transition-[margin]',
-				'wcpos:duration-300 wcpos:ease-in-out',
-				'wcpos:lg:ml-0',
-				isOpen ? 'wcpos:ml-0' : 'wcpos:-ml-56',
+				overlay ? 'openpdv:transition-[margin,visibility]' : 'openpdv:transition-[margin]',
+				'openpdv:duration-300 openpdv:ease-in-out',
+				'openpdv:lg:ml-0',
+				isOpen ? 'openpdv:ml-0' : 'openpdv:-ml-56',
 				overlay &&
-					'wcpos:fixed wcpos:top-[var(--wp-admin--admin-bar--height,0px)] wcpos:bottom-0 wcpos:left-0 wcpos:z-[9992] wcpos:lg:static wcpos:lg:top-auto wcpos:lg:z-auto',
-				overlay && !isOpen && 'wcpos:invisible wcpos:lg:visible',
+					'openpdv:fixed openpdv:top-[var(--wp-admin--admin-bar--height,0px)] openpdv:bottom-0 openpdv:left-0 openpdv:z-[9992] openpdv:lg:static openpdv:lg:top-auto openpdv:lg:z-auto',
+				overlay && !isOpen && 'openpdv:invisible openpdv:lg:visible',
 			]
 				.filter(Boolean)
 				.join(' ')}
 		>
 			{/* Logo + title */}
-			<div className="wcpos:flex wcpos:items-center wcpos:gap-3 wcpos:px-4 wcpos:border-b wcpos:border-gray-200 wcpos:h-12">
+			<div className="openpdv:flex openpdv:items-center openpdv:gap-3 openpdv:px-4 openpdv:border-b openpdv:border-gray-200 openpdv:h-12">
 				{brand}
 				{onClose && (
 					<button
 						type="button"
 						aria-label={closeLabel}
 						onClick={onClose}
-						className="wcpos:lg:hidden wcpos:ml-auto wcpos:p-2 wcpos:rounded-md wcpos:text-lg wcpos:leading-none wcpos:text-gray-600 wcpos:hover:bg-gray-100"
+						className="openpdv:lg:hidden openpdv:ml-auto openpdv:p-2 openpdv:rounded-md openpdv:text-lg openpdv:leading-none openpdv:text-gray-600 openpdv:hover:bg-gray-100"
 					>
 						&times;
 					</button>
@@ -73,10 +73,10 @@ export function NavSidebar({
 			</div>
 
 			{/* Nav groups */}
-			<div className="wcpos:flex-1 wcpos:overflow-y-auto wcpos:py-2">{children}</div>
+			<div className="openpdv:flex-1 openpdv:overflow-y-auto openpdv:py-2">{children}</div>
 
 			{foot && (
-				<div className="wcpos:border-t wcpos:border-gray-200 wcpos:px-4 wcpos:py-3">{foot}</div>
+				<div className="openpdv:border-t openpdv:border-gray-200 openpdv:px-4 openpdv:py-3">{foot}</div>
 			)}
 		</aside>
 	);
@@ -92,7 +92,7 @@ export function NavSidebar({
 					aria-hidden="true"
 					data-testid="nav-backdrop"
 					onClick={onClose}
-					className="wcpos:fixed wcpos:inset-0 wcpos:z-[9991] wcpos:bg-black/40 wcpos:lg:hidden"
+					className="openpdv:fixed openpdv:inset-0 openpdv:z-[9991] openpdv:bg-black/40 openpdv:lg:hidden"
 				/>
 			)}
 		</>

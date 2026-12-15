@@ -23,7 +23,7 @@ import {
 	TableHeader,
 	TableHeaderRow,
 	TableRow,
-} from '@wcpos/ui';
+} from '@open-pdv/ui';
 
 import GatewayModal from './gateway-modal';
 import OrderStatusSelect from './order-status-select';
@@ -118,27 +118,27 @@ function GatewayRow({ item, index, data, mutate, onEditGateway }: GatewayRowProp
 		<TableRow
 			ref={rowRef}
 			className={classNames(
-				'wcpos:relative',
-				isDragging && 'wcpos:opacity-50',
-				index % 2 !== 0 && 'wcpos:bg-gray-50'
+				'openpdv:relative',
+				isDragging && 'openpdv:opacity-50',
+				index % 2 !== 0 && 'openpdv:bg-gray-50'
 			)}
 		>
 			{closestEdge && (
 				<TableCell
 					colSpan={7}
 					className={classNames(
-						'wcpos:absolute wcpos:left-0 wcpos:right-0 wcpos:h-0.5 wcpos:bg-wp-admin-theme-color wcpos:p-0',
-						closestEdge === 'top' ? 'wcpos:top-0' : 'wcpos:bottom-0'
+						'openpdv:absolute openpdv:left-0 openpdv:right-0 openpdv:h-0.5 openpdv:bg-wp-admin-theme-color openpdv:p-0',
+						closestEdge === 'top' ? 'openpdv:top-0' : 'openpdv:bottom-0'
 					)}
 				/>
 			)}
 			<TableCell
 				ref={dragHandleRef}
-				className="wcpos:pl-3 wcpos:pr-1 wcpos:whitespace-nowrap wcpos:cursor-grab wcpos:w-8"
+				className="openpdv:pl-3 openpdv:pr-1 openpdv:whitespace-nowrap openpdv:cursor-grab openpdv:w-8"
 			>
-				<DragIcon className="wcpos:w-5 wcpos:h-5 wcpos:text-gray-400 wcpos:fill-current" />
+				<DragIcon className="openpdv:w-5 openpdv:h-5 openpdv:text-gray-400 openpdv:fill-current" />
 			</TableCell>
-			<TableCell className="wcpos:whitespace-nowrap wcpos:text-center">
+			<TableCell className="openpdv:whitespace-nowrap openpdv:text-center">
 				<input
 					type="radio"
 					value={item.id}
@@ -150,15 +150,15 @@ function GatewayRow({ item, index, data, mutate, onEditGateway }: GatewayRowProp
 					}}
 				/>
 			</TableCell>
-			<TableCell className="wcpos:text-ellipsis wcpos:overflow-hidden wcpos:whitespace-nowrap">
+			<TableCell className="openpdv:text-ellipsis openpdv:overflow-hidden openpdv:whitespace-nowrap">
 				<strong>{item.title}</strong>
 				{item.enabled && item.needs_setup === true && (
 					// Zero intrinsic width so the note wraps in the column the name sets, never widening it.
-					<div className="wcpos:w-0 wcpos:min-w-full wcpos:whitespace-normal wcpos:text-xs wcpos:text-gray-500">
+					<div className="openpdv:w-0 openpdv:min-w-full openpdv:whitespace-normal openpdv:text-xs openpdv:text-gray-500">
 						{t('checkout.gateway_settings_unfinished')}{' '}
 						<a
 							href={wooSettingsUrl}
-							className="wcpos:text-wp-admin-theme-color wcpos:hover:underline"
+							className="openpdv:text-wp-admin-theme-color openpdv:hover:underline"
 						>
 							{t('checkout.open_settings')}
 						</a>
@@ -166,11 +166,11 @@ function GatewayRow({ item, index, data, mutate, onEditGateway }: GatewayRowProp
 				)}
 			</TableCell>
 			<TableCell>
-				<span className="wcpos:block wcpos:max-w-44 wcpos:truncate" title={item.id}>
+				<span className="openpdv:block openpdv:max-w-44 openpdv:truncate" title={item.id}>
 					{item.id}
 				</span>
 			</TableCell>
-			<TableCell className="wcpos:whitespace-nowrap wcpos:text-center">
+			<TableCell className="openpdv:whitespace-nowrap openpdv:text-center">
 				<Toggle
 					aria-label={item.title}
 					checked={item.enabled}
@@ -185,7 +185,7 @@ function GatewayRow({ item, index, data, mutate, onEditGateway }: GatewayRowProp
 					}}
 				/>
 			</TableCell>
-			<TableCell className="wcpos:whitespace-nowrap">
+			<TableCell className="openpdv:whitespace-nowrap">
 				<OrderStatusSelect
 					selectedStatus={item.order_status || 'wc-completed'}
 					onChange={(value) => {
@@ -199,17 +199,17 @@ function GatewayRow({ item, index, data, mutate, onEditGateway }: GatewayRowProp
 					}}
 				/>
 			</TableCell>
-			<TableCell className="wcpos:whitespace-nowrap wcpos:text-right">
+			<TableCell className="openpdv:whitespace-nowrap openpdv:text-right">
 				<DropdownMenu
 					label={item.title}
 					trigger={
 						<span
 							className={classNames(
-								'wcpos:inline-flex wcpos:items-center wcpos:justify-center wcpos:rounded-md wcpos:border wcpos:border-gray-300 wcpos:bg-white wcpos:px-2 wcpos:py-1.5 wcpos:text-gray-700 wcpos:hover:bg-gray-50'
+								'openpdv:inline-flex openpdv:items-center openpdv:justify-center openpdv:rounded-md openpdv:border openpdv:border-gray-300 openpdv:bg-white openpdv:px-2 openpdv:py-1.5 openpdv:text-gray-700 openpdv:hover:bg-gray-50'
 							)}
 							aria-label={t('common.settings')}
 						>
-							<MoreVerticalIcon className="wcpos:w-4 wcpos:h-4 wcpos:fill-current" />
+							<MoreVerticalIcon className="openpdv:w-4 openpdv:h-4 openpdv:fill-current" />
 						</span>
 					}
 				>
@@ -279,14 +279,14 @@ function Gateways() {
 				<TableHeader>
 					<TableHeaderRow>
 						<TableHead scope="col" />
-						<TableHead scope="col" className="wcpos:text-center" data-testid="gateways-th-default">
+						<TableHead scope="col" className="openpdv:text-center" data-testid="gateways-th-default">
 							{t('common.default')}
 						</TableHead>
 						<TableHead scope="col" data-testid="gateways-th-gateway">
 							{t('common.gateway')}
 						</TableHead>
 						<TableHead scope="col">{t('checkout.gateway_id')}</TableHead>
-						<TableHead scope="col" className="wcpos:text-center" data-testid="gateways-th-enabled">
+						<TableHead scope="col" className="openpdv:text-center" data-testid="gateways-th-enabled">
 							{t('common.enabled')}
 						</TableHead>
 						<TableHead scope="col">{t('checkout.order_status')}</TableHead>

@@ -8,7 +8,7 @@ interface PreviewToggleProps {
 	onToggle: (source: 'sample' | 'order') => void;
 }
 
-const base = 'wcpos:px-2.5 wcpos:py-1 wcpos:text-xs wcpos:font-medium wcpos:transition-colors';
+const base = 'openpdv:px-2.5 openpdv:py-1 openpdv:text-xs openpdv:font-medium openpdv:transition-colors';
 
 function pillProps(
 	isActive: boolean,
@@ -16,14 +16,14 @@ function pillProps(
 ): { className: string; style?: CSSProperties } {
 	if (isActive) {
 		return {
-			className: `${base} wcpos:text-white`,
+			className: `${base} openpdv:text-white`,
 			style: { backgroundColor: 'var(--wp-admin-theme-color, #007cba)' },
 		};
 	}
 	if (isDisabled) {
-		return { className: `${base} wcpos:text-slate-300 wcpos:cursor-not-allowed` };
+		return { className: `${base} openpdv:text-slate-300 openpdv:cursor-not-allowed` };
 	}
-	return { className: `${base} wcpos:text-slate-500 wcpos:cursor-pointer` };
+	return { className: `${base} openpdv:text-slate-500 openpdv:cursor-pointer` };
 }
 
 export function PreviewToggle({ source, disabled, onToggle }: PreviewToggleProps) {
@@ -32,7 +32,7 @@ export function PreviewToggle({ source, disabled, onToggle }: PreviewToggleProps
 
 	return (
 		<div
-			className="wcpos:flex wcpos:bg-slate-100 wcpos:rounded wcpos:border wcpos:border-slate-200 wcpos:overflow-hidden"
+			className="openpdv:flex openpdv:bg-slate-100 openpdv:rounded openpdv:border openpdv:border-slate-200 openpdv:overflow-hidden"
 			role="radiogroup"
 			aria-label={t('modal.preview_source')}
 		>

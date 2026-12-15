@@ -9,9 +9,9 @@
  * @copyright    2021 smiley
  * @license      Apache-2.0
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Common;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Common;
 
-use WCPOS\Vendor\chillerlan\QRCode\QRCodeException;
+use OpenPDV\Vendor\chillerlan\QRCode\QRCodeException;
 use function sprintf;
 /**
  * ISO/IEC 18004:2000 - 8.4.1 Extended Channel Interpretation (ECI) Mode

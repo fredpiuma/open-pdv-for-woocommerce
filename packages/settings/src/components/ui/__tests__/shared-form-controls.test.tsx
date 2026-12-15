@@ -11,9 +11,9 @@ import {
 	Toggle,
 	Tooltip,
 	type OptionProps,
-} from '@wcpos/ui';
+} from '@open-pdv/ui';
 
-describe('shared form controls from @wcpos/ui', () => {
+describe('shared form controls from @open-pdv/ui', () => {
 	it('renders a toggle switch and calls onChange with the next checked state', () => {
 		const onChange = vi.fn();
 		render(<Toggle checked={false} onChange={onChange} label="Enable feature" />);
@@ -37,7 +37,7 @@ describe('shared form controls from @wcpos/ui', () => {
 
 		const checkbox = screen.getByRole('checkbox', { name: 'Accept' });
 		expect(checkbox).toBeDisabled();
-		expect(checkbox.className).toContain('wcpos:cursor-not-allowed');
+		expect(checkbox.className).toContain('openpdv:cursor-not-allowed');
 	});
 
 	it('renders text inputs and text areas with visual and ARIA error states', () => {
@@ -49,10 +49,10 @@ describe('shared form controls from @wcpos/ui', () => {
 		);
 
 		expect(screen.getByRole('textbox', { name: 'Name' }).className).toContain(
-			'wcpos:border-red-300'
+			'openpdv:border-red-300'
 		);
 		expect(screen.getByRole('textbox', { name: 'Notes' }).className).toContain(
-			'wcpos:border-red-300'
+			'openpdv:border-red-300'
 		);
 		expect(screen.getByRole('textbox', { name: 'Name' })).toHaveAttribute('aria-invalid', 'true');
 		expect(screen.getByRole('textbox', { name: 'Notes' })).toHaveAttribute('aria-invalid', 'true');
@@ -107,8 +107,8 @@ describe('shared form controls from @wcpos/ui', () => {
 		);
 
 		const select = screen.getByRole('combobox', { name: 'Template' });
-		expect(select).toHaveClass('wcpos:pl-2.5', 'wcpos:pr-6');
-		expect(select).not.toHaveClass('wcpos:px-2.5');
+		expect(select).toHaveClass('openpdv:pl-2.5', 'openpdv:pr-6');
+		expect(select).not.toHaveClass('openpdv:px-2.5');
 	});
 
 	it('renders modal content only when open', () => {

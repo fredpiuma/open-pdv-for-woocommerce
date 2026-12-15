@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Masterminds\HTML5;
+namespace OpenPDV\Vendor\Masterminds\HTML5;
 
 /**
  * The base exception for the HTML5 project.

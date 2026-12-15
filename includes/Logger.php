@@ -2,10 +2,10 @@
 /**
  * Logger.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 use function is_string;
 
@@ -15,7 +15,7 @@ use function is_string;
  * NOTE: do not put any SQL queries in this class, eg: options table lookup
  */
 class Logger {
-	public const WC_LOG_FILENAME = 'woocommerce-pos';
+	public const WC_LOG_FILENAME = 'open-pdv-for-woocommerce';
 
 	/**
 	 * Logger instance.
@@ -217,11 +217,11 @@ class Logger {
 	 * @param string $message The formatted message to write.
 	 *
 	 * @return bool Whether the message was written, so callers can mirror the
-	 *              `wcpos_logging` decision instead of re-applying it.
+	 *              `open_pdv_logging` decision instead of re-applying it.
 	 */
 	private static function write_log( string $message ): bool {
-		$filtered = apply_filters( 'wcpos_logging', true, $message );
-		$filtered = apply_filters_deprecated( 'woocommerce_pos_logging', array( $filtered, $message ), '2.0.0', 'wcpos_logging' );
+		$filtered = apply_filters( 'open_pdv_logging', true, $message );
+		$filtered = apply_filters_deprecated( 'open_pdv_logging', array( $filtered, $message ), '2.0.0', 'open_pdv_logging' );
 		if ( ! $filtered ) {
 			return false;
 		}

@@ -5,10 +5,10 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib\TrueType;
+namespace OpenPDV\Vendor\FontLib\TrueType;
 
 use Countable;
-use WCPOS\Vendor\FontLib\BinaryStream;
+use OpenPDV\Vendor\FontLib\BinaryStream;
 use Iterator;
 use OutOfBoundsException;
 /**

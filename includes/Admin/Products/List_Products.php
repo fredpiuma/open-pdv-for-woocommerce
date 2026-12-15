@@ -6,14 +6,14 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com.au>
  *
- * @see     http://www.wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin\Products;
+namespace OpenPDV\Admin\Products;
 
 use WC_Product;
-use WCPOS\WooCommercePOS\Services\Settings;
+use OpenPDV\Services\Settings;
 use WP_Query;
 
 /**
@@ -43,9 +43,9 @@ class List_Products {
 
 		// visibility options.
 		$this->options = array(
-			''            => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS & Online', 'woocommerce-pos' ),
-			'pos_only'    => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Only', 'woocommerce-pos' ),
-			'online_only' => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'Online Only', 'woocommerce-pos' ),
+			''            => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS & Online', 'open-pdv-for-woocommerce' ),
+			'pos_only'    => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Only', 'open-pdv-for-woocommerce' ),
+			'online_only' => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'Online Only', 'open-pdv-for-woocommerce' ),
 		);
 
 		if ( $this->barcode_field && ! \in_array( $this->barcode_field, Single_Product::get_excluded_barcode_fields(), true ) ) {
@@ -90,9 +90,9 @@ class List_Products {
 		woocommerce_wp_text_input(
 			array(
 				'id'          => $this->barcode_field,
-				'label'       => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Barcode', 'woocommerce-pos' ),
+				'label'       => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Barcode', 'open-pdv-for-woocommerce' ),
 				'desc_tip'    => 'true',
-				'description' => __( 'Product barcode used at the point of sale', 'woocommerce-pos' ),
+				'description' => __( 'Product barcode used at the point of sale', 'open-pdv-for-woocommerce' ),
 			)
 		);
 	}
@@ -119,8 +119,8 @@ class List_Products {
 		global $wpdb;
 
 		$visibility_filters = array(
-			'pos_only'    => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Only', 'woocommerce-pos' ),
-			'online_only' => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'Online Only', 'woocommerce-pos' ),
+			'pos_only'    => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Only', 'open-pdv-for-woocommerce' ),
+			'online_only' => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'Online Only', 'open-pdv-for-woocommerce' ),
 		);
 
 		if ( ! empty( $_GET['pos_visibility'] ) ) {
@@ -321,7 +321,7 @@ class List_Products {
 				$selected = 'online_only';
 			}
 
-			echo '<div class="hidden" id="woocommerce_pos_inline_' . esc_attr( (string) $post_id ) . '" data-visibility="' . esc_attr( $selected ) . '"></div>';
+			echo '<div class="hidden" id="open_pdv_inline_' . esc_attr( (string) $post_id ) . '" data-visibility="' . esc_attr( $selected ) . '"></div>';
 		}
 	}
 

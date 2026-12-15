@@ -2,16 +2,16 @@
 /**
  * Sales Receipt Template.
  *
- * This template can be overridden by copying it to yourtheme/woocommerce-pos/receipt.php.
+ * This template can be overridden by copying it to yourtheme/open-pdv-for-woocommerce/receipt.php.
  * HOWEVER, this is not recommended — don't be surprised if your POS breaks.
  *
  * Available variables (always set before this file is included):
  *   $receipt_data — Array with all receipt information (store, meta, lines, totals, etc.)
  *   $order        — WC_Abstract_Order object for this receipt
  *
- * See the WCPOS documentation for the full $receipt_data structure.
+ * See the Open PDV documentation for the full $receipt_data structure.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- Template files use short variable names by convention.
@@ -132,7 +132,7 @@ $i18n = $receipt_data['i18n'] ?? array();
 			body { background: #fff; }
 		}
 	</style>
-	<?php do_action( 'wcpos_receipt_head' ); ?>
+	<?php do_action( 'open_pdv_receipt_head' ); ?>
 </head>
 <body>
 
@@ -181,13 +181,13 @@ $i18n = $receipt_data['i18n'] ?? array();
 			<?php
 			$doc_label = $receipt_data['fiscal']['document_label'] ?? '';
 			if ( '' === $doc_label ) {
-				$doc_label = $i18n['receipt'] ?? __( 'Receipt', 'woocommerce-pos' );
+				$doc_label = $i18n['receipt'] ?? __( 'Receipt', 'open-pdv-for-woocommerce' );
 			}
 			?>
 			<div class="meta-label"><?php echo esc_html( $doc_label ); ?></div>
 <?php
 if ( ! empty( $receipt_data['fiscal']['is_refund_document'] ) && ! empty( $receipt_data['fiscal']['corrects'] ) ) {
-	echo '<div class="meta-line" style="text-align: center;">' . esc_html( ( $i18n['corrects'] ?? /* translators: Receipt label preceding the identity of the sale corrected by a refund. */ __( 'Corrects', 'woocommerce-pos' ) ) . ' ' . $receipt_data['fiscal']['corrects'] ) . '</div>';
+	echo '<div class="meta-line" style="text-align: center;">' . esc_html( ( $i18n['corrects'] ?? /* translators: Receipt label preceding the identity of the sale corrected by a refund. */ __( 'Corrects', 'open-pdv-for-woocommerce' ) ) . ' ' . $receipt_data['fiscal']['corrects'] ) . '</div>';
 }
 ?>
 
@@ -200,11 +200,11 @@ if ( ! empty( $receipt_data['fiscal']['is_refund_document'] ) && ! empty( $recei
 			<?php endif; ?>
 
 			<?php if ( ! empty( $receipt_data['cashier']['name'] ) ) : ?>
-				<div class="meta-line"><?php echo esc_html( $i18n['cashier'] ?? __( 'Cashier', 'woocommerce-pos' ) ); ?>: <?php echo esc_html( $receipt_data['cashier']['name'] ); ?></div>
+				<div class="meta-line"><?php echo esc_html( $i18n['cashier'] ?? __( 'Cashier', 'open-pdv-for-woocommerce' ) ); ?>: <?php echo esc_html( $receipt_data['cashier']['name'] ); ?></div>
 			<?php endif; ?>
 
 			<?php if ( ! empty( $receipt_data['customer']['name'] ) ) : ?>
-				<div class="meta-line"><?php echo esc_html( $i18n['customer'] ?? __( 'Customer', 'woocommerce-pos' ) ); ?>: <?php echo esc_html( $receipt_data['customer']['name'] ); ?></div>
+				<div class="meta-line"><?php echo esc_html( $i18n['customer'] ?? __( 'Customer', 'open-pdv-for-woocommerce' ) ); ?>: <?php echo esc_html( $receipt_data['customer']['name'] ); ?></div>
 			<?php endif; ?>
 
 			<?php if ( ! empty( $receipt_data['customer']['tax_ids'] ) ) : ?>
@@ -224,9 +224,9 @@ if ( ! empty( $receipt_data['fiscal']['is_refund_document'] ) && ! empty( $recei
 	<table class="items">
 		<thead>
 			<tr>
-				<th><?php echo esc_html( $i18n['item_short'] ?? __( 'Item', 'woocommerce-pos' ) ); ?></th>
-				<th class="num"><?php echo esc_html( $i18n['qty_short'] ?? __( 'Qty', 'woocommerce-pos' ) ); ?></th>
-				<th class="num"><?php echo esc_html( $i18n['total'] ?? __( 'Total', 'woocommerce-pos' ) ); ?></th>
+				<th><?php echo esc_html( $i18n['item_short'] ?? __( 'Item', 'open-pdv-for-woocommerce' ) ); ?></th>
+				<th class="num"><?php echo esc_html( $i18n['qty_short'] ?? __( 'Qty', 'open-pdv-for-woocommerce' ) ); ?></th>
+				<th class="num"><?php echo esc_html( $i18n['total'] ?? __( 'Total', 'open-pdv-for-woocommerce' ) ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -313,7 +313,7 @@ if ( ! empty( $receipt_data['fiscal']['is_refund_document'] ) && ! empty( $recei
 				<span class="amount">-<?php echo wp_kses_post( wc_price( $refund_total, $currency_args ) ); ?></span>
 			</div>
 			<div class="totals-row net" style="display: flex; justify-content: space-between;">
-				<span><?php echo esc_html( $i18n['net_total'] ?? __( 'Net Total', 'woocommerce-pos' ) ); ?></span>
+				<span><?php echo esc_html( $i18n['net_total'] ?? __( 'Net Total', 'open-pdv-for-woocommerce' ) ); ?></span>
 				<span class="amount"><?php echo wp_kses_post( wc_price( $receipt_data['totals']['net_total'] ?? 0, $currency_args ) ); ?></span>
 			</div>
 		<?php endif; ?>
@@ -322,7 +322,7 @@ if ( ! empty( $receipt_data['fiscal']['is_refund_document'] ) && ! empty( $recei
 	<!-- Refunds -->
 	<?php if ( ! empty( $receipt_data['refunds'] ) ) : ?>
 		<div class="card refunds">
-			<div class="card-label"><?php echo esc_html( $i18n['returned_items'] ?? __( 'Returned Items', 'woocommerce-pos' ) ); ?></div>
+			<div class="card-label"><?php echo esc_html( $i18n['returned_items'] ?? __( 'Returned Items', 'open-pdv-for-woocommerce' ) ); ?></div>
 			<?php foreach ( $receipt_data['refunds'] as $refund ) : ?>
 				<div class="row" style="display: flex; justify-content: space-between; gap: 12px;">
 					<div>
@@ -352,7 +352,7 @@ if ( ! empty( $receipt_data['fiscal']['is_refund_document'] ) && ! empty( $recei
 	<!-- Payments -->
 	<?php if ( ! empty( $receipt_data['payments'] ) ) : ?>
 		<div class="payments">
-			<div class="payments-label"><?php echo esc_html( ! empty( $receipt_data['fiscal']['is_refund_document'] ) ? ( $i18n['refunded_to'] ?? /* translators: Refund receipt payment-section heading identifying where money was returned. */ __( 'Refunded to', 'woocommerce-pos' ) ) : ( $i18n['paid'] ?? /* translators: Receipt payment-section heading for amounts already paid by the customer. */ __( 'Paid', 'woocommerce-pos' ) ) ); ?></div>
+			<div class="payments-label"><?php echo esc_html( ! empty( $receipt_data['fiscal']['is_refund_document'] ) ? ( $i18n['refunded_to'] ?? /* translators: Refund receipt payment-section heading identifying where money was returned. */ __( 'Refunded to', 'open-pdv-for-woocommerce' ) ) : ( $i18n['paid'] ?? /* translators: Receipt payment-section heading for amounts already paid by the customer. */ __( 'Paid', 'open-pdv-for-woocommerce' ) ) ); ?></div>
 			<?php foreach ( $receipt_data['payments'] as $payment ) : ?>
 				<div class="payment-row" style="display: flex; justify-content: space-between;">
 					<span><strong><?php echo esc_html( $payment['method_title'] ?? '' ); ?></strong></span>
@@ -360,11 +360,11 @@ if ( ! empty( $receipt_data['fiscal']['is_refund_document'] ) && ! empty( $recei
 				</div>
 				<?php if ( ! empty( $payment['tendered'] ) && (float) $payment['tendered'] > 0 ) : ?>
 					<div class="payment-sub" style="display: flex; justify-content: space-between;">
-						<span><?php echo esc_html( $i18n['tendered'] ?? /* translators: Standalone receipt/payment label meaning money received from the customer at checkout. Use the target-language equivalent of "Received" as a concise label; do not use wording that means "Amount paid/deposited", and do not use procurement tender/bid language. */ __( 'Tendered', 'woocommerce-pos' ) ); ?></span>
+						<span><?php echo esc_html( $i18n['tendered'] ?? /* translators: Standalone receipt/payment label meaning money received from the customer at checkout. Use the target-language equivalent of "Received" as a concise label; do not use wording that means "Amount paid/deposited", and do not use procurement tender/bid language. */ __( 'Tendered', 'open-pdv-for-woocommerce' ) ); ?></span>
 						<span class="amount"><?php echo wp_kses_post( wc_price( $payment['tendered'], $currency_args ) ); ?></span>
 					</div>
 					<div class="payment-sub" style="display: flex; justify-content: space-between;">
-						<span><?php echo esc_html( $i18n['change'] ?? /* translators: Receipt/payment label for cash returned to the customer when the received amount is greater than the total; not "change" meaning modify. */ __( 'Change', 'woocommerce-pos' ) ); ?></span>
+						<span><?php echo esc_html( $i18n['change'] ?? /* translators: Receipt/payment label for cash returned to the customer when the received amount is greater than the total; not "change" meaning modify. */ __( 'Change', 'open-pdv-for-woocommerce' ) ); ?></span>
 						<span class="amount"><?php echo wp_kses_post( wc_price( $payment['change'] ?? 0, $currency_args ) ); ?></span>
 					</div>
 				<?php endif; ?>
@@ -374,9 +374,9 @@ if ( ! empty( $receipt_data['fiscal']['is_refund_document'] ) && ! empty( $recei
 
 	<!-- Footer -->
 	<?php
-	// Pro feature: store.personal_notes and store.footer_imprint are available when using the WCPOS Pro Stores add-on.
+	// Pro feature: store.personal_notes and store.footer_imprint are available when using the Open PDV Pro Stores add-on.
 	$personal_notes = $receipt_data['store']['personal_notes'] ?? '';
-	$thank_you      = $i18n['thank_you_purchase'] ?? __( 'Thank you for your purchase!', 'woocommerce-pos' );
+	$thank_you      = $i18n['thank_you_purchase'] ?? __( 'Thank you for your purchase!', 'open-pdv-for-woocommerce' );
 	$footer_text    = '' !== $personal_notes ? $personal_notes : $thank_you;
 	?>
 	<div class="footer"><?php echo wp_kses_post( nl2br( $footer_text ) ); ?></div>

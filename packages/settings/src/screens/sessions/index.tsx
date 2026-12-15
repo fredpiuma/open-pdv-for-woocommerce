@@ -25,7 +25,7 @@ type PendingConfirm =
 	| null;
 
 function getCurrentUserId(): number | null {
-	const id = (window as any)?.wcpos?.settings?.currentUserId;
+	const id = (window as any)?.openpdv?.settings?.currentUserId;
 	if (typeof id === 'number' && id > 0) return id;
 	return null;
 }
@@ -180,8 +180,8 @@ function Sessions() {
 	}, [pendingConfirm]);
 
 	return (
-		<div className="wcpos:p-4">
-			<div className="wcpos:mb-3" data-testid="sessions-manage-description">
+		<div className="openpdv:p-4">
+			<div className="openpdv:mb-3" data-testid="sessions-manage-description">
 				<Notice status="info" isDismissible={false}>
 					{t('sessions.manage_description')}
 				</Notice>
@@ -190,8 +190,8 @@ function Sessions() {
 			{users.length === 0 ? (
 				<Notice status="info">{t('sessions.no_active_sessions')}</Notice>
 			) : (
-				<div className="wcpos:grid wcpos:grid-cols-[minmax(0,18rem)_1fr] wcpos:gap-4 wcpos:min-h-[32rem]">
-					<aside className="wcpos:border-r wcpos:border-gray-200 wcpos:pr-4">
+				<div className="openpdv:grid openpdv:grid-cols-[minmax(0,18rem)_1fr] openpdv:gap-4 openpdv:min-h-[32rem]">
+					<aside className="openpdv:border-r openpdv:border-gray-200 openpdv:pr-4">
 						<UserList
 							users={users}
 							selectedUserId={effectiveSelectedUserId}
@@ -226,7 +226,7 @@ function Sessions() {
 								}
 							/>
 						) : (
-							<div className="wcpos:flex wcpos:h-full wcpos:items-center wcpos:justify-center wcpos:text-sm wcpos:text-gray-500">
+							<div className="openpdv:flex openpdv:h-full openpdv:items-center openpdv:justify-center openpdv:text-sm openpdv:text-gray-500">
 								{t('sessions.select_user')}
 							</div>
 						)}

@@ -2,20 +2,20 @@
 /**
  * Register closure REST resource.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Services\Store_Reach;
-use WCPOS\WooCommercePOS\API\V1\Raw_Response;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Closure_Csv;
-use WCPOS\WooCommercePOS\Services\Closure_Store;
-use WCPOS\WooCommercePOS\Services\Credential_Lockout;
-use WCPOS\WooCommercePOS\Services\Pos_Order_Audit;
-use WCPOS\WooCommercePOS\Services\Register_Session_Store;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Services\Store_Reach;
+use OpenPDV\API\V1\Raw_Response;
+use OpenPDV\Logger;
+use OpenPDV\Services\Closure_Csv;
+use OpenPDV\Services\Closure_Store;
+use OpenPDV\Services\Credential_Lockout;
+use OpenPDV\Services\Pos_Order_Audit;
+use OpenPDV\Services\Register_Session_Store;
+use OpenPDV\Sync\Pos_Uuid;
 use WP_Error;
 use WP_REST_Response;
 
@@ -55,7 +55,7 @@ class Closures_Controller extends \WP_REST_Controller {
 	}
 
 	/** Offline replay and cookie requests do not require a protocol claim. */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		// `/closures` covers `/closures/export` by slash-prefix match, so the
 		// admin screen's cookie request needs no protocol claim and no new entry.
 		return array( 'protocol_exempt' => array( '/wcpos/v2/closures' ) );
@@ -68,8 +68,8 @@ class Closures_Controller extends \WP_REST_Controller {
 	 */
 	public function permissions_check( $request ) {
 		$route = strtolower( rtrim( $request->get_route(), '/' ) );
-		// WCPOS access is the floor for every method, so no capability grants a route on its own.
-		$required = array( 'access_woocommerce_pos' );
+		// Open PDV access is the floor for every method, so no capability grants a route on its own.
+		$required = array( 'access_open_pdv' );
 		if ( '/recount' === substr( $route, -8 ) ) {
 			// A supplied override is authenticated in dispatch before reading the document.
 			if ( ! $request->has_param( 'approval' ) ) {
@@ -136,7 +136,7 @@ class Closures_Controller extends \WP_REST_Controller {
 			if ( '/recount' === substr( $route, -8 ) && ! current_user_can( 'manage_woocommerce_pos_closures' ) ) {
 				$approval = $request['approval'];
 				if ( ! is_array( $approval ) || ! is_string( $approval['username'] ?? null ) || ! is_string( $approval['password'] ?? null ) ) {
-					return $this->error( 'wcpos_recount_approval_invalid', 403 );
+					return $this->error( 'open_pdv_recount_approval_invalid', 403 );
 				}
 				// The POS login page's lockout counts the attempt before the password, so a locked account learns nothing.
 				// Bucketed as wp_authenticate() sanitizes the name, so no spelling of an account escapes it.
@@ -148,11 +148,11 @@ class Closures_Controller extends \WP_REST_Controller {
 				$user = wp_authenticate( $approval['username'], $approval['password'] );
 				if ( is_wp_error( $user ) ) {
 					Credential_Lockout::record_failure( $identifier );
-					return $this->error( 'wcpos_recount_approval_invalid', 403 );
+					return $this->error( 'open_pdv_recount_approval_invalid', 403 );
 				}
 				if ( ! user_can( $user, 'manage_woocommerce_pos_closures' ) ) {
 					Credential_Lockout::release_attempt( $identifier, $attempt );
-					return $this->error( 'wcpos_recount_approval_forbidden', 403 );
+					return $this->error( 'open_pdv_recount_approval_forbidden', 403 );
 				}
 				Credential_Lockout::clear( $identifier );
 				$approver_id = $user->ID;
@@ -162,14 +162,14 @@ class Closures_Controller extends \WP_REST_Controller {
 				$row = $store->get( $id );
 				// Out of reach answers exactly as absent, before any print, recount or correction read.
 				if ( ! $row || ! Store_Reach::for_request( $request )->admits( $row['store_id'] ) ) {
-					return $this->error( 'wcpos_closure_not_found', 404 );
+					return $this->error( 'open_pdv_closure_not_found', 404 );
 				}
 				if ( '/print' === substr( $route, -6 ) ) {
 					try {
 						$row = $store->record_print( $id );
 					} catch ( \RuntimeException $error ) {
 						Logger::warning( $error->getMessage(), array( 'closure_id' => $id ) );
-						return $this->error( 'wcpos_closure_write_failed', 500 );
+						return $this->error( 'open_pdv_closure_write_failed', 500 );
 					}
 					if ( $row ) {
 						$store->log_printed( $row );
@@ -226,26 +226,26 @@ class Closures_Controller extends \WP_REST_Controller {
 			}
 			// An id-only replay of a closure that is absent (or hidden) answers like a hidden one.
 			if ( null === $request->get_param( 'session_id' ) ) {
-				return $this->error( 'wcpos_closure_not_found', 404 );
+				return $this->error( 'open_pdv_closure_not_found', 404 );
 			}
 			$fields = $this->fields( $request );
 			if ( is_wp_error( $fields ) ) {
 				return $fields;
 			}
 			$request->set_param( 'session_id', $fields['session_id'] );
-			$session = apply_filters( 'wcpos_session_row', ( new Register_Session_Store() )->get( $fields['session_id'] ), $request );
-			$session = apply_filters_deprecated( 'woocommerce_pos_session_row', array( $session, $request ), '2.0.0', 'wcpos_session_row' );
+			$session = apply_filters( 'open_pdv_session_row', ( new Register_Session_Store() )->get( $fields['session_id'] ), $request );
+			$session = apply_filters_deprecated( 'open_pdv_session_row', array( $session, $request ), '2.0.0', 'open_pdv_session_row' );
 			if ( ! $session || ! $reach->admits( $session['store_id'] ) ) {
 				return $this->error( 'wcpos_session_not_found', 404 );
 			}
 			$created = false;
 			$row = $store->create( $fields, $created );
 			if ( ! is_wp_error( $row ) && ! $reach->admits( $row['store_id'] ) ) {
-				return $this->error( 'wcpos_closure_not_found', 404 );
+				return $this->error( 'open_pdv_closure_not_found', 404 );
 			}
 			return is_wp_error( $row ) ? $row : new WP_REST_Response( $this->visible( $row ), $created ? 201 : 200 );
 		} catch ( \RuntimeException $error ) {
-			return $this->error( 'wcpos_closure_write_failed', 500 );
+			return $this->error( 'open_pdv_closure_write_failed', 500 );
 		}
 	}
 
@@ -259,12 +259,12 @@ class Closures_Controller extends \WP_REST_Controller {
 		$reach = Store_Reach::for_request( $request );
 		if ( $reach->is_malformed() ) {
 			// Store_Reach has logged the unreadable answer; an export is never urgent enough to serve unscoped.
-			return $this->error( 'wcpos_closure_export_failed', 500 );
+			return $this->error( 'open_pdv_closure_export_failed', 500 );
 		}
 		try {
 			$csv = ( new Closure_Csv() )->build( $store, $reach->narrow( array() ) );
 		} catch ( \RuntimeException $error ) {
-			return $this->error( 'wcpos_closure_export_failed', 500 );
+			return $this->error( 'open_pdv_closure_export_failed', 500 );
 		}
 		$site = sanitize_title( get_bloginfo( 'name' ) );
 		if ( '' === $site ) {
@@ -274,7 +274,7 @@ class Closures_Controller extends \WP_REST_Controller {
 			$csv,
 			'text/csv; charset=utf-8',
 			array(
-				'Content-Disposition' => 'attachment; filename="wcpos-closures-' . $site . '-' . gmdate( 'Y-m-d' ) . '.csv"',
+				'Content-Disposition' => 'attachment; filename="open-pdv-closures-' . $site . '-' . gmdate( 'Y-m-d' ) . '.csv"',
 				'Content-Length' => (string) strlen( $csv ),
 				'Cache-Control' => 'no-store',
 			)
@@ -391,6 +391,6 @@ class Closures_Controller extends \WP_REST_Controller {
 	 * @param int    $status HTTP status.
 	 */
 	private function error( string $code, int $status ): WP_Error {
-		return new WP_Error( $code, __( 'The closure request could not be completed.', 'woocommerce-pos' ), array( 'status' => $status ) );
+		return new WP_Error( $code, __( 'The closure request could not be completed.', 'open-pdv-for-woocommerce' ), array( 'status' => $status ) );
 	}
 }

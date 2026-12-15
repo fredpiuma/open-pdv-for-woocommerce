@@ -2,10 +2,10 @@
 /**
  * HPOS_Single_Order.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin\Orders;
+namespace OpenPDV\Admin\Orders;
 
 /**
  * HPOS_Single_Order class.

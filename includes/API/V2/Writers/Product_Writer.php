@@ -2,15 +2,15 @@
 /**
  * Product collection writer.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Writers
+ * @package OpenPDV\API\V2\Writers
  */
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Lifecycle docblocks are intentionally concise.
 
-namespace WCPOS\WooCommercePOS\API\V2\Writers;
+namespace OpenPDV\API\V2\Writers;
 
 use WC_Product;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 use WP_Error;
 
 /** Write stock last, relative to the compared value S0, so a concurrent sale is kept (#2853). */

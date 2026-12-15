@@ -1,26 +1,26 @@
 <?php
 /**
- * WCPOS sync write surface.
+ * Open PDV sync write surface.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\API\V2\Writers\Collection_Writer_Resolver;
-use WCPOS\WooCommercePOS\Services\Permission_Rules;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Types;
-use WCPOS\WooCommercePOS\Sync\Api;
-use WCPOS\WooCommercePOS\Sync\Collections;
-use WCPOS\WooCommercePOS\Sync\Create_Identity;
-use WCPOS\WooCommercePOS\Sync\Endpoint_Permissions;
-use WCPOS\WooCommercePOS\Sync\Header_Mirror;
-use WCPOS\WooCommercePOS\Sync\Mutation_Store;
-use WCPOS\WooCommercePOS\Sync\Order_Serializer;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
-use WCPOS\WooCommercePOS\Sync\Product_Serializer;
-use WCPOS\WooCommercePOS\Sync\Revision;
-use WCPOS\WooCommercePOS\Sync\Store_Scope;
+use OpenPDV\API\V2\Writers\Collection_Writer_Resolver;
+use OpenPDV\Services\Permission_Rules;
+use OpenPDV\Services\Tax_Id_Types;
+use OpenPDV\Sync\Api;
+use OpenPDV\Sync\Collections;
+use OpenPDV\Sync\Create_Identity;
+use OpenPDV\Sync\Endpoint_Permissions;
+use OpenPDV\Sync\Header_Mirror;
+use OpenPDV\Sync\Mutation_Store;
+use OpenPDV\Sync\Order_Serializer;
+use OpenPDV\Sync\Pos_Uuid;
+use OpenPDV\Sync\Product_Serializer;
+use OpenPDV\Sync\Revision;
+use OpenPDV\Sync\Store_Scope;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
@@ -650,7 +650,7 @@ class Write_Controller extends WP_REST_Controller {
 	 * Validate a client-submitted `tax_ids` payload against the v1 schema.
 	 *
 	 * tax_ids is unknown to the stock wc/v3 controllers and is stripped before the forward,
-	 * so wc/v3 never validates it. The v1 controllers (Orders_Controller::wcpos_get_item_schema,
+	 * so wc/v3 never validates it. The v1 controllers (Orders_Controller::open_pdv_get_item_schema,
 	 * Customers_Controller) exposed a TaxId[] schema (typed enum, string value, nullable
 	 * country/label) that WordPress enforced on every create/update; reproduce that check here
 	 * for both orders and customers so malformed or unsupported entries are rejected with a
@@ -691,7 +691,7 @@ class Write_Controller extends WP_REST_Controller {
 		);
 		$valid = rest_validate_value_from_schema( $payload['tax_ids'], $schema, 'tax_ids' );
 		if ( is_wp_error( $valid ) ) {
-			return new WP_Error( 'woocommerce_pos_rest_invalid_tax_ids', $valid->get_error_message(), array( 'status' => 400 ) );
+			return new WP_Error( 'open_pdv_rest_invalid_tax_ids', $valid->get_error_message(), array( 'status' => 400 ) );
 		}
 		return null;
 	}

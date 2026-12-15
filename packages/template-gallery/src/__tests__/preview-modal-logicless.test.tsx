@@ -22,7 +22,7 @@ afterEach(() => {
 	}
 	mountedRoots.length = 0;
 	document.body.innerHTML = '';
-	delete (window as any).wcpos;
+	delete (window as any).openpdv;
 	vi.clearAllMocks();
 });
 
@@ -41,7 +41,7 @@ describe('PreviewModal logicless previews', () => {
 
 		const srcDoc = buildPreviewModalSrcDoc(preview);
 
-		expect(srcDoc).toContain('wcpos-preview-paper');
+		expect(srcDoc).toContain('open-pdv-preview-paper');
 		expect(srcDoc).toContain('width:210mm');
 		expect(srcDoc).toContain('style="display:flex;justify-content:space-between"');
 		expect(srcDoc).not.toContain('style="justify-content:space-between"');
@@ -75,7 +75,7 @@ describe('PreviewModal logicless previews', () => {
 
 		const srcDoc = buildPreviewModalSrcDoc(preview);
 
-		expect(srcDoc).toContain('wcpos-preview-paper');
+		expect(srcDoc).toContain('open-pdv-preview-paper');
 		expect(srcDoc).toContain('width:210mm');
 		expect(srcDoc).toContain('<main>Fallback preview</main>');
 	});
@@ -95,7 +95,7 @@ describe('PreviewModal logicless previews', () => {
 	it.each(['receipt', 'closure', 'report'] as const)(
 		'wraps legacy %s preview_html in the modal iframe fallback',
 		async (type) => {
-			(window as any).wcpos = { templateGallery: { hasPosOrders: true } };
+			(window as any).openpdv = { templateGallery: { hasPosOrders: true } };
 			usePreviewMock.mockReturnValue({
 				data: {
 					engine: 'legacy-php',
@@ -132,7 +132,7 @@ describe('PreviewModal logicless previews', () => {
 			);
 			expect(container.querySelector('[role="radiogroup"]') === null).toBe(type !== 'receipt');
 			const iframe = container.querySelector('iframe');
-			expect(iframe?.getAttribute('srcdoc')).toContain('wcpos-preview-paper');
+			expect(iframe?.getAttribute('srcdoc')).toContain('open-pdv-preview-paper');
 			expect(iframe?.getAttribute('srcdoc')).toContain('<main>Legacy fallback</main>');
 
 			const canvas = container.querySelector(
@@ -177,7 +177,7 @@ describe('PreviewModal logicless previews', () => {
 		});
 
 		const iframe = container.querySelector('iframe');
-		expect(iframe?.getAttribute('srcdoc')).toContain('wcpos-preview-paper');
+		expect(iframe?.getAttribute('srcdoc')).toContain('open-pdv-preview-paper');
 	});
 
 	it('shows the create-an-order message for a legacy-php response that requires a real order', async () => {
@@ -215,7 +215,7 @@ describe('PreviewModal logicless previews', () => {
 	});
 
 	it('mounts an errored order preview before falling back to sample data', async () => {
-		(window as any).wcpos = { templateGallery: { hasPosOrders: true } };
+		(window as any).openpdv = { templateGallery: { hasPosOrders: true } };
 		let orderObserverMounted = false;
 		const samplePreview: PreviewResponse = {
 			engine: 'logicless',
@@ -266,7 +266,7 @@ describe('PreviewModal logicless previews', () => {
 	});
 
 	it('keeps the order source selected while its retry is fetching', async () => {
-		(window as any).wcpos = { templateGallery: { hasPosOrders: true } };
+		(window as any).openpdv = { templateGallery: { hasPosOrders: true } };
 		usePreviewMock.mockImplementation(
 			(_templateId, orderId) =>
 				({

@@ -8,10 +8,10 @@
  * @copyright    2020 smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Data;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Data;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\BitBuffer;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Mode;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\BitBuffer;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Mode;
 use Throwable;
 use function chr, implode, intdiv, is_string, mb_convert_encoding, mb_detect_encoding, mb_internal_encoding, mb_strlen, ord, sprintf, strlen;
 /**

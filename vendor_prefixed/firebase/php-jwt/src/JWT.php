@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Firebase\JWT;
+namespace OpenPDV\Vendor\Firebase\JWT;
 
 use ArrayAccess;
 use DateTime;

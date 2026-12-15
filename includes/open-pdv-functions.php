@@ -1,28 +1,28 @@
 <?php
 /**
- * Global helper functions for WCPOS.
+ * Global helper functions for Open PDV.
  *
  * @author    Paul Kilmurray <paul@kilbot.com>
  *
- * @see      http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see      https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-use WCPOS\WooCommercePOS\Admin\Permalink;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Payments\Contract\Capture_Mode_Registry;
-use WCPOS\WooCommercePOS\Services\Settings;
-use WCPOS\WooCommercePOS\Template_Router;
-use const WCPOS\WooCommercePOS\PLUGIN_PATH;
-use const WCPOS\WooCommercePOS\SHORT_NAME;
-use const WCPOS\WooCommercePOS\VERSION;
+use OpenPDV\Admin\Permalink;
+use OpenPDV\Logger;
+use OpenPDV\Payments\Contract\Capture_Mode_Registry;
+use OpenPDV\Services\Settings;
+use OpenPDV\Template_Router;
+use const OpenPDV\PLUGIN_PATH;
+use const OpenPDV\SHORT_NAME;
+use const OpenPDV\VERSION;
 
 /*
  * ============================================================================
- * WCPOS Functions
+ * Open PDV Functions
  * ============================================================================
  *
- * Primary functions using the wcpos_ prefix.
+ * Primary functions using the open_pdv_ prefix.
  */
 
 /*
@@ -53,7 +53,7 @@ if ( ! \function_exists( 'getallheaders' ) ) {
  *
  * @return string|null 'https' when force_ssl is enabled, null for the home scheme.
  */
-if ( ! \function_exists( 'wcpos_url_scheme' ) ) {
+if ( ! \function_exists( 'open_pdv_url_scheme' ) ) {
 	/**
 	 * Resolve the URL scheme for POS permalinks.
 	 *
@@ -61,7 +61,7 @@ if ( ! \function_exists( 'wcpos_url_scheme' ) ) {
 	 *
 	 * @return string|null 'https' when force_ssl is enabled, null for the home scheme.
 	 */
-	function wcpos_url_scheme(): ?string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_url_scheme(): ?string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		return Settings::instance()->url_scheme();
 	}
 }
@@ -72,7 +72,7 @@ if ( ! \function_exists( 'wcpos_url_scheme' ) ) {
  * @param string $page Page slug.
  * @return string POS URL.
  */
-if ( ! \function_exists( 'wcpos_url' ) ) {
+if ( ! \function_exists( 'open_pdv_url' ) ) {
 	/**
 	 * Construct the POS permalink.
 	 *
@@ -83,24 +83,24 @@ if ( ! \function_exists( 'wcpos_url' ) ) {
 	 *
 	 * @return string POS URL.
 	 */
-	function wcpos_url( $page = '' ): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_url( $page = '' ): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		$slug = Permalink::get_slug();
 
-		return home_url( user_trailingslashit( $slug . '/' . $page ), wcpos_url_scheme() );
+		return home_url( user_trailingslashit( $slug . '/' . $page ), open_pdv_url_scheme() );
 	}
 }
 
 /*
  * Construct a POS checkout permalink.
  *
- * @param string $path Path relative to the wcpos-checkout endpoint.
+ * @param string $path Path relative to the open-pdv-checkout endpoint.
  * @return string POS checkout URL.
  */
-if ( ! \function_exists( 'wcpos_checkout_url' ) ) {
+if ( ! \function_exists( 'open_pdv_checkout_url' ) ) {
 	/**
 	 * Construct a POS checkout permalink.
 	 *
-	 * Respects the force_ssl setting, like wcpos_url(), so checkout and receipt
+	 * Respects the force_ssl setting, like open_pdv_url(), so checkout and receipt
 	 * links work when the site home URL is http but the POS is served over https,
 	 * eg: behind an SSL-terminating proxy.
 	 *
@@ -114,28 +114,28 @@ if ( ! \function_exists( 'wcpos_checkout_url' ) ) {
 	 * appended to the end of the string, so $path must not contain a query
 	 * string or fragment; append query args to the returned URL instead.
 	 *
-	 * @param string $path Path relative to the wcpos-checkout endpoint, eg: 'order-pay/123'.
+	 * @param string $path Path relative to the open-pdv-checkout endpoint, eg: 'order-pay/123'.
 	 *
 	 * @return string POS checkout URL.
 	 */
-	function wcpos_checkout_url( $path = '' ): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_checkout_url( $path = '' ): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		$full_path = Template_Router::CHECKOUT_PATH . '/' . ltrim( $path, '/' );
 
-		return home_url( user_trailingslashit( $full_path ), wcpos_url_scheme() );
+		return home_url( user_trailingslashit( $full_path ), open_pdv_url_scheme() );
 	}
 }
 
-if ( ! \function_exists( 'wcpos_display_url' ) ) {
+if ( ! \function_exists( 'open_pdv_display_url' ) ) {
 	/**
-	 * Get the customer display host page URL (WCPOS Pro serves the page).
+	 * Get the customer display host page URL (Open PDV Pro serves the page).
 	 *
-	 * Same scheme and trailing-slash rules as wcpos_checkout_url(); append
+	 * Same scheme and trailing-slash rules as open_pdv_checkout_url(); append
 	 * query args (preview, template) to the returned URL.
 	 *
 	 * @return string Customer display URL.
 	 */
-	function wcpos_display_url(): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
-		return home_url( user_trailingslashit( Template_Router::DISPLAY_PATH ), wcpos_url_scheme() );
+	function open_pdv_display_url(): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
+		return home_url( user_trailingslashit( Template_Router::DISPLAY_PATH ), open_pdv_url_scheme() );
 	}
 }
 
@@ -145,7 +145,7 @@ if ( ! \function_exists( 'wcpos_display_url' ) ) {
  * @param string $type Request type: 'query_var', 'header', or 'all'.
  * @return bool Whether this is a POS request.
  */
-if ( ! \function_exists( 'wcpos_request' ) ) {
+if ( ! \function_exists( 'open_pdv_request' ) ) {
 	/**
 	 * Test for POS requests to the server.
 	 *
@@ -156,7 +156,7 @@ if ( ! \function_exists( 'wcpos_request' ) ) {
 	 *
 	 * @return bool Whether this is a POS request.
 	 */
-	function wcpos_request( $type = 'all' ): bool { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_request( $type = 'all' ): bool { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		// check query_vars, eg: ?wcpos=1 or /pos rewrite rule.
 		if ( 'all' == $type || 'query_var' == $type ) {
 			global $wp;
@@ -183,29 +183,29 @@ if ( ! \function_exists( 'wcpos_request' ) ) {
 }
 
 /*
- * Helper function to get WCPOS settings.
+ * Helper function to get Open PDV settings.
  *
  * @param string $id  Settings ID.
  * @param string $key Optional settings key.
  * @return mixed Settings value.
  */
-if ( ! \function_exists( 'wcpos_get_settings' ) ) {
+if ( ! \function_exists( 'open_pdv_get_settings' ) ) {
 	/**
-	 * Helper function to get WCPOS settings.
+	 * Helper function to get Open PDV settings.
 	 *
 	 * @param string $id  Settings ID.
 	 * @param string $key Optional settings key.
 	 *
 	 * @return mixed Settings value.
 	 */
-	function wcpos_get_settings( $id, $key = null ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_get_settings( $id, $key = null ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		$settings_service = Settings::instance();
 
 		return $settings_service->get_settings( $id, $key );
 	}
 }
 
-if ( ! \function_exists( 'wcpos_settle_payment' ) ) {
+if ( ! \function_exists( 'open_pdv_settle_payment' ) ) {
 	/**
 	 * Apply a provider webhook confirmation; the provider owns endpoint authentication.
 	 *
@@ -213,18 +213,18 @@ if ( ! \function_exists( 'wcpos_settle_payment' ) ) {
 	 * @param array  $patch      Provider confirmation.
 	 * @return true|WP_Error
 	 */
-	function wcpos_settle_payment( string $payment_id, array $patch ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public payments contract function.
-		return \WCPOS\WooCommercePOS\Payments\Contract\Settlement::instance()->settle( $payment_id, $patch );
+	function open_pdv_settle_payment( string $payment_id, array $patch ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Public payments contract function.
+		return \OpenPDV\Payments\Contract\Settlement::instance()->settle( $payment_id, $patch );
 	}
 }
 
-if ( ! \function_exists( 'wcpos_register_capture_mode' ) ) {
+if ( ! \function_exists( 'open_pdv_register_capture_mode' ) ) {
 	/**
 	 * Register a payment capture-mode handler.
 	 *
 	 * The key is a bare mode for a mode one plugin owns (`'server'`), or
 	 * provider-scoped for a mode several providers share (`'device:stripe'`,
-	 * `'device:square'`). The `wcpos_payment_method_capture_mode` filter may
+	 * `'device:square'`). The `open_pdv_payment_method_capture_mode` filter may
 	 * return the scoped key for a gateway; the descriptor still advertises the
 	 * bare mode.
 	 *
@@ -233,27 +233,27 @@ if ( ! \function_exists( 'wcpos_register_capture_mode' ) ) {
 	 * @param string $key           Capture mode, or `<mode>:<provider>`.
 	 * @param string $handler_class Handler class name.
 	 */
-	function wcpos_register_capture_mode( string $key, string $handler_class ): void { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_register_capture_mode( string $key, string $handler_class ): void { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		Capture_Mode_Registry::instance()->register( $key, $handler_class );
 	}
 }
 
 /*
- * Determine whether WCPOS Pro is active.
+ * Determine whether Open PDV Pro is active.
  *
- * @return bool Whether WCPOS Pro is active.
+ * @return bool Whether Open PDV Pro is active.
  */
-if ( ! \function_exists( 'wcpos_is_pro_active' ) ) {
+if ( ! \function_exists( 'open_pdv_is_pro_active' ) ) {
 	/**
-	 * Determine whether WCPOS Pro is active.
+	 * Determine whether Open PDV Pro is active.
 	 */
-	function wcpos_is_pro_active(): bool { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_is_pro_active(): bool { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		// This fork ships every feature unlocked: there is no edition check.
 		return true;
 	}
 }
 
-if ( ! \function_exists( 'wcpos_get_site_identity_home' ) ) {
+if ( ! \function_exists( 'open_pdv_get_site_identity_home' ) ) {
 	/**
 	 * Get the site address as an identity: no scheme, no `www.`, no trailing
 	 * slash; the host lower-cased; the port and the case-sensitive path kept,
@@ -261,7 +261,7 @@ if ( ! \function_exists( 'wcpos_get_site_identity_home' ) ) {
 	 *
 	 * @return string Normalised home address.
 	 */
-	function wcpos_get_site_identity_home(): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_get_site_identity_home(): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		$parts = wp_parse_url( '//' . preg_replace( '#^(?:https?:)?//#i', '', home_url() ) );
 		$host  = preg_replace( '#^www\.#', '', strtolower( (string) ( $parts['host'] ?? '' ) ) );
 		$port  = isset( $parts['port'] ) ? ':' . $parts['port'] : '';
@@ -270,7 +270,7 @@ if ( ! \function_exists( 'wcpos_get_site_identity_home' ) ) {
 	}
 }
 
-if ( ! \function_exists( 'wcpos_site_identity_home_row' ) ) {
+if ( ! \function_exists( 'open_pdv_site_identity_home_row' ) ) {
 	/**
 	 * Read the persisted home marker straight from the options table.
 	 *
@@ -280,10 +280,10 @@ if ( ! \function_exists( 'wcpos_site_identity_home_row' ) ) {
 	 *
 	 * @return string|null The stored marker, or null when absent.
 	 */
-	function wcpos_site_identity_home_row(): ?string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_site_identity_home_row(): ?string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		global $wpdb;
 		$row = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- bypasses the option cache on purpose, see docblock.
-			$wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", 'woocommerce_pos_uuid_home' ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- core table name.
+			$wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", 'open_pdv_uuid_home' ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- core table name.
 		);
 
 		return \is_string( $row ) ? $row : null;
@@ -295,11 +295,11 @@ if ( ! \function_exists( 'wcpos_site_identity_home_row' ) ) {
  *
  * @return string Site UUID.
  */
-if ( ! \function_exists( 'wcpos_get_site_uuid' ) ) {
+if ( ! \function_exists( 'open_pdv_get_site_uuid' ) ) {
 	/**
 	 * Get the site UUID, generating it on first use or when the address changes.
 	 *
-	 * Single owner for the woocommerce_pos_uuid option — the
+	 * Single owner for the open_pdv_uuid option — the
 	 * generate-if-missing logic previously lived in three places (REST index,
 	 * POS frontend, analytics) and could race.
 	 * The saved home prevents database clones sharing a live store's identity.
@@ -307,14 +307,14 @@ if ( ! \function_exists( 'wcpos_get_site_uuid' ) ) {
 	 *
 	 * @return string Site UUID.
 	 */
-	function wcpos_get_site_uuid(): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
-		$home        = wcpos_get_site_identity_home();
-		$stored_home = get_option( 'woocommerce_pos_uuid_home' );
+	function open_pdv_get_site_uuid(): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
+		$home        = open_pdv_get_site_identity_home();
+		$stored_home = get_option( 'open_pdv_uuid_home' );
 		if ( false === $stored_home ) {
 			// Keep the first writer's home if another request wins the race.
-			$stored_home = add_option( 'woocommerce_pos_uuid_home', $home )
+			$stored_home = add_option( 'open_pdv_uuid_home', $home )
 				? $home
-				: get_option( 'woocommerce_pos_uuid_home' );
+				: get_option( 'open_pdv_uuid_home' );
 		}
 
 		if ( $stored_home !== $home ) {
@@ -324,9 +324,9 @@ if ( ! \function_exists( 'wcpos_get_site_uuid' ) ) {
 			// The home marker advances only behind a persisted uuid: a vetoed or
 			// failed write would otherwise hand out an identity that the next
 			// call, seeing a matching home, no longer returns.
-			$previous = get_option( 'woocommerce_pos_uuid', '' );
+			$previous = get_option( 'open_pdv_uuid', '' );
 			$minted   = \Ramsey\Uuid\Uuid::uuid4()->toString();
-			if ( update_option( 'woocommerce_pos_uuid', $minted ) ) {
+			if ( update_option( 'open_pdv_uuid', $minted ) ) {
 				// update_option() also answers false when the row already holds
 				// $home: a concurrent request finished the move between this one's
 				// read and its write. That is a completed move, not a failed one,
@@ -338,27 +338,27 @@ if ( ! \function_exists( 'wcpos_get_site_uuid' ) ) {
 				// stale cache so a later call in this request does not mint again,
 				// and drops the uuid this request cached from its own write so the
 				// value returned below is the one the other request left stored.
-				$marker_moved = update_option( 'woocommerce_pos_uuid_home', $home ) || wcpos_site_identity_home_row() === $home;
-				if ( $marker_moved && get_option( 'woocommerce_pos_uuid_home' ) !== $home ) {
-					wp_cache_delete( 'woocommerce_pos_uuid', 'options' );
-					wp_cache_delete( 'woocommerce_pos_uuid_home', 'options' );
+				$marker_moved = update_option( 'open_pdv_uuid_home', $home ) || open_pdv_site_identity_home_row() === $home;
+				if ( $marker_moved && get_option( 'open_pdv_uuid_home' ) !== $home ) {
+					wp_cache_delete( 'open_pdv_uuid', 'options' );
+					wp_cache_delete( 'open_pdv_uuid_home', 'options' );
 					wp_cache_delete( 'alloptions', 'options' );
 				}
 				if ( ! $marker_moved && \is_string( $previous ) && '' !== $previous ) {
 					// The marker did not move: put the previous uuid back so the next
 					// call retries the whole move, rather than minting again on top of
 					// a rotation the marker never recorded.
-					update_option( 'woocommerce_pos_uuid', $previous );
+					update_option( 'open_pdv_uuid', $previous );
 				}
 			}
 
-			$stored = get_option( 'woocommerce_pos_uuid', '' );
+			$stored = get_option( 'open_pdv_uuid', '' );
 			if ( \is_string( $stored ) && '' !== $stored ) {
 				return $stored;
 			}
 		}
 
-		$uuid = get_option( 'woocommerce_pos_uuid', '' );
+		$uuid = get_option( 'open_pdv_uuid', '' );
 		if ( \is_string( $uuid ) && '' !== $uuid ) {
 			return $uuid;
 		}
@@ -367,12 +367,12 @@ if ( ! \function_exists( 'wcpos_get_site_uuid' ) ) {
 
 		// add_option() is a no-op when the option already exists, so a
 		// concurrent request that won the race keeps its value.
-		if ( ! add_option( 'woocommerce_pos_uuid', $uuid ) ) {
-			$existing = get_option( 'woocommerce_pos_uuid', '' );
+		if ( ! add_option( 'open_pdv_uuid', $uuid ) ) {
+			$existing = get_option( 'open_pdv_uuid', '' );
 			if ( \is_string( $existing ) && '' !== $existing ) {
 				return $existing;
 			}
-			update_option( 'woocommerce_pos_uuid', $uuid );
+			update_option( 'open_pdv_uuid', $uuid );
 		}
 
 		return $uuid;
@@ -388,7 +388,7 @@ if ( ! \function_exists( 'wcpos_get_site_uuid' ) ) {
  * @param mixed $data Data to encode.
  * @return string|false JSON string or false on failure.
  */
-if ( ! \function_exists( 'wcpos_json_encode' ) ) {
+if ( ! \function_exists( 'open_pdv_json_encode' ) ) {
 	/**
 	 * Simple wrapper for json_encode with JSON_FORCE_OBJECT.
 	 *
@@ -396,7 +396,7 @@ if ( ! \function_exists( 'wcpos_json_encode' ) ) {
 	 *
 	 * @return string|false JSON string or false on failure.
 	 */
-	function wcpos_json_encode( $data ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_json_encode( $data ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		$args = array( $data, JSON_FORCE_OBJECT );
 
 		return \call_user_func_array( 'json_encode', $args );
@@ -409,7 +409,7 @@ if ( ! \function_exists( 'wcpos_json_encode' ) ) {
  * @param string $template Template name.
  * @return string|null Template path or null if not found.
  */
-if ( ! \function_exists( 'wcpos_locate_template' ) ) {
+if ( ! \function_exists( 'open_pdv_locate_template' ) ) {
 	/**
 	 * Return template path for a given template.
 	 *
@@ -417,11 +417,11 @@ if ( ! \function_exists( 'wcpos_locate_template' ) ) {
 	 *
 	 * @return string|null Template path or null if not found.
 	 */
-	function wcpos_locate_template( $template = '' ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_locate_template( $template = '' ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		// check theme directory first.
 		$path = locate_template(
 			array(
-				'woocommerce-pos/' . $template,
+				'open-pdv-for-woocommerce/' . $template,
 			)
 		);
 
@@ -433,7 +433,7 @@ if ( ! \function_exists( 'wcpos_locate_template' ) ) {
 		/**
 		 * Filters the template path.
 		 *
-		 * @hook wcpos_locate_template
+		 * @hook open_pdv_locate_template
 		 *
 		 * @since 1.0.0
 		 *
@@ -442,8 +442,8 @@ if ( ! \function_exists( 'wcpos_locate_template' ) ) {
 		 *
 		 * @return string $path The full path to the template.
 		 */
-		$filtered_path = apply_filters( 'wcpos_locate_template', $path, $template );
-		$filtered_path = apply_filters_deprecated( 'woocommerce_pos_locate_template', array( $filtered_path, $template ), '2.0.0', 'wcpos_locate_template' );
+		$filtered_path = apply_filters( 'open_pdv_locate_template', $path, $template );
+		$filtered_path = apply_filters_deprecated( 'open_pdv_locate_template', array( $filtered_path, $template ), '2.0.0', 'open_pdv_locate_template' );
 
 		// Check if the filtered template file exists.
 		if ( file_exists( $filtered_path ) ) {
@@ -463,7 +463,7 @@ if ( ! \function_exists( 'wcpos_locate_template' ) ) {
  * @param string $str HTML string to trim.
  * @return string Trimmed string.
  */
-if ( ! \function_exists( 'wcpos_trim_html_string' ) ) {
+if ( ! \function_exists( 'open_pdv_trim_html_string' ) ) {
 	/**
 	 * Remove newlines and code spacing from an HTML string.
 	 *
@@ -471,7 +471,7 @@ if ( ! \function_exists( 'wcpos_trim_html_string' ) ) {
 	 *
 	 * @return string Trimmed string.
 	 */
-	function wcpos_trim_html_string( $str ): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_trim_html_string( $str ): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		return preg_replace( '/^\s+|\n|\r|\s+$/m', '', $str );
 	}
 }
@@ -482,7 +482,7 @@ if ( ! \function_exists( 'wcpos_trim_html_string' ) ) {
  * @param \WC_Abstract_Order|int $order Order object or ID.
  * @return bool Whether the order is a POS order.
  */
-if ( ! \function_exists( 'wcpos_is_pos_order' ) ) {
+if ( ! \function_exists( 'open_pdv_is_pos_order' ) ) {
 	/**
 	 * Helper function to check whether an order is a POS order.
 	 *
@@ -493,7 +493,7 @@ if ( ! \function_exists( 'wcpos_is_pos_order' ) ) {
 	 *
 	 * @return bool Whether the order is a POS order.
 	 */
-	function wcpos_is_pos_order( $order ): bool { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_is_pos_order( $order ): bool { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		// Handle various input types and edge cases.
 		if ( ! $order instanceof WC_Order ) {
 			// Sometimes the order is passed as an ID.
@@ -510,7 +510,7 @@ if ( ! \function_exists( 'wcpos_is_pos_order' ) ) {
 		$legacy      = $order->get_meta( '_pos', true );
 		$created_via = $order->get_created_via();
 
-		return 'woocommerce-pos' === $created_via || '1' === $legacy;
+		return 'open-pdv-for-woocommerce' === $created_via || '1' === $legacy;
 	}
 }
 
@@ -520,14 +520,14 @@ if ( ! \function_exists( 'wcpos_is_pos_order' ) ) {
  * @param string $template_name Template name.
  * @param array  $args          Arguments.
  */
-if ( ! \function_exists( 'wcpos_get_woocommerce_template' ) ) {
+if ( ! \function_exists( 'open_pdv_get_woocommerce_template' ) ) {
 	/**
 	 * Get a default WooCommerce template.
 	 *
 	 * @param string $template_name Template name.
 	 * @param array  $args          Arguments.
 	 */
-	function wcpos_get_woocommerce_template( $template_name, $args = array() ): void { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
+	function open_pdv_get_woocommerce_template( $template_name, $args = array() ): void { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses open_pdv_ prefix.
 		$plugin_path = WC()->plugin_path();
 		$template    = trailingslashit( $plugin_path . '/templates' ) . $template_name;
 
@@ -538,7 +538,7 @@ if ( ! \function_exists( 'wcpos_get_woocommerce_template' ) ) {
 		 * @param string $template_name Template name.
 		 * @param array  $args          Arguments.
 		 */
-		$template = apply_filters( 'wcpos_locate_woocommerce_template', $template, $template_name, $args );
+		$template = apply_filters( 'open_pdv_locate_woocommerce_template', $template, $template_name, $args );
 
 		if ( ! file_exists( $template ) ) {
 			Logger::log( \sprintf( 'WooCommerce default template not found: %s', $template ) );
@@ -559,46 +559,46 @@ if ( ! \function_exists( 'wcpos_get_woocommerce_template' ) ) {
  * Deprecated aliases kept for extensions
  * ============================================================================
  *
- * The other woocommerce_pos_* aliases went in 2.0.0. These two stay because
+ * The other open_pdv_* aliases went in 2.0.0. These two stay because
  * shipped extensions still call them behind function_exists(): a removed
  * function would not fatal there, it would silently switch the POS code path
  * off. Each extension has a PR replacing the call; remove the alias in 2.2
  * at the earliest, once those releases have been out for a minor.
  */
 
-if ( ! \function_exists( 'woocommerce_pos_request' ) ) {
+if ( ! \function_exists( 'open_pdv_request' ) ) {
 	/**
-	 * Legacy alias for wcpos_request().
+	 * Legacy alias for open_pdv_request().
 	 *
-	 * @deprecated 2.0.0 Use wcpos_request(). Kept for released terminal
+	 * @deprecated 2.0.0 Use open_pdv_request(). Kept for released terminal
 	 *             extensions that still call it: SumUp 2.0.2 and earlier,
 	 *             Square 1.0.3 and earlier, and PayArc 1.0.0. Their main
-	 *             branches switch to wcpos_request() in
+	 *             branches switch to open_pdv_request() in
 	 *             wcpos/sumup-terminal-for-woocommerce#96,
 	 *             wcpos/square-terminal-for-woocommerce#66 and
 	 *             wcpos/payarc-terminal-for-woocommerce#54. After those, the
 	 *             only main branch that names it is PayPal Reader, as a
-	 *             fallback when wcpos_request() is missing (Free before 1.8.7),
+	 *             fallback when open_pdv_request() is missing (Free before 1.8.7),
 	 *             so removing the alias does not change it.
 	 *
 	 * @param mixed $type The request type.
 	 */
-	function woocommerce_pos_request( $type = 'all' ): bool {
-		return wcpos_request( $type );
+	function open_pdv_request( $type = 'all' ): bool {
+		return open_pdv_request( $type );
 	}
 }
 
-if ( ! \function_exists( 'woocommerce_pos_get_settings' ) ) {
+if ( ! \function_exists( 'open_pdv_get_settings' ) ) {
 	/**
-	 * Legacy alias for wcpos_get_settings().
+	 * Legacy alias for open_pdv_get_settings().
 	 *
-	 * @deprecated 2.0.0 Use wcpos_get_settings(). Kept for the WPML, Polylang
+	 * @deprecated 2.0.0 Use open_pdv_get_settings(). Kept for the WPML, Polylang
 	 *             and WP Multilang add-ons.
 	 *
 	 * @param mixed      $id  The settings ID.
 	 * @param null|mixed $key The settings key.
 	 */
-	function woocommerce_pos_get_settings( $id, $key = null ) {
-		return wcpos_get_settings( $id, $key );
+	function open_pdv_get_settings( $id, $key = null ) {
+		return open_pdv_get_settings( $id, $key );
 	}
 }

@@ -8,7 +8,7 @@
  * @copyright    2015 Smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode;
+namespace OpenPDV\Vendor\chillerlan\QRCode;
 
 use Exception;
 /**

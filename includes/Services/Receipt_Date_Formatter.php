@@ -2,10 +2,10 @@
 /**
  * Receipt date formatter.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use DateTimeImmutable;
 use DateTimeInterface;

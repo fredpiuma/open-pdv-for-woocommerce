@@ -8,10 +8,10 @@
  * before that fix; do not add new symbols here — exclude them in the scoper
  * config instead.
  *
- * @package WCPOS\Vendor
+ * @package OpenPDV\Vendor
  */
 
-namespace WCPOS\Vendor; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- matches prefixed vendor namespace.
+namespace OpenPDV\Vendor; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- matches prefixed vendor namespace.
 
 if ( ! \function_exists( __NAMESPACE__ . '\\http_get_last_response_headers' ) ) {
 	/**

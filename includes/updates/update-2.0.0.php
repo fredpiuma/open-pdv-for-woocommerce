@@ -10,10 +10,10 @@
  * because force_hidden() is idempotent. Activation runs the same pass, so the
  * upgrade is covered whichever of the two fires first.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 ( new Catalog_Visibility() )->force_all();
 

@@ -2,10 +2,10 @@
 /**
  * Shared receipt contract row shapes and aggregate rules.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /** Receipt sections accept priced values; builders own order reading and pricing. */
 final class Receipt_Sections {

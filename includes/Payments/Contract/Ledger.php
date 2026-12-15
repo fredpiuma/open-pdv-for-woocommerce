@@ -1,20 +1,20 @@
 <?php
 /**
- * WCPOS order payment ledger.
+ * Open PDV order payment ledger.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
-use WCPOS\WooCommercePOS\Services\Save_Hooks;
-use WCPOS\WooCommercePOS\Services\Stock_Validator;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Logger;
+use OpenPDV\Services\Order_Meta_Store;
+use OpenPDV\Services\Save_Hooks;
+use OpenPDV\Services\Stock_Validator;
+use OpenPDV\Sync\Pos_Uuid;
 use WP_Error;
 
 /** Persists payment legs and derives WooCommerce order payment state. */
@@ -150,7 +150,7 @@ class Ledger {
 		if ( null === $decoded ) {
 			$id = $order->get_id();
 			if ( empty( $this->logged_invalid_ledgers[ $id ] ) ) {
-				Logger::log( sprintf( 'Invalid WCPOS payment ledger on order #%d; treating as empty.', $id ) );
+				Logger::log( sprintf( 'Invalid Open PDV payment ledger on order #%d; treating as empty.', $id ) );
 				$this->logged_invalid_ledgers[ $id ] = true;
 			}
 			return array();
@@ -186,7 +186,7 @@ class Ledger {
 		$id = $store['meta_id'];
 		$owner = $store['owner'];
 		$suffix = $lock ? ' FOR UPDATE' : '';
-		// `meta_key` compares under a `_ci` PAD SPACE collation, so `_WCPOS_PAYMENTS` matches too: the
+		// `meta_key` compares under a `_ci` PAD SPACE collation, so `_OPEN_PDV_PAYMENTS` matches too: the
 		// binary comparison keeps only the exact key, and the plain one keeps the index usable.
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Storage identifiers and lock clause are selected above.
 		$row = $wpdb->get_row( $wpdb->prepare( "SELECT {$id} AS meta_id, meta_value FROM {$table} WHERE {$owner} = %d AND meta_key = %s AND CAST(meta_key AS BINARY) = %s ORDER BY {$id} ASC LIMIT 1{$suffix}", $order_id, self::META_KEY, self::META_KEY ), ARRAY_A );
@@ -569,8 +569,8 @@ class Ledger {
 		$capture = is_string( $mode ) ? Descriptor_Builder::capture_entry( $descriptor, $mode ) : null;
 		if ( null === $capture ) {
 			return new WP_Error(
-				'wcpos_capture_mode_not_allowed',
-				__( 'This till asked for a reader connection the store does not allow for this payment method.', 'woocommerce-pos' ),
+				'open_pdv_capture_mode_not_allowed',
+				__( 'This till asked for a reader connection the store does not allow for this payment method.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -601,8 +601,8 @@ class Ledger {
 		if ( $stored ) {
 			if ( isset( $input['capture_mode'] ) && is_string( $input['capture_mode'] ) && $input['capture_mode'] !== $stored['capture_mode'] ) {
 				return new WP_Error(
-					'wcpos_capture_mode_conflict',
-					__( 'This payment was started on a different reader connection.', 'woocommerce-pos' ),
+					'open_pdv_capture_mode_conflict',
+					__( 'This payment was started on a different reader connection.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 409 )
 				);
 			}
@@ -626,14 +626,14 @@ class Ledger {
 		// An omitted mode uses the primary capture block, whose capabilities live at the top level.
 		if ( ! $this->is_recordable( $capture + array( 'capabilities' => $descriptor['capabilities'] ) ) ) {
 			return new WP_Error(
-				'wcpos_method_not_recordable',
-				__( 'This payment method cannot be recorded; it has to run its own payment leg.', 'woocommerce-pos' ),
+				'open_pdv_method_not_recordable',
+				__( 'This payment method cannot be recorded; it has to run its own payment leg.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
 		$status = isset( $input['status'] ) ? (string) $input['status'] : 'captured';
 		if ( ! in_array( $status, array( 'captured', 'authorized' ), true ) ) {
-			return $this->invalid( __( 'Recorded payments must be captured or authorized.', 'woocommerce-pos' ) );
+			return $this->invalid( __( 'Recorded payments must be captured or authorized.', 'open-pdv-for-woocommerce' ) );
 		}
 		if ( 'authorized' !== $status ) {
 			unset( $input['authorized_at_gmt'] ); // The approval time belongs to an authorization; a captured record was never on hold.
@@ -641,11 +641,11 @@ class Ledger {
 		$tendered = null;
 		if ( array_key_exists( 'tendered', $input ) && null !== $input['tendered'] ) {
 			if ( ! is_scalar( $input['tendered'] ) ) {
-				return $this->invalid( __( 'Tendered amount is invalid for this payment method.', 'woocommerce-pos' ) );
+				return $this->invalid( __( 'Tendered amount is invalid for this payment method.', 'open-pdv-for-woocommerce' ) );
 			}
 			$value = wc_format_decimal( $input['tendered'], wc_get_price_decimals() );
 			if ( 'cash' !== $descriptor['kind'] || empty( ( $capture['capabilities'] ?? $descriptor['capabilities'] )['change'] ) || '' === $value || ! is_numeric( $value ) || Money::minor( $value ) < Money::minor( $amount ) ) {
-				return $this->invalid( __( 'Tendered amount is invalid for this payment method.', 'woocommerce-pos' ) );
+				return $this->invalid( __( 'Tendered amount is invalid for this payment method.', 'open-pdv-for-woocommerce' ) );
 			}
 			$tendered = Money::normalize( $value );
 		}
@@ -700,17 +700,17 @@ class Ledger {
 			$this->refresh( $order );
 			Settlement::instance()->apply_parked( $order, $row['id'] );
 			$row = $this->find( $order, $row['id'] ) ?? $row;
-			Logger::warning( sprintf( 'WCPOS payment %s refused on order #%d: %s (%s %s against %s owed)', $row['id'], $order->get_id(), $row['failure_reason'], $amount, $currency, Money::format( $balance ) ) );
+			Logger::warning( sprintf( 'Open PDV payment %s refused on order #%d: %s (%s %s against %s owed)', $row['id'], $order->get_id(), $row['failure_reason'], $amount, $currency, Money::format( $balance ) ) );
 			/**
 			 * Fires after a new payment row is saved as refused.
 			 *
 			 * @param WC_Order $order Order object.
 			 * @param array    $row   Failed payment row.
 			 *
-			 * @hook wcpos_payment_refused
+			 * @hook open_pdv_payment_refused
 			 */
-			do_action( 'wcpos_payment_refused', $order, $row );
-			do_action_deprecated( 'woocommerce_pos_payment_refused', array( $order, $row ), '2.0.0', 'wcpos_payment_refused' );
+			do_action( 'open_pdv_payment_refused', $order, $row );
+			do_action_deprecated( 'open_pdv_payment_refused', array( $order, $row ), '2.0.0', 'open_pdv_payment_refused' );
 			return $this->refusal_error( $row, $order );
 		}
 
@@ -770,17 +770,17 @@ class Ledger {
 		$this->write( $order, null, self::MODE_AUTO, $command ); // Completes from storage when completion_due() says so.
 		$this->refresh( $order );
 		$row = $this->find( $order, $row['id'] );
-		Logger::log( sprintf( 'WCPOS payment %s recorded on order #%d: %s %s via %s (%s) by cashier #%d', $row['id'], $order->get_id(), $row['amount'], $row['currency'], $row['method_id'], $row['status'], $row['cashier_id'] ) );
+		Logger::log( sprintf( 'Open PDV payment %s recorded on order #%d: %s %s via %s (%s) by cashier #%d', $row['id'], $order->get_id(), $row['amount'], $row['currency'], $row['method_id'], $row['status'], $row['cashier_id'] ) );
 		/**
 		 * Fires after a new payment row is recorded and the order is saved.
 		 *
 		 * @param WC_Order $order Order object.
 		 * @param array    $row   Recorded payment row.
 		 *
-		 * @hook wcpos_payment_recorded
+		 * @hook open_pdv_payment_recorded
 		 */
-		do_action( 'wcpos_payment_recorded', $order, $row );
-		do_action_deprecated( 'woocommerce_pos_payment_recorded', array( $order, $row ), '2.0.0', 'wcpos_payment_recorded' );
+		do_action( 'open_pdv_payment_recorded', $order, $row );
+		do_action_deprecated( 'open_pdv_payment_recorded', array( $order, $row ), '2.0.0', 'open_pdv_payment_recorded' );
 		return $row;
 	}
 
@@ -810,8 +810,8 @@ class Ledger {
 		if ( $row ) {
 			if ( isset( $input['capture_mode'] ) && is_string( $input['capture_mode'] ) && $input['capture_mode'] !== $row['capture_mode'] ) {
 				return new WP_Error(
-					'wcpos_capture_mode_conflict',
-					__( 'This payment was started on a different reader connection.', 'woocommerce-pos' ),
+					'open_pdv_capture_mode_conflict',
+					__( 'This payment was started on a different reader connection.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 409 )
 				);
 			}
@@ -874,7 +874,7 @@ class Ledger {
 		}
 		// Only a NEW leg needs the method enabled: a replay or resume above answers what already started.
 		if ( ! $descriptor['pos_enabled'] ) {
-			return new WP_Error( 'wcpos_payment_method_disabled', __( 'Payment method is disabled.', 'woocommerce-pos' ), array( 'status' => 403 ) );
+			return new WP_Error( 'wcpos_payment_method_disabled', __( 'Payment method is disabled.', 'open-pdv-for-woocommerce' ), array( 'status' => 403 ) );
 		}
 		$closed = $this->accepts_tender( $order );
 		if ( $closed ) {
@@ -882,7 +882,7 @@ class Ledger {
 		}
 		$balance = Money::minor( $this->balance( $order, $rows ) );
 		if ( 0 === $balance || Money::minor( $amount ) > $balance ) {
-			return new WP_Error( 0 === $balance ? 'wcpos_order_already_paid' : 'wcpos_amount_exceeds_balance', 0 === $balance ? __( 'The order is already paid.', 'woocommerce-pos' ) : __( 'Payment amount exceeds the order balance.', 'woocommerce-pos' ), array( 'status' => 0 === $balance ? 409 : 400 ) );
+			return new WP_Error( 0 === $balance ? 'wcpos_order_already_paid' : 'wcpos_amount_exceeds_balance', 0 === $balance ? __( 'The order is already paid.', 'open-pdv-for-woocommerce' ) : __( 'Payment amount exceeds the order balance.', 'open-pdv-for-woocommerce' ), array( 'status' => 0 === $balance ? 409 : 400 ) );
 		}
 		$pending = $this->pending_reserved( $rows );
 		$newest_pending = null;
@@ -894,7 +894,7 @@ class Ledger {
 		if ( Money::minor( $amount ) > $balance - $pending ) {
 			return new WP_Error(
 				'wcpos_payment_in_flight',
-				__( 'Another payment is already in progress on this order.', 'woocommerce-pos' ),
+				__( 'Another payment is already in progress on this order.', 'open-pdv-for-woocommerce' ),
 				array(
 					'status' => 409,
 					'payment_id' => $newest_pending['id'],
@@ -1142,11 +1142,11 @@ class Ledger {
 			return null;
 		}
 		$fee = new \WC_Order_Item_Fee();
-		$fee->set_name( __( 'Tip', 'woocommerce-pos' ) );
+		$fee->set_name( __( 'Tip', 'open-pdv-for-woocommerce' ) );
 		$fee->add_meta_data( self::TIP_FEE_META_KEY, $row['id'], true );
 		$fee->set_tax_status( 'none' );
 		$fee->set_total( Money::format( $tip ) );
-		if ( apply_filters( 'wcpos_payment_tip_fee_taxable', false, $order, $row ) ) {
+		if ( apply_filters( 'open_pdv_payment_tip_fee_taxable', false, $order, $row ) ) {
 			$fee->set_tax_status( 'taxable' );
 			$tax_location = $order->get_taxable_location();
 			$tax_location = array( $tax_location['country'], $tax_location['state'], $tax_location['postcode'], $tax_location['city'] );
@@ -1198,7 +1198,7 @@ class Ledger {
 	private function note_mismatch( WC_Order $order, array $row, array $new ): void {
 		$confirmed = array_key_exists( 'amount', $new ) ? $new['amount'] : $row['amount'];
 		/* translators: 1: payment ID, 2: expected amount/currency, 3: confirmed amount/currency. */
-		$note = sprintf( __( 'WCPOS payment %1$s amount mismatch: expected %2$s, confirmed %3$s.', 'woocommerce-pos' ), $row['id'], $row['amount'] . ' ' . $row['currency'], ( is_scalar( $confirmed ) ? (string) $confirmed : 'invalid' ) . ' ' . ( is_string( $new['currency'] ?? null ) ? $new['currency'] : $row['currency'] ) );
+		$note = sprintf( __( 'Open PDV payment %1$s amount mismatch: expected %2$s, confirmed %3$s.', 'open-pdv-for-woocommerce' ), $row['id'], $row['amount'] . ' ' . $row['currency'], ( is_scalar( $confirmed ) ? (string) $confirmed : 'invalid' ) . ' ' . ( is_string( $new['currency'] ?? null ) ? $new['currency'] : $row['currency'] ) );
 		$order->add_order_note( $note );
 		Logger::warning( sprintf( '%s Order #%d.', $note, $order->get_id() ) );
 	}
@@ -1306,10 +1306,10 @@ class Ledger {
 		$available = self::available_for_refund( $row );
 		$refund = wc_get_order( $refund_id );
 		if ( ! $refund || 'shop_order_refund' !== $refund->get_type() || $refund->get_parent_id() !== $order->get_id() ) {
-			return $this->invalid( __( 'Refund must belong to this order.', 'woocommerce-pos' ) );
+			return $this->invalid( __( 'Refund must belong to this order.', 'open-pdv-for-woocommerce' ) );
 		}
 		if ( ! is_numeric( $amount ) || Money::minor( $amount ) <= 0 ) {
-			return new WP_Error( 'wcpos_refund_not_allocatable', __( 'Refund amount cannot be allocated to this payment.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new WP_Error( 'wcpos_refund_not_allocatable', __( 'Refund amount cannot be allocated to this payment.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 		// The refund itself is a cap too: its allocations across every row may not exceed its amount
 		// (so a zero-amount refund allocates nothing).
@@ -1324,7 +1324,7 @@ class Ledger {
 		}
 		$refund_amount = Money::minor( $refund->get_amount() );
 		if ( $requested > $available || $refund_allocated + $requested > $refund_amount ) {
-			return new WP_Error( 'wcpos_refund_not_allocatable', __( 'Refund amount cannot be allocated to this payment.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new WP_Error( 'wcpos_refund_not_allocatable', __( 'Refund amount cannot be allocated to this payment.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 		$handler = Capture_Mode_Registry::instance()->resolve( $row['capture_mode'], $row['provider'] ?? null );
 		if ( ! $handler ) {
@@ -1342,7 +1342,7 @@ class Ledger {
 		// No money moved: take the reservation and its entry back out, so the same command runs again (§7.13).
 		$refuse = fn( WP_Error $answer ): WP_Error => $this->withdraw( $order, $row, $reserve, $answer );
 		$strand = fn( string $cause ): array => $this->strand( $order, $held, $reserve, $cause );
-		$locked = new WP_Error( 'woo_rxdb_sync_record_locked', __( 'The refund could not be reserved; retry.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+		$locked = new WP_Error( 'woo_rxdb_sync_record_locked', __( 'The refund could not be reserved; retry.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		try {
 			$this->write( $order, static fn( Ledger_Draft $draft ) => $draft->put( $held ), self::MODE_HOLD, $command );
 			$this->refresh( $order );
@@ -1379,7 +1379,7 @@ class Ledger {
 			}
 		}
 		if ( $saved <= 0 || $reserved > Money::minor( $row['amount'] ) || $refund_allocated + $saved > $refund_amount ) {
-			return $fail( new WP_Error( 'wcpos_refund_not_allocatable', __( 'Refund amount cannot be allocated to this payment.', 'woocommerce-pos' ), array( 'status' => 400 ) ) );
+			return $fail( new WP_Error( 'wcpos_refund_not_allocatable', __( 'Refund amount cannot be allocated to this payment.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) ) );
 		}
 		$row['refunded_amount'] = Money::format( $refunded );
 		$row = $this->with_command( $row, $command, $refund_id );
@@ -1394,7 +1394,7 @@ class Ledger {
 				return $strand( 'its settle did not land: ' . $error->getMessage() ); // The stored reservation is the strand state.
 			}
 			// The allocation is stored; the replay, `close` or the sweep finishes the paid transition (rule 1).
-			$this->report( $order, sprintf( 'WCPOS refund settled on order #%d, payment %s, but the paid transition after it failed: %s', $order->get_id(), $row['id'], $error->getMessage() ), false );
+			$this->report( $order, sprintf( 'Open PDV refund settled on order #%d, payment %s, but the paid transition after it failed: %s', $order->get_id(), $row['id'], $error->getMessage() ), false );
 		}
 		try {
 			$this->refresh( $order );
@@ -1412,14 +1412,14 @@ class Ledger {
 		 * @param \WC_Order_Refund $refund Refund object.
 		 * @param string          $amount Allocation amount on this row.
 		 *
-		 * @hook wcpos_refund_allocated
+		 * @hook open_pdv_refund_allocated
 		 */
 		try {
-			do_action( 'wcpos_refund_allocated', $order, $row, $refund, Money::format( $saved ) );
-			do_action_deprecated( 'woocommerce_pos_refund_allocated', array( $order, $row, $refund, Money::format( $saved ) ), '2.0.0', 'wcpos_refund_allocated' );
+			do_action( 'open_pdv_refund_allocated', $order, $row, $refund, Money::format( $saved ) );
+			do_action_deprecated( 'open_pdv_refund_allocated', array( $order, $row, $refund, Money::format( $saved ) ), '2.0.0', 'open_pdv_refund_allocated' );
 		} catch ( \Throwable $error ) {
 			// The allocation is stored; a listener's throw must not reach WooCommerce's deleting catch (rule 8).
-			$this->report( $order, sprintf( 'WCPOS refund #%d allocated on order #%d, but a woocommerce_pos_refund_allocated listener threw: %s', $refund_id, $order->get_id(), $error->getMessage() ) );
+			$this->report( $order, sprintf( 'Open PDV refund #%d allocated on order #%d, but a open_pdv_refund_allocated listener threw: %s', $refund_id, $order->get_id(), $error->getMessage() ) );
 		}
 		return $row;
 	}
@@ -1487,14 +1487,14 @@ class Ledger {
 	 * @param bool     $sent    Whether the provider was (or may have been) asked.
 	 */
 	private function strand( WC_Order $order, array $held, array $reserve, string $cause, bool $sent = true ): array {
-		$this->report( $order, sprintf( 'WCPOS refund #%d of %s on order #%d, payment %s: %s.', $reserve['id'], $reserve['amount'], $order->get_id(), $held['id'], $sent ? $cause . '; the allocation stays pending until it is confirmed with the provider' : $cause ) );
+		$this->report( $order, sprintf( 'Open PDV refund #%d of %s on order #%d, payment %s: %s.', $reserve['id'], $reserve['amount'], $order->get_id(), $held['id'], $sent ? $cause . '; the allocation stays pending until it is confirmed with the provider' : $cause ) );
 		/* translators: 1: refund ID, 2: amount with currency, 3: payment method ID */
-		$note = $sent ? __( 'WCPOS: refund #%1$d for %2$s was sent to %3$s; confirm it with the provider before retrying.', 'woocommerce-pos' ) : __( 'WCPOS: refund #%1$d for %2$s did not go through %3$s but its reservation could not be removed; check the payment before retrying.', 'woocommerce-pos' );
+		$note = $sent ? __( 'Open PDV: refund #%1$d for %2$s was sent to %3$s; confirm it with the provider before retrying.', 'open-pdv-for-woocommerce' ) : __( 'Open PDV: refund #%1$d for %2$s did not go through %3$s but its reservation could not be removed; check the payment before retrying.', 'open-pdv-for-woocommerce' );
 		try {
 			$order->add_order_note( sprintf( $note, $reserve['id'], $reserve['amount'] . ' ' . $order->get_currency(), $held['method_id'] ) );
 		} catch ( \Throwable $error ) {
 			// Note hooks run inside add_order_note(); their throw must not escape refund() (rule 8).
-			$this->report( $order, sprintf( 'WCPOS refund #%d on order #%d: its order note failed: %s', $reserve['id'], $order->get_id(), $error->getMessage() ) );
+			$this->report( $order, sprintf( 'Open PDV refund #%d on order #%d: its order note failed: %s', $reserve['id'], $order->get_id(), $error->getMessage() ) );
 		}
 		if ( ! $sent ) {
 			return $held;
@@ -1504,7 +1504,7 @@ class Ledger {
 			$this->refresh( $order );
 			return $this->find_in_rows( $written->rows, $held['id'] ) ?? $held;
 		} catch ( \Throwable $error ) {
-			$this->report( $order, sprintf( 'WCPOS refund #%d of %s on order #%d, payment %s: storage will not keep the reservation; the provider may have refunded with no allocation stored.', $reserve['id'], $reserve['amount'], $order->get_id(), $held['id'] ) );
+			$this->report( $order, sprintf( 'Open PDV refund #%d of %s on order #%d, payment %s: storage will not keep the reservation; the provider may have refunded with no allocation stored.', $reserve['id'], $reserve['amount'], $order->get_id(), $held['id'] ) );
 			return $held;
 		}
 	}
@@ -1564,15 +1564,15 @@ class Ledger {
 	public function adopt( WC_Order $order, array $row, bool $derive = true, ?callable $identity = null ) {
 		$id = strtolower( (string) ( $row['id'] ?? '' ) );
 		if ( ! Pos_Uuid::is_uuid( $id ) ) {
-			return $this->invalid( __( 'Payment id must be a UUID.', 'woocommerce-pos' ) );
+			return $this->invalid( __( 'Payment id must be a UUID.', 'open-pdv-for-woocommerce' ) );
 		}
 		$lock = Order_Lock::instance();
 		if ( ! $lock->acquire( $order->get_id() ) ) {
-			throw new Ledger_Persistence_Exception( 'WCPOS payment ledger is locked.' );
+			throw new Ledger_Persistence_Exception( 'Open PDV payment ledger is locked.' );
 		}
 		try {
 			if ( ! wc_get_order( $order->get_id() ) instanceof WC_Order ) {
-				throw new Ledger_Persistence_Exception( 'WCPOS payment order no longer exists.' );
+				throw new Ledger_Persistence_Exception( 'Open PDV payment order no longer exists.' );
 			}
 			// Check identity against storage under the lock: a concurrent callback may have minted it.
 			foreach ( null === $identity ? array() : ( $this->stored( $order->get_id(), false )['payments'] ?? array() ) as $existing ) {
@@ -1585,7 +1585,7 @@ class Ledger {
 			if ( $stored ) {
 				return new WP_Error(
 					'wcpos_payment_conflict',
-					__( 'Payment id conflicts with an existing payment.', 'woocommerce-pos' ),
+					__( 'Payment id conflicts with an existing payment.', 'open-pdv-for-woocommerce' ),
 					array(
 						'status'  => 409,
 						'payment' => self::to_wire( $stored ),
@@ -1612,7 +1612,7 @@ class Ledger {
 	/**
 	 * Apply a provider's later answer to a pending refund allocation. A final answer
 	 * (succeeded, failed) sets the allocation's status and reference, recomputes
-	 * refunded_amount, and fires wcpos_refund_allocated again. A pending
+	 * refunded_amount, and fires open_pdv_refund_allocated again. A pending
 	 * answer only records a reference the allocation does not have yet. An allocation
 	 * that is no longer pending, or does not exist, is returned unchanged. The caller
 	 * holds the order lock and has re-read the order's meta.
@@ -1627,7 +1627,7 @@ class Ledger {
 	 */
 	public function settle_allocation( WC_Order $order, string $id, int $refund_id, string $status, ?string $provider_ref = null, array $events = array() ) {
 		if ( ! in_array( $status, array( 'pending', 'succeeded', 'failed' ), true ) ) {
-			return $this->invalid( __( 'Refund status is invalid.', 'woocommerce-pos' ) );
+			return $this->invalid( __( 'Refund status is invalid.', 'open-pdv-for-woocommerce' ) );
 		}
 		$row = $this->find( $order, $id );
 		if ( ! $row ) {
@@ -1674,8 +1674,8 @@ class Ledger {
 		if ( 'pending' !== $status ) {
 			$refund = wc_get_order( $refund_id );
 			if ( $refund instanceof \WC_Order_Refund && $refund->get_parent_id() === $order->get_id() ) {
-				do_action( 'wcpos_refund_allocated', $order, $row, $refund, Money::format( Money::minor( $pending['amount'] ) ) );
-				do_action_deprecated( 'woocommerce_pos_refund_allocated', array( $order, $row, $refund, Money::format( Money::minor( $pending['amount'] ) ) ), '2.0.0', 'wcpos_refund_allocated' );
+				do_action( 'open_pdv_refund_allocated', $order, $row, $refund, Money::format( Money::minor( $pending['amount'] ) ) );
+				do_action_deprecated( 'open_pdv_refund_allocated', array( $order, $row, $refund, Money::format( Money::minor( $pending['amount'] ) ) ), '2.0.0', 'open_pdv_refund_allocated' );
 			}
 		}
 		return $row;
@@ -1754,19 +1754,19 @@ class Ledger {
 	 */
 	private function validate_input( WC_Order $order, array $input ) {
 		if ( ! Pos_Uuid::is_uuid( $input['id'] ?? null ) ) {
-			return $this->invalid( __( 'Payment id must be a UUID.', 'woocommerce-pos' ) );
+			return $this->invalid( __( 'Payment id must be a UUID.', 'open-pdv-for-woocommerce' ) );
 		}
 		if ( ! isset( $input['amount'] ) || ! is_scalar( $input['amount'] ) ) {
-			return $this->invalid( __( 'Payment amount must be positive.', 'woocommerce-pos' ) );
+			return $this->invalid( __( 'Payment amount must be positive.', 'open-pdv-for-woocommerce' ) );
 		}
 		$amount = wc_format_decimal( $input['amount'], wc_get_price_decimals() );
 		if ( '' === $amount || ! is_numeric( $amount ) || Money::minor( $amount ) <= 0 ) {
-			return $this->invalid( __( 'Payment amount must be positive.', 'woocommerce-pos' ) );
+			return $this->invalid( __( 'Payment amount must be positive.', 'open-pdv-for-woocommerce' ) );
 		}
 		$amount   = Money::normalize( $amount );
 		$currency = isset( $input['currency'] ) ? (string) $input['currency'] : $order->get_currency();
 		if ( $currency !== $order->get_currency() ) {
-			return $this->invalid( __( 'Payment currency must match the order.', 'woocommerce-pos' ) );
+			return $this->invalid( __( 'Payment currency must match the order.', 'open-pdv-for-woocommerce' ) );
 		}
 		return array( $amount, $currency );
 	}
@@ -1779,7 +1779,7 @@ class Ledger {
 	 */
 	private function validate_method( string $id ) {
 		$descriptor = Descriptor_Builder::instance()->get( $id );
-		return $descriptor ? $descriptor : new WP_Error( 'wcpos_payment_method_not_found', __( 'Payment method not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+		return $descriptor ? $descriptor : new WP_Error( 'wcpos_payment_method_not_found', __( 'Payment method not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 	}
 
 	/**
@@ -1818,8 +1818,8 @@ class Ledger {
 			if ( $comparable[ $field ] !== $value ) {
 				// Same id, another body: one code across the command family (spec §7 decision 12).
 				return new WP_Error(
-					'wcpos_command_conflict',
-					__( 'Payment id conflicts with an existing payment.', 'woocommerce-pos' ),
+					'open_pdv_command_conflict',
+					__( 'Payment id conflicts with an existing payment.', 'open-pdv-for-woocommerce' ),
 					array(
 						'status' => 422,
 						'payment' => self::to_wire( $stored ),
@@ -1840,10 +1840,10 @@ class Ledger {
 	public function refusal_error( array $row, WC_Order $order ): ?WP_Error {
 		$reason = 'failed' === ( $row['status'] ?? '' ) ? ( $row['failure_reason'] ?? '' ) : '';
 		$messages = array(
-			'order_already_paid'     => __( 'The order is already paid.', 'woocommerce-pos' ),
-			'amount_exceeds_balance' => __( 'Payment amount exceeds the order balance.', 'woocommerce-pos' ),
-			'amount_mismatch'        => __( 'Provider-confirmed amount or currency does not match the payment.', 'woocommerce-pos' ),
-			'payment_in_flight'      => __( 'Another payment is already in progress on this order.', 'woocommerce-pos' ),
+			'order_already_paid'     => __( 'The order is already paid.', 'open-pdv-for-woocommerce' ),
+			'amount_exceeds_balance' => __( 'Payment amount exceeds the order balance.', 'open-pdv-for-woocommerce' ),
+			'amount_mismatch'        => __( 'Provider-confirmed amount or currency does not match the payment.', 'open-pdv-for-woocommerce' ),
+			'payment_in_flight'      => __( 'Another payment is already in progress on this order.', 'open-pdv-for-woocommerce' ),
 		);
 		if ( ! isset( $messages[ $reason ] ) ) {
 			return null;
@@ -1871,7 +1871,7 @@ class Ledger {
 				$data['payment_id'] = $blocking['id'];
 			}
 		}
-		return new WP_Error( 'wcpos_' . $reason, $messages[ $reason ], $data );
+		return new WP_Error( 'open_pdv_' . $reason, $messages[ $reason ], $data );
 	}
 
 	/**
@@ -1901,7 +1901,7 @@ class Ledger {
 		if ( $state->already_paid() ) {
 			return new WP_Error(
 				'wcpos_order_already_paid',
-				__( 'The order is already paid.', 'woocommerce-pos' ),
+				__( 'The order is already paid.', 'open-pdv-for-woocommerce' ),
 				array(
 					'status' => 409,
 					'order'  => $this->summary( $order ),
@@ -1948,7 +1948,7 @@ class Ledger {
 		if ( Money::minor( $order->get_total() ) < 0 || $this->signed_balance( $order, $rows ) > 0 ) {
 			return new WP_Error(
 				'wcpos_balance_outstanding',
-				__( 'The order is not covered by its payments.', 'woocommerce-pos' ),
+				__( 'The order is not covered by its payments.', 'open-pdv-for-woocommerce' ),
 				array(
 					'status' => 409,
 					'order' => $this->summary( $order, $rows ),
@@ -2031,7 +2031,7 @@ class Ledger {
 	 * @param array    $named The payment or attempt in motion.
 	 */
 	private function in_flight( WC_Order $order, array $named ): WP_Error {
-		return new WP_Error( 'wcpos_payment_in_flight', __( 'Another payment is already in progress on this order.', 'woocommerce-pos' ), array_merge( array( 'status' => 409 ), $named, array( 'order' => $this->summary( $order ) ) ) );
+		return new WP_Error( 'wcpos_payment_in_flight', __( 'Another payment is already in progress on this order.', 'open-pdv-for-woocommerce' ), array_merge( array( 'status' => 409 ), $named, array( 'order' => $this->summary( $order ) ) ) );
 	}
 
 	/**
@@ -2108,13 +2108,13 @@ class Ledger {
 			$order->add_order_note(
 				'' === $reason
 					/* translators: %s: payment row uuid. */
-					? sprintf( __( 'WCPOS payment %s voided.', 'woocommerce-pos' ), $row['id'] )
+					? sprintf( __( 'Open PDV payment %s voided.', 'open-pdv-for-woocommerce' ), $row['id'] )
 					/* translators: 1: payment row uuid, 2: void reason given by the cashier. */
-					: sprintf( __( 'WCPOS payment %1$s voided: %2$s', 'woocommerce-pos' ), $row['id'], $reason )
+					: sprintf( __( 'Open PDV payment %1$s voided: %2$s', 'open-pdv-for-woocommerce' ), $row['id'], $reason )
 			);
-			Logger::log( sprintf( 'WCPOS payment %s voided on order #%d: %s %s%s', $row['id'], $order->get_id(), $row['amount'], $row['currency'], '' === $reason ? '' : ': ' . $reason ) );
-			do_action( 'wcpos_payment_voided', $order, $row, $applied, $reason );
-			do_action_deprecated( 'woocommerce_pos_payment_voided', array( $order, $row, $applied, $reason ), '2.0.0', 'wcpos_payment_voided' );
+			Logger::log( sprintf( 'Open PDV payment %s voided on order #%d: %s %s%s', $row['id'], $order->get_id(), $row['amount'], $row['currency'], '' === $reason ? '' : ': ' . $reason ) );
+			do_action( 'open_pdv_payment_voided', $order, $row, $applied, $reason );
+			do_action_deprecated( 'open_pdv_payment_voided', array( $order, $row, $applied, $reason ), '2.0.0', 'open_pdv_payment_voided' );
 		}
 		return $applied;
 	}
@@ -2128,11 +2128,11 @@ class Ledger {
 		 * Filters whether a fiscal module is active. While it is, tender correction is refused and not advertised.
 		 *
 		 * @since 2.0.5
-		 * @hook wcpos_fiscal_module_active
+		 * @hook open_pdv_fiscal_module_active
 		 *
 		 * @param bool $active Whether a fiscal module is active.
 		 */
-		return ! (bool) apply_filters( 'wcpos_fiscal_module_active', false );
+		return ! (bool) apply_filters( 'open_pdv_fiscal_module_active', false );
 	}
 
 	/**
@@ -2151,7 +2151,7 @@ class Ledger {
 	 */
 	public function correct( WC_Order $order, string $id, string $method_id, ?Money_Command $command = null, string $reference = '' ) {
 		if ( ! self::tender_correction_available() ) {
-			return new WP_Error( 'wcpos_tender_correction_unavailable', __( 'Tender correction is not available while a fiscal module is active.', 'woocommerce-pos' ), array( 'status' => 403 ) );
+			return new WP_Error( 'wcpos_tender_correction_unavailable', __( 'Tender correction is not available while a fiscal module is active.', 'open-pdv-for-woocommerce' ), array( 'status' => 403 ) );
 		}
 		$rows = $this->read( $order );
 		$row  = $this->find_in_rows( $rows, strtolower( $id ) );
@@ -2188,7 +2188,7 @@ class Ledger {
 						'amount'    => $row['amount'],
 					);
 				}
-				return new WP_Error( 'wcpos_payment_not_correctable', __( 'This payment cannot be corrected.', 'woocommerce-pos' ), $data );
+				return new WP_Error( 'open_pdv_payment_not_correctable', __( 'This payment cannot be corrected.', 'open-pdv-for-woocommerce' ), $data );
 			}
 		}
 		$plain     = null === $target['capture']['provider'] && in_array( 'manual', array_column( $target['capture']['modes'], 'mode' ), true );
@@ -2253,23 +2253,23 @@ class Ledger {
 		$order->add_order_note(
 			'' === $reference
 				/* translators: 1: payment row uuid, 2: old payment method title, 3: new payment method title, 4: amount. */
-				? sprintf( __( 'WCPOS payment %1$s corrected: %2$s to %3$s (%4$s)', 'woocommerce-pos' ), $row['id'], $old ? $old['title'] : $row['method_id'], $target['title'], $row['amount'] )
+				? sprintf( __( 'Open PDV payment %1$s corrected: %2$s to %3$s (%4$s)', 'open-pdv-for-woocommerce' ), $row['id'], $old ? $old['title'] : $row['method_id'], $target['title'], $row['amount'] )
 				/* translators: 1: payment row uuid, 2: old payment method title, 3: new payment method title, 4: amount, 5: reference the cashier gave. */
-				: sprintf( __( 'WCPOS payment %1$s corrected: %2$s to %3$s (%4$s), reference %5$s', 'woocommerce-pos' ), $row['id'], $old ? $old['title'] : $row['method_id'], $target['title'], $row['amount'], $reference )
+				: sprintf( __( 'Open PDV payment %1$s corrected: %2$s to %3$s (%4$s), reference %5$s', 'open-pdv-for-woocommerce' ), $row['id'], $old ? $old['title'] : $row['method_id'], $target['title'], $row['amount'], $reference )
 		);
-		Logger::log( sprintf( 'WCPOS payment %s on order #%d corrected from %s to %s (%s %s) by cashier #%d', $row['id'], $order->get_id(), $row['method_id'], $target['id'], $row['amount'], $row['currency'], get_current_user_id() ) );
+		Logger::log( sprintf( 'Open PDV payment %s on order #%d corrected from %s to %s (%s %s) by cashier #%d', $row['id'], $order->get_id(), $row['method_id'], $target['id'], $row['amount'], $row['currency'], get_current_user_id() ) );
 		/**
 		 * Fires after a captured payment's tender was corrected (#3647).
 		 *
 		 * @since 2.0.5
-		 * @hook wcpos_payment_corrected
+		 * @hook open_pdv_payment_corrected
 		 *
 		 * @param WC_Order $order The order.
 		 * @param array    $row   The corrected row.
 		 * @param array    $minus R-, the row's money out of its method.
 		 * @param array    $plus  R+, the same money on the target method.
 		 */
-		do_action( 'wcpos_payment_corrected', $order, $row, $minus, $plus );
+		do_action( 'open_pdv_payment_corrected', $order, $row, $minus, $plus );
 		return (array) $this->find( $order, $plus['id'] );
 	}
 
@@ -2419,11 +2419,11 @@ class Ledger {
 		$id   = $order instanceof WC_Order ? $order->get_id() : (int) $order;
 		$hook = self::order_hook();
 		if ( null !== $hook ) {
-			throw Ledger_Persistence_Exception::at( 'lock', esc_html( sprintf( 'WCPOS payment ledger write refused inside %s; defer it.', $hook ) ) );
+			throw Ledger_Persistence_Exception::at( 'lock', esc_html( sprintf( 'Open PDV payment ledger write refused inside %s; defer it.', $hook ) ) );
 		}
 		$lock = Order_Lock::instance();
 		if ( ! $lock->acquire( $id ) ) {
-			throw Ledger_Persistence_Exception::at( 'lock', 'WCPOS payment ledger is locked.' );
+			throw Ledger_Persistence_Exception::at( 'lock', 'Open PDV payment ledger is locked.' );
 		}
 		$depth = ( self::$writing[ $id ] ?? 0 ) + 1;
 		try {
@@ -2570,7 +2570,7 @@ class Ledger {
 				break;
 			}
 			if ( 0 < $try ) {
-				throw Ledger_Persistence_Exception::at( 'rows', 'WCPOS payment ledger was not persisted.' );
+				throw Ledger_Persistence_Exception::at( 'rows', 'Open PDV payment ledger was not persisted.' );
 			}
 		}
 		// S2 is decided from storage: the rows and the order as S1 stored them (I4). The sweep's index follows them.
@@ -2583,7 +2583,7 @@ class Ledger {
 			if ( $this->covered( $order, $this->read( $order ) ) ) {
 				$order = $this->finish( $order, $draft->origin() );
 			} else {
-				Logger::warning( sprintf( 'WCPOS order #%d is paid but its payment rows do not cover it; its completion waits for the row.', $id ), array( 'order_id' => $id ) );
+				Logger::warning( sprintf( 'Open PDV order #%d is paid but its payment rows do not cover it; its completion waits for the row.', $id ), array( 'order_id' => $id ) );
 			}
 		}
 		return new Ledger_Written( $order, $this->read( $order ), $answer, Completion_History::of( $order )->standing() );
@@ -2820,7 +2820,7 @@ class Ledger {
 			}
 			$order = $this->fresh( $id );
 			if ( ! self::paid_now( $order ) ) {
-				$error               = Ledger_Persistence_Exception::at( 'paid', 'WCPOS paid transition was not persisted.' );
+				$error               = Ledger_Persistence_Exception::at( 'paid', 'Open PDV paid transition was not persisted.' );
 				$error->transitioned = (bool) array_intersect( $reached, Completion_Stamp::completed_statuses( $order ) );
 				throw $error;
 			}
@@ -2831,7 +2831,7 @@ class Ledger {
 			self::save_meta( $order );
 			$order = $this->fresh( $id );
 			if ( ( $this->stored( $id, true )['payments'] ?? null ) !== $wire ) {
-				throw Ledger_Persistence_Exception::at( 'rows', 'WCPOS payment ledger was not persisted.' );
+				throw Ledger_Persistence_Exception::at( 'rows', 'Open PDV payment ledger was not persisted.' );
 			}
 		}
 		return $this->finish( $order, $origin );
@@ -2849,7 +2849,7 @@ class Ledger {
 	 * @throws Ledger_Persistence_Exception When the paid date or the cleanup does not reach storage.
 	 */
 	private function heal( WC_Order $order, Completion_Origin $origin ): bool {
-		if ( ! wcpos_is_pos_order( $order ) ) {
+		if ( ! open_pdv_is_pos_order( $order ) ) {
 			return false;
 		}
 		$history  = Completion_History::of( $order );
@@ -2869,14 +2869,14 @@ class Ledger {
 		}
 		$paid = self::paid_now( $order ) || in_array( $order->get_status(), wc_get_is_paid_statuses(), true );
 		if ( ! $paid || ! $this->completion_due( $order, $this->read( $order ) ) ) {
-			return false; // A paid status is no evidence on its own (WCPOS 1.x, a refused tender's history).
+			return false; // A paid status is no evidence on its own (Open PDV 1.x, a refused tender's history).
 		}
 		if ( null === $order->get_date_paid( 'edit' ) ) {
 			$order->set_date_paid( time() );
 			$order->save();
 			$order = $this->fresh( $order->get_id() );
 			if ( ! self::paid_now( $order ) ) {
-				throw Ledger_Persistence_Exception::at( 'paid', 'WCPOS paid date was not persisted.' );
+				throw Ledger_Persistence_Exception::at( 'paid', 'Open PDV paid date was not persisted.' );
 			}
 		}
 		wc_maybe_reduce_stock_levels( $order->get_id() );
@@ -2900,7 +2900,7 @@ class Ledger {
 		$order    = $this->fresh( $id );
 		$standing = Completion_History::of( $order )->standing();
 		if ( null === $standing ) {
-			throw Ledger_Persistence_Exception::at( 'completion', 'WCPOS completion was not persisted.' );
+			throw Ledger_Persistence_Exception::at( 'completion', 'Open PDV completion was not persisted.' );
 		}
 		return $this->tidy( $order, $standing, true );
 	}
@@ -2920,7 +2920,7 @@ class Ledger {
 		}
 		$order = $this->index_live( $order ); // The completion stands: the debt the index carried for it goes.
 		if ( ( $unstamp && null !== Attempts::of( $order )->awaiting() ) || Command_Log::stale( $order, $this->read( $order ) ) ) {
-			throw Ledger_Persistence_Exception::at( 'completion', 'WCPOS completion was not persisted.' );
+			throw Ledger_Persistence_Exception::at( 'completion', 'Open PDV completion was not persisted.' );
 		}
 		return $order;
 	}
@@ -2992,7 +2992,7 @@ class Ledger {
 	public function fresh( int $id ): WC_Order {
 		$order = Order_Meta_Store::fresh( $id );
 		if ( ! $order instanceof WC_Order ) {
-			throw Ledger_Persistence_Exception::at( 'rows', 'WCPOS order could not be read.' );
+			throw Ledger_Persistence_Exception::at( 'rows', 'Open PDV order could not be read.' );
 		}
 		return $order;
 	}
@@ -3037,15 +3037,15 @@ class Ledger {
 			try {
 				$work();
 			} catch ( \Throwable $error ) {
-				Logger::error( sprintf( 'WCPOS deferred "%s" failed on order #%d: %s', $label, $order_id, $error->getMessage() ), array( 'order_id' => $order_id ) );
+				Logger::error( sprintf( 'Open PDV deferred "%s" failed on order #%d: %s', $label, $order_id, $error->getMessage() ), array( 'order_id' => $order_id ) );
 				try {
 					$order = wc_get_order( $order_id );
 					if ( $order instanceof WC_Order ) {
 						/* translators: %s: what the deferred work was for. */
-						$order->add_order_note( sprintf( __( 'WCPOS: %s did not complete; reconcile manually.', 'woocommerce-pos' ), $label ) );
+						$order->add_order_note( sprintf( __( 'Open PDV: %s did not complete; reconcile manually.', 'open-pdv-for-woocommerce' ), $label ) );
 					}
 				} catch ( \Throwable $note_error ) {
-					Logger::error( sprintf( 'WCPOS could not note the failed "%s" on order #%d: %s', $label, $order_id, $note_error->getMessage() ) );
+					Logger::error( sprintf( 'Open PDV could not note the failed "%s" on order #%d: %s', $label, $order_id, $note_error->getMessage() ) );
 				}
 			}
 		}
@@ -3069,7 +3069,7 @@ class Ledger {
 			)
 		);
 		if ( false === $json || null === json_decode( $json, true ) ) {
-			throw Ledger_Persistence_Exception::at( 'rows', 'WCPOS payment ledger could not be encoded or read back.' );
+			throw Ledger_Persistence_Exception::at( 'rows', 'Open PDV payment ledger could not be encoded or read back.' );
 		}
 		$order->update_meta_data( self::META_KEY, $json );
 		$this->reindex( $order, $normalized );
@@ -3127,10 +3127,10 @@ class Ledger {
 		$have  = $listed( $order );
 		sort( $have );
 		if ( $want !== $have && $want ) {
-			throw Ledger_Persistence_Exception::at( 'rows', 'WCPOS payment index was not persisted.' );
+			throw Ledger_Persistence_Exception::at( 'rows', 'Open PDV payment index was not persisted.' );
 		}
 		if ( $want !== $have ) {
-			Logger::warning( sprintf( 'WCPOS payment index on order #%d was not emptied; the next write rewrites it.', $order->get_id() ), array( 'order_id' => $order->get_id() ) );
+			Logger::warning( sprintf( 'Open PDV payment index on order #%d was not emptied; the next write rewrites it.', $order->get_id() ), array( 'order_id' => $order->get_id() ) );
 		}
 		return $order;
 	}
@@ -3462,16 +3462,16 @@ class Ledger {
 
 	/** Standard missing row response. */
 	private function not_found(): WP_Error {
-		return new WP_Error( 'wcpos_payment_not_found', __( 'Payment not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+		return new WP_Error( 'wcpos_payment_not_found', __( 'Payment not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 	}
 
 	/** Standard unsupported mode response. */
 	private function unsupported(): WP_Error {
-		return new WP_Error( 'wcpos_capture_mode_unsupported', __( 'Payment capture mode is unsupported.', 'woocommerce-pos' ), array( 'status' => 501 ) );
+		return new WP_Error( 'wcpos_capture_mode_unsupported', __( 'Payment capture mode is unsupported.', 'open-pdv-for-woocommerce' ), array( 'status' => 501 ) );
 	}
 
 	/** Standard invalid lifecycle response. */
 	private function invalid_transition(): WP_Error {
-		return new WP_Error( 'wcpos_invalid_transition', __( 'Payment transition is invalid.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+		return new WP_Error( 'wcpos_invalid_transition', __( 'Payment transition is invalid.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 	}
 }

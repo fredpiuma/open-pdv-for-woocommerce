@@ -2,13 +2,13 @@
 /**
  * ESC/POS output adapter.
  *
- * @package WCPOS\WooCommercePOS\Templates\Adapters
+ * @package OpenPDV\Templates\Adapters
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Adapters;
+namespace OpenPDV\Templates\Adapters;
 
-use WCPOS\WooCommercePOS\Interfaces\Receipt_Output_Adapter_Interface;
-use WCPOS\WooCommercePOS\Templates\Thermal\Escpos_Qr;
+use OpenPDV\Interfaces\Receipt_Output_Adapter_Interface;
+use OpenPDV\Templates\Thermal\Escpos_Qr;
 
 /**
  * Escpos_Output_Adapter class.

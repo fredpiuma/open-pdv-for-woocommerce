@@ -43,18 +43,18 @@ const typeForRequiredKey = (key) => {
 	return 'ReceiptObject | ReceiptObject[]';
 };
 
-const typeSource = `// Generated from WCPOS\\WooCommercePOS\\Services\\Receipt_Data_Schema::get_json_schema().\n// Do not edit by hand. Run \`pnpm --filter @wcpos/receipt-schema build\`.\n\nexport type ReceiptScalar = string | number | boolean | null;\nexport type ReceiptValue = ReceiptScalar | ReceiptValue[] | { [key: string]: ReceiptValue };\nexport type ReceiptObject = { [key: string]: ReceiptValue };\n\nexport interface ReceiptData {\n${requiredKeys.map((key) => `\t${JSON.stringify(key)}: ${typeForRequiredKey(key)};`).join('\n')}\n}\n\nexport const receiptDataRequiredKeys = ${JSON.stringify(requiredKeys, null, '\t')} as const;\nexport type ReceiptDataRequiredKey = (typeof receiptDataRequiredKeys)[number];\nexport const receiptDataSchemaVersion = ${JSON.stringify(schemaVersion)} as const;\n`;
+const typeSource = `// Generated from OpenPDV\\Services\\Receipt_Data_Schema::get_json_schema().\n// Do not edit by hand. Run \`pnpm --filter @open-pdv/receipt-schema build\`.\n\nexport type ReceiptScalar = string | number | boolean | null;\nexport type ReceiptValue = ReceiptScalar | ReceiptValue[] | { [key: string]: ReceiptValue };\nexport type ReceiptObject = { [key: string]: ReceiptValue };\n\nexport interface ReceiptData {\n${requiredKeys.map((key) => `\t${JSON.stringify(key)}: ${typeForRequiredKey(key)};`).join('\n')}\n}\n\nexport const receiptDataRequiredKeys = ${JSON.stringify(requiredKeys, null, '\t')} as const;\nexport type ReceiptDataRequiredKey = (typeof receiptDataRequiredKeys)[number];\nexport const receiptDataSchemaVersion = ${JSON.stringify(schemaVersion)} as const;\n`;
 
 function assertCurrent(path, expected) {
 	let actual = '';
 	try {
 		actual = readFileSync(path, 'utf8');
 	} catch {
-		throw new Error(`${path} is missing. Run pnpm --filter @wcpos/receipt-schema build.`);
+		throw new Error(`${path} is missing. Run pnpm --filter @open-pdv/receipt-schema build.`);
 	}
 
 	if (actual !== expected) {
-		throw new Error(`${path} is stale. Run pnpm --filter @wcpos/receipt-schema build.`);
+		throw new Error(`${path} is stale. Run pnpm --filter @open-pdv/receipt-schema build.`);
 	}
 }
 

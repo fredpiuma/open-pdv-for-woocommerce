@@ -2,15 +2,15 @@
 /**
  * Star CloudPRNT provider adapter.
  *
- * @package WCPOS\WooCommercePOS\Services\Providers
+ * @package OpenPDV\Services\Providers
  */
 
-namespace WCPOS\WooCommercePOS\Services\Providers;
+namespace OpenPDV\Services\Providers;
 
-use WCPOS\WooCommercePOS\Interfaces\Poll_Provider_Adapter_Interface;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Cloud_Print_Media_Types;
-use WCPOS\WooCommercePOS\Services\Cloud_Print_Poll_Request;
+use OpenPDV\Interfaces\Poll_Provider_Adapter_Interface;
+use OpenPDV\Logger;
+use OpenPDV\Services\Cloud_Print_Media_Types;
+use OpenPDV\Services\Cloud_Print_Poll_Request;
 
 /**
  * Star_Cloudprnt_Adapter class.
@@ -59,7 +59,7 @@ class Star_Cloudprnt_Adapter implements Poll_Provider_Adapter_Interface {
 		$date  = gmdate( 'Y-m-d H:i' );
 		$bytes = "\x1B\x1D\x29\x55\x02\x00\x30\x01";
 		$bytes .= "\x1B\x1D\x29\x55\x02\x00\x40\x00";
-		$bytes .= "\x1B\x1D\x61\x01WCPOS\nCloud Print Test\n\x1B\x1D\x61\x00";
+		$bytes .= "\x1B\x1D\x61\x01OpenPDV\nCloud Print Test\n\x1B\x1D\x61\x00";
 		$bytes .= 'Printer: ' . $name . "\nDate: " . $date . "\nIf you can read this, printing works!\n\n\n";
 		$bytes .= "\x1B\x64\x03";
 
@@ -138,8 +138,8 @@ class Star_Cloudprnt_Adapter implements Poll_Provider_Adapter_Interface {
 				'status'  => 404,
 				'headers' => array(),
 				'body'    => array(
-					'code'    => 'wcpos_print_job_not_found',
-					'message' => __( 'Print job not found.', 'woocommerce-pos' ),
+					'code'    => 'open_pdv_print_job_not_found',
+					'message' => __( 'Print job not found.', 'open-pdv-for-woocommerce' ),
 					'data'    => array( 'status' => 404 ),
 				),
 			);
@@ -196,8 +196,8 @@ class Star_Cloudprnt_Adapter implements Poll_Provider_Adapter_Interface {
 					'status'  => 415,
 					'headers' => array(),
 					'body'    => array(
-						'code'    => 'wcpos_print_job_incompatible_media_type',
-						'message' => __( 'The print job is not available in the requested media type.', 'woocommerce-pos' ),
+						'code'    => 'open_pdv_print_job_incompatible_media_type',
+						'message' => __( 'The print job is not available in the requested media type.', 'open-pdv-for-woocommerce' ),
 						'data'    => array( 'status' => 415 ),
 					),
 				),

@@ -22,10 +22,10 @@ export interface SnackbarProps {
 }
 
 const statusClasses: Record<SnackbarStatus, string> = {
-	saving: 'wcpos:bg-gray-900 wcpos:text-white',
-	success: 'wcpos:bg-green-600 wcpos:text-white',
-	error: 'wcpos:bg-red-600 wcpos:text-white',
-	info: 'wcpos:bg-gray-700 wcpos:text-white',
+	saving: 'openpdv:bg-gray-900 openpdv:text-white',
+	success: 'openpdv:bg-green-600 openpdv:text-white',
+	error: 'openpdv:bg-red-600 openpdv:text-white',
+	info: 'openpdv:bg-gray-700 openpdv:text-white',
 };
 
 export function Snackbar({
@@ -83,21 +83,21 @@ export function Snackbar({
 	return (
 		<div
 			className={classNames(
-				'wcpos:w-full wcpos:px-4 wcpos:py-2 wcpos:text-sm wcpos:text-center wcpos:transition-all wcpos:duration-300 wcpos:ease-out',
+				'openpdv:w-full openpdv:px-4 openpdv:py-2 openpdv:text-sm openpdv:text-center openpdv:transition-all openpdv:duration-300 openpdv:ease-out',
 				statusClasses[status],
 				visible
-					? 'wcpos:translate-y-0 wcpos:opacity-100'
-					: 'wcpos:-translate-y-full wcpos:opacity-0'
+					? 'openpdv:translate-y-0 openpdv:opacity-100'
+					: 'openpdv:-translate-y-full openpdv:opacity-0'
 			)}
 		>
-			<div className="wcpos:flex wcpos:items-center wcpos:justify-center wcpos:gap-4">
+			<div className="openpdv:flex openpdv:items-center openpdv:justify-center openpdv:gap-4">
 				<span>{message}</span>
 				{actions?.map((action, index) => (
 					<button
 						key={index}
 						type="button"
 						onClick={action.onClick}
-						className="wcpos:shrink-0 wcpos:whitespace-nowrap wcpos:cursor-pointer wcpos:font-semibold wcpos:underline wcpos:underline-offset-2"
+						className="openpdv:shrink-0 openpdv:whitespace-nowrap openpdv:cursor-pointer openpdv:font-semibold openpdv:underline openpdv:underline-offset-2"
 					>
 						{action.label}
 					</button>
@@ -107,7 +107,7 @@ export function Snackbar({
 						type="button"
 						aria-label={dismissLabel}
 						onClick={dismiss}
-						className="wcpos:shrink-0 wcpos:cursor-pointer wcpos:px-1 wcpos:leading-none wcpos:hover:opacity-80"
+						className="openpdv:shrink-0 openpdv:cursor-pointer openpdv:px-1 openpdv:leading-none openpdv:hover:opacity-80"
 					>
 						&times;
 					</button>

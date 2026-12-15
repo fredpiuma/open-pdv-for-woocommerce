@@ -2,15 +2,15 @@
 /**
  * Public site discovery REST API controller.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
-use WCPOS\WooCommercePOS\Template_Router;
+use OpenPDV\Sync\Collection_Rules;
+use OpenPDV\Template_Router;
 use WP_REST_Response;
-use const WCPOS\WooCommercePOS\VERSION;
+use const OpenPDV\VERSION;
 
 /**
  * Serves the lightweight public site discovery response.
@@ -38,7 +38,7 @@ final class Site {
 	 *
 	 * @return array<string, string[]>
 	 */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array( 'public' => array( self::ROUTE ) );
 	}
 
@@ -47,7 +47,7 @@ final class Site {
 	 */
 	public function get_site(): WP_REST_Response {
 		$data = array(
-			'uuid'             => wcpos_get_site_uuid(),
+			'uuid'             => open_pdv_get_site_uuid(),
 			'name'             => get_bloginfo( 'name' ),
 			'description'      => get_bloginfo( 'description' ),
 			'url'              => get_option( 'siteurl' ),
@@ -58,7 +58,7 @@ final class Site {
 			'site_icon_url'    => get_site_icon_url(),
 			'wp_version'       => get_bloginfo( 'version' ),
 			'wcpos_version'    => VERSION,
-			// Custom meta keys a store added to search (wcpos_search_fields), so the till
+			// Custom meta keys a store added to search (open_pdv_search_fields), so the till
 			// searches them locally too; the declared fields are fixed in both codebases.
 			'search_meta_keys' => Collection_Rules::client_search_meta_keys(),
 			'namespaces'       => array( 'wcpos/v2' ),
@@ -81,7 +81,7 @@ final class Site {
 		 *
 		 * @param array $data Site discovery data.
 		 */
-		$data = apply_filters( 'wcpos_rest_site_info', $data );
+		$data = apply_filters( 'open_pdv_rest_site_info', $data );
 
 		return new WP_REST_Response( $data, 200 );
 	}

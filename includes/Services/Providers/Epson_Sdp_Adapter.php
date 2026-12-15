@@ -2,12 +2,12 @@
 /**
  * Epson Server Direct Print provider adapter.
  *
- * @package WCPOS\WooCommercePOS\Services\Providers
+ * @package OpenPDV\Services\Providers
  */
 
-namespace WCPOS\WooCommercePOS\Services\Providers;
+namespace OpenPDV\Services\Providers;
 
-use WCPOS\WooCommercePOS\Interfaces\Poll_Provider_Adapter_Interface;
+use OpenPDV\Interfaces\Poll_Provider_Adapter_Interface;
 
 /**
  * Epson_Sdp_Adapter class.
@@ -66,7 +66,7 @@ class Epson_Sdp_Adapter implements Poll_Provider_Adapter_Interface {
 	 */
 	public function diagnostic( string $printer_name ): array {
 		$name = (string) preg_replace( '/[\x00-\x1F\x7F]/', '', $printer_name );
-		$text = "WCPOS - Cloud Print Test\nPrinter: " . $name . "\n";
+		$text = "Open PDV - Cloud Print Test\nPrinter: " . $name . "\n";
 		$text .= 'Date: ' . gmdate( 'Y-m-d H:i' ) . "\nIf you can read this, printing works!\n";
 		// Three blank lines before the cut, the same bottom margin the receipt
 		// templates use, so the last line is not flush against the blade.
@@ -237,17 +237,17 @@ class Epson_Sdp_Adapter implements Poll_Provider_Adapter_Interface {
 		// Fault bits only: informational ones (print complete, drawer pin, feed
 		// button, panel switch, buzzer) say nothing about why a print failed.
 		$labels = array(
-			0x00000001 => __( 'no response from printer', 'woocommerce-pos' ),
-			0x00000008 => __( 'offline', 'woocommerce-pos' ),
-			0x00000020 => __( 'cover open', 'woocommerce-pos' ),
-			0x00000100 => __( 'waiting for online recovery', 'woocommerce-pos' ),
-			0x00000400 => __( 'mechanical error', 'woocommerce-pos' ),
-			0x00000800 => __( 'autocutter error', 'woocommerce-pos' ),
-			0x00002000 => __( 'unrecoverable error', 'woocommerce-pos' ),
-			0x00004000 => __( 'auto-recoverable error', 'woocommerce-pos' ),
-			0x00020000 => __( 'paper near end', 'woocommerce-pos' ),
-			0x00080000 => __( 'paper end', 'woocommerce-pos' ),
-			0x80000000 => __( 'spooler stopped', 'woocommerce-pos' ),
+			0x00000001 => __( 'no response from printer', 'open-pdv-for-woocommerce' ),
+			0x00000008 => __( 'offline', 'open-pdv-for-woocommerce' ),
+			0x00000020 => __( 'cover open', 'open-pdv-for-woocommerce' ),
+			0x00000100 => __( 'waiting for online recovery', 'open-pdv-for-woocommerce' ),
+			0x00000400 => __( 'mechanical error', 'open-pdv-for-woocommerce' ),
+			0x00000800 => __( 'autocutter error', 'open-pdv-for-woocommerce' ),
+			0x00002000 => __( 'unrecoverable error', 'open-pdv-for-woocommerce' ),
+			0x00004000 => __( 'auto-recoverable error', 'open-pdv-for-woocommerce' ),
+			0x00020000 => __( 'paper near end', 'open-pdv-for-woocommerce' ),
+			0x00080000 => __( 'paper end', 'open-pdv-for-woocommerce' ),
+			0x80000000 => __( 'spooler stopped', 'open-pdv-for-woocommerce' ),
 		);
 
 		$descriptions = array();

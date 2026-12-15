@@ -9,10 +9,10 @@
  * @copyright    2021 Smiley
  * @license      Apache-2.0
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Common;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Common;
 
-use WCPOS\Vendor\chillerlan\QRCode\QRCodeException;
-use WCPOS\Vendor\chillerlan\QRCode\Data\QRMatrix;
+use OpenPDV\Vendor\chillerlan\QRCode\QRCodeException;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\QRMatrix;
 use Closure;
 use function abs, array_column, array_search, intdiv, min;
 /**

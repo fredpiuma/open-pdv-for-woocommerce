@@ -27,14 +27,14 @@ export interface CreateI18nOptions {
 
 declare global {
 	/**
-	 * The `window.wcpos` boot global. Each package declares the fields it reads;
-	 * declarations merge, so every package must type `Window.wcpos` as this interface.
+	 * The `window.openpdv` boot global. Each package declares the fields it reads;
+	 * declarations merge, so every package must type `Window.openpdv` as this interface.
 	 */
-	interface WcposGlobal {
+	interface Open_PdvGlobal {
 	}
 
 	interface Window {
-		wcpos?: WcposGlobal;
+		openpdv?: Open_PdvGlobal;
 	}
 }
 
@@ -53,7 +53,7 @@ export function detectLocale(): string {
 }
 
 /**
- * Create a configured i18next instance for WCPOS.
+ * Create a configured i18next instance for Open PDV.
  */
 export function createI18nInstance({ namespace, resources }: CreateI18nOptions): {
 	i18n: I18nInstance;

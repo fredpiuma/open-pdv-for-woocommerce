@@ -8,9 +8,9 @@
  * @copyright    2020 smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Common;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Common;
 
-use WCPOS\Vendor\chillerlan\QRCode\QRCodeException;
+use OpenPDV\Vendor\chillerlan\QRCode\QRCodeException;
 /**
  * Version related tables and methods
  */

@@ -1,1 +1,1 @@
-export { Checkbox, type CheckboxProps } from '@wcpos/ui';
+export { Checkbox, type CheckboxProps } from '@open-pdv/ui';

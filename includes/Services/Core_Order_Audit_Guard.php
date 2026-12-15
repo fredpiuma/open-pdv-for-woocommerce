@@ -2,7 +2,7 @@
 /**
  * Core-route POS audit-meta guard.
  *
- * WCPOS Bearer tokens authenticate every REST request (Init hooks
+ * Open PDV Bearer tokens authenticate every REST request (Init hooks
  * determine_current_user globally, without requiring the X-WCPOS marker), so a
  * cashier whose capabilities allow order writes could bypass the
  * server-authoritative `_pos_*` audit enforcement on the wcpos namespaces by
@@ -18,26 +18,26 @@
  * wp-admin or core REST keeps that power. The guard only closes the gap where
  * a POS token grants more than the POS surface would allow.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Sync\Meta_Entry;
+use OpenPDV\Sync\Meta_Entry;
 use WP_Error;
 use WP_REST_Request;
-use WCPOS\WooCommercePOS\API;
+use OpenPDV\API;
 
 /**
  * Core_Order_Audit_Guard service.
  */
 final class Core_Order_Audit_Guard {
 	/**
-	 * User authenticated before WCPOS's priority-20 JWT filter.
+	 * User authenticated before Open PDV's priority-20 JWT filter.
 	 *
 	 * @var int
 	 */
-	private $pre_wcpos_user_id = 0;
+	private $pre_open_pdv_user_id = 0;
 
 	/**
 	 * Register the guard on the REST dispatch pipeline.
@@ -48,20 +48,20 @@ final class Core_Order_Audit_Guard {
 	}
 
 	/**
-	 * Record authentication completed before WCPOS's priority-20 JWT filter.
+	 * Record authentication completed before Open PDV's priority-20 JWT filter.
 	 *
 	 * @param false|int|WP_Error $user_id User ID if already authenticated, false or error otherwise.
 	 *
 	 * @return false|int|WP_Error
 	 */
 	public function record_prior_authentication( $user_id ) {
-		$this->pre_wcpos_user_id = \is_numeric( $user_id ) ? absint( $user_id ) : 0;
+		$this->pre_open_pdv_user_id = \is_numeric( $user_id ) ? absint( $user_id ) : 0;
 
 		return $user_id;
 	}
 
 	/**
-	 * Reject non-wcpos REST writes of POS audit meta by WCPOS-JWT-authenticated requests.
+	 * Reject non-open-pdv REST writes of POS audit meta by OpenPDV-JWT-authenticated requests.
 	 *
 	 * @param mixed           $result  Response to replace the requested version with.
 	 * @param \WP_REST_Server $server  Server instance.
@@ -71,7 +71,7 @@ final class Core_Order_Audit_Guard {
 	 */
 	public function rest_pre_dispatch( $result, $server, $request ) {
 		$error                   = $this->guard( $request );
-		$this->pre_wcpos_user_id = 0;
+		$this->pre_open_pdv_user_id = 0;
 
 		return is_wp_error( $error ) ? $error : $result;
 	}
@@ -92,7 +92,7 @@ final class Core_Order_Audit_Guard {
 		// WordPress matches REST routes case-insensitively, so every route
 		// comparison below must be case-insensitive too.
 		$route = $request->get_route();
-		if ( $this->is_wcpos_route( $route ) ) {
+		if ( $this->is_open_pdv_route( $route ) ) {
 			// The wcpos controllers enforce server-authoritative audit meta themselves.
 			return null;
 		}
@@ -142,7 +142,7 @@ final class Core_Order_Audit_Guard {
 		}
 
 		if ( $has_audit_key ) {
-			return $this->is_wcpos_jwt_authenticated() ? $this->forbidden() : null;
+			return $this->is_open_pdv_jwt_authenticated() ? $this->forbidden() : null;
 		}
 
 		// Pass 2 — id-addressed entries. WooCommerce resolves a meta_data entry by
@@ -162,7 +162,7 @@ final class Core_Order_Audit_Guard {
 			}
 		}
 
-		if ( array() === $ids_by_order || ! $this->is_wcpos_jwt_authenticated() ) {
+		if ( array() === $ids_by_order || ! $this->is_open_pdv_jwt_authenticated() ) {
 			return null;
 		}
 
@@ -183,14 +183,14 @@ final class Core_Order_Audit_Guard {
 	 */
 	private function forbidden(): WP_Error {
 		return new WP_Error(
-			'woocommerce_pos_rest_audit_meta_forbidden',
-			__( 'POS audit metadata cannot be modified through this REST route.', 'woocommerce-pos' ),
+			'open_pdv_rest_audit_meta_forbidden',
+			__( 'POS audit metadata cannot be modified through this REST route.', 'open-pdv-for-woocommerce' ),
 			array( 'status' => 403 )
 		);
 	}
 
 	/**
-	 * Whether the route belongs to a WCPOS REST namespace (case-insensitive,
+	 * Whether the route belongs to a Open PDV REST namespace (case-insensitive,
 	 * mirroring WordPress route matching). Same namespace list as
 	 * API::get_route_namespaces(), which is not static and lives on the
 	 * X-WCPOS-gated API class this guard must not depend on being constructed.
@@ -199,10 +199,10 @@ final class Core_Order_Audit_Guard {
 	 *
 	 * @return bool
 	 */
-	private function is_wcpos_route( string $route ): bool {
+	private function is_open_pdv_route( string $route ): bool {
 		/** This filter is documented in includes/API.php */
-		$namespaces = apply_filters( 'wcpos_rest_namespaces', API::ROUTE_NAMESPACES );
-		$namespaces = apply_filters_deprecated( 'woocommerce_pos_rest_namespaces', array( $namespaces ), '2.0.0', 'wcpos_rest_namespaces' );
+		$namespaces = apply_filters( 'open_pdv_rest_namespaces', API::ROUTE_NAMESPACES );
+		$namespaces = apply_filters_deprecated( 'open_pdv_rest_namespaces', array( $namespaces ), '2.0.0', 'open_pdv_rest_namespaces' );
 		$namespaces = array_unique( array_merge( API::ROUTE_NAMESPACES, (array) $namespaces ) );
 
 		foreach ( $namespaces as $namespace ) {
@@ -258,9 +258,9 @@ final class Core_Order_Audit_Guard {
 	}
 
 	/**
-	 * Whether the current request was authenticated by a WCPOS token.
+	 * Whether the current request was authenticated by a Open PDV token.
 	 *
-	 * Authentication filters before WCPOS's priority-20 filter retain provenance
+	 * Authentication filters before Open PDV's priority-20 filter retain provenance
 	 * for cookie and other credentials. If determine_current_user was skipped
 	 * because the user was already loaded, that also represents prior auth.
 	 * Otherwise, re-validate the token and require it to resolve to the
@@ -268,12 +268,12 @@ final class Core_Order_Audit_Guard {
 	 *
 	 * @return bool
 	 */
-	private function is_wcpos_jwt_authenticated(): bool {
+	private function is_open_pdv_jwt_authenticated(): bool {
 		$user_id = get_current_user_id();
 		if ( $user_id <= 0 ) {
 			return false;
 		}
-		if ( $this->pre_wcpos_user_id > 0 ) {
+		if ( $this->pre_open_pdv_user_id > 0 ) {
 			return false;
 		}
 

@@ -102,8 +102,8 @@ describe('FormSection', () => {
 			</FormSection>
 		);
 		const wrapper = container.firstChild as HTMLElement;
-		expect(wrapper.className).toContain('wcpos:border-b');
-		expect(wrapper.className).toContain('wcpos:pb-6');
+		expect(wrapper.className).toContain('openpdv:border-b');
+		expect(wrapper.className).toContain('openpdv:pb-6');
 	});
 
 	it('does not apply divider classes by default', () => {
@@ -113,7 +113,7 @@ describe('FormSection', () => {
 			</FormSection>
 		);
 		const wrapper = container.firstChild as HTMLElement;
-		expect(wrapper.className).not.toContain('wcpos:border-b');
+		expect(wrapper.className).not.toContain('openpdv:border-b');
 	});
 
 	it('gives divider and plain sections the same top and bottom spacing', () => {
@@ -135,20 +135,20 @@ describe('FormSection', () => {
 		const plain = getByTestId('plain').firstChild as HTMLElement;
 
 		for (const section of [divider, plain]) {
-			expect(section.classList).toContain('wcpos:pt-4');
-			expect(section.classList).toContain('wcpos:pb-6');
+			expect(section.classList).toContain('openpdv:pt-4');
+			expect(section.classList).toContain('openpdv:pb-6');
 		}
-		expect(divider.classList).toContain('wcpos:border-b');
-		expect(plain.classList).not.toContain('wcpos:border-b');
+		expect(divider.classList).toContain('openpdv:border-b');
+		expect(plain.classList).not.toContain('openpdv:border-b');
 	});
 
-	it('applies wcpos:m-0 to the title heading', () => {
+	it('applies openpdv:m-0 to the title heading', () => {
 		render(
 			<FormSection title="Heading">
 				<p>Content</p>
 			</FormSection>
 		);
 		const heading = screen.getByText('Heading');
-		expect(heading.className).toContain('wcpos:m-0');
+		expect(heading.className).toContain('openpdv:m-0');
 	});
 });

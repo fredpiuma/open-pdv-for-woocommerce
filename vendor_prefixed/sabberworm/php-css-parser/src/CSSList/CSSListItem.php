@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\CSSList;
+namespace OpenPDV\Vendor\Sabberworm\CSS\CSSList;
 
-use WCPOS\Vendor\Sabberworm\CSS\Comment\Commentable;
-use WCPOS\Vendor\Sabberworm\CSS\Renderable;
+use OpenPDV\Vendor\Sabberworm\CSS\Comment\Commentable;
+use OpenPDV\Vendor\Sabberworm\CSS\Renderable;
 /**
  * Represents anything that can be in the `$contents` of a `CSSList`.
  *

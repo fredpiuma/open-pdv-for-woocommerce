@@ -2,15 +2,15 @@
 /**
  * Receipt renderer factory.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Interfaces\Receipt_Renderer_Interface;
-use WCPOS\WooCommercePOS\Templates\Renderers\Legacy_Php_Renderer;
-use WCPOS\WooCommercePOS\Templates\Renderers\Logicless_Renderer;
-use WCPOS\WooCommercePOS\Templates\Renderers\Thermal_Html_Renderer;
+use OpenPDV\Interfaces\Receipt_Renderer_Interface;
+use OpenPDV\Templates\Renderers\Legacy_Php_Renderer;
+use OpenPDV\Templates\Renderers\Logicless_Renderer;
+use OpenPDV\Templates\Renderers\Thermal_Html_Renderer;
 
 /**
  * Receipt_Renderer_Factory class.

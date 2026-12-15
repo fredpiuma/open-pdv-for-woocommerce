@@ -1,4 +1,4 @@
-@import "tailwindcss" prefix(wcpos) important;
+@import "tailwindcss" prefix(openpdv) important;
 @import "../../ui/src/wp-admin-reset.css";
 @import "../../ui/src/table.css";
 @source "../../ui/src";
@@ -36,7 +36,7 @@
 3. Remove gaps between table borders by default.
 */
 
-#woocommerce-pos-settings table {
+#open-pdv-for-woocommerce-settings table {
 	/* 1 */
 	text-indent: 0;
 	/* 2 */
@@ -49,17 +49,17 @@
  * forms.css gives input[type="checkbox"] display: inline-block
  * we need it to be hidden sometimes 
  */
-/* .wcpos-hidden {
+/* .open-pdv-hidden {
 	display: none !important;
 } */
 
 /* Keep the native mixed state visible despite wp-admin forms.css. */
-#woocommerce-pos-settings input[type="checkbox"]:indeterminate {
+#open-pdv-for-woocommerce-settings input[type="checkbox"]:indeterminate {
 	position: relative;
 	border-color: #3582c4 !important;
 }
 
-#woocommerce-pos-settings input[type="checkbox"]:indeterminate::before {
+#open-pdv-for-woocommerce-settings input[type="checkbox"]:indeterminate::before {
 	content: "";
 	display: block;
 	position: absolute;
@@ -73,14 +73,14 @@
 }
 
 /* Override WordPress admin focus styles inside POS settings */
-#woocommerce-pos-settings a:focus,
-#woocommerce-pos-settings a:active {
+#open-pdv-for-woocommerce-settings a:focus,
+#open-pdv-for-woocommerce-settings a:active {
 	box-shadow: none;
 	outline: none;
 }
 
 /* Full-page takeover: fill the admin content area */
-#woocommerce-pos-settings {
+#open-pdv-for-woocommerce-settings {
 	position: relative;
 	z-index: 10;
 	display: flex;
@@ -93,14 +93,14 @@
  * Give JS 10 seconds to load before showing the error
  * @TODO - there must be a better way to do this
  */
-#woocommerce-pos-js-error {
+#open-pdv-for-woocommerce-js-error {
 	animation: 10s wcposError;
 	animation-fill-mode: forwards;
 	visibility: hidden;
 }
 
 /* The fallback is wp-admin markup (.wrap h1); give its heading back past the scoped reset. */
-#woocommerce-pos-js-error h1 {
+#open-pdv-for-woocommerce-js-error h1 {
 	padding: 9px 0 4px;
 	font-size: 23px;
 	line-height: 1.3;

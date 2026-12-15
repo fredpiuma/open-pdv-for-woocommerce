@@ -2,7 +2,7 @@
 /**
  * POS Order Received template.
  *
- * This template can be overridden by copying it to yourtheme/woocommerce-pos/received.php.
+ * This template can be overridden by copying it to yourtheme/open-pdv-for-woocommerce/received.php.
  * HOWEVER, this is not recommended , don't be surprised if your POS breaks
  */
 
@@ -23,7 +23,7 @@
 			// Check if postMessage function exists for window.top
 			if (typeof window.top.postMessage === 'function') {
 				window.top.postMessage({
-					action: '<?php echo esc_js( $order_complete ? 'wcpos-payment-received' : 'wcpos-payment-sent' ); ?>',
+					action: '<?php echo esc_js( $order_complete ? 'wcpos-payment-received' : 'open-pdv-payment-sent' ); ?>',
 					payload: order
 				}, '*');
 			}
@@ -31,7 +31,7 @@
 			// Check if ReactNativeWebView object and postMessage function exists
 			if (typeof window.ReactNativeWebView !== 'undefined' && typeof window.ReactNativeWebView.postMessage === 'function') {
 				window.ReactNativeWebView.postMessage(JSON.stringify({
-					action: '<?php echo esc_js( $order_complete ? 'wcpos-payment-received' : 'wcpos-payment-sent' ); ?>',
+					action: '<?php echo esc_js( $order_complete ? 'wcpos-payment-received' : 'open-pdv-payment-sent' ); ?>',
 					payload: order
 				}));
 			}
@@ -117,7 +117,7 @@
 		</div>
 	<?php } else { ?>
 		<?php woocommerce_output_all_notices(); ?>
-		<?php wcpos_get_woocommerce_template( 'checkout/thankyou.php', array( 'order' => $order ) ); ?>
+		<?php open_pdv_get_woocommerce_template( 'checkout/thankyou.php', array( 'order' => $order ) ); ?>
 	<?php } ?>
 </div>
 

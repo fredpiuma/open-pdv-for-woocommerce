@@ -24,10 +24,10 @@ function Card({ active = false, className, children, ...props }: CardProps) {
 	return (
 		<div
 			className={classNames(
-				'wcpos:bg-white wcpos:border wcpos:rounded-lg wcpos:overflow-hidden wcpos:flex wcpos:flex-col',
+				'openpdv:bg-white openpdv:border openpdv:rounded-lg openpdv:overflow-hidden openpdv:flex openpdv:flex-col',
 				active
-					? 'wcpos:border-wp-admin-theme-color wcpos:ring-1 wcpos:ring-wp-admin-theme-color'
-					: 'wcpos:border-gray-200',
+					? 'openpdv:border-wp-admin-theme-color openpdv:ring-1 openpdv:ring-wp-admin-theme-color'
+					: 'openpdv:border-gray-200',
 				className
 			)}
 			{...props}
@@ -39,7 +39,7 @@ function Card({ active = false, className, children, ...props }: CardProps) {
 
 function CardBody({ noPadding = false, className, children, ...props }: CardBodyProps) {
 	return (
-		<div className={classNames('wcpos:flex-1', !noPadding && 'wcpos:p-4', className)} {...props}>
+		<div className={classNames('openpdv:flex-1', !noPadding && 'openpdv:p-4', className)} {...props}>
 			{children}
 		</div>
 	);
@@ -49,7 +49,7 @@ function CardFooter({ className, children, ...props }: CardFooterProps) {
 	return (
 		<div
 			className={classNames(
-				'wcpos:border-t wcpos:border-gray-200 wcpos:bg-gray-50 wcpos:px-4 wcpos:py-2.5',
+				'openpdv:border-t openpdv:border-gray-200 openpdv:bg-gray-50 openpdv:px-4 openpdv:py-2.5',
 				className
 			)}
 			{...props}

@@ -6,8 +6,8 @@ import {
 	buildPreviewFrameHtml,
 	renderLogiclessPreview,
 	renderThermalPreview,
-} from '@wcpos/thermal-utils';
-import { Button, PAPER_DIMENSIONS, PreviewViewport, type PreviewPaperWidth } from '@wcpos/ui';
+} from '@open-pdv/thermal-utils';
+import { Button, PAPER_DIMENSIONS, PreviewViewport, type PreviewPaperWidth } from '@open-pdv/ui';
 
 import { usePreview } from '../hooks/use-preview';
 import { getGalleryPreviewSrc } from '../preview-assets';
@@ -58,7 +58,7 @@ function getPreviewPaperWidth(preview: PreviewResponse): PreviewPaperWidth {
 	return 'a4';
 }
 
-const PREVIEW_IFRAME_CLASS = 'wcpos:block wcpos:h-full wcpos:w-full wcpos:border-0 wcpos:bg-white';
+const PREVIEW_IFRAME_CLASS = 'openpdv:block openpdv:h-full openpdv:w-full openpdv:border-0 openpdv:bg-white';
 
 function PreviewFrameContent({
 	preview,
@@ -137,7 +137,7 @@ export function PreviewModal(props: PreviewModalProps) {
 }
 
 function ReceiptPreviewModal(props: PreviewModalProps) {
-	const hasPosOrders = Boolean((window as any).wcpos?.templateGallery?.hasPosOrders);
+	const hasPosOrders = Boolean((window as any).openpdv?.templateGallery?.hasPosOrders);
 	const isDocument = props.templateType === 'closure' || props.templateType === 'report';
 	const [selectedSource, setSource] = React.useState<'sample' | 'order'>(
 		hasPosOrders ? 'order' : 'sample'
@@ -211,13 +211,13 @@ function DisplayStateStrip({
 			aria-label={t('modal.display_state')}
 			data-testid="display-state-strip"
 			onKeyDown={onKeyDown}
-			className="wcpos:w-60 wcpos:shrink-0 wcpos:overflow-y-auto wcpos:pr-1 wcpos:flex wcpos:flex-col wcpos:gap-1"
+			className="openpdv:w-60 openpdv:shrink-0 openpdv:overflow-y-auto openpdv:pr-1 openpdv:flex openpdv:flex-col openpdv:gap-1"
 		>
 			{DISPLAY_STATE_GROUPS.map(({ group, states }) => (
 				<React.Fragment key={group}>
 					<div
 						role="presentation"
-						className="wcpos:text-[11px] wcpos:font-semibold wcpos:uppercase wcpos:tracking-wider wcpos:text-gray-500 wcpos:px-1.5 wcpos:pt-2 wcpos:pb-0.5"
+						className="openpdv:text-[11px] openpdv:font-semibold openpdv:uppercase openpdv:tracking-wider openpdv:text-gray-500 openpdv:px-1.5 openpdv:pt-2 openpdv:pb-0.5"
 					>
 						{t(`modal.state_group_${group}`)}
 					</div>
@@ -233,10 +233,10 @@ function DisplayStateStrip({
 								tabIndex={selected ? 0 : -1}
 								data-state={value}
 								onClick={() => onChange(value)}
-								className={`wcpos:flex wcpos:items-center wcpos:gap-2.5 wcpos:w-full wcpos:text-left wcpos:rounded-md wcpos:border-2 wcpos:p-1 wcpos:cursor-pointer wcpos:bg-transparent ${selected ? 'wcpos:border-wp-admin-theme-color wcpos:bg-blue-50' : 'wcpos:border-transparent wcpos:hover:bg-gray-100'}`}
+								className={`openpdv:flex openpdv:items-center openpdv:gap-2.5 openpdv:w-full openpdv:text-left openpdv:rounded-md openpdv:border-2 openpdv:p-1 openpdv:cursor-pointer openpdv:bg-transparent ${selected ? 'openpdv:border-wp-admin-theme-color openpdv:bg-blue-50' : 'openpdv:border-transparent openpdv:hover:bg-gray-100'}`}
 							>
 								<div
-									className="wcpos:relative wcpos:shrink-0 wcpos:overflow-hidden wcpos:rounded wcpos:bg-white wcpos:shadow-sm"
+									className="openpdv:relative openpdv:shrink-0 openpdv:overflow-hidden openpdv:rounded openpdv:bg-white openpdv:shadow-sm"
 									style={{ width: 96, height: PAPER_DIMENSIONS.screen.height * THUMB_SCALE }}
 								>
 									<iframe
@@ -245,7 +245,7 @@ function DisplayStateStrip({
 										tabIndex={-1}
 										aria-hidden="true"
 										title={t(`modal.state_${key}`)}
-										className="wcpos:border-0 wcpos:pointer-events-none"
+										className="openpdv:border-0 openpdv:pointer-events-none"
 										style={{
 											width: PAPER_DIMENSIONS.screen.width,
 											height: PAPER_DIMENSIONS.screen.height,
@@ -254,11 +254,11 @@ function DisplayStateStrip({
 										}}
 									/>
 								</div>
-								<div className="wcpos:min-w-0 wcpos:leading-tight">
-									<div className="wcpos:text-[13px] wcpos:font-medium wcpos:text-gray-900">
+								<div className="openpdv:min-w-0 openpdv:leading-tight">
+									<div className="openpdv:text-[13px] openpdv:font-medium openpdv:text-gray-900">
 										{t(`modal.state_${key}`)}
 									</div>
-									<div className="wcpos:text-[11px] wcpos:text-gray-500 wcpos:mt-0.5">
+									<div className="openpdv:text-[11px] openpdv:text-gray-500 openpdv:mt-0.5">
 										{t(`modal.state_desc_${key}`)}
 									</div>
 								</div>
@@ -292,7 +292,7 @@ function PreviewModalContent({
 }) {
 	const [state, setState] = React.useState('cart');
 	const [viewport, setViewport] = React.useState<'screen' | 'phone'>('screen');
-	const { isProActive, displayPreviewUrl } = (window as any).wcpos?.templateGallery ?? {};
+	const { isProActive, displayPreviewUrl } = (window as any).openpdv?.templateGallery ?? {};
 	const isDisplay = templateType === 'display';
 	const imageSrc = isDisplay && isGallery ? getGalleryPreviewSrc(String(templateId)) : undefined;
 	const dialogRef = React.useRef<HTMLDivElement>(null);
@@ -360,7 +360,7 @@ function PreviewModalContent({
 
 	return (
 		<div
-			className="wcpos:fixed wcpos:inset-0 wcpos:z-50 wcpos:flex wcpos:items-center wcpos:justify-center wcpos:bg-black/50"
+			className="openpdv:fixed openpdv:inset-0 openpdv:z-50 openpdv:flex openpdv:items-center openpdv:justify-center openpdv:bg-black/50"
 			onClick={onClose}
 			role="dialog"
 			aria-modal="true"
@@ -369,29 +369,29 @@ function PreviewModalContent({
 			<div
 				ref={dialogRef}
 				tabIndex={-1}
-				className="wcpos:bg-white wcpos:rounded-lg wcpos:shadow-xl wcpos:max-w-4xl wcpos:w-full wcpos:h-[90vh] wcpos:flex wcpos:flex-col wcpos:m-4"
+				className="openpdv:bg-white openpdv:rounded-lg openpdv:shadow-xl openpdv:max-w-4xl openpdv:w-full openpdv:h-[90vh] openpdv:flex openpdv:flex-col openpdv:m-4"
 				onClick={(e) => e.stopPropagation()}
 			>
 				{/* Header */}
-				<div className="wcpos:flex wcpos:items-center wcpos:justify-between wcpos:p-4 wcpos:border-b wcpos:border-gray-200">
-					<div className="wcpos:min-w-0">
-						<h2 id={titleId} className="wcpos:text-lg wcpos:font-semibold wcpos:m-0">
+				<div className="openpdv:flex openpdv:items-center openpdv:justify-between openpdv:p-4 openpdv:border-b openpdv:border-gray-200">
+					<div className="openpdv:min-w-0">
+						<h2 id={titleId} className="openpdv:text-lg openpdv:font-semibold openpdv:m-0">
 							{templateName}
 						</h2>
 						{templateDescription && (
-							<p className="wcpos:text-sm wcpos:text-gray-500 wcpos:m-0 wcpos:mt-1">
+							<p className="openpdv:text-sm openpdv:text-gray-500 openpdv:m-0 openpdv:mt-1">
 								{templateDescription}
 							</p>
 						)}
 					</div>
-					<div className="wcpos:flex wcpos:items-center wcpos:gap-2 wcpos:shrink-0">
+					<div className="openpdv:flex openpdv:items-center openpdv:gap-2 openpdv:shrink-0">
 						{controls}
 						{isDisplay && isProActive && (
 							<>
 								<div
 									role="radiogroup"
 									aria-label={t('modal.viewport')}
-									className="wcpos:flex wcpos:bg-slate-100 wcpos:rounded wcpos:border wcpos:border-slate-200 wcpos:overflow-hidden"
+									className="openpdv:flex openpdv:bg-slate-100 openpdv:rounded openpdv:border openpdv:border-slate-200 openpdv:overflow-hidden"
 								>
 									{(['screen', 'phone'] as const).map((value) => (
 										<button
@@ -400,7 +400,7 @@ function PreviewModalContent({
 											role="radio"
 											aria-checked={viewport === value}
 											onClick={() => setViewport(value)}
-											className={`wcpos:px-2.5 wcpos:py-1 wcpos:text-xs wcpos:font-medium wcpos:transition-colors ${viewport === value ? 'wcpos:text-white' : 'wcpos:text-slate-500 wcpos:cursor-pointer'}`}
+											className={`openpdv:px-2.5 openpdv:py-1 openpdv:text-xs openpdv:font-medium openpdv:transition-colors ${viewport === value ? 'openpdv:text-white' : 'openpdv:text-slate-500 openpdv:cursor-pointer'}`}
 											style={
 												viewport === value
 													? { backgroundColor: 'var(--wp-admin-theme-color, #007cba)' }
@@ -417,7 +417,7 @@ function PreviewModalContent({
 							ref={closeButtonRef}
 							type="button"
 							onClick={onClose}
-							className="wcpos:text-gray-400 wcpos:hover:text-gray-600 wcpos:text-2xl wcpos:leading-none wcpos:bg-transparent wcpos:border-0 wcpos:cursor-pointer wcpos:p-1"
+							className="openpdv:text-gray-400 openpdv:hover:text-gray-600 openpdv:text-2xl openpdv:leading-none openpdv:bg-transparent openpdv:border-0 openpdv:cursor-pointer openpdv:p-1"
 							aria-label={t('modal.close')}
 						>
 							&times;
@@ -426,10 +426,10 @@ function PreviewModalContent({
 				</div>
 
 				{/* Preview iframe */}
-				<div className="wcpos:flex-1 wcpos:min-h-0 wcpos:flex wcpos:flex-col wcpos:p-4 wcpos:bg-gray-50">
+				<div className="openpdv:flex-1 openpdv:min-h-0 openpdv:flex openpdv:flex-col openpdv:p-4 openpdv:bg-gray-50">
 					{isDisplay ? (
 						isProActive || imageSrc ? (
-							<div className="wcpos:flex wcpos:flex-1 wcpos:min-h-0 wcpos:gap-3">
+							<div className="openpdv:flex openpdv:flex-1 openpdv:min-h-0 openpdv:gap-3">
 								{isProActive && (
 									<DisplayStateStrip
 										state={state}
@@ -446,7 +446,7 @@ function PreviewModalContent({
 									paperWidth={isProActive ? viewport : 'screen'}
 									zoomInLabel={t('modal.zoom_in')}
 									zoomOutLabel={t('modal.zoom_out')}
-									className="wcpos:flex-1 wcpos:min-w-0"
+									className="openpdv:flex-1 openpdv:min-w-0"
 								>
 									{isProActive ? (
 										<iframe
@@ -463,19 +463,19 @@ function PreviewModalContent({
 										<img
 											src={imageSrc}
 											alt={t('modal.preview_title', { templateName })}
-											className="wcpos:w-full wcpos:h-full wcpos:object-contain"
+											className="openpdv:w-full openpdv:h-full openpdv:object-contain"
 										/>
 									)}
 								</PreviewViewport>
 							</div>
 						) : (
-							<p className="wcpos:text-gray-500 wcpos:text-center">
+							<p className="openpdv:text-gray-500 openpdv:text-center">
 								{t('modal.display_needs_pro')}
 							</p>
 						)
 					) : isFetching ? (
-						<div className="wcpos:flex wcpos:flex-1 wcpos:items-center wcpos:justify-center">
-							<span className="wcpos:text-gray-400">{t('modal.loading')}</span>
+						<div className="openpdv:flex openpdv:flex-1 openpdv:items-center openpdv:justify-center">
+							<span className="openpdv:text-gray-400">{t('modal.loading')}</span>
 						</div>
 					) : preview && canRenderFrame ? (
 						<PreviewFrameContent preview={preview} templateName={templateName} />
@@ -506,20 +506,20 @@ function PreviewModalContent({
 							/>
 						</PreviewViewport>
 					) : (
-						<div className="wcpos:text-gray-500 wcpos:text-center wcpos:py-8">
+						<div className="openpdv:text-gray-500 openpdv:text-center openpdv:py-8">
 							{t('modal.no_preview')}
 						</div>
 					)}
 				</div>
 
 				{/* Footer actions */}
-				<div className="wcpos:flex wcpos:items-center wcpos:justify-between wcpos:p-4 wcpos:border-t wcpos:border-gray-200">
-					<div className="wcpos:text-xs wcpos:text-gray-500">
+				<div className="openpdv:flex openpdv:items-center openpdv:justify-between openpdv:p-4 openpdv:border-t openpdv:border-gray-200">
+					<div className="openpdv:text-xs openpdv:text-gray-500">
 						{preview?.order_id ? (
 							<>{t('modal.preview_order', { orderId: preview.order_id })}</>
 						) : null}
 					</div>
-					<div className="wcpos:flex wcpos:gap-2">
+					<div className="openpdv:flex openpdv:gap-2">
 						{isGallery ? (
 							<Button
 								variant="primary"
@@ -546,7 +546,7 @@ function PreviewModalContent({
 								href={preview.preview_url}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="wcpos:px-4 wcpos:py-2 wcpos:text-sm wcpos:font-medium wcpos:text-gray-700 wcpos:bg-white wcpos:border wcpos:border-gray-300 wcpos:rounded wcpos:no-underline wcpos:hover:bg-gray-50"
+								className="openpdv:px-4 openpdv:py-2 openpdv:text-sm openpdv:font-medium openpdv:text-gray-700 openpdv:bg-white openpdv:border openpdv:border-gray-300 openpdv:rounded openpdv:no-underline openpdv:hover:bg-gray-50"
 							>
 								{t('modal.open_new_tab')}
 							</a>

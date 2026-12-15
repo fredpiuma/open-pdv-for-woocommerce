@@ -2,23 +2,23 @@
 /**
  * Payment pre-capture filter.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Sync\Order_Serializer;
+use OpenPDV\Logger;
+use OpenPDV\Sync\Order_Serializer;
 use WP_Error;
 
 /** The store's pre-capture veto on money commands, run by Command_Log::run() through the controller's gate. */
 final class Payment_Veto {
 	public const KINDS = array( 'record', 'intent', 'submit', 'capture', 'close' );
 
-	/** Codes a refusal may never carry: the till's re-send list and core's own payment answers. Such a code becomes wcpos_payment_vetoed. */
+	/** Codes a refusal may never carry: the till's re-send list and core's own payment answers. Such a code becomes open_pdv_payment_vetoed. */
 	public const RESERVED_CODES = array(
 		// The till re-sends these: `money_commands.resendable_codes` in tests/includes/Payments/vocabulary/payments-vocabulary.json, which the app pins its list to.
 		'wcpos_payment_locked',
@@ -28,30 +28,30 @@ final class Payment_Veto {
 		'wcpos_amount_exceeds_balance',
 		'wcpos_amount_mismatch',
 		'wcpos_balance_outstanding',
-		'wcpos_capture_mode_conflict',
-		'wcpos_capture_mode_not_allowed',
+		'open_pdv_capture_mode_conflict',
+		'open_pdv_capture_mode_not_allowed',
 		'wcpos_capture_mode_unsupported',
-		'wcpos_command_conflict',
+		'open_pdv_command_conflict',
 		'wcpos_fields_invalid',
-		'wcpos_idempotency_conflict',
-		'wcpos_idempotency_in_progress',
+		'open_pdv_idempotency_conflict',
+		'open_pdv_idempotency_in_progress',
 		'wcpos_insufficient_stock',
 		'wcpos_invalid_transition',
-		'wcpos_method_not_recordable',
+		'open_pdv_method_not_recordable',
 		'wcpos_order_already_paid',
-		'wcpos_order_not_found',
-		'wcpos_order_unreadable',
+		'open_pdv_order_not_found',
+		'open_pdv_order_unreadable',
 		'wcpos_payment_conflict',
 		'wcpos_payment_in_flight',
 		'wcpos_payment_method_disabled',
 		'wcpos_payment_method_not_found',
-		'wcpos_payment_not_correctable',
+		'open_pdv_payment_not_correctable',
 		'wcpos_payment_not_found',
 		'wcpos_provider_error',
 		'wcpos_refund_not_allocatable',
-		'wcpos_rest_cannot_edit_order',
-		'wcpos_revision_required',
-		'wcpos_settlement_not_saved',
+		'open_pdv_rest_cannot_edit_order',
+		'open_pdv_revision_required',
+		'open_pdv_settlement_not_saved',
 		'wcpos_tender_correction_unavailable',
 	);
 
@@ -71,7 +71,7 @@ final class Payment_Veto {
 		$row  = 'capture' === $kind && null !== $payment_id ? Ledger::instance()->find( $order, $payment_id ) : null;
 		$open = is_array( $row ) && in_array( $row['status'] ?? '', array( 'pending', 'authorized' ), true );
 		$mark = $open ? Ledger::capture_veto( $row ) : null;
-		if ( null === $mark && ! has_filter( 'wcpos_payment_pre_capture' ) ) {
+		if ( null === $mark && ! has_filter( 'open_pdv_payment_pre_capture' ) ) {
 			return null;
 		}
 		if ( null !== $mark ) {
@@ -86,8 +86,8 @@ final class Payment_Veto {
 			 * A callback that receives a WP_Error returns it unchanged.
 			 *
 			 * Core answers a refusal with 409 in the shape of `wcpos_revision_stale` plus `vetoed: true`: the code is the
-			 * callback's when it starts with `wcpos_` and is not one of RESERVED_CODES, else
-			 * `wcpos_payment_vetoed`; the message is the callback's, translated and readable by a cashier;
+			 * callback's when it starts with `open_pdv_` and is not one of RESERVED_CODES, else
+			 * `open_pdv_payment_vetoed`; the message is the callback's, translated and readable by a cashier;
 			 * `data.detail` is passed through from the error's data. Nothing is stored, except for a capture: a refusal of a
 			 * capture that core applies is stored on the payment row as `capture_veto` (code, message, `at`, `detail`), and
 			 * while the row is pending or authorized every later capture of it gets that refusal without this filter being
@@ -112,10 +112,10 @@ final class Payment_Veto {
 			 * @param string        $kind    record|intent|submit|capture|close.
 			 * @param array         $context ['amount' => minor units or null, 'method' => id or null, 'cashier_id' => int, 'recorded_offline' => bool, record only].
 			 */
-			$veto = $veto ?? apply_filters( 'wcpos_payment_pre_capture', null, $order, $kind, $context );
+			$veto = $veto ?? apply_filters( 'open_pdv_payment_pre_capture', null, $order, $kind, $context );
 		} catch ( \Throwable $error ) {
 			Logger::log(
-				'WCPOS payment veto: a wcpos_payment_pre_capture callback threw, so the command is allowed.',
+				'Open PDV payment veto: a open_pdv_payment_pre_capture callback threw, so the command is allowed.',
 				array(
 					'kind'     => $kind,
 					'order_id' => $order->get_id(),
@@ -130,7 +130,7 @@ final class Payment_Veto {
 		$held = 'capture' === $kind && null !== $settled ? $settled() : null;
 		if ( null !== $held ) {
 			Logger::warning(
-				'WCPOS payment veto: a refusal of a capture whose money the provider already holds was ignored.',
+				'Open PDV payment veto: a refusal of a capture whose money the provider already holds was ignored.',
 				array(
 					'reason'   => $held,
 					'code'     => $veto->get_error_code(),
@@ -140,10 +140,10 @@ final class Payment_Veto {
 			return null;
 		}
 		$code    = $veto->get_error_code();
-		$code    = 0 === strpos( (string) $code, 'wcpos_' ) && ! in_array( $code, self::RESERVED_CODES, true ) ? $code : 'wcpos_payment_vetoed';
+		$code    = 0 === strpos( (string) $code, 'open_pdv_' ) && ! in_array( $code, self::RESERVED_CODES, true ) ? $code : 'open_pdv_payment_vetoed';
 		$message = $veto->get_error_message();
 		if ( '' === $message ) {
-			$message = __( 'The store refused this payment. Check the order and try again.', 'woocommerce-pos' );
+			$message = __( 'The store refused this payment. Check the order and try again.', 'open-pdv-for-woocommerce' );
 		}
 		if ( null === $mark && $open ) {
 			$stored     = array(
@@ -157,7 +157,7 @@ final class Payment_Veto {
 					$stored['detail'] = $error_data['detail'];
 				} else {
 					Logger::warning(
-						'WCPOS payment veto: a refusal detail that cannot be stored was left off the capture mark.',
+						'Open PDV payment veto: a refusal detail that cannot be stored was left off the capture mark.',
 						array(
 							'code' => $code,
 							'order_id' => $order->get_id(),

@@ -2,27 +2,27 @@
 /**
  * Order payments contract controller.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
 use WC_REST_Controller;
-use WCPOS\WooCommercePOS\Payments\Contract\Command_Log;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Payments\Contract\Descriptor_Builder;
-use WCPOS\WooCommercePOS\Payments\Contract\Gateway_Submission;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger_Persistence_Exception;
-use WCPOS\WooCommercePOS\Payments\Contract\Money;
-use WCPOS\WooCommercePOS\Payments\Contract\Money_Command;
-use WCPOS\WooCommercePOS\Payments\Contract\Order_Lock;
-use WCPOS\WooCommercePOS\Payments\Contract\Payment_Veto;
-use WCPOS\WooCommercePOS\Services\Fiscal_Record_Writers;
-use WCPOS\WooCommercePOS\Services\Permission_Rules;
-use WCPOS\WooCommercePOS\Sync\Order_Serializer;
+use OpenPDV\Payments\Contract\Command_Log;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Payments\Contract\Descriptor_Builder;
+use OpenPDV\Payments\Contract\Gateway_Submission;
+use OpenPDV\Payments\Contract\Ledger_Persistence_Exception;
+use OpenPDV\Payments\Contract\Money;
+use OpenPDV\Payments\Contract\Money_Command;
+use OpenPDV\Payments\Contract\Order_Lock;
+use OpenPDV\Payments\Contract\Payment_Veto;
+use OpenPDV\Services\Fiscal_Record_Writers;
+use OpenPDV\Services\Permission_Rules;
+use OpenPDV\Sync\Order_Serializer;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Server;
@@ -115,7 +115,7 @@ class Payments_Controller extends WC_REST_Controller {
 										$handler = fn( ?Money_Command $c ) => $this->{$definition[1]}( $request, $c );
 										// A record with no row id is no command: its handler answers the 400. The command's origin
 										// (its body's provenance) names the register that completes the sale, if it does; a replay's heal too.
-										$gate   = in_array( $kind, Payment_Veto::KINDS, true ) && ( 'capture' === $kind || has_filter( 'wcpos_payment_pre_capture' ) )
+										$gate   = in_array( $kind, Payment_Veto::KINDS, true ) && ( 'capture' === $kind || has_filter( 'open_pdv_payment_pre_capture' ) )
 											? fn() => Payment_Veto::check(
 												$order,
 												$kind,
@@ -194,7 +194,7 @@ class Payments_Controller extends WC_REST_Controller {
 	public function payments_permissions_check( $request ) {
 		return current_user_can( 'publish_shop_orders' )
 			? true
-			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot manage order payments.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot manage order payments.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -214,7 +214,7 @@ class Payments_Controller extends WC_REST_Controller {
 		$params  = is_array( $params ) ? $params : $request->get_body_params();
 		$payment = $params['payment'] ?? null;
 		if ( ! is_array( $payment ) ) {
-			return new WP_Error( 'rest_invalid_param', __( 'Payment must be an object.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new WP_Error( 'rest_invalid_param', __( 'Payment must be an object.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 
 		$context = array( 'cashier_id' => get_current_user_id() );
@@ -285,18 +285,18 @@ class Payments_Controller extends WC_REST_Controller {
 		}
 		$descriptor = Descriptor_Builder::instance()->get( (string) $request['method'] );
 		if ( ! $descriptor ) {
-			return new WP_Error( 'wcpos_payment_method_not_found', __( 'Payment method not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'wcpos_payment_method_not_found', __( 'Payment method not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		$params = $request->get_json_params();
 		$params = is_array( $params ) ? $params : $request->get_body_params();
 		if ( 'submit' === $operation ) {
 			if ( ! is_array( $params['values'] ?? null ) || ! is_string( $params['attempt_id'] ?? null ) ) {
-				return new WP_Error( 'rest_invalid_param', __( 'Values must be an object and attempt ID a UUID.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+				return new WP_Error( 'rest_invalid_param', __( 'Values must be an object and attempt ID a UUID.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 			}
 			$result = Gateway_Submission::submit( $order, $descriptor, $params['attempt_id'], $params['values'], $command );
 		} else {
 			if ( ! is_string( $params['attempt_id'] ?? null ) ) {
-				return new WP_Error( 'rest_invalid_param', __( 'Attempt ID must name the sent attempt to cancel.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+				return new WP_Error( 'rest_invalid_param', __( 'Attempt ID must name the sent attempt to cancel.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 			}
 			$result = Gateway_Submission::cancel( $order, $descriptor, $params['attempt_id'], sanitize_text_field( $params['reason'] ?? '' ), $command );
 		}
@@ -426,7 +426,7 @@ class Payments_Controller extends WC_REST_Controller {
 		// Money is a decimal string on the wire, but a client that sends the JSON number
 		// is not wrong enough to refuse — the ledger validates the value either way.
 		if ( ! is_array( $context ) || ( 'intent' === $operation && ! is_array( $params['payment'] ?? null ) ) || ( 'refund' === $operation && ( ! is_scalar( $params['amount'] ?? null ) || ! is_numeric( $params['amount'] ) || ! isset( $params['refund_id'] ) || ! is_numeric( $params['refund_id'] ) || (int) $params['refund_id'] != $params['refund_id'] ) ) ) {
-			return new WP_Error( 'rest_invalid_param', __( 'Invalid payment operation parameters.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new WP_Error( 'rest_invalid_param', __( 'Invalid payment operation parameters.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 		$context['cashier_id'] = get_current_user_id();
 		$id = strtolower( (string) $request['uuid'] );
@@ -519,11 +519,11 @@ class Payments_Controller extends WC_REST_Controller {
 	private function get_order( int $order_id ) {
 		$order = wc_get_order( $order_id );
 		if ( ! $order instanceof WC_Order ) {
-			return new WP_Error( 'wcpos_order_not_found', __( 'Order not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'open_pdv_order_not_found', __( 'Order not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		// Payments on an order need the right to edit that order.
 		if ( true !== Permission_Rules::verdict( 'orders', 'edit', $order_id, 0, 'v2' ) ) {
-			return new WP_Error( 'wcpos_rest_cannot_edit_order', __( 'Sorry, you are not allowed to edit this order.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+			return new WP_Error( 'open_pdv_rest_cannot_edit_order', __( 'Sorry, you are not allowed to edit this order.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 		}
 		return $order;
 	}

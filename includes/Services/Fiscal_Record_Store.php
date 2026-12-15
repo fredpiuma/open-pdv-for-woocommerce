@@ -2,19 +2,19 @@
 /**
  * Write-once fiscal history.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Sync\Health;
+use OpenPDV\Logger;
+use OpenPDV\Sync\Health;
 
 /** Owns fiscal storage; no update or delete path is exposed. */
 final class Fiscal_Record_Store {
 	/** Stable suffix for site-local fiscal history. */
-	public const TABLE = 'wcpos_fiscal_records';
+	public const TABLE = 'open_pdv_fiscal_records';
 
 	use Owned_Table;
 
@@ -25,7 +25,7 @@ final class Fiscal_Record_Store {
 	/** Keep ordinary history reads small. */
 	public const DEFAULT_PER_PAGE = 50;
 	/** Serialize identity checks and per-type sequence allocation together. */
-	private const SEQUENCE_LOCK = 'wcpos_fiscal_sequence_lock';
+	private const SEQUENCE_LOCK = 'open_pdv_fiscal_sequence_lock';
 	/** Match the receipt sequence's bounded lock wait. */
 	private const LOCK_WAIT_SECONDS = 5;
 
@@ -155,7 +155,7 @@ final class Fiscal_Record_Store {
 			}
 			$data = array_intersect_key( $fields, array_flip( array( 'type', 'series', 'order_id', 'refund_id', 'payment_id', 'closure_id', 'source_id', 'corrects_record_id', 'register_id', 'session_id', 'store_id', 'cashier_id', 'approver_id', 'device_time', 'device_tz' ) ) );
 			$data['series'] = $data['series'] ?? '';
-			$option = 'wcpos_fiscal_sequence_' . $type;
+			$option = 'open_pdv_fiscal_sequence_' . $type;
 			// The lock protects the database, not a prior request-local option read.
 			wp_cache_delete( $option, 'options' );
 			wp_cache_delete( 'notoptions', 'options' );
@@ -230,7 +230,7 @@ final class Fiscal_Record_Store {
 	 */
 	private function seed_sale_sequence_locked(): int {
 		global $wpdb;
-		$option = 'wcpos_fiscal_sequence_sale';
+		$option = 'open_pdv_fiscal_sequence_sale';
 		wp_cache_delete( $option, 'options' );
 		wp_cache_delete( 'notoptions', 'options' );
 		$sequence = get_option( $option );
@@ -243,7 +243,7 @@ final class Fiscal_Record_Store {
 		if ( $wpdb->last_error ) {
 			throw new \RuntimeException( 'Unable to read fiscal sale sequence seed.' );
 		}
-		$sequence = max( (int) $maximum, (int) get_option( 'wcpos_receipt_sequence_counter', 0 ) );
+		$sequence = max( (int) $maximum, (int) get_option( 'open_pdv_receipt_sequence_counter', 0 ) );
 		if ( ! add_option( $option, $sequence, '', false ) ) {
 			throw new \RuntimeException( 'Unable to seed fiscal sale sequence.' );
 		}
@@ -349,20 +349,20 @@ final class Fiscal_Record_Store {
 		if ( preg_match( '/\A(closure|xreport|handover):([0-9a-fA-F-]{36})\z/', $document, $match ) ) {
 			// The X-report and the Z are reports: a cashier counting blind reads neither.
 			if ( ! current_user_can( 'view_woocommerce_pos_reports' ) ) {
-				return new \WP_Error( 'rest_forbidden', __( 'Sorry, you are not allowed to read register documents.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+				return new \WP_Error( 'rest_forbidden', __( 'Sorry, you are not allowed to read register documents.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 			}
 			$row = 'closure' === $match[1] ? ( new Closure_Store() )->get( strtolower( $match[2] ) ) : ( new Register_Session_Store() )->get( strtolower( $match[2] ) );
 			$reach = Store_Reach::for_request( $request ?? new \WP_REST_Request( 'GET', '/wcpos/v2/closures' ) );
-			if ( ! current_user_can( 'access_woocommerce_pos' ) || ! $row || ! $reach->admits( $row['store_id'] ) || ( 'closure' !== $match[1] && ! in_array( $row['status'], array( 'open', 'counting' ), true ) ) ) {
-				return new \WP_Error( 'wcpos_receipt_document_missing', __( 'Receipt document not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			if ( ! current_user_can( 'access_open_pdv' ) || ! $row || ! $reach->admits( $row['store_id'] ) || ( 'closure' !== $match[1] && ! in_array( $row['status'], array( 'open', 'counting' ), true ) ) ) {
+				return new \WP_Error( 'open_pdv_receipt_document_missing', __( 'Receipt document not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 			}
 			return ( new Receipt_Data_Builder() )->build_closure_document( $row, 'closure' !== $match[1], 'handover' === $match[1] );
 		}
 		if ( ! preg_match( '/\Arefund:([1-9][0-9]*)\z/', $document, $matches ) ) {
-			return new \WP_Error( 'wcpos_receipt_invalid_document', __( 'Invalid receipt document.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'open_pdv_receipt_invalid_document', __( 'Invalid receipt document.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 		$record = $this->find_refund( $order_id, (int) $matches[1] );
-		return $record ? $this->document( $record ) : new \WP_Error( 'wcpos_receipt_document_missing', __( 'Receipt document not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+		return $record ? $this->document( $record ) : new \WP_Error( 'open_pdv_receipt_document_missing', __( 'Receipt document not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 	}
 
 	/**

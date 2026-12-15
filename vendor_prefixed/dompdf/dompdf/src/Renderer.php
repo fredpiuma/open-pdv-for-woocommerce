@@ -5,17 +5,17 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf;
+namespace OpenPDV\Vendor\Dompdf;
 
-use WCPOS\Vendor\Dompdf\Renderer\AbstractRenderer;
-use WCPOS\Vendor\Dompdf\Renderer\Block;
-use WCPOS\Vendor\Dompdf\Renderer\Image;
-use WCPOS\Vendor\Dompdf\Renderer\Inline;
-use WCPOS\Vendor\Dompdf\Renderer\ListBullet;
-use WCPOS\Vendor\Dompdf\Renderer\TableCell;
-use WCPOS\Vendor\Dompdf\Renderer\TableRow;
-use WCPOS\Vendor\Dompdf\Renderer\TableRowGroup;
-use WCPOS\Vendor\Dompdf\Renderer\Text;
+use OpenPDV\Vendor\Dompdf\Renderer\AbstractRenderer;
+use OpenPDV\Vendor\Dompdf\Renderer\Block;
+use OpenPDV\Vendor\Dompdf\Renderer\Image;
+use OpenPDV\Vendor\Dompdf\Renderer\Inline;
+use OpenPDV\Vendor\Dompdf\Renderer\ListBullet;
+use OpenPDV\Vendor\Dompdf\Renderer\TableCell;
+use OpenPDV\Vendor\Dompdf\Renderer\TableRow;
+use OpenPDV\Vendor\Dompdf\Renderer\TableRowGroup;
+use OpenPDV\Vendor\Dompdf\Renderer\Text;
 /**
  * Concrete renderer
  *

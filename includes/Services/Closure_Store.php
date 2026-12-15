@@ -2,13 +2,13 @@
 /**
  * Immutable register closures.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Gateways;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Gateways;
+use OpenPDV\Logger;
 
 /**
  * Owns closure documents; only print bookkeeping can change.
@@ -557,7 +557,7 @@ final class Closure_Store {
 					'field' => ! $session ? 'session_id' : 'status',
 				)
 			);
-			return new \WP_Error( 'wcpos_closure_session_invalid', __( 'The session cannot be closed.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'open_pdv_closure_session_invalid', __( 'The session cannot be closed.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		( new Fiscal_Record_Store() )->ensure_installed();
 		if ( ! ( new Register_Store() )->lock( $session['register_id'] ) ) {
@@ -619,7 +619,7 @@ final class Closure_Store {
 				}
 				return new \WP_Error(
 					'wcpos_closure_exists',
-					__( 'This session already has a closure; the count was recorded as a recount.', 'woocommerce-pos' ),
+					__( 'This session already has a closure; the count was recorded as a recount.', 'open-pdv-for-woocommerce' ),
 					array(
 						'status' => 409,
 						'closure_id' => $existing['id'],
@@ -636,7 +636,7 @@ final class Closure_Store {
 						'status' => $session['status'],
 					),
 				);
-				return new \WP_Error( 'wcpos_session_transition_refused', __( 'The session state has changed.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'open_pdv_session_transition_refused', __( 'The session state has changed.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 			}
 			$previous = $this->last( $session['register_id'] );
 			$next = ( $previous['number'] ?? 0 ) + 1;
@@ -662,7 +662,7 @@ final class Closure_Store {
 						'next_number' => $next,
 					),
 				);
-				return new \WP_Error( 'wcpos_closure_number_invalid', __( 'The closure number is too far ahead of the register sequence.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'wcpos_closure_number_invalid', __( 'The closure number is too far ahead of the register sequence.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 			} elseif ( $fields['number'] < $next ) {
 				$deferred = array(
 					'Register closure refused: number precedes register sequence',
@@ -673,7 +673,7 @@ final class Closure_Store {
 						'next_number' => $next,
 					),
 				);
-				return new \WP_Error( 'wcpos_closure_number_invalid', __( 'The closure number precedes the register sequence.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'wcpos_closure_number_invalid', __( 'The closure number precedes the register sequence.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 			}
 			$figures = Session_Figures::for_session( $session );
 			$fields['expected'] = $figures->expected();
@@ -752,8 +752,8 @@ final class Closure_Store {
 			$fields += array_intersect_key( $session, array_flip( array( 'register_id', 'store_id', 'opened_by', 'approved_by' ) ) );
 			$fields['business_day'] = $session['business_day'] ?? null;
 			$fields['closed_by'] = 'closed' === $session['status'] ? $session['closed_by'] : get_current_user_id();
-			$store = wcpos_get_store( (int) $fields['store_id'] );
-			$resolver = new Receipt_Store_Resolver( is_object( $store ) ? $store : new \WCPOS\WooCommercePOS\Abstracts\Store() );
+			$store = open_pdv_get_store( (int) $fields['store_id'] );
+			$resolver = new Receipt_Store_Resolver( is_object( $store ) ? $store : new \OpenPDV\Abstracts\Store() );
 			$fields['breakdowns']['currency'] = $resolver->resolve_store_option_string( 'get_currency', get_woocommerce_currency() );
 			$fields['breakdowns']['money_format'] = array_intersect_key(
 				$resolver->build_presentation_hints( $fields['breakdowns']['currency'] ),
@@ -765,7 +765,7 @@ final class Closure_Store {
 			if ( ! empty( $fields['carried_to_register_id'] ) ) {
 				// The closure pane badges a carry "Carried to Y": the destination's names travel in the document.
 				$to = ( new Register_Store() )->get( $fields['carried_to_register_id'] );
-				$to_store = $to && $to['store_id'] ? wcpos_get_store( (int) $to['store_id'] ) : null;
+				$to_store = $to && $to['store_id'] ? open_pdv_get_store( (int) $to['store_id'] ) : null;
 				$fields['breakdowns']['labels']['carried_to_register_name'] = $to ? ( new Register_Store() )->display_name( $to['id'] ) : '';
 				$fields['breakdowns']['labels']['carried_to_store_name'] = is_object( $to_store ) ? (string) $to_store->get_name() : '';
 			}

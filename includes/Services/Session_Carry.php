@@ -2,10 +2,10 @@
 /**
  * Carry a drawer from one register to another.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /** Close before opening: a failed target opening never reopens the source; the target is re-read under its own lock, so a register retired or moved to another store meanwhile takes no session. */
 final class Session_Carry {
@@ -25,10 +25,10 @@ final class Session_Carry {
 		$opened = $sessions->get( $ids['session_id'] );
 		// An id that already names something else is refused before the drawer changes.
 		if ( $closure && ( $closure['session_id'] !== $session['id'] || 'store_switch' !== $closure['reason'] || $closure['carried_to_register_id'] !== $target['id'] ) ) {
-			return new \WP_Error( 'wcpos_closure_session_invalid', __( 'The session cannot be closed.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'open_pdv_closure_session_invalid', __( 'The session cannot be closed.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		if ( $opened && ( $opened['register_id'] !== $target['id'] || $opened['carried_from_closure_id'] !== $ids['closure_id'] ) ) {
-			return new \WP_Error( 'wcpos_session_transition_refused', __( 'The session state has changed.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'open_pdv_session_transition_refused', __( 'The session state has changed.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		if ( $closure && $opened ) {
 			$closures->log_replay( $closure );
@@ -39,7 +39,7 @@ final class Session_Carry {
 			);
 		}
 		if ( 'open' !== $session['status'] ) {
-			return new \WP_Error( 'wcpos_session_transition_refused', __( 'The session state has changed.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'open_pdv_session_transition_refused', __( 'The session state has changed.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		$open = $sessions->list(
 			array(
@@ -50,7 +50,7 @@ final class Session_Carry {
 		if ( $open ) {
 			return new \WP_Error(
 				'wcpos_session_already_open',
-				__( 'This register already has an open session.', 'woocommerce-pos' ),
+				__( 'This register already has an open session.', 'open-pdv-for-woocommerce' ),
 				array(
 					'status' => 409,
 					'session_id' => $open[0]['id'],
@@ -80,7 +80,7 @@ final class Session_Carry {
 					? $fields
 					: new \WP_Error(
 						'rest_invalid_param',
-						__( 'Invalid parameter.', 'woocommerce-pos' ),
+						__( 'Invalid parameter.', 'open-pdv-for-woocommerce' ),
 						array(
 							'status' => 400,
 							'param' => 'to_register_id',
@@ -123,7 +123,7 @@ final class Session_Carry {
 		}
 		$session = $sessions->get( $session['id'] );
 		if ( get_current_user_id() !== (int) $session['counting_by'] || $at_gmt !== $session['counting_started_at_gmt'] ) {
-			return new \WP_Error( 'wcpos_session_transition_refused', __( 'The session state has changed.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new \WP_Error( 'open_pdv_session_transition_refused', __( 'The session state has changed.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		try {
 			$closure = $closures->create(
@@ -131,7 +131,7 @@ final class Session_Carry {
 					'id' => $closure_id,
 					'session_id' => $session['id'],
 					'business_day' => $session['business_day'],
-					'software_version' => 'woocommerce-pos/' . \WCPOS\WooCommercePOS\VERSION . ' carry',
+					'software_version' => 'open-pdv-for-woocommerce/' . \OpenPDV\VERSION . ' carry',
 					'breakdowns' => array(),
 					'number' => $closures->last_number( $session['register_id'] ) + 1,
 					'unsynced_count' => 0,
@@ -152,7 +152,7 @@ final class Session_Carry {
 			throw $error;
 		}
 		if ( ! is_wp_error( $closure ) && ( $closure['session_id'] !== $session['id'] || 'store_switch' !== $closure['reason'] || $closure['carried_to_register_id'] !== $target['id'] ) ) {
-			$closure = new \WP_Error( 'wcpos_closure_session_invalid', __( 'The session cannot be closed.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			$closure = new \WP_Error( 'open_pdv_closure_session_invalid', __( 'The session cannot be closed.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		if ( is_wp_error( $closure ) ) {
 			$this->back_to_selling( $sessions, $session );

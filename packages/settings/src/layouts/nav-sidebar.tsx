@@ -1,7 +1,7 @@
-import { NavGroup, NavSidebar } from '@wcpos/ui';
+import { NavGroup, NavSidebar } from '@open-pdv/ui';
 
 import { RouteNavItem } from './nav-item';
-import PosIcon from '../../assets/wcpos-icon.svg';
+import PosIcon from '../../assets/open-pdv-icon.svg';
 import { useUnreadLogCounts } from '../screens/logs/use-unread-log-counts';
 import { useRegisteredPages } from '../store/use-registry';
 import { t } from '../translations';
@@ -21,10 +21,10 @@ export function SettingsNavSidebar({ isOpen, onNavItemClick }: SettingsNavSideba
 			isOpen={isOpen}
 			brand={
 				<>
-					<div className="wcpos:w-8">
+					<div className="openpdv:w-8">
 						<PosIcon />
 					</div>
-					<span className="wcpos:text-lg wcpos:font-semibold wcpos:text-gray-900">WCPOS</span>
+					<span className="openpdv:text-lg openpdv:font-semibold openpdv:text-gray-900">Open PDV</span>
 				</>
 			}
 		>

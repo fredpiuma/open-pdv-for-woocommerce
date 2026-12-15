@@ -18,10 +18,10 @@
  *
  * Pure-logic parsing is exposed via `parse_meta_map()` for unit testability.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WC_Abstract_Order;
 
@@ -30,11 +30,11 @@ use WC_Abstract_Order;
  */
 class Tax_Id_Reader {
 	/**
-	 * Canonical meta key for WCPOS-written tax IDs (JSON-encoded TaxId[]).
+	 * Canonical meta key for OpenPDV-written tax IDs (JSON-encoded TaxId[]).
 	 *
 	 * @var string
 	 */
-	const CANONICAL_META_KEY = '_wcpos_tax_ids';
+	const CANONICAL_META_KEY = '_open_pdv_tax_ids';
 
 	/**
 	 * Sentinel handler used for generic VAT meta (EU vs GB inferred from country).
@@ -215,7 +215,7 @@ class Tax_Id_Reader {
 	}
 
 	/**
-	 * Parse the canonical `_wcpos_tax_ids` value, which may be a JSON-encoded
+	 * Parse the canonical `_open_pdv_tax_ids` value, which may be a JSON-encoded
 	 * string (preferred) or an already-decoded native PHP array.
 	 *
 	 * @param mixed $raw Meta value.

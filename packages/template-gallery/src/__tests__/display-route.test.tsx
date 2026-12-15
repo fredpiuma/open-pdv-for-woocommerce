@@ -10,8 +10,8 @@ import { queryClient } from '../query-client';
 import { router as galleryRouter } from '../router';
 
 vi.mock('../translations', () => ({ t: (key: string) => key }));
-vi.mock('@wcpos/ui', async (importOriginal) => ({
-	...(await importOriginal<typeof import('@wcpos/ui')>()),
+vi.mock('@open-pdv/ui', async (importOriginal) => ({
+	...(await importOriginal<typeof import('@open-pdv/ui')>()),
 	useSnackbar: () => ({ addSnackbar: vi.fn() }),
 }));
 

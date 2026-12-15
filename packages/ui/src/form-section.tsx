@@ -42,39 +42,39 @@ export function FormSection({
 	return (
 		<div
 			className={classNames(
-				'wcpos:pt-4 wcpos:pb-6',
-				divider && 'wcpos:border-b wcpos:border-gray-200',
+				'openpdv:pt-4 openpdv:pb-6',
+				divider && 'openpdv:border-b openpdv:border-gray-200',
 				className
 			)}
 		>
 			{showHeader && (
 				<div
 					className={classNames(
-						'wcpos:mb-3',
+						'openpdv:mb-3',
 						hasHeaderRight &&
 							classNames(
-								'wcpos:flex wcpos:items-center',
-								hasHeading ? 'wcpos:justify-between' : 'wcpos:justify-end'
+								'openpdv:flex openpdv:items-center',
+								hasHeading ? 'openpdv:justify-between' : 'openpdv:justify-end'
 							)
 					)}
 				>
 					{hasHeading && (
 						<div>
 							{title && (
-								<h3 className="wcpos:text-base wcpos:font-semibold wcpos:text-gray-900 wcpos:m-0">
+								<h3 className="openpdv:text-base openpdv:font-semibold openpdv:text-gray-900 openpdv:m-0">
 									{title}
 								</h3>
 							)}
 							{description && (
 								<p
-									className={classNames('wcpos:text-sm wcpos:text-gray-500', title && 'wcpos:mt-1')}
+									className={classNames('openpdv:text-sm openpdv:text-gray-500', title && 'openpdv:mt-1')}
 								>
 									{description}
 								</p>
 							)}
 						</div>
 					)}
-					{hasHeaderRight && <div className="wcpos:flex-shrink-0">{headerRight}</div>}
+					{hasHeaderRight && <div className="openpdv:flex-shrink-0">{headerRight}</div>}
 				</div>
 			)}
 			<div>{children}</div>

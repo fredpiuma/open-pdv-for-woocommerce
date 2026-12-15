@@ -2,12 +2,12 @@
 /**
  * Closure print bookkeeping beside the order receipt counter.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /** Count only a produced document; the row update serializes copy numbers. */
 final class Closure_Print_Counter {

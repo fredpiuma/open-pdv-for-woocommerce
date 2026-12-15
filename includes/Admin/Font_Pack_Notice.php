@@ -2,12 +2,12 @@
 /**
  * Receipt font installation failure notice.
  *
- * @package WCPOS\WooCommercePOS\Admin
+ * @package OpenPDV\Admin
  */
 
-namespace WCPOS\WooCommercePOS\Admin;
+namespace OpenPDV\Admin;
 
-use WCPOS\WooCommercePOS\Services\Font_Pack_Loader;
+use OpenPDV\Services\Font_Pack_Loader;
 
 /** Show cached font failures to store administrators. */
 class Font_Pack_Notice {
@@ -23,9 +23,9 @@ class Font_Pack_Notice {
 		}
 		$loader = new Font_Pack_Loader();
 		if ( ! $loader->installed() && $loader->failed() ) {
-			$message = get_transient( 'wcpos_font_pack_failed_map' )
-				? __( 'WCPOS could not publish its receipt font map. Receipts will use a basic Latin-only font until the installation succeeds. WCPOS retries automatically every hour. Check that the uploads directory is writable.', 'woocommerce-pos' )
-				: __( 'WCPOS could not install its bundled receipt fonts. Receipts will use a basic Latin-only font until the installation succeeds. WCPOS retries automatically every hour. Check that the uploads directory is writable.', 'woocommerce-pos' );
+			$message = get_transient( 'open_pdv_font_pack_failed_map' )
+				? __( 'Open PDV could not publish its receipt font map. Receipts will use a basic Latin-only font until the installation succeeds. Open PDV retries automatically every hour. Check that the uploads directory is writable.', 'open-pdv-for-woocommerce' )
+				: __( 'Open PDV could not install its bundled receipt fonts. Receipts will use a basic Latin-only font until the installation succeeds. Open PDV retries automatically every hour. Check that the uploads directory is writable.', 'open-pdv-for-woocommerce' );
 			Notices::add(
 				$message,
 				'warning'

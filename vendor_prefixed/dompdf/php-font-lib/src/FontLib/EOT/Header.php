@@ -5,10 +5,10 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib\EOT;
+namespace OpenPDV\Vendor\FontLib\EOT;
 
 use Exception;
-use WCPOS\Vendor\FontLib\Font;
+use OpenPDV\Vendor\FontLib\Font;
 /**
  * TrueType font file header.
  *
@@ -16,7 +16,7 @@ use WCPOS\Vendor\FontLib\Font;
  *
  * @property File $font
  */
-class Header extends \WCPOS\Vendor\FontLib\Header
+class Header extends \OpenPDV\Vendor\FontLib\Header
 {
     protected $def = array("format" => self::uint32, "numTables" => self::uint16, "searchRange" => self::uint16, "entrySelector" => self::uint16, "rangeShift" => self::uint16);
     public function parse()

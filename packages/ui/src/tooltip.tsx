@@ -42,7 +42,7 @@ export function Tooltip({ text, children, className }: TooltipProps) {
 		<>
 			<span
 				ref={triggerRef}
-				className={classNames('wcpos:inline-flex', className)}
+				className={classNames('openpdv:inline-flex', className)}
 				onMouseEnter={show}
 				onMouseLeave={hide}
 				onFocus={show}
@@ -57,7 +57,7 @@ export function Tooltip({ text, children, className }: TooltipProps) {
 					<span
 						id={tooltipId}
 						role="tooltip"
-						className="wcpos:fixed wcpos:z-[99999] wcpos:whitespace-nowrap wcpos:rounded wcpos:bg-gray-900 wcpos:px-2 wcpos:py-1 wcpos:text-xs wcpos:text-white wcpos:shadow-lg wcpos:pointer-events-none wcpos:-translate-x-1/2 wcpos:-translate-y-full"
+						className="openpdv:fixed openpdv:z-[99999] openpdv:whitespace-nowrap openpdv:rounded openpdv:bg-gray-900 openpdv:px-2 openpdv:py-1 openpdv:text-xs openpdv:text-white openpdv:shadow-lg openpdv:pointer-events-none openpdv:-translate-x-1/2 openpdv:-translate-y-full"
 						style={{ top: coords.top, left: coords.left }}
 					>
 						{text}

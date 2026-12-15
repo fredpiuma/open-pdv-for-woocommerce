@@ -55,7 +55,7 @@ function makeCapabilities(granted: string[] = []): CapabilityGroups {
 		}, {});
 
 	return {
-		wcpos: toMap(['access_woocommerce_pos', 'manage_woocommerce_pos']),
+		wcpos: toMap(['access_open_pdv', 'manage_woocommerce_pos']),
 		wc: toMap(wcNames),
 		wp: toMap(['read', ...WP_CUSTOMER_CAPS]),
 	};
@@ -173,7 +173,7 @@ describe('Access screen task groups', () => {
 		expect(payload).not.toHaveProperty('create_customers');
 	});
 
-	it('writes the WCPOS group capability for the POS access task', () => {
+	it('writes the Open PDV group capability for the POS access task', () => {
 		seed(makeCapabilities());
 
 		render(<Access />);
@@ -181,7 +181,7 @@ describe('Access screen task groups', () => {
 
 		expect(mutateMock).toHaveBeenCalledWith({
 			administrator: {
-				capabilities: { wcpos: { access_woocommerce_pos: true } },
+				capabilities: { wcpos: { access_open_pdv: true } },
 			},
 		});
 	});
@@ -303,14 +303,14 @@ describe('Access screen defaults and mixed tasks', () => {
 		expect(screen.getByLabelText('edit_products')).toBeInTheDocument();
 	});
 
-	it('disables restore at defaults and ignores permissions WCPOS does not own', () => {
+	it('disables restore at defaults and ignores permissions Open PDV does not own', () => {
 		seed(makeCapabilities(PRODUCT_EDIT_CAPS), 'administrator', {
-			wcpos: { access_woocommerce_pos: false, manage_woocommerce_pos: false },
+			wcpos: { access_open_pdv: false, manage_woocommerce_pos: false },
 		});
 		render(<Access />);
 
 		expect(screen.getByTestId('access-restore-defaults')).toBeDisabled();
-		expect(screen.getByText('Using the WCPOS defaults')).toBeInTheDocument();
+		expect(screen.getByText('Using the Open PDV defaults')).toBeInTheDocument();
 		expect(
 			screen.getByRole('heading', { name: 'What the Administrator role can do' })
 		).toBeInTheDocument();
@@ -318,21 +318,21 @@ describe('Access screen defaults and mixed tasks', () => {
 	});
 
 	it('previews grants, removals and kept tasks and restores only the selected defaults', () => {
-		const defaults = makeCapabilities([...PRODUCT_EDIT_CAPS, 'access_woocommerce_pos']);
+		const defaults = makeCapabilities([...PRODUCT_EDIT_CAPS, 'access_open_pdv']);
 		seed(makeCapabilities(), 'administrator');
 		settingsData.current.cashier = {
 			name: 'Cashier',
 			defaults,
-			capabilities: makeCapabilities(['delete_products', 'access_woocommerce_pos']),
+			capabilities: makeCapabilities(['delete_products', 'access_open_pdv']),
 		};
 		render(<Access />);
 		fireEvent.click(screen.getByTestId('access-role-cashier'));
 
 		expect(screen.getByTestId('access-restore-defaults')).toBeEnabled();
-		expect(screen.getByText('Changed from the WCPOS defaults')).toBeInTheDocument();
+		expect(screen.getByText('Changed from the Open PDV defaults')).toBeInTheDocument();
 		expect(screen.getByTestId('access-role-cashier').querySelector('[title]')).toHaveAttribute(
 			'title',
-			'Changed from the WCPOS defaults'
+			'Changed from the Open PDV defaults'
 		);
 		fireEvent.click(screen.getByTestId('access-restore-defaults'));
 		expect(screen.getByRole('dialog')).toHaveAccessibleName(
@@ -352,10 +352,10 @@ describe('Access screen defaults and mixed tasks', () => {
 	});
 
 	it('lists capabilities outside every task that the restore will change', () => {
-		const defaults = makeCapabilities([...PRODUCT_EDIT_CAPS, 'access_woocommerce_pos']);
+		const defaults = makeCapabilities([...PRODUCT_EDIT_CAPS, 'access_open_pdv']);
 		defaults.wcpos.manage_woocommerce_pos_cash = true;
 		defaults.wcpos.view_woocommerce_pos_reports = false;
-		const capabilities = makeCapabilities([...PRODUCT_EDIT_CAPS, 'access_woocommerce_pos']);
+		const capabilities = makeCapabilities([...PRODUCT_EDIT_CAPS, 'access_open_pdv']);
 		capabilities.wcpos.manage_woocommerce_pos_cash = false;
 		capabilities.wcpos.view_woocommerce_pos_reports = true;
 		seed(makeCapabilities(), 'administrator');
@@ -373,8 +373,8 @@ describe('Access screen defaults and mixed tasks', () => {
 	});
 
 	it('uses removal copy and excludes tasks not wholly covered by defaults', () => {
-		seed(makeCapabilities(['access_woocommerce_pos']), 'administrator', {
-			wcpos: { access_woocommerce_pos: false },
+		seed(makeCapabilities(['access_open_pdv']), 'administrator', {
+			wcpos: { access_open_pdv: false },
 			wc: { edit_products: false },
 		});
 		render(<Access />);

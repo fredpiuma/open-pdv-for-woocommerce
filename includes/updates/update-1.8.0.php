@@ -2,13 +2,13 @@
 /**
  * Update to 1.8.0
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  * @author  Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 // This update originally ran template migration.
 // Migration logic has been moved to 1.8.7 cleanup script.

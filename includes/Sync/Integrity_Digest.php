@@ -1,13 +1,13 @@
 <?php
 /**
- * WCPOS sync store component.
+ * Open PDV sync store component.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Ported lab documentation is preserved verbatim.
 // phpcs:disable WordPress.DB.PreparedSQL.NotPrepared -- Queries use internal table names and generated SQL fragments.
@@ -76,8 +76,8 @@ final class Integrity_Digest {
 	/** @see Digest_Index::OBJECT_TYPES_SQL The product-space object types. */
 	public const OBJECT_TYPES_SQL = Digest_Index::OBJECT_TYPES_SQL;
 
-	public const REBUILD_HOOK     = 'wcpos_integrity_digest_rebuild';
-	public const REBUILD_LOCK     = 'wcpos_integrity_digest_rebuild_lock';
+	public const REBUILD_HOOK     = 'open_pdv_integrity_digest_rebuild';
+	public const REBUILD_LOCK     = 'open_pdv_integrity_digest_rebuild_lock';
 	public const REBUILD_LOCK_TTL = 300;
 
 	/**
@@ -251,7 +251,7 @@ final class Integrity_Digest {
 		try {
 			( new self() )->rebuild( true );
 		} catch ( \Throwable $exception ) {
-			Logger::error( 'WCPOS sync: scheduled integrity digest rebuild failed', array( 'error' => $exception->getMessage() ) );
+			Logger::error( 'Open PDV sync: scheduled integrity digest rebuild failed', array( 'error' => $exception->getMessage() ) );
 		} finally {
 			self::release_rebuild_lock( $lease );
 		}
@@ -293,8 +293,8 @@ final class Integrity_Digest {
 			}
 			$registered[] = $collection;
 		}
-		add_filter( 'wcpos_sync_proxy_response', array( __CLASS__, 'stamp_digests' ), 10, 3 );
-		add_filter( 'wcpos_sync_order_pull_payloads', array( __CLASS__, 'stamp_digests' ), 10, 3 );
+		add_filter( 'open_pdv_sync_proxy_response', array( __CLASS__, 'stamp_digests' ), 10, 3 );
+		add_filter( 'open_pdv_sync_order_pull_payloads', array( __CLASS__, 'stamp_digests' ), 10, 3 );
 
 		return $registered;
 	}
@@ -310,8 +310,8 @@ final class Integrity_Digest {
 	 * leaks this filter into everything that runs after it.
 	 */
 	public static function unregister_proxy_digest_stampers(): void {
-		remove_filter( 'wcpos_sync_proxy_response', array( __CLASS__, 'stamp_digests' ), 10 );
-		remove_filter( 'wcpos_sync_order_pull_payloads', array( __CLASS__, 'stamp_digests' ), 10 );
+		remove_filter( 'open_pdv_sync_proxy_response', array( __CLASS__, 'stamp_digests' ), 10 );
+		remove_filter( 'open_pdv_sync_order_pull_payloads', array( __CLASS__, 'stamp_digests' ), 10 );
 	}
 
 	/**
@@ -406,7 +406,7 @@ final class Integrity_Digest {
 						return;
 					}
 				}
-				Logger::warning( 'WCPOS sync: no digest collection matches queued type: ' . $type );
+				Logger::warning( 'Open PDV sync: no digest collection matches queued type: ' . $type );
 			}
 		);
 	}
@@ -445,8 +445,8 @@ final class Integrity_Digest {
 	 * @return array
 	 */
 	public static function site_status_tests( array $tests ): array {
-		$tests['direct']['wcpos_sync_digest_sqlite'] = array(
-			'label' => __( 'WCPOS sync integrity checks', 'woocommerce-pos' ),
+		$tests['direct']['open_pdv_sync_digest_sqlite'] = array(
+			'label' => __( 'Open PDV sync integrity checks', 'open-pdv-for-woocommerce' ),
 			'test'  => array( __CLASS__, 'site_health_test' ),
 		);
 
@@ -460,14 +460,14 @@ final class Integrity_Digest {
 	 */
 	public static function site_health_test(): array {
 		return array(
-			'test'        => 'wcpos_sync_digest_sqlite',
+			'test'        => 'open_pdv_sync_digest_sqlite',
 			'status'      => 'recommended',
 			'badge'       => array(
-				'label' => __( 'WCPOS', 'woocommerce-pos' ),
+				'label' => __( 'Open PDV', 'open-pdv-for-woocommerce' ),
 				'color' => 'orange',
 			),
-			'label'       => __( 'WCPOS sync integrity checks are off on SQLite', 'woocommerce-pos' ),
-			'description' => '<p>' . esc_html__( 'The POS still syncs through its change log, but the background integrity check that catches changes made outside WordPress (direct database edits, some imports) does not run on this database. SQLite is not a supported database for WCPOS.', 'woocommerce-pos' ) . '</p>',
+			'label'       => __( 'Open PDV sync integrity checks are off on SQLite', 'open-pdv-for-woocommerce' ),
+			'description' => '<p>' . esc_html__( 'The POS still syncs through its change log, but the background integrity check that catches changes made outside WordPress (direct database edits, some imports) does not run on this database. SQLite is not a supported database for Open PDV.', 'open-pdv-for-woocommerce' ) . '</p>',
 			'actions'     => '',
 		);
 	}

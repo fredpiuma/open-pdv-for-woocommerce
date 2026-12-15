@@ -2,7 +2,7 @@
 /**
  * Tax ID Types.
  *
- * Defines the canonical set of customer/order tax-ID types supported by WCPOS.
+ * Defines the canonical set of customer/order tax-ID types supported by Open PDV.
  * Modelled on Stripe's Tax IDs API (https://docs.stripe.com/api/tax_ids), with the
  * type encoded as `<country>_<kind>` where applicable, and a generic `other`
  * escape hatch for the long tail.
@@ -10,10 +10,10 @@
  * This class is pure logic (no I/O, no WP dependencies) and is safe to call from
  * any context.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Tax_Id_Types class.
@@ -239,65 +239,65 @@ class Tax_Id_Types {
 			case self::TYPE_EU_VAT:
 			case self::TYPE_GB_VAT:
 			case self::TYPE_SA_VAT:
-				return /* translators: Tax identification type label. */ __( 'VAT Number', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'VAT Number', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_AU_ABN:
-				return /* translators: Tax identification type label. */ __( 'ABN', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'ABN', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_BR_CPF:
-				return /* translators: Tax identification type label. */ __( 'CPF', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'CPF', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_BR_CNPJ:
-				return /* translators: Tax identification type label. */ __( 'CNPJ', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'CNPJ', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_IN_GST:
-				return /* translators: Tax identification type label. */ __( 'GSTIN', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'GSTIN', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_IT_CF:
-				return /* translators: Tax identification type label. */ __( 'Codice Fiscale', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'Codice Fiscale', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_IT_PIVA:
-				return /* translators: Tax identification type label. */ __( 'Partita IVA', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'Partita IVA', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_ES_NIF:
-				return /* translators: Tax identification type label. */ __( 'NIF', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'NIF', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_AR_CUIT:
-				return /* translators: Tax identification type label. */ __( 'CUIT', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'CUIT', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_CA_GST_HST:
-				return /* translators: Tax identification type label. */ __( 'GST/HST', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'GST/HST', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_US_EIN:
-				return /* translators: Tax identification type label. */ __( 'EIN', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'EIN', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_DE_UST_ID:
-				return /* translators: Tax identification type label. */ __( 'USt-IdNr.', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'USt-IdNr.', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_DE_STEUERNUMMER:
-				return /* translators: Tax identification type label. */ __( 'Steuernummer', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'Steuernummer', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_DE_HRB:
-				return /* translators: Tax identification type label. */ __( 'HRB', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'HRB', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_NL_KVK:
-				return /* translators: Tax identification type label. */ __( 'KVK', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'KVK', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_FR_SIRET:
-				return /* translators: Tax identification type label. */ __( 'SIRET', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'SIRET', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_FR_SIREN:
-				return /* translators: Tax identification type label. */ __( 'SIREN', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'SIREN', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_GB_COMPANY:
-				return /* translators: Tax identification type label. */ __( 'Company No.', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'Company No.', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_CH_UID:
-				return /* translators: Tax identification type label. */ __( 'UID', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'UID', 'open-pdv-for-woocommerce' );
 
 			case self::TYPE_OTHER:
 			default:
-				return /* translators: Tax identification type label. */ __( 'Tax ID', 'woocommerce-pos' );
+				return /* translators: Tax identification type label. */ __( 'Tax ID', 'open-pdv-for-woocommerce' );
 		}
 	}
 

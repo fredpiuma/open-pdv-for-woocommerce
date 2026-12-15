@@ -24,11 +24,11 @@ export interface CalloutProps {
 }
 
 const STATUS_CLASSES: Record<CalloutStatus, string> = {
-	info: 'wcpos:bg-blue-50 wcpos:border-blue-200 wcpos:text-blue-800 wcpos:border-l-blue-500',
-	success: 'wcpos:bg-green-50 wcpos:border-green-200 wcpos:text-green-800 wcpos:border-l-green-500',
+	info: 'openpdv:bg-blue-50 openpdv:border-blue-200 openpdv:text-blue-800 openpdv:border-l-blue-500',
+	success: 'openpdv:bg-green-50 openpdv:border-green-200 openpdv:text-green-800 openpdv:border-l-green-500',
 	warning:
-		'wcpos:bg-yellow-50 wcpos:border-yellow-200 wcpos:text-yellow-800 wcpos:border-l-yellow-500',
-	error: 'wcpos:bg-red-50 wcpos:border-red-200 wcpos:text-red-800 wcpos:border-l-red-500',
+		'openpdv:bg-yellow-50 openpdv:border-yellow-200 openpdv:text-yellow-800 openpdv:border-l-yellow-500',
+	error: 'openpdv:bg-red-50 openpdv:border-red-200 openpdv:text-red-800 openpdv:border-l-red-500',
 };
 
 const DEFAULT_ICONS: Record<CalloutStatus, string> = {
@@ -51,21 +51,21 @@ export function Callout({ status = 'info', title, icon, children, className }: C
 	return (
 		<div
 			className={classNames(
-				'wcpos:flex wcpos:items-start wcpos:gap-2.5 wcpos:rounded-md wcpos:border wcpos:border-l-4 wcpos:px-3 wcpos:py-2.5 wcpos:text-sm',
+				'openpdv:flex openpdv:items-start openpdv:gap-2.5 openpdv:rounded-md openpdv:border openpdv:border-l-4 openpdv:px-3 openpdv:py-2.5 openpdv:text-sm',
 				STATUS_CLASSES[status],
 				className
 			)}
 		>
 			{resolvedIcon !== null && (
 				<span
-					className="wcpos:inline-flex wcpos:items-center wcpos:justify-center wcpos:flex-shrink-0 wcpos:font-bold wcpos:leading-none wcpos:mt-0.5"
+					className="openpdv:inline-flex openpdv:items-center openpdv:justify-center openpdv:flex-shrink-0 openpdv:font-bold openpdv:leading-none openpdv:mt-0.5"
 					aria-hidden="true"
 				>
 					{resolvedIcon}
 				</span>
 			)}
-			<div className="wcpos:flex-1 wcpos:min-w-0">
-				{title && <div className="wcpos:font-semibold wcpos:mb-0.5">{title}</div>}
+			<div className="openpdv:flex-1 openpdv:min-w-0">
+				{title && <div className="openpdv:font-semibold openpdv:mb-0.5">{title}</div>}
 				<div>{children}</div>
 			</div>
 		</div>

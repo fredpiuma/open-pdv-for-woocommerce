@@ -14,7 +14,7 @@ interface FieldPickerProps {
 	onInsertField: (text: string) => void;
 }
 
-const PANEL_ID = 'wcpos-template-editor-fields-panel';
+const PANEL_ID = 'open-pdv-template-editor-fields-panel';
 
 export interface FieldTreeEntry {
 	sectionKey: string;
@@ -88,7 +88,7 @@ function entryMatchesSearch(entry: FieldTreeEntry, search: string): boolean {
 export function FieldPicker({ schema, engine, onInsertField }: FieldPickerProps) {
 	const [search, setSearch] = useState('');
 	const { width, isResizing, panelRef, separatorProps } = useResizableWidth({
-		storageKey: 'wcpos-template-editor-fields-width',
+		storageKey: 'open-pdv-template-editor-fields-width',
 		defaultWidth: 280,
 		minWidth: 200,
 		maxWidth: 520,
@@ -103,26 +103,26 @@ export function FieldPicker({ schema, engine, onInsertField }: FieldPickerProps)
 		<div
 			ref={panelRef}
 			style={{ width: `${width}px` }}
-			className="wcpos:relative wcpos:shrink-0 wcpos:self-stretch"
+			className="openpdv:relative openpdv:shrink-0 openpdv:self-stretch"
 		>
 			<div
 				id={PANEL_ID}
-				className="wcpos:h-full wcpos:flex wcpos:flex-col wcpos:border wcpos:border-gray-200 wcpos:bg-white wcpos:rounded-lg wcpos:overflow-hidden"
+				className="openpdv:h-full openpdv:flex openpdv:flex-col openpdv:border openpdv:border-gray-200 openpdv:bg-white openpdv:rounded-lg openpdv:overflow-hidden"
 			>
-				<div className="wcpos:p-2 wcpos:border-b wcpos:border-gray-200 wcpos:bg-gray-50 wcpos:shrink-0">
-					<div className="wcpos:text-xs wcpos:font-semibold wcpos:text-gray-500 wcpos:uppercase wcpos:tracking-wider wcpos:mb-2 wcpos:px-1">
+				<div className="openpdv:p-2 openpdv:border-b openpdv:border-gray-200 openpdv:bg-gray-50 openpdv:shrink-0">
+					<div className="openpdv:text-xs openpdv:font-semibold openpdv:text-gray-500 openpdv:uppercase openpdv:tracking-wider openpdv:mb-2 openpdv:px-1">
 						{t('editor.fields')}
 					</div>
 					<SearchField value={search} onChange={setSearch} />
 				</div>
-				<div className="wcpos:flex-1 wcpos:overflow-y-auto wcpos:p-2">
+				<div className="openpdv:flex-1 openpdv:overflow-y-auto openpdv:p-2">
 					{showEmptyState ? (
-						<div className="wcpos:flex wcpos:flex-col wcpos:items-start wcpos:gap-2 wcpos:px-2 wcpos:py-6 wcpos:text-sm wcpos:text-gray-500">
+						<div className="openpdv:flex openpdv:flex-col openpdv:items-start openpdv:gap-2 openpdv:px-2 openpdv:py-6 openpdv:text-sm openpdv:text-gray-500">
 							<span>{t('editor.no_field_matches', { query: search })}</span>
 							<button
 								type="button"
 								onClick={() => setSearch('')}
-								className="wcpos:text-wp-admin-theme-color wcpos:hover:underline wcpos:text-sm wcpos:bg-transparent wcpos:border-0 wcpos:p-0 wcpos:cursor-pointer"
+								className="openpdv:text-wp-admin-theme-color openpdv:hover:underline openpdv:text-sm openpdv:bg-transparent openpdv:border-0 openpdv:p-0 openpdv:cursor-pointer"
 							>
 								{t('editor.clear_search')}
 							</button>
@@ -155,13 +155,13 @@ export function FieldPicker({ schema, engine, onInsertField }: FieldPickerProps)
 				{...separatorProps}
 				aria-label={t('editor.resize_fields')}
 				aria-controls={PANEL_ID}
-				className="wcpos:group wcpos:absolute wcpos:inset-y-0 wcpos:-end-2 wcpos:w-3 wcpos:cursor-col-resize wcpos:touch-none wcpos:focus-visible:outline-none"
+				className="openpdv:group openpdv:absolute openpdv:inset-y-0 openpdv:-end-2 openpdv:w-3 openpdv:cursor-col-resize openpdv:touch-none openpdv:focus-visible:outline-none"
 			>
 				<div
-					className={`wcpos:absolute wcpos:inset-y-0 wcpos:start-1 wcpos:w-[3px] wcpos:rounded-full ${
+					className={`openpdv:absolute openpdv:inset-y-0 openpdv:start-1 openpdv:w-[3px] openpdv:rounded-full ${
 						isResizing
-							? 'wcpos:bg-wp-admin-theme-color'
-							: 'wcpos:bg-transparent wcpos:group-hover:bg-gray-300 wcpos:group-focus-visible:bg-wp-admin-theme-color'
+							? 'openpdv:bg-wp-admin-theme-color'
+							: 'openpdv:bg-transparent openpdv:group-hover:bg-gray-300 openpdv:group-focus-visible:bg-wp-admin-theme-color'
 					}`}
 				/>
 			</div>

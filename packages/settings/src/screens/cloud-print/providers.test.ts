@@ -30,15 +30,15 @@ describe('cloud-print providers metadata', () => {
 		expect(epson.pollEndpoint).toBe('epson-sdp');
 	});
 
-	it('uses wcpos:-prefixed Tailwind utilities with white text for every badge', () => {
+	it('uses openpdv:-prefixed Tailwind utilities with white text for every badge', () => {
 		for (const id of Object.keys(PROVIDERS) as CloudProvider[]) {
 			const { className } = PROVIDERS[id].badge;
 			const utilities = className.split(/\s+/).filter(Boolean);
 			expect(utilities.length).toBeGreaterThan(0);
 			for (const utility of utilities) {
-				expect(utility.startsWith('wcpos:')).toBe(true);
+				expect(utility.startsWith('openpdv:')).toBe(true);
 			}
-			expect(className).toContain('wcpos:text-white');
+			expect(className).toContain('openpdv:text-white');
 		}
 	});
 

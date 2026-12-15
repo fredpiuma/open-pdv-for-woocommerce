@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { render, screen } from '@testing-library/react';
 
-import { Table, TableBody, TableCell, TableRow } from '@wcpos/ui';
+import { Table, TableBody, TableCell, TableRow } from '@open-pdv/ui';
 
 import tableCss from '../../../../../ui/src/table.css?raw';
 import settingsCss from '../../../index.css?raw';
@@ -22,7 +22,7 @@ describe('Table scroll shadows', () => {
 			</Table>
 		);
 		const scroller = screen.getByTestId('table');
-		expect(scroller).toHaveClass('wcpos-table', 'wcpos:overflow-x-auto');
+		expect(scroller).toHaveClass('open-pdv-table', 'openpdv:overflow-x-auto');
 		expect(scroller.firstElementChild?.tagName).toBe('TABLE');
 	});
 
@@ -34,13 +34,13 @@ describe('Table scroll shadows', () => {
 		);
 		expect(base.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/animation-/);
 		expect(supported).toMatch(
-			/\.wcpos-table::after\s*\{[^}]*animation-timeline:\s*scroll\(nearest inline\)/
+			/\.open-pdv-table::after\s*\{[^}]*animation-timeline:\s*scroll\(nearest inline\)/
 		);
 		expect(supported).toMatch(
-			/\.wcpos-table::before\s*\{[^}]*animation-name:\s*wcpos-table-shadow-in/
+			/\.open-pdv-table::before\s*\{[^}]*animation-name:\s*open-pdv-table-shadow-in/
 		);
 		expect(supported).toMatch(
-			/\.wcpos-table::after\s*\{[^}]*animation-name:\s*wcpos-table-shadow-out/
+			/\.open-pdv-table::after\s*\{[^}]*animation-name:\s*open-pdv-table-shadow-out/
 		);
 		expect(settingsCss).toContain('@import "../../ui/src/table.css";');
 	});

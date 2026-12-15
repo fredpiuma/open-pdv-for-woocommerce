@@ -1,4 +1,4 @@
-import { Button, Callout, Select } from '@wcpos/ui';
+import { Button, Callout, Select } from '@open-pdv/ui';
 
 import { templateOptionsForProvider } from './providers';
 import { t, Trans } from '../../translations';
@@ -199,7 +199,7 @@ export function AutoPrintRules({
 	const remove = (index: number) => onChange(assignments.filter((_, idx) => idx !== index));
 
 	return (
-		<div className="wcpos:mt-4 wcpos:flex wcpos:flex-col wcpos:gap-3">
+		<div className="openpdv:mt-4 openpdv:flex openpdv:flex-col openpdv:gap-3">
 			<Callout status="info">
 				💡{' '}
 				{t(
@@ -208,7 +208,7 @@ export function AutoPrintRules({
 				)}
 			</Callout>
 
-			<p className="wcpos:text-sm wcpos:text-gray-500">
+			<p className="openpdv:text-sm openpdv:text-gray-500">
 				<Trans
 					i18nKey="cloud_print.rules_subline"
 					components={{ a: <a href={TEMPLATES_URL} target="_blank" rel="noreferrer" /> }}
@@ -216,11 +216,11 @@ export function AutoPrintRules({
 			</p>
 
 			{assignments.length === 0 ? (
-				<p data-testid="rules-empty" className="wcpos:text-sm wcpos:text-gray-500">
+				<p data-testid="rules-empty" className="openpdv:text-sm openpdv:text-gray-500">
 					{t('cloud_print.no_rules', 'No rules yet.')}
 				</p>
 			) : (
-				<div className="wcpos:flex wcpos:flex-col wcpos:gap-2">
+				<div className="openpdv:flex openpdv:flex-col openpdv:gap-2">
 					{assignments.map((a, i) => {
 						const options = appliesOptions(storeOptions, a);
 						const value = appliesValue(a);
@@ -229,7 +229,7 @@ export function AutoPrintRules({
 							<div
 								key={i}
 								data-testid={`rule-${i}`}
-								className="wcpos:flex wcpos:flex-wrap wcpos:items-center wcpos:gap-x-1.5 wcpos:gap-y-1 wcpos:text-sm"
+								className="openpdv:flex openpdv:flex-wrap openpdv:items-center openpdv:gap-x-1.5 openpdv:gap-y-1 openpdv:text-sm"
 							>
 								<Trans
 									i18nKey="cloud_print.rule_sentence"
@@ -239,7 +239,7 @@ export function AutoPrintRules({
 												inline
 												data-testid={`rule-scope-${i}`}
 												aria-label={t('cloud_print.rule_scope_label', 'Which orders to print')}
-												className="wcpos:max-w-full"
+												className="openpdv:max-w-full"
 												style={sentenceSelectWidth(options, value)}
 												value={value}
 												options={options}
@@ -253,7 +253,7 @@ export function AutoPrintRules({
 												inline
 												data-testid={`rule-printer-${i}`}
 												aria-label={t('cloud_print.rule_printer_label', 'Printer')}
-												className="wcpos:max-w-full"
+												className="openpdv:max-w-full"
 												style={sentenceSelectWidth(printerOptions, a.printer_id)}
 												value={a.printer_id}
 												options={printerOptions}
@@ -265,7 +265,7 @@ export function AutoPrintRules({
 												inline
 												data-testid={`rule-template-${i}`}
 												aria-label={t('cloud_print.rule_template_label', 'Receipt template')}
-												className="wcpos:max-w-full"
+												className="openpdv:max-w-full"
 												style={sentenceSelectWidth(
 													templateSelectOptions(optionsForPrinter(a.printer_id), a.template_id),
 													a.template_id
@@ -283,7 +283,7 @@ export function AutoPrintRules({
 												inline
 												data-testid={`rule-copies-${i}`}
 												aria-label={t('cloud_print.rule_copies_label', 'Number of copies')}
-												className="wcpos:max-w-full"
+												className="openpdv:max-w-full"
 												style={sentenceSelectWidth(copiesOptions, a.copies ?? 1)}
 												value={a.copies ?? 1}
 												options={copiesOptions}
@@ -295,7 +295,7 @@ export function AutoPrintRules({
 												inline
 												data-testid={`rule-trigger-${i}`}
 												aria-label={t('cloud_print.rule_trigger_label', 'When to print')}
-												className="wcpos:max-w-full"
+												className="openpdv:max-w-full"
 												style={sentenceSelectWidth(triggerOptions, a.trigger ?? 'paid')}
 												value={a.trigger ?? 'paid'}
 												options={triggerOptions}
@@ -309,7 +309,7 @@ export function AutoPrintRules({
 								<Button
 									variant="ghost-destructive"
 									data-testid={`rule-remove-${i}`}
-									className="wcpos:ml-1"
+									className="openpdv:ml-1"
 									onClick={() => remove(i)}
 								>
 									{t('common.remove', 'Remove')}

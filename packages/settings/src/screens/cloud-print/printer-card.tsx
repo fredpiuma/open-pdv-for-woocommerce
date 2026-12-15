@@ -10,7 +10,7 @@ import {
 	Select,
 	Tooltip,
 	useSnackbar,
-} from '@wcpos/ui';
+} from '@open-pdv/ui';
 
 import { PrinterStatusChip, usePrinterStatus } from './printer-status-chip';
 import { PROVIDERS } from './providers';
@@ -183,19 +183,19 @@ export function PrinterCard({
 
 	return (
 		<Card data-testid={`printer-card-${printer.id}`}>
-			<Card.Body className="wcpos:relative">
-				<div className="wcpos:flex wcpos:items-start wcpos:gap-3">
+			<Card.Body className="openpdv:relative">
+				<div className="openpdv:flex openpdv:items-start openpdv:gap-3">
 					<span
 						className={
 							provider.badge.className +
-							' wcpos:flex wcpos:size-8 wcpos:shrink-0 wcpos:items-center wcpos:justify-center wcpos:rounded wcpos:text-sm wcpos:font-semibold'
+							' openpdv:flex openpdv:size-8 openpdv:shrink-0 openpdv:items-center openpdv:justify-center openpdv:rounded openpdv:text-sm openpdv:font-semibold'
 						}
 						aria-hidden="true"
 					>
 						{provider.badge.mark}
 					</span>
 
-					<div className="wcpos:min-w-0 wcpos:flex-1">
+					<div className="openpdv:min-w-0 openpdv:flex-1">
 						<input
 							type="text"
 							data-testid={`printer-card-name-${printer.id}`}
@@ -210,9 +210,9 @@ export function PrinterCard({
 								}
 							}}
 							aria-label={t('cloud_print.printer_name', 'Printer name')}
-							className="wcpos:w-full wcpos:rounded wcpos:border wcpos:border-transparent wcpos:bg-transparent wcpos:px-1 wcpos:py-0.5 wcpos:pr-8 wcpos:text-sm wcpos:font-semibold wcpos:text-gray-900 wcpos:hover:border-gray-300 wcpos:focus:border-wp-admin-theme-color wcpos:focus:bg-white wcpos:focus:outline-none"
+							className="openpdv:w-full openpdv:rounded openpdv:border openpdv:border-transparent openpdv:bg-transparent openpdv:px-1 openpdv:py-0.5 openpdv:pr-8 openpdv:text-sm openpdv:font-semibold openpdv:text-gray-900 openpdv:hover:border-gray-300 openpdv:focus:border-wp-admin-theme-color openpdv:focus:bg-white openpdv:focus:outline-none"
 						/>
-						<div className="wcpos:px-1 wcpos:text-xs wcpos:text-gray-500">{provider.label}</div>
+						<div className="openpdv:px-1 openpdv:text-xs openpdv:text-gray-500">{provider.label}</div>
 					</div>
 
 					{/*
@@ -225,7 +225,7 @@ export function PrinterCard({
 					<DropdownMenu
 						align="end"
 						label={t('cloud_print.printer_menu', 'Printer actions')}
-						className="wcpos:absolute wcpos:top-2 wcpos:right-2"
+						className="openpdv:absolute openpdv:top-2 openpdv:right-2"
 						trigger={
 							<KebabMenuTrigger
 								label={t('cloud_print.printer_menu', 'Printer actions')}
@@ -242,28 +242,28 @@ export function PrinterCard({
 					</DropdownMenu>
 				</div>
 
-				<div className="wcpos:mt-2">
+				<div className="openpdv:mt-2">
 					<PrinterStatusChip printer={printer} />
 				</div>
 
 				{liveStatus === 'blocked' && (
 					<p
 						data-testid={`printer-card-blocked-${printer.id}`}
-						className="wcpos:mt-2 wcpos:rounded wcpos:bg-red-50 wcpos:px-2 wcpos:py-1 wcpos:text-xs wcpos:text-red-700"
+						className="openpdv:mt-2 openpdv:rounded openpdv:bg-red-50 openpdv:px-2 openpdv:py-1 openpdv:text-xs openpdv:text-red-700"
 					>
 						{blockedExplanation(statusDetail)}
 					</p>
 				)}
 
-				<dl className="wcpos:mt-3 wcpos:grid wcpos:grid-cols-[auto_1fr] wcpos:gap-x-3 wcpos:gap-y-1 wcpos:text-xs">
-					<dt className="wcpos:text-gray-500">{t('cloud_print.last_check_in', 'Last check-in')}</dt>
-					<dd className="wcpos:text-gray-900" data-testid={`printer-card-last-seen-${printer.id}`}>
+				<dl className="openpdv:mt-3 openpdv:grid openpdv:grid-cols-[auto_1fr] openpdv:gap-x-3 openpdv:gap-y-1 openpdv:text-xs">
+					<dt className="openpdv:text-gray-500">{t('cloud_print.last_check_in', 'Last check-in')}</dt>
+					<dd className="openpdv:text-gray-900" data-testid={`printer-card-last-seen-${printer.id}`}>
 						{lastSeen}
 					</dd>
 
-					<dt className="wcpos:text-gray-500">{t('cloud_print.printer_id', 'Printer ID')}</dt>
-					<dd className="wcpos:flex wcpos:items-center wcpos:gap-1 wcpos:text-gray-900">
-						<code className="wcpos:rounded wcpos:bg-gray-100 wcpos:px-1 wcpos:py-0.5">
+					<dt className="openpdv:text-gray-500">{t('cloud_print.printer_id', 'Printer ID')}</dt>
+					<dd className="openpdv:flex openpdv:items-center openpdv:gap-1 openpdv:text-gray-900">
+						<code className="openpdv:rounded openpdv:bg-gray-100 openpdv:px-1 openpdv:py-0.5">
 							{printer.id}
 						</code>
 						<Tooltip
@@ -274,7 +274,7 @@ export function PrinterCard({
 						>
 							<span
 								data-testid={`printer-card-id-info-${printer.id}`}
-								className="wcpos:cursor-help wcpos:text-gray-400"
+								className="openpdv:cursor-help openpdv:text-gray-400"
 								aria-label={t('cloud_print.printer_id', 'Printer ID')}
 							>
 								ⓘ
@@ -284,7 +284,7 @@ export function PrinterCard({
 				</dl>
 			</Card.Body>
 
-			<Card.Footer className="wcpos:flex wcpos:justify-end">
+			<Card.Footer className="openpdv:flex openpdv:justify-end">
 				<Button
 					variant="outline"
 					loading={testing}

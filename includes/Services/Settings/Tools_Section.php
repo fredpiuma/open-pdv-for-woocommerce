@@ -2,10 +2,10 @@
 /**
  * Tools Settings Section.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services\Settings;
+namespace OpenPDV\Services\Settings;
 
 /**
  * The Tools Settings Section: developer/support toggles.

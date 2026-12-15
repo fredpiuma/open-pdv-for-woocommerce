@@ -56,7 +56,7 @@ afterEach(() => {
 	act(() => root?.unmount());
 	root = undefined;
 	document.body.innerHTML = '';
-	delete (window as any).wcpos;
+	delete (window as any).openpdv;
 	vi.unstubAllGlobals();
 	vi.clearAllMocks();
 });
@@ -80,7 +80,7 @@ describe('display tabs and table', () => {
 		expect(navigate).toHaveBeenCalledWith({ to: '/', search: { type: 'closure' } });
 		expect(display).toBeDefined();
 		expect(display?.disabled).toBe(false);
-		expect(display?.className).toContain('wcpos:border-wp-admin-theme-color');
+		expect(display?.className).toContain('openpdv:border-wp-admin-theme-color');
 		act(() => display!.click());
 		expect(navigate).toHaveBeenCalledWith({ to: '/', search: { type: 'display' } });
 		expect(buttons.filter((button) => button.disabled).map((button) => button.textContent)).toEqual(
@@ -100,7 +100,7 @@ describe('display tabs and table', () => {
 		expect(container.querySelector('thead')?.textContent).toBe(
 			'common.titlecommon.categorytable.header_livetable.header_enabledtable.header_actions'
 		);
-		const radios = container.querySelectorAll<HTMLInputElement>('input[name="wcpos-live-display"]');
+		const radios = container.querySelectorAll<HTMLInputElement>('input[name="open-pdv-live-display"]');
 		expect(radios).toHaveLength(3);
 		expect(radios[0].checked).toBe(true);
 		expect(radios[1].disabled).toBe(false);
@@ -125,7 +125,7 @@ describe('display tabs and table', () => {
 	});
 
 	it.each([true, false])('opens display previews with Pro active %s', (isProActive) => {
-		(window as any).wcpos = { templateGallery: { isProActive } };
+		(window as any).openpdv = { templateGallery: { isProActive } };
 		vi.stubGlobal(
 			'ResizeObserver',
 			class {

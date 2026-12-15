@@ -15,12 +15,12 @@ import {
 import { TextInput } from './text-input';
 
 /**
- * The `window.wcpos.settings` fields this field reads. `@wcpos/ui` is compiled
+ * The `window.openpdv.settings` fields this field reads. `@open-pdv/ui` is compiled
  * by several hosts (free settings, Pro settings, Pro store-edit) that each declare
- * `Window.wcpos` differently, so it names its own view instead of relying on one.
+ * `Window.openpdv` differently, so it names its own view instead of relying on one.
  */
 type TaxIdsWindow = {
-	wcpos?: { settings?: { storeCountry?: string; countries?: Record<string, string> } };
+	openpdv?: { settings?: { storeCountry?: string; countries?: Record<string, string> } };
 };
 
 export interface TaxId {
@@ -190,7 +190,7 @@ function defaultCountryForTaxIdType(type: string, currentCountry?: string): stri
 			return current;
 		}
 
-		const storeCountry = (window as TaxIdsWindow)?.wcpos?.settings?.storeCountry?.toUpperCase();
+		const storeCountry = (window as TaxIdsWindow)?.openpdv?.settings?.storeCountry?.toUpperCase();
 		if (storeCountry && EU_VAT_COUNTRIES.has(storeCountry)) {
 			return storeCountry;
 		}
@@ -266,7 +266,7 @@ interface TaxIdRowProps {
 function TaxIdRow({ taxId, labels, onChangeField, onRemove }: TaxIdRowProps) {
 	const [valueDraft, setValueDraft] = React.useState(taxId.value);
 	const [labelDraft, setLabelDraft] = React.useState(taxId.label ?? '');
-	const countries = (window as TaxIdsWindow)?.wcpos?.settings?.countries ?? {};
+	const countries = (window as TaxIdsWindow)?.openpdv?.settings?.countries ?? {};
 
 	React.useEffect(() => {
 		setValueDraft(taxId.value);
@@ -282,7 +282,7 @@ function TaxIdRow({ taxId, labels, onChangeField, onRemove }: TaxIdRowProps) {
 				    their own, so a phone squashed them; now the table scrolls instead. Phone
 				    only: a raised minimum would re-share the column widths on desktop. */}
 				<Select
-					className="wcpos:max-md:min-w-max"
+					className="openpdv:max-md:min-w-max"
 					aria-label={labels.type}
 					value={taxId.type}
 					options={TYPE_OPTIONS}
@@ -291,7 +291,7 @@ function TaxIdRow({ taxId, labels, onChangeField, onRemove }: TaxIdRowProps) {
 			</TableCell>
 			<TableCell>
 				<TextInput
-					className="wcpos:max-md:min-w-max"
+					className="openpdv:max-md:min-w-max"
 					aria-label={labels.value}
 					placeholder={placeholderForTaxIdType(taxId.type, labels.value)}
 					value={valueDraft}
@@ -319,7 +319,7 @@ function TaxIdRow({ taxId, labels, onChangeField, onRemove }: TaxIdRowProps) {
 			</TableCell>
 			<TableCell>
 				<TextInput
-					className="wcpos:max-md:min-w-max"
+					className="openpdv:max-md:min-w-max"
 					aria-label={labels.label}
 					placeholder={labels.label}
 					value={labelDraft}
@@ -332,7 +332,7 @@ function TaxIdRow({ taxId, labels, onChangeField, onRemove }: TaxIdRowProps) {
 					}}
 				/>
 			</TableCell>
-			<TableCell className="wcpos:text-right">
+			<TableCell className="openpdv:text-right">
 				<Button
 					variant="ghost-destructive"
 					onMouseDown={(event) => event.preventDefault()}
@@ -435,7 +435,7 @@ export const TaxIdsField = React.forwardRef<TaxIdsFieldHandle, TaxIdsFieldProps>
 		const addRow = React.useCallback(() => {
 			setDraft((current) => {
 				if (current) return current;
-				const storeCountry = (window as TaxIdsWindow)?.wcpos?.settings?.storeCountry;
+				const storeCountry = (window as TaxIdsWindow)?.openpdv?.settings?.storeCountry;
 				const taxId: TaxId = {
 					type: defaultTaxIdTypeFor(storeCountry),
 					value: '',
@@ -462,8 +462,8 @@ export const TaxIdsField = React.forwardRef<TaxIdsFieldHandle, TaxIdsFieldProps>
 
 		if (displayRows.length === 0) {
 			return (
-				<div className="wcpos:space-y-3">
-					<p className="wcpos:rounded-md wcpos:border wcpos:border-dashed wcpos:border-gray-300 wcpos:bg-gray-50 wcpos:px-3 wcpos:py-4 wcpos:text-center wcpos:text-sm wcpos:text-gray-500">
+				<div className="openpdv:space-y-3">
+					<p className="openpdv:rounded-md openpdv:border openpdv:border-dashed openpdv:border-gray-300 openpdv:bg-gray-50 openpdv:px-3 openpdv:py-4 openpdv:text-center openpdv:text-sm openpdv:text-gray-500">
 						{labels.empty}
 					</p>
 					<Button variant="outline" onClick={addRow}>
@@ -474,7 +474,7 @@ export const TaxIdsField = React.forwardRef<TaxIdsFieldHandle, TaxIdsFieldProps>
 		}
 
 		return (
-			<div className="wcpos:space-y-3">
+			<div className="openpdv:space-y-3">
 				<Table>
 					<TableHeader>
 						<TableHeaderRow>
@@ -482,8 +482,8 @@ export const TaxIdsField = React.forwardRef<TaxIdsFieldHandle, TaxIdsFieldProps>
 							<TableHead>{labels.value}</TableHead>
 							<TableHead style={{ width: '12rem' }}>{labels.country}</TableHead>
 							<TableHead>{labels.label}</TableHead>
-							<TableHead className="wcpos:text-right" style={{ width: '1%' }}>
-								<span className="wcpos:sr-only">{labels.remove}</span>
+							<TableHead className="openpdv:text-right" style={{ width: '1%' }}>
+								<span className="openpdv:sr-only">{labels.remove}</span>
 							</TableHead>
 						</TableHeaderRow>
 					</TableHeader>

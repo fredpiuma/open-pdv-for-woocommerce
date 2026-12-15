@@ -1,11 +1,11 @@
 <?php
 /**
- * Definitions for uninstall.php, in their own file so WCPOS Pro's uninstall
+ * Definitions for uninstall.php, in their own file so Open PDV Pro's uninstall
  * can load them without running Free's sweep, and so a second load (both
  * plugins deleted in one request) is a no-op instead of a redeclaration.
  * Nothing here has side effects on load.
  *
- * @package WooCommercePOS
+ * @package OpenPDV
  */
 
 /**
@@ -16,14 +16,14 @@
  *
  * @return string[] Table name suffixes.
  */
-function woocommerce_pos_uninstall_table_suffixes(): array {
+function open_pdv_uninstall_table_suffixes(): array {
 	return array(
-		'wcpos_sync_journal',
-		'wcpos_sync_stored_digest',
-		'wcpos_sync_mutations',
+		'open_pdv_sync_journal',
+		'open_pdv_sync_stored_digest',
+		'open_pdv_sync_mutations',
 		// Legacy (pre-unified-journal) tables.
-		'wcpos_sync_change_log',
-		'wcpos_sync_order_index',
+		'open_pdv_sync_change_log',
+		'open_pdv_sync_order_index',
 	);
 }
 
@@ -33,21 +33,21 @@ function woocommerce_pos_uninstall_table_suffixes(): array {
  *
  * @return string[] Table name suffixes.
  */
-function woocommerce_pos_uninstall_configuration_table_suffixes(): array {
+function open_pdv_uninstall_configuration_table_suffixes(): array {
 	return array(
-		'wcpos_fiscal_records',
-		'wcpos_register_sessions',
+		'open_pdv_fiscal_records',
+		'open_pdv_register_sessions',
 		// Legacy: closures live on session rows since sync schema 10, movements since schema 11,
-		// and the register in the wcpos_register option since schema 12. A dev build that never
+		// and the register in the open_pdv_register option since schema 12. A dev build that never
 		// reached the upgrade still holds these tables, or a renamed copy when a fold stopped
 		// between the rename and the drop. No code reads them any more, but a full wipe removes
 		// everything this plugin ever created, including tables only development builds made.
-		'wcpos_closures',
-		'wcpos_closures_folded',
-		'wcpos_cash_movements',
-		'wcpos_cash_movements_folded',
-		'wcpos_registers',
-		'wcpos_registers_folded',
+		'open_pdv_closures',
+		'open_pdv_closures_folded',
+		'open_pdv_cash_movements',
+		'open_pdv_cash_movements_folded',
+		'open_pdv_registers',
+		'open_pdv_registers_folded',
 	);
 }
 
@@ -56,26 +56,26 @@ function woocommerce_pos_uninstall_configuration_table_suffixes(): array {
  *
  * @return string[] Hook names.
  */
-function woocommerce_pos_uninstall_cron_hooks(): array {
+function open_pdv_uninstall_cron_hooks(): array {
 	return array(
-		'wcpos_sync_journal_purge',
-		'wcpos_print_job_purge',
-		'wcpos_integrity_digest_rebuild',
-		'wcpos_cloud_print_submit',
-		'wcpos_relay_reregister',
-		'wcpos_payments_sweep',
+		'open_pdv_sync_journal_purge',
+		'open_pdv_print_job_purge',
+		'open_pdv_integrity_digest_rebuild',
+		'open_pdv_cloud_print_submit',
+		'open_pdv_relay_reregister',
+		'open_pdv_payments_sweep',
 		// Fiscal late-check retries (Fiscal_Record_Writers::*_RETRY_HOOK).
-		'wcpos_fiscal_refund_retry',
-		'wcpos_fiscal_allocation_retry',
-		'wcpos_fiscal_correction_retry',
+		'open_pdv_fiscal_refund_retry',
+		'open_pdv_fiscal_allocation_retry',
+		'open_pdv_fiscal_correction_retry',
 		// WP-Cron fallback for the receipt font install (Action Scheduler is the
 		// primary queue; its pending actions are cancelled in the sweep below).
-		'wcpos_install_font_packs',
+		'open_pdv_install_font_packs',
 		// Receipt_Snapshot_Cleanup's WP-Cron fallback (its Action Scheduler action is
 		// cancelled in the sweep below).
-		'wcpos_receipt_snapshot_cleanup',
+		'open_pdv_receipt_snapshot_cleanup',
 		// Legacy (pre-unified-journal) purge hook.
-		'wcpos_change_log_purge',
+		'open_pdv_change_log_purge',
 	);
 }
 
@@ -83,15 +83,15 @@ function woocommerce_pos_uninstall_cron_hooks(): array {
  * Whether the user opted into removing user-authored configuration too.
  *
  * The constant accepts booleans and boolean-ish strings; a pasted
- * define( 'WCPOS_REMOVE_ALL_DATA', 'no' ) must NOT trigger the wipe, so
+ * define( 'OPEN_PDV_REMOVE_ALL_DATA', 'no' ) must NOT trigger the wipe, so
  * both paths validate rather than truthiness-cast.
  */
-function woocommerce_pos_uninstall_remove_all_data(): bool {
-	if ( \defined( 'WCPOS_REMOVE_ALL_DATA' ) ) {
-		return (bool) filter_var( WCPOS_REMOVE_ALL_DATA, FILTER_VALIDATE_BOOLEAN );
+function open_pdv_uninstall_remove_all_data(): bool {
+	if ( \defined( 'OPEN_PDV_REMOVE_ALL_DATA' ) ) {
+		return (bool) filter_var( OPEN_PDV_REMOVE_ALL_DATA, FILTER_VALIDATE_BOOLEAN );
 	}
 
-	return (bool) filter_var( get_option( 'wcpos_remove_all_data', 'no' ), FILTER_VALIDATE_BOOLEAN );
+	return (bool) filter_var( get_option( 'open_pdv_remove_all_data', 'no' ), FILTER_VALIDATE_BOOLEAN );
 }
 
 /**
@@ -100,7 +100,7 @@ function woocommerce_pos_uninstall_remove_all_data(): bool {
  * This plugin has no separate paid edition, so nothing is ever shared and the
  * uninstall always cleans everything it owns.
  */
-function woocommerce_pos_uninstall_pro_installed(): bool {
+function open_pdv_uninstall_pro_installed(): bool {
 	return false;
 }
 
@@ -112,18 +112,18 @@ function woocommerce_pos_uninstall_pro_installed(): bool {
  * Prefix sweep rather than a key list — every key the plugin writes uses
  * one of these prefixes, so new keys are covered automatically.
  */
-function woocommerce_pos_uninstall_user_meta(): void {
+function open_pdv_uninstall_user_meta(): void {
 	global $wpdb;
 
 	$patterns = array(
-		$wpdb->esc_like( '_woocommerce_pos_' ) . '%',
-		$wpdb->esc_like( '_wcpos_' ) . '%',
-		$wpdb->esc_like( 'wcpos_' ) . '%',
+		$wpdb->esc_like( '_open_pdv_' ) . '%',
+		$wpdb->esc_like( '_open_pdv_' ) . '%',
+		$wpdb->esc_like( 'open_pdv_' ) . '%',
 	);
 	$preserved = array();
-	if ( woocommerce_pos_uninstall_pro_installed() ) {
+	if ( open_pdv_uninstall_pro_installed() ) {
 		// Pro's bundled core refreshes cashier sessions with these; deleting them signs every cashier out.
-		$preserved[] = $wpdb->esc_like( '_woocommerce_pos_refresh_tokens' );
+		$preserved[] = $wpdb->esc_like( '_open_pdv_refresh_tokens' );
 	}
 	$where  = '(' . implode( ' OR ', array_fill( 0, \count( $patterns ), 'meta_key LIKE %s' ) ) . ')';
 	$where .= str_repeat( ' AND meta_key NOT LIKE %s', \count( $preserved ) );
@@ -140,8 +140,8 @@ function woocommerce_pos_uninstall_user_meta(): void {
  *
  * @param string $dir Absolute directory path.
  */
-function woocommerce_pos_uninstall_rmdir( string $dir ): void {
-	if ( is_link( $dir ) || ! is_dir( $dir ) || 0 !== strpos( basename( $dir ), 'wcpos-' ) ) {
+function open_pdv_uninstall_rmdir( string $dir ): void {
+	if ( is_link( $dir ) || ! is_dir( $dir ) || 0 !== strpos( basename( $dir ), 'open-pdv-' ) ) {
 		return;
 	}
 
@@ -171,7 +171,7 @@ function woocommerce_pos_uninstall_rmdir( string $dir ): void {
  *
  * @param string $post_type Post type to delete.
  */
-function woocommerce_pos_uninstall_post_type( string $post_type ): void {
+function open_pdv_uninstall_post_type( string $post_type ): void {
 	global $wpdb;
 
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery -- Bulk delete at uninstall.
@@ -208,7 +208,7 @@ function woocommerce_pos_uninstall_post_type( string $post_type ): void {
  *
  * @param string $taxonomy Taxonomy slug.
  */
-function woocommerce_pos_uninstall_taxonomy( string $taxonomy ): void {
+function open_pdv_uninstall_taxonomy( string $taxonomy ): void {
 	global $wpdb;
 
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery -- Bulk delete at uninstall.
@@ -229,33 +229,33 @@ function woocommerce_pos_uninstall_taxonomy( string $taxonomy ): void {
 }
 
 /**
- * Remove WCPOS data for the current site.
+ * Remove Open PDV data for the current site.
  *
  * User meta and the object-cache flush are handled once at the network
  * level (see the bottom of this file), not here.
  *
  * @param bool|null $remove_all Also remove user-authored configuration
  *                              (settings, templates, receipt sequence, role).
- *                              Defaults to woocommerce_pos_uninstall_remove_all_data().
+ *                              Defaults to open_pdv_uninstall_remove_all_data().
  */
-function woocommerce_pos_uninstall_site( ?bool $remove_all = null ): void {
+function open_pdv_uninstall_site( ?bool $remove_all = null ): void {
 	global $wpdb;
 
 	// Read the opt-in BEFORE the option sweep below deletes it.
 	if ( null === $remove_all ) {
-		$remove_all = woocommerce_pos_uninstall_remove_all_data();
+		$remove_all = open_pdv_uninstall_remove_all_data();
 	}
 
 	// Pro bundles the free core, so artifacts shared with it (sync tables and
 	// their epoch, the print-job queue and its submit events, JWT secrets and
 	// tokens, translations, their cache transients, WooCommerce logs) stay while
 	// Pro is installed.
-	$pro_installed = woocommerce_pos_uninstall_pro_installed();
+	$pro_installed = open_pdv_uninstall_pro_installed();
 
 	// 1. Clear scheduled events (all events per hook, regardless of args).
-	foreach ( woocommerce_pos_uninstall_cron_hooks() as $hook ) {
+	foreach ( open_pdv_uninstall_cron_hooks() as $hook ) {
 		// Queued print jobs kept for Pro are only ever submitted from these one-time events.
-		if ( $pro_installed && 'wcpos_cloud_print_submit' === $hook ) {
+		if ( $pro_installed && 'open_pdv_cloud_print_submit' === $hook ) {
 			continue;
 		}
 		wp_unschedule_hook( $hook );
@@ -265,14 +265,14 @@ function woocommerce_pos_uninstall_site( ?bool $remove_all = null ): void {
 	// above, whether or not Pro is present: an installed-but-inactive Pro would
 	// leave the action with no callback, and an active Pro re-queues on demand.
 	if ( \function_exists( 'as_unschedule_all_actions' ) ) {
-		as_unschedule_all_actions( 'wcpos_install_font_packs' );
-		as_unschedule_all_actions( 'wcpos_receipt_snapshot_cleanup', array(), 'wcpos' );
+		as_unschedule_all_actions( 'open_pdv_install_font_packs' );
+		as_unschedule_all_actions( 'open_pdv_receipt_snapshot_cleanup', array(), 'wcpos' );
 	}
 
 	// 2. Drop plugin tables. All are derived from WooCommerce data and are
 	// rebuilt on reinstall; Pro's bundled core syncs from them while installed.
 	if ( ! $pro_installed ) {
-		foreach ( woocommerce_pos_uninstall_table_suffixes() as $suffix ) {
+		foreach ( open_pdv_uninstall_table_suffixes() as $suffix ) {
 			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}{$suffix}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- Known plugin table names; uninstall context.
 		}
 	}
@@ -281,7 +281,7 @@ function woocommerce_pos_uninstall_site( ?bool $remove_all = null ): void {
 	// floats, retired state) and the anchor of every sale's provenance, so the
 	// table goes only with a full wipe, like templates and the receipt sequence.
 	if ( $remove_all ) {
-		foreach ( woocommerce_pos_uninstall_configuration_table_suffixes() as $suffix ) {
+		foreach ( open_pdv_uninstall_configuration_table_suffixes() as $suffix ) {
 			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}{$suffix}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery -- Known plugin table names; uninstall context.
 		}
 	}
@@ -290,12 +290,12 @@ function woocommerce_pos_uninstall_site( ?bool $remove_all = null ): void {
 	// (its bundled core prints from it); receipt templates (including revisions
 	// and taxonomies) only on a full wipe.
 	if ( ! $pro_installed ) {
-		woocommerce_pos_uninstall_post_type( 'wcpos_print_job' );
+		open_pdv_uninstall_post_type( 'open_pdv_print_job' );
 	}
 	if ( $remove_all ) {
-		woocommerce_pos_uninstall_post_type( 'wcpos_template' );
-		woocommerce_pos_uninstall_taxonomy( 'wcpos_template_type' );
-		woocommerce_pos_uninstall_taxonomy( 'wcpos_template_category' );
+		open_pdv_uninstall_post_type( 'wcpos_template' );
+		open_pdv_uninstall_taxonomy( 'open_pdv_template_type' );
+		open_pdv_uninstall_taxonomy( 'open_pdv_template_category' );
 	}
 
 	// 4. Roles and capabilities. Kept by default: removing the cashier role
@@ -304,7 +304,7 @@ function woocommerce_pos_uninstall_site( ?bool $remove_all = null ): void {
 	if ( $remove_all && \function_exists( 'wp_roles' ) ) {
 		foreach ( wp_roles()->role_objects as $role ) {
 			foreach ( array_keys( (array) $role->capabilities ) as $cap ) {
-				if ( false !== strpos( $cap, 'woocommerce_pos' ) || false !== strpos( $cap, 'wcpos_store' ) ) {
+				if ( false !== strpos( $cap, 'open_pdv' ) || false !== strpos( $cap, 'wcpos_store' ) ) {
 					$role->remove_cap( $cap );
 				}
 			}
@@ -313,57 +313,57 @@ function woocommerce_pos_uninstall_site( ?bool $remove_all = null ): void {
 	}
 
 	// 5. Delete plugin options and transients. Both plugin prefixes are
-	// swept; WCPOS Pro's data is ALWAYS excluded (it belongs to a different
+	// swept; Open PDV Pro's data is ALWAYS excluded (it belongs to a different
 	// plugin), and user-authored configuration is excluded unless $remove_all.
 	$patterns = array(
-		$wpdb->esc_like( 'wcpos_' ) . '%',
-		$wpdb->esc_like( 'woocommerce_pos_' ) . '%',
-		$wpdb->esc_like( '_transient_wcpos_' ) . '%',
-		$wpdb->esc_like( '_transient_timeout_wcpos_' ) . '%',
-		$wpdb->esc_like( '_transient_woocommerce_pos_' ) . '%',
-		$wpdb->esc_like( '_transient_timeout_woocommerce_pos_' ) . '%',
+		$wpdb->esc_like( 'open_pdv_' ) . '%',
+		$wpdb->esc_like( 'open_pdv_' ) . '%',
+		$wpdb->esc_like( '_transient_open_pdv_' ) . '%',
+		$wpdb->esc_like( '_transient_timeout_open_pdv_' ) . '%',
+		$wpdb->esc_like( '_transient_open_pdv_' ) . '%',
+		$wpdb->esc_like( '_transient_timeout_open_pdv_' ) . '%',
 	);
 
 	$preserved = array(
-		// WCPOS Pro's data — never ours to delete.
-		$wpdb->esc_like( 'woocommerce_pos_pro_' ) . '%',
-		$wpdb->esc_like( 'wcpos_pro_' ) . '%',
-		$wpdb->esc_like( 'wcpos_stores_migrated' ),
-		$wpdb->esc_like( '_transient_woocommerce_pos_pro_' ) . '%',
-		$wpdb->esc_like( '_transient_timeout_woocommerce_pos_pro_' ) . '%',
-		$wpdb->esc_like( '_transient_wcpos_i18n_woocommerce-pos-pro_' ) . '%',
-		$wpdb->esc_like( '_transient_timeout_wcpos_i18n_woocommerce-pos-pro_' ) . '%',
+		// Open PDV Pro's data — never ours to delete.
+		$wpdb->esc_like( 'open_pdv_pro_' ) . '%',
+		$wpdb->esc_like( 'open_pdv_pro_' ) . '%',
+		$wpdb->esc_like( 'open_pdv_stores_migrated' ),
+		$wpdb->esc_like( '_transient_open_pdv_pro_' ) . '%',
+		$wpdb->esc_like( '_transient_timeout_open_pdv_pro_' ) . '%',
+		$wpdb->esc_like( '_transient_open_pdv_i18n_open-pdv-for-woocommerce-pro_' ) . '%',
+		$wpdb->esc_like( '_transient_timeout_open_pdv_i18n_open-pdv-for-woocommerce-pro_' ) . '%',
 		// WooCommerce core POS settings — owned by WooCommerce 10.5+.
-		$wpdb->esc_like( 'woocommerce_pos_store_name' ),
-		$wpdb->esc_like( 'woocommerce_pos_store_phone' ),
-		$wpdb->esc_like( 'woocommerce_pos_store_email' ),
-		$wpdb->esc_like( 'woocommerce_pos_refund_returns_policy' ),
+		$wpdb->esc_like( 'open_pdv_store_name' ),
+		$wpdb->esc_like( 'open_pdv_store_phone' ),
+		$wpdb->esc_like( 'open_pdv_store_email' ),
+		$wpdb->esc_like( 'open_pdv_refund_returns_policy' ),
 	);
 	if ( $pro_installed ) {
 		// Pro reads the same switch for its own cleanup; when both plugins go in one request Free runs first and must not erase the choice before Pro reads it. Pro deletes it once Free is gone.
-		$preserved[] = $wpdb->esc_like( 'wcpos_remove_all_data' );
-		// Version cache for the shared `woocommerce-pos` translations kept below.
-		$preserved[] = $wpdb->esc_like( '_transient_wcpos_i18n_woocommerce-pos_' ) . '%';
-		$preserved[] = $wpdb->esc_like( '_transient_timeout_wcpos_i18n_woocommerce-pos_' ) . '%';
+		$preserved[] = $wpdb->esc_like( 'open_pdv_remove_all_data' );
+		// Version cache for the shared `open-pdv-for-woocommerce` translations kept below.
+		$preserved[] = $wpdb->esc_like( '_transient_open_pdv_i18n_open-pdv-for-woocommerce_' ) . '%';
+		$preserved[] = $wpdb->esc_like( '_transient_timeout_open_pdv_i18n_open-pdv-for-woocommerce_' ) . '%';
 		// Pro's bundled core signs and verifies every cashier's tokens with these.
-		$preserved[] = $wpdb->esc_like( 'woocommerce_pos_secret_key' );
-		$preserved[] = $wpdb->esc_like( 'woocommerce_pos_refresh_secret_key' );
+		$preserved[] = $wpdb->esc_like( 'open_pdv_secret_key' );
+		$preserved[] = $wpdb->esc_like( 'open_pdv_refresh_secret_key' );
 		// The kept sync tables' generation id (Sync_Journal::EPOCH_OPTION); a new one makes every till resync from zero.
-		$preserved[] = $wpdb->esc_like( 'woocommerce_pos_sync_journal_epoch' );
+		$preserved[] = $wpdb->esc_like( 'open_pdv_sync_journal_epoch' );
 		// The kept journal's prune horizon per stream (Sync_Journal::PRUNE_WATERMARK_OPTION_PREFIX); without it a stale cursor misses pruned deletions.
-		$preserved[] = $wpdb->esc_like( 'wcpos_change_log_prune_watermark_' ) . '%';
+		$preserved[] = $wpdb->esc_like( 'open_pdv_change_log_prune_watermark_' ) . '%';
 	}
 	if ( ! $remove_all ) {
 		$preserved = array_merge(
 			$preserved,
 			array(
-				$wpdb->esc_like( 'woocommerce_pos_settings_' ) . '%',
-				$wpdb->esc_like( 'wcpos_active_template_' ) . '%',
-				$wpdb->esc_like( 'wcpos_template_order_' ) . '%',
-				$wpdb->esc_like( 'wcpos_disabled_virtual_templates_' ) . '%',
-				$wpdb->esc_like( 'wcpos_fiscal_sequence_' ) . '%',
+				$wpdb->esc_like( 'open_pdv_settings_' ) . '%',
+				$wpdb->esc_like( 'open_pdv_active_template_' ) . '%',
+				$wpdb->esc_like( 'open_pdv_template_order_' ) . '%',
+				$wpdb->esc_like( 'open_pdv_disabled_virtual_templates_' ) . '%',
+				$wpdb->esc_like( 'open_pdv_fiscal_sequence_' ) . '%',
 				// The register (name, default float, retired names) anchors every sale's provenance.
-				$wpdb->esc_like( 'wcpos_register' ),
+				$wpdb->esc_like( 'open_pdv_register' ),
 			)
 		);
 	}
@@ -381,17 +381,17 @@ function woocommerce_pos_uninstall_site( ?bool $remove_all = null ): void {
 	$log_table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $log_table ) ) );
 	if ( ! $pro_installed && $log_table === $log_table_exists ) {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Removing exact-source operational logs at uninstall.
-		$wpdb->delete( $log_table, array( 'source' => 'woocommerce-pos' ), array( '%s' ) );
+		$wpdb->delete( $log_table, array( 'source' => 'open-pdv-for-woocommerce' ), array( '%s' ) );
 	}
 
 	// The custom i18n service downloads only .l10n.php files; WordPress owns
 	// any core-managed .mo and hashed .json artifacts in this directory.
-	// The `woocommerce-pos` text domain is shared with Pro's bundled core, so
+	// The `open-pdv-for-woocommerce` text domain is shared with Pro's bundled core, so
 	// its translations stay in place while Pro remains installed.
 	if ( ! $pro_installed ) {
-		$language_files = glob( trailingslashit( WP_LANG_DIR ) . 'plugins/woocommerce-pos-*.l10n.php' );
+		$language_files = glob( trailingslashit( WP_LANG_DIR ) . 'plugins/open-pdv-for-woocommerce-*.l10n.php' );
 		foreach ( is_array( $language_files ) ? $language_files : array() as $language_file ) {
-			if ( 1 !== preg_match( '/^woocommerce-pos-[a-z]{2,3}(?:_[A-Za-z0-9]+)*(?:@[A-Za-z0-9]+)?\.l10n\.php$/', basename( $language_file ) ) ) {
+			if ( 1 !== preg_match( '/^open-pdv-for-woocommerce-[a-z]{2,3}(?:_[A-Za-z0-9]+)*(?:@[A-Za-z0-9]+)?\.l10n\.php$/', basename( $language_file ) ) ) {
 				continue;
 			}
 			// phpcs:ignore WordPress.WP.AlternativeFunctions -- WP_Filesystem is not initialised during uninstall.
@@ -403,20 +403,20 @@ function woocommerce_pos_uninstall_site( ?bool $remove_all = null ): void {
 	if ( empty( $uploads['error'] ) && ! empty( $uploads['basedir'] ) ) {
 		// The fallback language directory also holds Pro's own downloads.
 		if ( ! $pro_installed ) {
-			woocommerce_pos_uninstall_rmdir( trailingslashit( $uploads['basedir'] ) . 'wcpos-languages' );
+			open_pdv_uninstall_rmdir( trailingslashit( $uploads['basedir'] ) . 'open-pdv-languages' );
 		}
-		woocommerce_pos_uninstall_rmdir( trailingslashit( $uploads['basedir'] ) . 'wcpos-templates' );
+		open_pdv_uninstall_rmdir( trailingslashit( $uploads['basedir'] ) . 'open-pdv-templates' );
 
 		// Receipt fonts are re-downloadable derived state, but Pro's bundled core
 		// installs into the same directory, so they stay while Pro is installed.
 		if ( ! $pro_installed ) {
-			woocommerce_pos_uninstall_rmdir( trailingslashit( $uploads['basedir'] ) . 'wcpos-fonts' );
+			open_pdv_uninstall_rmdir( trailingslashit( $uploads['basedir'] ) . 'open-pdv-fonts' );
 		}
 
 		if ( ! $pro_installed ) {
-			$log_files = glob( trailingslashit( $uploads['basedir'] ) . 'wc-logs/woocommerce-pos-*.log' );
+			$log_files = glob( trailingslashit( $uploads['basedir'] ) . 'wc-logs/open-pdv-for-woocommerce-*.log' );
 			foreach ( \is_array( $log_files ) ? $log_files : array() as $log_file ) {
-				if ( 1 !== preg_match( '/^woocommerce-pos-\d{4}-\d{2}-\d{2}-/', basename( $log_file ) ) ) {
+				if ( 1 !== preg_match( '/^open-pdv-for-woocommerce-\d{4}-\d{2}-\d{2}-/', basename( $log_file ) ) ) {
 					continue;
 				}
 				// phpcs:ignore WordPress.WP.AlternativeFunctions -- WP_Filesystem is not initialised during uninstall.
@@ -424,7 +424,7 @@ function woocommerce_pos_uninstall_site( ?bool $remove_all = null ): void {
 			}
 		}
 	}
-	woocommerce_pos_uninstall_rmdir( rtrim( get_temp_dir(), '/\\' ) . '/wcpos-dompdf' );
+	open_pdv_uninstall_rmdir( rtrim( get_temp_dir(), '/\\' ) . '/open-pdv-dompdf' );
 }
 
 /**
@@ -435,6 +435,6 @@ function woocommerce_pos_uninstall_site( ?bool $remove_all = null ): void {
  * uninstall calls this after its own per-site loop when it removes Free's
  * data for the suite.
  */
-function woocommerce_pos_uninstall_network(): void {
-	woocommerce_pos_uninstall_user_meta();
+function open_pdv_uninstall_network(): void {
+	open_pdv_uninstall_user_meta();
 }

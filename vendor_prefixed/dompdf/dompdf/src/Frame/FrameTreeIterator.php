@@ -5,10 +5,10 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Frame;
+namespace OpenPDV\Vendor\Dompdf\Frame;
 
 use Iterator;
-use WCPOS\Vendor\Dompdf\Frame;
+use OpenPDV\Vendor\Dompdf\Frame;
 /**
  * Pre-order Iterator
  *

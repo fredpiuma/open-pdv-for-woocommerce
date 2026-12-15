@@ -4,7 +4,7 @@
 
 ### PKSA-y2cr-5h3j-g3ys: firebase/php-jwt
 
-- Status: open until WCPOS can require PHP 8+ or a PHP 7.4-compatible php-jwt patch is available.
+- Status: open until Open PDV can require PHP 8+ or a PHP 7.4-compatible php-jwt patch is available.
 - Advisory: https://github.com/advisories/GHSA-2x45-7fc3-mxwq
 - Last reviewed: 2026-05-07
 - Affected dependency: `php-scoper/composer.json` currently requires `firebase/php-jwt` as `^6.10.0`.
@@ -13,7 +13,7 @@
   - `includes/Services/Auth.php::validate_token()` decodes access and refresh JWTs with local HS256 secrets and validates `iss`, token `type`, user ID, and revocation state.
   - `includes/API.php::authenticate()` accepts REST API bearer tokens and delegates validation to `Services\Auth::validate_token()`.
   - `includes/Init.php::determine_current_user_early()` accepts early REST bearer or authorization-parameter tokens and delegates validation to `Services\Auth::validate_token()`.
-  - `includes/Form_Handler.php::pay_action()` accepts checkout cashier tokens from `wcpos_jwt` or legacy `token` query parameters and delegates validation to `Services\Auth::validate_token()`.
+  - `includes/Form_Handler.php::pay_action()` accepts checkout cashier tokens from `open_pdv_jwt` or legacy `token` query parameters and delegates validation to `Services\Auth::validate_token()`.
   - `includes/API/Auth.php::refresh_token()` and `includes/API/Auth.php::get_current_jti_from_request()` validate refresh and access tokens through `Services\Auth::validate_token()`.
 - Required mitigations while pinned:
   - Continue using local HS256 secrets with explicit `Key` instances; do not use remote key sets or claim-provided key URLs.

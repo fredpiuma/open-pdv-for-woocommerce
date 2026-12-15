@@ -1,16 +1,16 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
 /*
  * Pharmacode two-track
  * Contains digits (0 to 9)
  */
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\BarcodeBar;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\BarcodeException;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\InvalidCharacterException;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\InvalidLengthException;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\BarcodeBar;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\BarcodeException;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\InvalidCharacterException;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\InvalidLengthException;
 class TypePharmacodeTwoCode implements TypeInterface
 {
     public function getBarcodeData(string $code) : Barcode

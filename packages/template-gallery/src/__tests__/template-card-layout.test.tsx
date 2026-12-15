@@ -87,19 +87,19 @@ const galleryTemplate: GalleryTemplate = {
 beforeEach(() => {
 	(
 		window as Window & {
-			wcpos?: { templateGallery?: { adminUrl?: string; previewBaseUrl?: string } };
+			openpdv?: { templateGallery?: { adminUrl?: string; previewBaseUrl?: string } };
 		}
-	).wcpos = {
+	).openpdv = {
 		templateGallery: {
 			adminUrl: 'https://example.test/wp-admin',
 			previewBaseUrl:
-				'https://example.test/wp-content/plugins/woocommerce-pos/assets/img/template-gallery/previews',
+				'https://example.test/wp-content/plugins/open-pdv-for-woocommerce/assets/img/template-gallery/previews',
 		},
 	};
 });
 
 afterEach(() => {
-	delete (window as Window & { wcpos?: unknown }).wcpos;
+	delete (window as Window & { openpdv?: unknown }).openpdv;
 });
 
 describe('TemplateCard gallery layout', () => {
@@ -114,9 +114,9 @@ describe('TemplateCard gallery layout', () => {
 		);
 
 		expect(markup).toContain(galleryTemplate.description);
-		expect(markup).not.toContain('wcpos:line-clamp-2');
-		expect(markup).toContain('wcpos:whitespace-nowrap');
-		expect(markup).toContain('wcpos:truncate');
+		expect(markup).not.toContain('openpdv:line-clamp-2');
+		expect(markup).toContain('openpdv:whitespace-nowrap');
+		expect(markup).toContain('openpdv:truncate');
 	});
 
 	it('uses the shared wrapper and grid classes in the loading skeleton', () => {
@@ -147,11 +147,11 @@ describe('TemplateCard gallery layout', () => {
 		expect(markup).toContain('aria-label="common.preview"');
 		expect(markup).toContain('alt=""');
 		expect(markup).toContain('template-gallery/previews/standard-receipt.webp');
-		expect(markup).toContain('wcpos:object-cover');
-		expect(markup).toContain('wcpos:object-top');
-		expect(markup).toContain('wcpos:group-hover:object-bottom');
-		expect(markup).toContain('wcpos:motion-reduce:transition-none');
-		expect(markup).toContain('wcpos:motion-reduce:duration-0');
+		expect(markup).toContain('openpdv:object-cover');
+		expect(markup).toContain('openpdv:object-top');
+		expect(markup).toContain('openpdv:group-hover:object-bottom');
+		expect(markup).toContain('openpdv:motion-reduce:transition-none');
+		expect(markup).toContain('openpdv:motion-reduce:duration-0');
 		expect(markup).not.toContain('common.preview</span>');
 	});
 });

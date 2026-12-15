@@ -2,17 +2,17 @@
 /**
  * POS payment gateways controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Payment_Gateway;
 use WC_REST_Controller;
-use WCPOS\WooCommercePOS\Gateways;
-use WCPOS\WooCommercePOS\Payments\Gateway_Contract;
+use OpenPDV\Gateways;
+use OpenPDV\Payments\Gateway_Contract;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
@@ -159,43 +159,43 @@ class Payment_Gateways extends WC_REST_Controller {
 			'type'       => 'object',
 			'properties' => array(
 				'id'            => array(
-					'description' => __( 'Payment gateway ID.', 'woocommerce-pos' ),
+					'description' => __( 'Payment gateway ID.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'title'         => array(
-					'description' => __( 'Payment gateway title shown at the POS.', 'woocommerce-pos' ),
+					'description' => __( 'Payment gateway title shown at the POS.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'description'   => array(
-					'description' => __( 'Payment gateway description.', 'woocommerce-pos' ),
+					'description' => __( 'Payment gateway description.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'enabled'       => array(
-					'description' => __( 'Whether the gateway is enabled for the POS.', 'woocommerce-pos' ),
+					'description' => __( 'Whether the gateway is enabled for the POS.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'boolean',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'provider'      => array(
-					'description' => __( 'Provider family identifier.', 'woocommerce-pos' ),
+					'description' => __( 'Provider family identifier.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'pos_type'      => array(
-					'description' => __( 'POS handling type for the gateway.', 'woocommerce-pos' ),
+					'description' => __( 'POS handling type for the gateway.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'capabilities'  => array(
-					'description' => __( 'POS capabilities exposed by the gateway.', 'woocommerce-pos' ),
+					'description' => __( 'POS capabilities exposed by the gateway.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'object',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
@@ -219,13 +219,13 @@ class Payment_Gateways extends WC_REST_Controller {
 					),
 				),
 				'provider_data' => array(
-					'description' => __( 'Provider-specific public metadata.', 'woocommerce-pos' ),
+					'description' => __( 'Provider-specific public metadata.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'object',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'settled_order_status' => array(
-					'description' => __( 'Order status (without the wc- prefix) the merchant configured this gateway to settle a POS sale to, or null when none is stored.', 'woocommerce-pos' ),
+					'description' => __( 'Order status (without the wc- prefix) the merchant configured this gateway to settle a POS sale to, or null when none is stored.', 'open-pdv-for-woocommerce' ),
 					'type'        => array( 'string', 'null' ),
 					'context'     => array( 'view' ),
 					'readonly'    => true,

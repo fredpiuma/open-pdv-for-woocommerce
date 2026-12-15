@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { Chip, NavItem } from '@wcpos/ui';
+import { Chip, NavItem } from '@open-pdv/ui';
 
 describe('NavItem', () => {
 	it('marks the active item with aria-current and the semibold class', () => {
@@ -10,7 +10,7 @@ describe('NavItem', () => {
 		const link = screen.getByRole('link', { name: 'General' });
 
 		expect(link.getAttribute('aria-current')).toBe('page');
-		expect(link.className).toContain('wcpos:font-semibold');
+		expect(link.className).toContain('openpdv:font-semibold');
 	});
 
 	it('passes anchor attributes through and appends className', () => {
@@ -29,7 +29,7 @@ describe('NavItem', () => {
 
 		expect(link.getAttribute('href')).toBe('#/logs');
 		expect(link.getAttribute('aria-current')).toBeNull();
-		expect(link.className).toContain('wcpos:text-gray-600');
+		expect(link.className).toContain('openpdv:text-gray-600');
 		expect(link.className.endsWith(' active')).toBe(true);
 		fireEvent.click(link);
 		expect(onClick).toHaveBeenCalledTimes(1);

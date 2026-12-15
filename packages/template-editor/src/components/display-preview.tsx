@@ -56,13 +56,13 @@ export function DisplayPreview({
 	}, [postContent, isProActive]);
 
 	return (
-		<div className="wcpos:border wcpos:border-gray-200 wcpos:bg-white wcpos:flex wcpos:flex-col wcpos:rounded-lg wcpos:overflow-hidden">
-			<div className="wcpos:flex wcpos:items-center wcpos:justify-between wcpos:px-3 wcpos:py-2 wcpos:border-b wcpos:border-gray-200 wcpos:bg-gray-50">
-				<span className="wcpos:text-xs wcpos:font-semibold wcpos:text-gray-500 wcpos:uppercase">
+		<div className="openpdv:border openpdv:border-gray-200 openpdv:bg-white openpdv:flex openpdv:flex-col openpdv:rounded-lg openpdv:overflow-hidden">
+			<div className="openpdv:flex openpdv:items-center openpdv:justify-between openpdv:px-3 openpdv:py-2 openpdv:border-b openpdv:border-gray-200 openpdv:bg-gray-50">
+				<span className="openpdv:text-xs openpdv:font-semibold openpdv:text-gray-500 openpdv:uppercase">
 					{t('editor.preview')}
 				</span>
 				{isProActive && (
-					<div className="wcpos:flex wcpos:items-center wcpos:gap-3">
+					<div className="openpdv:flex openpdv:items-center openpdv:gap-3">
 						<select
 							value={state}
 							onChange={(event) => setState(event.target.value)}
@@ -75,7 +75,7 @@ export function DisplayPreview({
 							))}
 						</select>
 						<div
-							className="wcpos:flex wcpos:bg-slate-100 wcpos:rounded wcpos:border wcpos:border-slate-200 wcpos:overflow-hidden"
+							className="openpdv:flex openpdv:bg-slate-100 openpdv:rounded openpdv:border openpdv:border-slate-200 openpdv:overflow-hidden"
 							role="radiogroup"
 							aria-label={t('editor.template_preview')}
 						>
@@ -85,7 +85,7 @@ export function DisplayPreview({
 									type="button"
 									role="radio"
 									aria-checked={viewport === value}
-									className={`wcpos:px-2.5 wcpos:py-1 wcpos:text-xs wcpos:font-medium wcpos:transition-colors ${viewport === value ? 'wcpos:text-white' : 'wcpos:text-slate-500 wcpos:cursor-pointer'}`}
+									className={`openpdv:px-2.5 openpdv:py-1 openpdv:text-xs openpdv:font-medium openpdv:transition-colors ${viewport === value ? 'openpdv:text-white' : 'openpdv:text-slate-500 openpdv:cursor-pointer'}`}
 									style={
 										viewport === value
 											? { backgroundColor: 'var(--wp-admin-theme-color, #007cba)' }
@@ -118,7 +118,7 @@ export function DisplayPreview({
 						}}
 					/>
 				) : (
-					<p className="wcpos:p-3 wcpos:text-sm wcpos:text-gray-700">
+					<p className="openpdv:p-3 openpdv:text-sm openpdv:text-gray-700">
 						{t('editor.display_needs_pro')}
 					</p>
 				)}

@@ -2,10 +2,10 @@
 /**
  * HPOS_List_Orders.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin\Orders;
+namespace OpenPDV\Admin\Orders;
 
 use WC_Abstract_Order;
 
@@ -46,8 +46,8 @@ class HPOS_List_Orders extends List_Orders {
 	 * @return void
 	 */
 	public function orders_custom_column_content( string $column_name, $order ): void {
-		if ( 'wcpos' === $column_name && wcpos_is_pos_order( $order ) ) {
-			echo '<span class="wcpos-icon" title="POS Order"></span>';
+		if ( 'wcpos' === $column_name && open_pdv_is_pos_order( $order ) ) {
+			echo '<span class="open-pdv-icon" title="POS Order"></span>';
 		}
 	}
 
@@ -70,14 +70,14 @@ class HPOS_List_Orders extends List_Orders {
 			if ( 'yes' === $pos_order_filter ) {
 				$args['field_query'][] = array(
 					'field' => 'created_via',
-					'value' => 'woocommerce-pos',
+					'value' => 'open-pdv-for-woocommerce',
 				);
 			}
 
 			if ( 'no' === $pos_order_filter ) {
 				$args['field_query'][] = array(
 					'field'   => 'created_via',
-					'value'   => 'woocommerce-pos',
+					'value'   => 'open-pdv-for-woocommerce',
 					'compare' => '!=',
 				);
 			}

@@ -10,19 +10,19 @@
  *   - Per-type dispatch by write_map.
  *   - Aelia EU VAT Assistant detection: when the resolved key is `_eu_vat_data`,
  *     write the structured array form rather than a flat string.
- *   - Ownership tracking: meta keys WCPOS wrote on this object are recorded in
- *     `_wcpos_tax_ids_owned_keys`. Used to safely strip on uninstall without
+ *   - Ownership tracking: meta keys Open PDV wrote on this object are recorded in
+ *     `_open_pdv_tax_ids_owned_keys`. Used to safely strip on uninstall without
  *     touching keys owned by other plugins.
  *   - Verification metadata: when present, mirrored into the
- *     `_wcpos_tax_ids_verified` sidecar.
+ *     `_open_pdv_tax_ids_verified` sidecar.
  *
  * Pure-logic helpers are exposed as statics so dispatch behaviour is unit
  * testable without hitting the database.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WC_Abstract_Order;
 
@@ -31,18 +31,18 @@ use WC_Abstract_Order;
  */
 class Tax_Id_Writer {
 	/**
-	 * Sidecar meta key tracking which meta keys WCPOS wrote on this object.
+	 * Sidecar meta key tracking which meta keys Open PDV wrote on this object.
 	 *
 	 * @var string
 	 */
-	const OWNED_KEYS_META_KEY = '_wcpos_tax_ids_owned_keys';
+	const OWNED_KEYS_META_KEY = '_open_pdv_tax_ids_owned_keys';
 
 	/**
 	 * Sidecar meta key for verification metadata.
 	 *
 	 * @var string
 	 */
-	const VERIFIED_META_KEY = '_wcpos_tax_ids_verified';
+	const VERIFIED_META_KEY = '_open_pdv_tax_ids_verified';
 
 	/**
 	 * Normalise a raw TaxId[] payload into the canonical shape, dropping invalid
@@ -99,7 +99,7 @@ class Tax_Id_Writer {
 	 * Returned shape:
 	 *   array(
 	 *       'updates'   => array<string,mixed>, // meta_key => meta_value to write
-	 *       'owned'     => string[],            // keys WCPOS now owns on this object
+	 *       'owned'     => string[],            // keys Open PDV now owns on this object
 	 *       'verified'  => array<int,array>,    // verification sidecar payload
 	 *   )
 	 *
@@ -376,7 +376,7 @@ class Tax_Id_Writer {
 	}
 
 	/**
-	 * Prepare the canonical WCPOS TaxId[] sidecar. This preserves the submitted
+	 * Prepare the canonical Open PDV TaxId[] sidecar. This preserves the submitted
 	 * type/country metadata while matching legacy VAT storage's country-prefixed
 	 * value convention for round-trip compatibility.
 	 *

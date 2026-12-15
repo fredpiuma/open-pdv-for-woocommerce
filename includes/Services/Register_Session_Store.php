@@ -2,16 +2,16 @@
 /**
  * Register session storage.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /** Owns sessions independently of WooCommerce order storage. */
 final class Register_Session_Store {
-	public const TABLE = 'wcpos_register_sessions';
+	public const TABLE = 'open_pdv_register_sessions';
 
 	use Owned_Table;
 
@@ -221,7 +221,7 @@ final class Register_Session_Store {
 			);
 			return new \WP_Error(
 				'wcpos_session_already_open',
-				__( 'This register already has an open session.', 'woocommerce-pos' ),
+				__( 'This register already has an open session.', 'open-pdv-for-woocommerce' ),
 				array(
 					'status' => 409,
 					'session_id' => $open[0]['id'],
@@ -287,7 +287,7 @@ final class Register_Session_Store {
 		}
 		return new \WP_Error(
 			'wcpos_override_refused',
-			__( 'The cashier who opened this session cannot approve it.', 'woocommerce-pos' ),
+			__( 'The cashier who opened this session cannot approve it.', 'open-pdv-for-woocommerce' ),
 			array( 'status' => 403 )
 		);
 	}
@@ -338,7 +338,7 @@ final class Register_Session_Store {
 						'status' => $this->get( $session['id'] )['status'] ?? null,
 					)
 				);
-				return new \WP_Error( 'wcpos_session_transition_refused', __( 'The session state has changed.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'open_pdv_session_transition_refused', __( 'The session state has changed.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 			}
 			Logger::log(
 				'Register session approved',
@@ -376,12 +376,12 @@ final class Register_Session_Store {
 			$bound = false;
 			if ( 'closed' === $fields['status'] ) {
 				$threshold = Settings::instance()->get_general_settings()['variance_threshold'] ?? '';
-				$threshold = apply_filters( 'wcpos_session_variance_threshold', $threshold, $session );
-				$threshold = apply_filters_deprecated( 'woocommerce_pos_session_variance_threshold', array( $threshold, $session ), '2.0.0', 'wcpos_session_variance_threshold' );
+				$threshold = apply_filters( 'open_pdv_session_variance_threshold', $threshold, $session );
+				$threshold = apply_filters_deprecated( 'open_pdv_session_variance_threshold', array( $threshold, $session ), '2.0.0', 'open_pdv_session_variance_threshold' );
 				$approved = Closure_Store::tenders( $session['approved_counted'] ?? null );
 				$counted = Closure_Store::tenders( $fields['counted'] );
 				if ( 'closed' === $session['status'] && Closure_Store::tenders( $session['counted'] ) != $counted ) {
-					return new \WP_Error( 'wcpos_closure_counted_mismatch', __( 'The closure count differs from the closed session.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+					return new \WP_Error( 'open_pdv_closure_counted_mismatch', __( 'The closure count differs from the closed session.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 				}
 				$expected = $fields['expected'] ?? Session_Figures::for_session( $session )->expected();
 				unset( $fields['expected'] ); // Closure snapshot, not a session column.
@@ -431,7 +431,7 @@ final class Register_Session_Store {
 						);
 						return new \WP_Error(
 							'wcpos_override_refused',
-							__( 'Manager approval is required to close this session.', 'woocommerce-pos' ),
+							__( 'Manager approval is required to close this session.', 'open-pdv-for-woocommerce' ),
 							array(
 								'status' => 403,
 								'variance' => $variance['variance'],
@@ -504,10 +504,10 @@ final class Register_Session_Store {
 						'user_id' => get_current_user_id(),
 					)
 				);
-				return new \WP_Error( 'wcpos_session_transition_refused', __( 'The session state has changed.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'open_pdv_session_transition_refused', __( 'The session state has changed.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 			}
 			if ( 0 === $updated && 'closed' === $fields['status'] ) {
-				return new \WP_Error( 'wcpos_override_refused', __( 'The session approval has changed.', 'woocommerce-pos' ), array( 'status' => 403 ) );
+				return new \WP_Error( 'wcpos_override_refused', __( 'The session approval has changed.', 'open-pdv-for-woocommerce' ), array( 'status' => 403 ) );
 			}
 			// Closure_Store logs its transition after commit, not before a possible rollback.
 			if ( $updated > 0 && $session['status'] !== $fields['status'] && ! isset( $fields['closure_id'] ) ) {

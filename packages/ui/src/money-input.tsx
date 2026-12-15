@@ -4,8 +4,8 @@ import { TextInput, type TextInputProps } from './text-input';
 
 export const MoneyInput = React.forwardRef<HTMLInputElement, TextInputProps & { symbol: string }>(
 	({ symbol, className, ...props }, ref) => (
-		<div className="wcpos:flex wcpos:items-stretch wcpos:rounded-md wcpos:border wcpos:border-gray-300 wcpos:shadow-xs">
-			<span className="wcpos:flex wcpos:items-center wcpos:px-2.5 wcpos:bg-gray-50 wcpos:text-gray-500 wcpos:text-sm wcpos:rounded-l-md wcpos:border-r wcpos:border-gray-300">
+		<div className="openpdv:flex openpdv:items-stretch openpdv:rounded-md openpdv:border openpdv:border-gray-300 openpdv:shadow-xs">
+			<span className="openpdv:flex openpdv:items-center openpdv:px-2.5 openpdv:bg-gray-50 openpdv:text-gray-500 openpdv:text-sm openpdv:rounded-l-md openpdv:border-r openpdv:border-gray-300">
 				{symbol}
 			</span>
 			<TextInput
@@ -13,7 +13,7 @@ export const MoneyInput = React.forwardRef<HTMLInputElement, TextInputProps & { 
 				ref={ref}
 				inputMode="decimal"
 				pattern="\d+(?:\.\d+)?"
-				className={`wcpos:rounded-l-none wcpos:border-0 wcpos:shadow-none ${className ?? ''}`}
+				className={`openpdv:rounded-l-none openpdv:border-0 openpdv:shadow-none ${className ?? ''}`}
 			/>
 		</div>
 	)

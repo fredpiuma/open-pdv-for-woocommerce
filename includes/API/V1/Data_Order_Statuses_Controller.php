@@ -2,10 +2,10 @@
 /**
  * REST API Data controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -121,13 +121,13 @@ class Data_Order_Statuses_Controller extends WC_REST_Data_Controller {
 			'type'       => 'object',
 			'properties' => array(
 				'status'        => array(
-					'description' => /* translators: REST API schema field label or error message. */ __( 'Order Status.', 'woocommerce-pos' ),
+					'description' => /* translators: REST API schema field label or error message. */ __( 'Order Status.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'label' => array(
-					'description' => /* translators: REST API schema field label or error message. */ __( 'Order Status Label.', 'woocommerce-pos' ),
+					'description' => /* translators: REST API schema field label or error message. */ __( 'Order Status Label.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,

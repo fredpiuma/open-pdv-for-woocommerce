@@ -1,18 +1,18 @@
 <?php
 /**
- * WCPOS REST API v2 service pass-through.
+ * Open PDV REST API v2 service pass-through.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
 use WP_REST_Server;
 
 /**
  * The email ACTION promotes; the data routes stay frozen at v1.
  */
-class Order_Email_Controller extends \WCPOS\WooCommercePOS\API\V1\Orders_Controller {
+class Order_Email_Controller extends \OpenPDV\API\V1\Orders_Controller {
 	/**
 	 * Endpoint namespace.
 	 *
@@ -30,26 +30,26 @@ class Order_Email_Controller extends \WCPOS\WooCommercePOS\API\V1\Orders_Control
 			array(
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,
-					'callback'            => array( $this, 'wcpos_send_email' ),
-					'permission_callback' => array( $this, 'wcpos_send_email_permissions_check' ),
+					'callback'            => array( $this, 'open_pdv_send_email' ),
+					'permission_callback' => array( $this, 'open_pdv_send_email_permissions_check' ),
 					'args'                => array_merge(
 						$this->get_endpoint_args_for_item_schema( WP_REST_Server::CREATABLE ),
 						array(
 							'email'   => array(
 								'type'        => 'string',
 								'format'      => 'email',
-								'description' => /* translators: REST API schema field label or error message. */ __( 'Email address', 'woocommerce-pos' ),
+								'description' => /* translators: REST API schema field label or error message. */ __( 'Email address', 'open-pdv-for-woocommerce' ),
 								'required'    => true,
 							),
 							'save_to' => array(
 								'type'        => 'string',
-								'description' => __( 'Save email to order', 'woocommerce-pos' ),
+								'description' => __( 'Save email to order', 'open-pdv-for-woocommerce' ),
 								'required'    => false,
 							),
 						)
 					),
 				),
-				'schema' => array( $this, 'wcpos_get_public_send_email_schema' ),
+				'schema' => array( $this, 'open_pdv_get_public_send_email_schema' ),
 			)
 		);
 	}

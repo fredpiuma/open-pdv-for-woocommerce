@@ -2,10 +2,10 @@
 /**
  * POS idempotency repository.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Payments;
+namespace OpenPDV\Payments;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -79,9 +79,9 @@ class Idempotency_Repository {
 		if ( $existing ) {
 			if ( $existing['request_hash'] !== $request_hash ) {
 				return new WP_Error(
-					'wcpos_idempotency_conflict',
+					'open_pdv_idempotency_conflict',
 					/* translators: API conflict error; idempotency key is a request identifier header/token, not a keyboard key. */
-					__( 'Idempotency key was reused with a different request.', 'woocommerce-pos' ),
+					__( 'Idempotency key was reused with a different request.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 409 )
 				);
 			}
@@ -118,9 +118,9 @@ class Idempotency_Repository {
 		if ( $existing ) {
 			if ( $existing['request_hash'] !== $request_hash ) {
 				return new WP_Error(
-					'wcpos_idempotency_conflict',
+					'open_pdv_idempotency_conflict',
 					/* translators: API conflict error; idempotency key is a request identifier header/token, not a keyboard key. */
-					__( 'Idempotency key was reused with a different request.', 'woocommerce-pos' ),
+					__( 'Idempotency key was reused with a different request.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 409 )
 				);
 			}
@@ -130,17 +130,17 @@ class Idempotency_Repository {
 
 		if ( is_array( $current_claim ) && ( $current_claim['request_hash'] ?? null ) !== $request_hash ) {
 			return new WP_Error(
-				'wcpos_idempotency_conflict',
+				'open_pdv_idempotency_conflict',
 				/* translators: API conflict error; idempotency key is a request identifier header/token, not a keyboard key. */
-					__( 'Idempotency key was reused with a different request.', 'woocommerce-pos' ),
+					__( 'Idempotency key was reused with a different request.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 409 )
 			);
 		}
 
 		return new WP_Error(
-			'wcpos_idempotency_in_progress',
+			'open_pdv_idempotency_in_progress',
 			/* translators: API conflict error shown while an identical POS payment request is still running. */
-			__( 'An identical request is already being processed.', 'woocommerce-pos' ),
+			__( 'An identical request is already being processed.', 'open-pdv-for-woocommerce' ),
 			array( 'status' => 409 )
 		);
 	}
@@ -159,9 +159,9 @@ class Idempotency_Repository {
 
 		if ( $existing && $existing['request_hash'] !== $request_hash ) {
 			return new WP_Error(
-				'wcpos_idempotency_conflict',
+				'open_pdv_idempotency_conflict',
 				/* translators: API conflict error; idempotency key is a request identifier header/token, not a keyboard key. */
-					__( 'Idempotency key was reused with a different request.', 'woocommerce-pos' ),
+					__( 'Idempotency key was reused with a different request.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 409 )
 			);
 		}
@@ -186,7 +186,7 @@ class Idempotency_Repository {
 	 * @param string $key   Idempotency key.
 	 */
 	private function transient_key( string $scope, string $key ): string {
-		return 'wcpos_idempotency_' . md5( $scope . '|' . $key );
+		return 'open_pdv_idempotency_' . md5( $scope . '|' . $key );
 	}
 
 	/**
@@ -196,7 +196,7 @@ class Idempotency_Repository {
 	 * @param string $key   Idempotency key.
 	 */
 	private function claim_key( string $scope, string $key ): string {
-		return 'wcpos_idempotency_claim_' . md5( $scope . '|' . $key );
+		return 'open_pdv_idempotency_claim_' . md5( $scope . '|' . $key );
 	}
 
 	/**

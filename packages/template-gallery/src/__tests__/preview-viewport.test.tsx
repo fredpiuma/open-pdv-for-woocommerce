@@ -4,7 +4,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { PreviewViewport, type PreviewPaperWidth } from '@wcpos/ui';
+import { PreviewViewport, type PreviewPaperWidth } from '@open-pdv/ui';
 
 const mountedRoots: Root[] = [];
 
@@ -92,7 +92,7 @@ describe('PreviewViewport', () => {
 			'[data-testid="preview-viewport-scroll-area"]'
 		) as HTMLElement;
 
-		expect(controls.className).not.toContain('wcpos:absolute');
+		expect(controls.className).not.toContain('openpdv:absolute');
 		// The toolbar row sits directly above the scroll area, as its sibling.
 		expect(controls.parentElement?.nextElementSibling).toBe(scrollArea);
 	});

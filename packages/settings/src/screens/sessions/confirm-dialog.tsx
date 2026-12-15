@@ -26,7 +26,7 @@ function ConfirmDialog({
 }: ConfirmDialogProps) {
 	return (
 		<Modal open={open} onClose={onClose} title={title} description={description}>
-			<div className="wcpos:mt-4 wcpos:flex wcpos:justify-end wcpos:gap-2">
+			<div className="openpdv:mt-4 openpdv:flex openpdv:justify-end openpdv:gap-2">
 				<Button
 					variant="secondary"
 					onClick={() => {

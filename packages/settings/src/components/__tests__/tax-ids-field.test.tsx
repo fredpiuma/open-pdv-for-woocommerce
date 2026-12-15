@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { TaxIdsField } from '@wcpos/ui';
+import { TaxIdsField } from '@open-pdv/ui';
 
 const baseLabels = {
 	add: 'Add tax ID',
@@ -15,8 +15,8 @@ const baseLabels = {
 };
 
 function setStoreCountry(country: string | undefined) {
-	(window as any).wcpos = (window as any).wcpos || {};
-	(window as any).wcpos.settings = {
+	(window as any).openpdv = (window as any).openpdv || {};
+	(window as any).openpdv.settings = {
 		countries: {
 			AT: 'Austria',
 			DE: 'Germany',
@@ -29,7 +29,7 @@ function setStoreCountry(country: string | undefined) {
 		},
 	};
 	if (country) {
-		(window as any).wcpos.settings.storeCountry = country;
+		(window as any).openpdv.settings.storeCountry = country;
 	}
 }
 
@@ -41,7 +41,7 @@ function commitDraftValue(value: string) {
 
 describe('TaxIdsField addRow defaults', () => {
 	afterEach(() => {
-		delete (window as any).wcpos;
+		delete (window as any).openpdv;
 	});
 
 	it('treats null as an empty tax ID list when adding the first row', () => {
@@ -193,7 +193,7 @@ describe('TaxIdsField addRow defaults', () => {
 
 describe('TaxIdsField tax ID country/type syncing', () => {
 	afterEach(() => {
-		delete (window as any).wcpos;
+		delete (window as any).openpdv;
 	});
 
 	it('updates the country when the tax ID type changes to a country-specific default', () => {
@@ -314,14 +314,14 @@ describe('TaxIdsField on a phone', () => {
 		);
 
 		expect(screen.getByRole('combobox', { name: baseLabels.type })).toHaveClass(
-			'wcpos:max-md:min-w-max'
+			'openpdv:max-md:min-w-max'
 		);
 		expect(screen.getByRole('textbox', { name: baseLabels.value })).toHaveClass(
-			'wcpos:max-md:min-w-max'
+			'openpdv:max-md:min-w-max'
 		);
 		expect(screen.getByRole('textbox', { name: baseLabels.label })).toHaveClass(
-			'wcpos:max-md:min-w-max'
+			'openpdv:max-md:min-w-max'
 		);
-		delete (window as any).wcpos;
+		delete (window as any).openpdv;
 	});
 });

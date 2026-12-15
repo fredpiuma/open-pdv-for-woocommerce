@@ -12,17 +12,17 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS\Templates
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV\Templates
  */
 
-namespace WCPOS\WooCommercePOS\Templates;
+namespace OpenPDV\Templates;
 
 use Throwable;
-use WCPOS\Vendor\chillerlan\QRCode\Output\QROutputInterface;
-use WCPOS\Vendor\chillerlan\QRCode\QRCode;
-use WCPOS\Vendor\chillerlan\QRCode\QROptions;
-use WCPOS\Vendor\Picqer\Barcode\BarcodeGeneratorPNG;
+use OpenPDV\Vendor\chillerlan\QRCode\Output\QROutputInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\QRCode;
+use OpenPDV\Vendor\chillerlan\QRCode\QROptions;
+use OpenPDV\Vendor\Picqer\Barcode\BarcodeGeneratorPNG;
 
 /**
  * Barcode_Image class.
@@ -184,7 +184,7 @@ class Barcode_Image {
 					return $match[0];
 				}
 
-				$token            = 'WCPOSBARCODEPLACEHOLDER' . \count( $images ) . 'X';
+				$token            = 'OpenPDVBARCODEPLACEHOLDER' . \count( $images ) . 'X';
 				$images[ $token ] = $img;
 
 				return $token;

@@ -2,13 +2,13 @@
 /**
  * Access Settings Section.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services\Settings;
+namespace OpenPDV\Services\Settings;
 
-use WCPOS\WooCommercePOS\Activator;
-use WCPOS\WooCommercePOS\Interfaces\Settings_Section_Interface;
+use OpenPDV\Activator;
+use OpenPDV\Interfaces\Settings_Section_Interface;
 use WP_Error;
 use WP_User;
 
@@ -17,7 +17,7 @@ use WP_User;
  *
  * Non-option-backed: read() computes role capabilities from $wp_roles;
  * write() mutates role capabilities via WP_Role::add_cap()/remove_cap().
- * There is no woocommerce_pos_settings_access option.
+ * There is no open_pdv_settings_access option.
  */
 class Access_Section implements Settings_Section_Interface {
 	/**
@@ -134,7 +134,7 @@ class Access_Section implements Settings_Section_Interface {
 
 		return array(
 			'wcpos' => array(
-				'access_woocommerce_pos',
+				'access_open_pdv',
 				'manage_woocommerce_pos',
 				'manage_woocommerce_pos_cash',
 				'view_woocommerce_pos_reports',
@@ -197,7 +197,7 @@ class Access_Section implements Settings_Section_Interface {
 				if ( 'cashier' === $slug ) {
 					// Activation grants the access gate beside the definition
 					// (Activator::create_pos_roles()), so the default carries it too.
-					$grants['access_woocommerce_pos'] = true;
+					$grants['access_open_pdv'] = true;
 				} else {
 					$grants = array_fill_keys( $grants, true );
 				}
@@ -237,10 +237,10 @@ class Access_Section implements Settings_Section_Interface {
 		 * @param {array} $settings
 		 * @returns {array} $settings
 		 * @since 1.0.0
-		 * @hook wcpos_access_settings
+		 * @hook open_pdv_access_settings
 		 */
-		$filtered = apply_filters( 'wcpos_access_settings', $role_caps );
-		return apply_filters_deprecated( 'woocommerce_pos_access_settings', array( $filtered ), '2.0.0', 'wcpos_access_settings' );
+		$filtered = apply_filters( 'open_pdv_access_settings', $role_caps );
+		return apply_filters_deprecated( 'open_pdv_access_settings', array( $filtered ), '2.0.0', 'open_pdv_access_settings' );
 	}
 
 	/**
@@ -264,8 +264,8 @@ class Access_Section implements Settings_Section_Interface {
 		// callback.
 		if ( ! current_user_can( 'manage_woocommerce_pos' ) || ! current_user_can( 'edit_users' ) || ! current_user_can( 'promote_users' ) ) {
 			return new WP_Error(
-				'woocommerce_pos_settings_error',
-				__( 'You do not have permission to update access settings.', 'woocommerce-pos' ),
+				'open_pdv_settings_error',
+				__( 'You do not have permission to update access settings.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -284,7 +284,7 @@ class Access_Section implements Settings_Section_Interface {
 
 			if ( $role ) {
 				// Build the allow-list of capabilities exposed for this role, including
-				// extension groups added via the wcpos_access_settings filter.
+				// extension groups added via the open_pdv_access_settings filter.
 				$access_settings = $this->read();
 				$allowed_caps    = array();
 				if ( isset( $access_settings[ $slug ]['capabilities'] ) ) {

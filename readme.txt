@@ -1,4 +1,4 @@
-=== WCPOS - Point of Sale (POS) plugin for WooCommerce ===
+=== Open PDV - Point of Sale (POS) plugin for WooCommerce ===
 Contributors: kilbot
 Tags: ecommerce, point-of-sale, pos, inventory, woocommerce
 Requires at least: 5.6
@@ -8,11 +8,11 @@ Stable tag: 2.0.11
 License: GPL-3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-WCPOS is a point of sale (POS) for WooCommerce. Same stock online and at the till. Free, no transaction fees. Keep selling when the connection drops.
+Open PDV is a point of sale (POS) for WooCommerce. Same stock online and at the till. Free, no transaction fees. Keep selling when the connection drops.
 
 == Description ==
 
-WCPOS is a point of sale (POS) for WooCommerce.
+Open PDV is a point of sale (POS) for WooCommerce.
 
 One catalogue, one stock count, one set of prices, online and at the till, and every sale a WooCommerce order. Ring them up in a browser, in the desktop app for Windows, macOS or Linux, or in the iOS and Android apps now in beta.
 
@@ -20,13 +20,13 @@ Free: ring up sales, take cash and cards on your own terminal, split a payment, 
 
 Pro: connected card readers, refunds, editing stock and prices, re-opening older orders, a customer display, more registers and stores.
 
-WCPOS was called WooCommerce POS until November 2025.
+Open PDV was called Open PDV for WooCommerce until November 2025.
 
-Try it first at [demo.wcpos.com/pos](https://demo.wcpos.com/pos), login `demo` / `demo`.
+Try it first at [demo.www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/pos](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/pos), login `demo` / `demo`.
 
-Desktop app (Windows 10 or later, macOS 13 or later, Linux x64): [Windows](https://updates.wcpos.com/electron/download/win32-x64) · [Mac (Apple silicon)](https://updates.wcpos.com/electron/download/darwin-arm64) · [Mac (Intel)](https://updates.wcpos.com/electron/download/darwin-x64) · [Linux (.deb)](https://updates.wcpos.com/electron/download/linux-x64) · [Linux (.rpm)](https://updates.wcpos.com/electron/download/linux-x64-rpm)
+Desktop app (Windows 10 or later, macOS 13 or later, Linux x64): [Windows](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/electron/download/win32-x64) · [Mac (Apple silicon)](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/electron/download/darwin-arm64) · [Mac (Intel)](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/electron/download/darwin-x64) · [Linux (.deb)](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/electron/download/linux-x64) · [Linux (.rpm)](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/electron/download/linux-x64-rpm)
 
-Mobile apps, in beta (iOS and iPadOS 16.4 or later, Android 10 or later): [iPhone and iPad (TestFlight beta)](https://testflight.apple.com/join/JGBdVRrW) · [Android (Google Play beta)](https://play.google.com/apps/testing/com.wcpos.main)
+Mobile apps, in beta (iOS and iPadOS 16.4 or later, Android 10 or later): [iPhone and iPad (TestFlight beta)](https://testflight.apple.com/join/JGBdVRrW) · [Android (Google Play beta)](https://play.google.com/apps/testing/com.openpdv.main)
 
 = Free: a complete till =
 
@@ -56,7 +56,7 @@ Print and get help:
 
 * Receipts. Print or email receipts, gift receipts, invoices, purchase orders and kitchen tickets.
 * Printers. Thermal and cloud printers. See the hardware list below.
-* Help. Press Support and the WCPOS Discord opens inside the POS.
+* Help. Press Support and the Open PDV Discord opens inside the POS.
 
 = Works offline, on every device =
 
@@ -71,9 +71,9 @@ Each device keeps its own copy of the catalogue, customers and open orders. When
 
 Products, orders and customers stay in your own WooCommerce database. There is no second catalogue to keep in step.
 
-* No transaction fees. WCPOS takes no cut of your sales.
+* No transaction fees. Open PDV takes no cut of your sales.
 * No device charges. The free plugin has no per-register or per-device charges.
-* Open source. GPL-3.0, with the code on [GitHub](https://github.com/wcpos).
+* Open source. GPL-3.0, with the code on [GitHub](https://github.com/openpdv).
 
 = Your hardware, your gateways =
 
@@ -88,7 +88,7 @@ The POS comes in over 40 languages and ten themes, and the cart sits on the left
 
 = What Pro adds =
 
-[WCPOS Pro](https://wcpos.com/pro) adds the screens for running the store from the POS, and more ways to pay.
+[Open PDV Pro](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/pro) adds the screens for running the store from the POS, and more ways to pay.
 
 Run the store from the POS:
 
@@ -117,7 +117,7 @@ More registers, stores and extras:
 * Stock per location. Through ATUM Multi-Inventory.
 * Customer display. A second screen in any browser, paired to the till with a code.
 * Extensions. Install, activate and update them from the directory inside the POS.
-* Priority support. On the WCPOS Discord, with your licence.
+* Priority support. On the Open PDV Discord, with your licence.
 
 = Requirements =
 
@@ -130,31 +130,31 @@ More registers, stores and extras:
 
 = Automatic installation =
 1. In WP Admin, go to Plugins > Add New Plugin.
-2. Search for "WCPOS".
+2. Search for "Open PDV".
 3. Click Install Now.
 4. Click Activate.
 
-= Installing WCPOS Pro =
+= Installing Open PDV Pro =
 Pro installs over the free plugin, so you do not remove anything first.
 
-1. Sign in at wcpos.com and open [Downloads](https://wcpos.com/account/downloads).
-2. Download the WCPOS Pro zip file.
+1. Sign in at www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce and open [Downloads](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/account/downloads).
+2. Download the Open PDV Pro zip file.
 3. In WP Admin, go to Plugins > Add New Plugin > Upload Plugin, upload the zip and click Activate.
-4. Copy your licence key from the [Licenses](https://wcpos.com/account/licenses) page.
+4. Copy your licence key from the [Licenses](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/account/licenses) page.
 5. In WP Admin, go to POS > Settings. Under Account, open License, paste the key and press Activate.
 
 Pro contains the free plugin and switches it off. Update the free plugin to its latest version, then you can delete it.
 
 = Manual installation =
-1. Download the WCPOS plugin zip file.
+1. Download the Open PDV plugin zip file.
 2. Unzip it to get the plugin folder.
 3. Upload the folder to `wp-content/plugins` on your server, by FTP or your host's file manager.
-4. In WP Admin, go to Plugins and find WCPOS in the list.
+4. In WP Admin, go to Plugins and find Open PDV in the list.
 5. Click Activate.
 
 == Frequently Asked Questions ==
 
-= Is WCPOS really free? =
+= Is Open PDV really free? =
 
 Yes. The free plugin is a complete till, with no transaction fees and no charge per register or per device.
 
@@ -168,13 +168,13 @@ $129 a year, or $399 once for Lifetime. Each licence covers two sites.
 
 Yearly includes one year of updates and priority support, and it does not renew by itself. When it ends, Pro keeps working and only new updates and priority support stop.
 
-Prices as of November 2026, at [wcpos.com/pro](https://wcpos.com/pro).
+Prices as of November 2026, at [www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/pro](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/pro).
 
 = Is there a Pro trial? =
 
 No. The free plugin is the trial, and every Pro screen in it has a View Demo button.
 
-To try the POS before installing anything, open the demo at [demo.wcpos.com/pos](https://demo.wcpos.com/pos) and sign in with `demo` / `demo`.
+To try the POS before installing anything, open the demo at [demo.www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/pos](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/pos) and sign in with `demo` / `demo`.
 
 = Do I need a second catalogue? =
 
@@ -205,7 +205,7 @@ The till keeps working from what is on the device.
 
 None to start. A device with a browser is enough.
 
-For a counter, use the scanner, printer, cash drawer and card terminal you already have. There is no WCPOS hardware to buy.
+For a counter, use the scanner, printer, cash drawer and card terminal you already have. There is no Open PDV hardware to buy.
 
 * Office printer. HTML templates print through the system print dialog.
 * Cash drawer setup. Turn on Auto-open cash drawer for its printer in Settings > Printing.
@@ -218,45 +218,45 @@ On the free plugin, take the card on your terminal and press Card to record it. 
 
 Pro also lets you turn on your store's other WooCommerce gateways for the POS. You are not tied to one card company.
 
-= What does WCPOS not do? =
+= What does Open PDV not do? =
 
-WCPOS needs a WooCommerce store, and it has no fiscal certification in any country today.
+Open PDV needs a WooCommerce store, and it has no fiscal certification in any country today.
 
-* WooCommerce only. WCPOS sells from a WooCommerce store.
-* No fiscal certification in any country today. Fiscal compliance is the focus of WCPOS 2.1.
+* WooCommerce only. Open PDV sells from a WooCommerce store.
+* No fiscal certification in any country today. Fiscal compliance is the focus of Open PDV 2.1.
 * No kiosk mode for customers to serve themselves.
-* No WCPOS hardware to buy.
+* No Open PDV hardware to buy.
 * No offline-only sales. A sale cannot start and finish entirely offline.
 
-= Upgrading from WCPOS 1.11? =
+= Upgrading from Open PDV 1.11? =
 
 Sync every till first. 2.0 starts a new local database on each device and does not carry over 1.11 sales that have not been sent.
 
-Update the app and the plugin together, because both must be on 2.0. WCPOS 2.0 needs WooCommerce 9.0 or later.
+Update the app and the plugin together, because both must be on 2.0. Open PDV 2.0 needs WooCommerce 9.0 or later.
 
 = Where do I get help? =
 
-Inside the POS. Press Support at the foot of the menu and the WCPOS Discord opens.
+Inside the POS. Press Support at the foot of the menu and the Open PDV Discord opens.
 
-You can also join at [wcpos.com/discord](https://wcpos.com/discord), and the documentation is at [docs.wcpos.com](https://docs.wcpos.com). Pro licences include priority support on Discord.
+You can also join at [www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/discord](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/discord), and the documentation is at [docs.www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce). Pro licences include priority support on Discord.
 
 Licence questions and private matters go by email.
 
-= Is WCPOS open source? =
+= Is Open PDV open source? =
 
-Yes, under GPL-3.0, with the code on [GitHub](https://github.com/wcpos).
+Yes, under GPL-3.0, with the code on [GitHub](https://github.com/openpdv).
 
-Developers get a REST API under `/wcpos/v1/` and `/wcpos/v2/`, and hooks and filters named `wcpos_*`.
+Developers get a REST API under `/wcpos/v1/` and `/wcpos/v2/`, and hooks and filters named `open_pdv_*`.
 
 = What leaves my site? =
 
-WCPOS contacts outside services to load the app, send optional anonymous reports, check a Pro licence and relay cloud printing. Your products, orders and customers stay in your own WooCommerce database.
+Open PDV contacts outside services to load the app, send optional anonymous reports, check a Pro licence and relay cloud printing. Your products, orders and customers stay in your own WooCommerce database.
 
-Besides a cloud print service you set up yourself, and the WCPOS Discord when you press Support, WCPOS sends data outside your site for four reasons.
+Besides a cloud print service you set up yourself, and the Open PDV Discord when you press Support, Open PDV sends data outside your site for four reasons.
 
 To load the app:
 
-* CDN. The POS app loads from cdn.wcpos.com, with jsDelivr as the fallback.
+* CDN. The POS app loads from cdn.www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce, with jsDelivr as the fallback.
 * Signed. The bundle is signed and checked before it runs.
 
 Usage and error reports, only if you opt in:
@@ -273,16 +273,16 @@ Usage and error reports, only if you opt in:
 
 To activate Pro:
 
-* Licence check. Your licence key, site identifier (`site_uuid`) and anonymous identifier (`anon_id`) are checked with wcpos.com.
+* Licence check. Your licence key, site identifier (`site_uuid`) and anonymous identifier (`anon_id`) are checked with www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce.
 
-The WCPOS Cloud Print relay, only if you use it:
+The Open PDV Cloud Print relay, only if you use it:
 
-* Registration. The store registers with cloudprint.wcpos.com the first time someone opens the Cloud Print settings.
+* Registration. The store registers with cloudprint.www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce the first time someone opens the Cloud Print settings.
 * Print jobs. Jobs for relay printers pass through it, receipt contents included.
 * Never opened? A store that never opens Cloud Print never contacts the relay.
-* Opt out. Developers can turn the relay off with the `wcpos_cloud_print_relay_enabled` filter.
+* Opt out. Developers can turn the relay off with the `open_pdv_cloud_print_relay_enabled` filter.
 
-Full details are in the [privacy policy](https://wcpos.com/privacy).
+Full details are in the [privacy policy](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/privacy).
 
 == Screenshots ==
 
@@ -297,7 +297,7 @@ Full details are in the [privacy policy](https://wcpos.com/privacy).
 
 == Changelog ==
 
-Older releases are listed on [GitHub](https://github.com/wcpos/woocommerce-pos/releases).
+Older releases are listed on [GitHub](https://github.com/openpdv/open-pdv-for-woocommerce/releases).
 
 = 2.0.11 - 2026/12/11 =
 
@@ -305,7 +305,7 @@ A sale a till sends again no longer writes its cashier onto an order that is not
 
 * A sale a till sends again no longer writes its cashier and till onto another order, such as a web order or another cashier's sale.
 * The check that stops a refunded order from being re-taxed, added in 2.0.6, now also refuses two kinds of change that got past it.
-* Developers: the start-up functions in woocommerce-pos.php (`wcpos_load_env` and three others) are removed; the `Bootstrap` class replaces them.
+* Developers: the start-up functions in open-pdv-for-woocommerce.php (`open_pdv_load_env` and three others) are removed; the `Bootstrap` class replaces them.
 
 = 2.0.10 - 2026/12/09 =
 
@@ -323,9 +323,9 @@ A card reader tip is judged by the tips setting the payment started with, and a 
 * After a card payment is declined, the next payment on that order no longer fails with "order changed".
 * With WooCommerce's order data caching on, a payment correction retried after a register closes is no longer counted twice in its figures.
 * A register session left open for a long time shows its figures again instead of failing with an out-of-memory error.
-* If an error interrupts the database update after a WCPOS update, it is logged and tried again instead of being left half done.
+* If an error interrupts the database update after a Open PDV update, it is logged and tried again instead of being left half done.
 * Developers: the code for the legacy register, closure and cash movement tables (`Legacy_Tables`) is removed; no released version creates them.
-* Also fixes reprint marks, receipt fonts, page caching on some subfolder sites, overlapping payments and PHP 8.5 notices; the full list is on [GitHub](https://github.com/wcpos/woocommerce-pos/releases/tag/v2.0.9).
+* Also fixes reprint marks, receipt fonts, page caching on some subfolder sites, overlapping payments and PHP 8.5 notices; the full list is on [GitHub](https://github.com/openpdv/open-pdv-for-woocommerce/releases/tag/v2.0.9).
 
 = 2.0.8 - 2026/12/04 =
 
@@ -345,25 +345,25 @@ Extensions can now stop a payment before the till takes it, and a stopped card p
 
 = 2.0.0 - 2026/11/09 =
 
-WCPOS 2.0 gives the POS its own checkout, with cash, split payments and card readers (Pro) at the till, and the till keeps taking cash when the connection drops.
+Open PDV 2.0 gives the POS its own checkout, with cash, split payments and card readers (Pro) at the till, and the till keeps taking cash when the connection drops.
 
-It is a major update with an entirely new interface: [what's new](https://docs.wcpos.com/getting-started/whats-new). Cashiers will need time to learn it, so update when you have time, not during a busy shift.
+It is a major update with an entirely new interface: [what's new](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/getting-started/whats-new). Cashiers will need time to learn it, so update when you have time, not during a busy shift.
 
 Sync every till before you upgrade: 2.0 starts a new local database and does not carry over unsent 1.11 sales. Rolling back to 1.11 also starts empty, so sync before you roll back too.
 
-The app and the plugin must both be on 2.0; a 1.11 app asks for an update when it meets a 2.0 plugin. WCPOS 2.0 needs WooCommerce 9.0 or later.
+The app and the plugin must both be on 2.0; a 1.11 app asks for an update when it meets a 2.0 plugin. Open PDV 2.0 needs WooCommerce 9.0 or later.
 
 * Checkout opens beside the cart, and cash taken there lands in the register's count; card and other manual payment methods stay on the Legacy tab.
 * Registers track the opening float, cash in and out, and the count at close; Free includes one register, and more registers need Pro.
 * The cashier who opened a register session cannot approve its cash difference.
 * POS Only products are hidden from the online shop; products already marked POS Only are changed once at upgrade.
-* The experimental magnetic card reader is removed, and card terminal extensions (Stripe, SumUp and the others) need WCPOS Pro from 2.0.
-* Developers: hooks are renamed `wcpos_*` (the old names still fire, deprecated) and the 1.x compatibility shims are removed.
-* Also new: a Reports screen, saved closing reports and a customer display (Pro); the full list is on [GitHub](https://github.com/wcpos/woocommerce-pos/releases/tag/v2.0.0).
+* The experimental magnetic card reader is removed, and card terminal extensions (Stripe, SumUp and the others) need Open PDV Pro from 2.0.
+* Developers: hooks are renamed `open_pdv_*` (the old names still fire, deprecated) and the 1.x compatibility shims are removed.
+* Also new: a Reports screen, saved closing reports and a customer display (Pro); the full list is on [GitHub](https://github.com/openpdv/open-pdv-for-woocommerce/releases/tag/v2.0.0).
 
-For testers coming from the 2.0 beta 3: a sale, refund or payment change saved while a register is closing is never lost from the books. Other beta fixes are on [GitHub](https://github.com/wcpos/woocommerce-pos/releases/tag/v2.0.0).
+For testers coming from the 2.0 beta 3: a sale, refund or payment change saved while a register is closing is never lost from the books. Other beta fixes are on [GitHub](https://github.com/openpdv/open-pdv-for-woocommerce/releases/tag/v2.0.0).
 
 == Upgrade Notice ==
 
 = 2.0.11 =
-Coming from 1.11? WCPOS 2.0 is a major update with a new interface: update when you have time, not during a busy shift. Sync every till first: unsent 1.11 sales do not carry over. The app must be on 2.0 too, and 2.0 needs WooCommerce 9.0 or later. https://docs.wcpos.com/getting-started/whats-new
+Coming from 1.11? Open PDV 2.0 is a major update with a new interface: update when you have time, not during a busy shift. Sync every till first: unsent 1.11 sales do not carry over. The app must be on 2.0 too, and 2.0 needs WooCommerce 9.0 or later. https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/getting-started/whats-new

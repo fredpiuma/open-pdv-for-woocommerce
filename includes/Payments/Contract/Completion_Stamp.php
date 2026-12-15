@@ -2,17 +2,17 @@
 /**
  * Writes the completion history of a sale.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Fiscal_Record_Store;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
+use OpenPDV\Logger;
+use OpenPDV\Services\Fiscal_Record_Store;
+use OpenPDV\Services\Order_Meta_Store;
 
 /**
  * Appends one entry to `_wcpos_completions` each time the server completes a sale at a
@@ -53,7 +53,7 @@ final class Completion_Stamp {
 			if ( $into && ! in_array( (string) $from, $completed, true ) ) {
 				// The ledger's own write, and a submit's dispatch (its final write), complete in their own S3. Elsewhere only
 				// a sale with a register origin completes: a sent submit's stamp, a captured row, a POS order's order-pay window.
-				$origin = null !== Attempts::of( $order )->awaiting() || self::captured_ids( $order ) || ( Webview_Passthrough::is_paying( $id ) && wcpos_is_pos_order( $order ) );
+				$origin = null !== Attempts::of( $order )->awaiting() || self::captured_ids( $order ) || ( Webview_Passthrough::is_paying( $id ) && open_pdv_is_pos_order( $order ) );
 				if ( $origin && ! Ledger::is_writing( $id ) && ! Gateway_Submission::is_submitting( $id ) ) {
 					self::defer( $id, Webview_Passthrough::is_paying( $id ) );
 				}
@@ -63,7 +63,7 @@ final class Completion_Stamp {
 				self::reopen( $order );
 			}
 		} catch ( \Throwable $error ) {
-			Logger::error( sprintf( 'WCPOS completion observer failed on order #%d: %s', (int) $id, $error->getMessage() ), array( 'order_id' => (int) $id ) );
+			Logger::error( sprintf( 'Open PDV completion observer failed on order #%d: %s', (int) $id, $error->getMessage() ), array( 'order_id' => (int) $id ) );
 		}
 	}
 
@@ -95,7 +95,7 @@ final class Completion_Stamp {
 					);
 				}
 			},
-			__( 'Recording the completion', 'woocommerce-pos' ),
+			__( 'Recording the completion', 'open-pdv-for-woocommerce' ),
 			true
 		);
 	}
@@ -107,7 +107,7 @@ final class Completion_Stamp {
 
 	/**
 	 * The standing completion, appended as completion n+1 when none stands (A1): its entry, its time and, once
-	 * stored and read back (A3), `wcpos_sale_completed` under the order lock (A4). The caller decided that the
+	 * stored and read back (A3), `open_pdv_sale_completed` under the order lock (A4). The caller decided that the
 	 * sale completed (A5); S3 is the only production caller. The awaiting stamp goes in S3's cleanup.
 	 *
 	 * @param WC_Order          $order  Order object.
@@ -118,7 +118,7 @@ final class Completion_Stamp {
 		$id   = $order->get_id();
 		$lock = Order_Lock::instance();
 		if ( ! $lock->acquire( $id ) ) {
-			throw Ledger_Persistence_Exception::at( 'completion', 'WCPOS completion could not take the order lock.' );
+			throw Ledger_Persistence_Exception::at( 'completion', 'Open PDV completion could not take the order lock.' );
 		}
 		try {
 			$fresh    = Order_Meta_Store::fresh( $id );
@@ -149,8 +149,8 @@ final class Completion_Stamp {
 			$history[] = $entry;
 			if ( ! self::persist( $fresh, $history, $entry['at_gmt'] ) ) {
 				/* translators: %d: completion number. */
-				self::failed( $fresh, sprintf( __( 'WCPOS: completion %d could not be recorded; reconcile manually.', 'woocommerce-pos' ), $n ) );
-				throw Ledger_Persistence_Exception::at( 'completion', esc_html( sprintf( 'WCPOS completion %d was not persisted.', $n ) ) );
+				self::failed( $fresh, sprintf( __( 'Open PDV: completion %d could not be recorded; reconcile manually.', 'open-pdv-for-woocommerce' ), $n ) );
+				throw Ledger_Persistence_Exception::at( 'completion', esc_html( sprintf( 'Open PDV completion %d was not persisted.', $n ) ) );
 			}
 			// Fired under the order lock, so no other writer edits the sale before its record is built.
 			try {
@@ -161,9 +161,9 @@ final class Completion_Stamp {
 				 * @param WC_Order $order Order, read after the entry was stored.
 				 * @param int      $n     Completion number.
 				 */
-				do_action( 'wcpos_sale_completed', $fresh, $n );
+				do_action( 'open_pdv_sale_completed', $fresh, $n );
 			} catch ( \Throwable $error ) {
-				Logger::error( sprintf( 'WCPOS completion %d listener failed on order #%d: %s', $n, $id, $error->getMessage() ), array( 'order_id' => $id ) );
+				Logger::error( sprintf( 'Open PDV completion %d listener failed on order #%d: %s', $n, $id, $error->getMessage() ), array( 'order_id' => $id ) );
 			}
 			return $entry;
 		} finally {
@@ -184,7 +184,7 @@ final class Completion_Stamp {
 		$id   = $order->get_id();
 		$lock = Order_Lock::instance();
 		if ( ! $lock->acquire( $id ) ) {
-			self::failed( $order, __( 'WCPOS: the reopen could not be recorded on the completion history; reconcile manually.', 'woocommerce-pos' ) );
+			self::failed( $order, __( 'Open PDV: the reopen could not be recorded on the completion history; reconcile manually.', 'open-pdv-for-woocommerce' ) );
 			return;
 		}
 		try {
@@ -209,7 +209,7 @@ final class Completion_Stamp {
 			$fresh->delete_meta_data( '_wcpos_sale_day' );
 			$fresh->delete_meta_data( '_wcpos_sale_day_at' );
 			if ( ! self::persist( $fresh, $history, null ) ) {
-				self::failed( $fresh, __( 'WCPOS: the reopen could not be recorded on the completion history; reconcile manually.', 'woocommerce-pos' ) );
+				self::failed( $fresh, __( 'Open PDV: the reopen could not be recorded on the completion history; reconcile manually.', 'open-pdv-for-woocommerce' ) );
 			}
 		} finally {
 			$lock->release( $id );
@@ -223,7 +223,7 @@ final class Completion_Stamp {
 	 */
 	private static function legacy_candidate( WC_Order $order ): bool {
 		return null !== $order->get_date_paid( 'edit' )
-			&& ( wcpos_is_pos_order( $order ) || self::captured_ids( $order ) || ( new Fiscal_Record_Store() )->find_sale( $order->get_id() ) );
+			&& ( open_pdv_is_pos_order( $order ) || self::captured_ids( $order ) || ( new Fiscal_Record_Store() )->find_sale( $order->get_id() ) );
 	}
 
 	/**
@@ -311,7 +311,7 @@ final class Completion_Stamp {
 	 * @param int $id Order ID.
 	 */
 	private static function fresh( int $id ): ?WC_Order {
-		\WCPOS\WooCommercePOS\Services\Order_Meta_Store::forget_datastore_cache( $id );
+		\OpenPDV\Services\Order_Meta_Store::forget_datastore_cache( $id );
 		$order = wc_get_order( $id );
 		if ( ! $order instanceof WC_Order ) {
 			return null;
@@ -353,7 +353,7 @@ final class Completion_Stamp {
 		try {
 			$order->add_order_note( $message );
 		} catch ( \Throwable $error ) {
-			Logger::error( sprintf( 'WCPOS could not add the completion note on order #%d: %s', $order->get_id(), $error->getMessage() ) );
+			Logger::error( sprintf( 'Open PDV could not add the completion note on order #%d: %s', $order->get_id(), $error->getMessage() ) );
 		}
 	}
 }

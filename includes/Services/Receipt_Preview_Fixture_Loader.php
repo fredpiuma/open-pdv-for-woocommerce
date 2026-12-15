@@ -2,13 +2,13 @@
 /**
  * Receipt preview JSON fixture loader.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use const WCPOS\WooCommercePOS\PLUGIN_PATH;
-use const WCPOS\WooCommercePOS\PLUGIN_URL;
+use const OpenPDV\PLUGIN_PATH;
+use const OpenPDV\PLUGIN_URL;
 
 /**
  * Loads controlled JSON fixture profiles for receipt gallery previews.

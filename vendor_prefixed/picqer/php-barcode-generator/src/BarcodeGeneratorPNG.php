@@ -1,11 +1,11 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode;
+namespace OpenPDV\Vendor\Picqer\Barcode;
 
 use Imagick;
 use imagickdraw;
 use imagickpixel;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\BarcodeException;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\BarcodeException;
 class BarcodeGeneratorPNG extends BarcodeGenerator
 {
     protected $useImagick = \true;

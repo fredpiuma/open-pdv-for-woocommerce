@@ -8,7 +8,7 @@
  * @copyright    2023 smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Output;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Output;
 
 use function array_map, implode, is_string, max, min, sprintf;
 /**

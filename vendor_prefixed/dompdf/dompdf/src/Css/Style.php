@@ -5,23 +5,23 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Css;
+namespace OpenPDV\Vendor\Dompdf\Css;
 
-use WCPOS\Vendor\Dompdf\Adapter\CPDF;
-use WCPOS\Vendor\Dompdf\Css\Content\Attr;
-use WCPOS\Vendor\Dompdf\Css\Content\CloseQuote;
-use WCPOS\Vendor\Dompdf\Css\Content\ContentPart;
-use WCPOS\Vendor\Dompdf\Css\Content\Counter;
-use WCPOS\Vendor\Dompdf\Css\Content\Counters;
-use WCPOS\Vendor\Dompdf\Css\Content\NoCloseQuote;
-use WCPOS\Vendor\Dompdf\Css\Content\NoOpenQuote;
-use WCPOS\Vendor\Dompdf\Css\Content\OpenQuote;
-use WCPOS\Vendor\Dompdf\Css\Content\StringPart;
-use WCPOS\Vendor\Dompdf\Css\Content\Url;
-use WCPOS\Vendor\Dompdf\Exception;
-use WCPOS\Vendor\Dompdf\FontMetrics;
-use WCPOS\Vendor\Dompdf\Frame;
-use WCPOS\Vendor\Dompdf\Helpers;
+use OpenPDV\Vendor\Dompdf\Adapter\CPDF;
+use OpenPDV\Vendor\Dompdf\Css\Content\Attr;
+use OpenPDV\Vendor\Dompdf\Css\Content\CloseQuote;
+use OpenPDV\Vendor\Dompdf\Css\Content\ContentPart;
+use OpenPDV\Vendor\Dompdf\Css\Content\Counter;
+use OpenPDV\Vendor\Dompdf\Css\Content\Counters;
+use OpenPDV\Vendor\Dompdf\Css\Content\NoCloseQuote;
+use OpenPDV\Vendor\Dompdf\Css\Content\NoOpenQuote;
+use OpenPDV\Vendor\Dompdf\Css\Content\OpenQuote;
+use OpenPDV\Vendor\Dompdf\Css\Content\StringPart;
+use OpenPDV\Vendor\Dompdf\Css\Content\Url;
+use OpenPDV\Vendor\Dompdf\Exception;
+use OpenPDV\Vendor\Dompdf\FontMetrics;
+use OpenPDV\Vendor\Dompdf\Frame;
+use OpenPDV\Vendor\Dompdf\Helpers;
 /**
  * Represents CSS properties.
  *

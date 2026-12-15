@@ -2,10 +2,10 @@
 /**
  * One money command as the till sent it.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -60,7 +60,7 @@ final class Money_Command {
 	 *
 	 * @param string          $kind    Command kind.
 	 * @param WP_REST_Request $request Request.
-	 * @return self|null|WP_Error 400 `rest_invalid_param` for a bad command id, 428 `wcpos_revision_required`.
+	 * @return self|null|WP_Error 400 `rest_invalid_param` for a bad command id, 428 `open_pdv_revision_required`.
 	 */
 	public static function parse( string $kind, WP_REST_Request $request ) {
 		$params = $request->get_json_params();
@@ -69,11 +69,11 @@ final class Money_Command {
 		$record = 'record' === $kind;
 		$id     = $record ? ( $params['payment']['id'] ?? null ) : ( $params['command_id'] ?? null );
 		if ( ! $record && ( ! is_string( $id ) || ! wp_is_uuid( strtolower( $id ) ) ) ) {
-			return new WP_Error( 'rest_invalid_param', __( 'Command ID must be a UUID.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new WP_Error( 'rest_invalid_param', __( 'Command ID must be a UUID.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 		$revision = $params['revision'] ?? null;
 		if ( ! is_string( $revision ) || '' === $revision ) {
-			return new WP_Error( 'wcpos_revision_required', __( 'A payment command needs the order revision it was built against.', 'woocommerce-pos' ), array( 'status' => 428 ) );
+			return new WP_Error( 'open_pdv_revision_required', __( 'A payment command needs the order revision it was built against.', 'open-pdv-for-woocommerce' ), array( 'status' => 428 ) );
 		}
 		if ( ! is_string( $id ) ) {
 			return null;

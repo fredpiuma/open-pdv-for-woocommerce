@@ -1,11 +1,11 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\BarcodeBar;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\InvalidCharacterException;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\InvalidLengthException;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\BarcodeBar;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\InvalidCharacterException;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\InvalidLengthException;
 /*
  * CODE 39 - ANSI MH10.8M-1983 - USD-3 - 3 of 9.
  * General-purpose code in very wide use world-wide

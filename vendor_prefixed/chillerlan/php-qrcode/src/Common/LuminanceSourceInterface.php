@@ -8,7 +8,7 @@
  * @copyright    2021 smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Common;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Common;
 
 /**
  */

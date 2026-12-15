@@ -14,16 +14,16 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Thermal;
+namespace OpenPDV\Templates\Thermal;
 
 use InvalidArgumentException;
 use Mustache\Engine as Mustache_Engine;
-use WCPOS\WooCommercePOS\Services\Receipt_Data_Builder;
-use WCPOS\WooCommercePOS\Services\Receipt_Money_Formatter;
+use OpenPDV\Services\Receipt_Data_Builder;
+use OpenPDV\Services\Receipt_Money_Formatter;
 use WC_Abstract_Order;
 
 /**

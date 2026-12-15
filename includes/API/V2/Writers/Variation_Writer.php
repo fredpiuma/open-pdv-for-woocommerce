@@ -2,17 +2,17 @@
 /**
  * Variation collection writer.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Writers
+ * @package OpenPDV\API\V2\Writers
  */
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Lifecycle docblocks are intentionally concise.
 
-namespace WCPOS\WooCommercePOS\API\V2\Writers;
+namespace OpenPDV\API\V2\Writers;
 
 use WC_Product;
 use WC_Product_Variation;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
-use WCPOS\WooCommercePOS\Sync\Product_Serializer;
+use OpenPDV\Sync\Pos_Uuid;
+use OpenPDV\Sync\Product_Serializer;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;

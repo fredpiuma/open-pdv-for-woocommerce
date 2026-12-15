@@ -6,11 +6,11 @@
  *
  * @author    Paul Kilmurray <paul@kilbot.com>
  *
- * @see      http://wcpos.com
- * @package   WooCommercePOS
+ * @see      https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package   OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 /**
  * Fired during plugin deactivation.
@@ -55,17 +55,17 @@ class Deactivator {
 		// POS Only products carry a forced WooCommerce catalog visibility
 		// (#1862); give them their own value back so nothing plugin-managed
 		// outlives the plugin. Activation re-applies it.
-		( new \WCPOS\WooCommercePOS\Catalog_Visibility() )->restore_all();
+		( new \OpenPDV\Catalog_Visibility() )->restore_all();
 
 		// remove pos capabilities.
 		$this->remove_pos_capability();
 
 		// stop the print-job retention purge.
-		wp_clear_scheduled_hook( \WCPOS\WooCommercePOS\Services\Print_Job_Service::PURGE_HOOK );
+		wp_clear_scheduled_hook( \OpenPDV\Services\Print_Job_Service::PURGE_HOOK );
 
 		// stop the journal retention purge.
-		wp_clear_scheduled_hook( \WCPOS\WooCommercePOS\Sync\Sync_Journal_Purge::PURGE_HOOK );
-		wp_clear_scheduled_hook( \WCPOS\WooCommercePOS\Payments\Contract\Payments_Sweeper::HOOK );
+		wp_clear_scheduled_hook( \OpenPDV\Sync\Sync_Journal_Purge::PURGE_HOOK );
+		wp_clear_scheduled_hook( \OpenPDV\Payments\Contract\Payments_Sweeper::HOOK );
 
 		// remove pos rewrite rule.
 		flush_rewrite_rules( false ); // false will not overwrite .htaccess.
@@ -94,7 +94,7 @@ class Deactivator {
 	 */
 	private static function remove_pos_capability(): void {
 		$roles = array( 'administrator', 'shop_manager', 'cashier' );
-		$caps  = array( 'manage_woocommerce_pos', 'access_woocommerce_pos' );
+		$caps  = array( 'manage_woocommerce_pos', 'access_open_pdv' );
 		foreach ( $roles as $slug ) {
 			$role = get_role( $slug );
 			if ( $role ) {

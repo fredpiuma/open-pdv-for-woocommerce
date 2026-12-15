@@ -2,12 +2,12 @@
 /**
  * Creates cloud print jobs from WooCommerce order events.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /**
  * Cloud_Print_Trigger_Service class.
@@ -24,7 +24,7 @@ class Cloud_Print_Trigger_Service {
 	 *
 	 * @var string
 	 */
-	const OPTION = 'woocommerce_pos_settings_cloud_print';
+	const OPTION = 'open_pdv_settings_cloud_print';
 
 	/**
 	 * Seconds before an abandoned assignment lock may be reclaimed.
@@ -46,7 +46,7 @@ class Cloud_Print_Trigger_Service {
 	/**
 	 * Order ids whose woocommerce_payment_complete fired this request.
 	 *
-	 * The payment event is the authoritative "paid" signal: WCPOS routes
+	 * The payment event is the authoritative "paid" signal: Open PDV routes
 	 * payment_complete() to a merchant-configured per-gateway status (see
 	 * Orders::payment_complete_order_status), which may not be one of
 	 * wc_get_is_paid_statuses() — e.g. on-hold for account sales.
@@ -262,7 +262,7 @@ class Cloud_Print_Trigger_Service {
 	 * @param string $trigger     Normalized trigger.
 	 */
 	private static function fired_meta_key( string $printer_id, string $template_id, string $trigger ): string {
-		return '_wcpos_cp_fired_' . md5( $printer_id . "\0" . $template_id . "\0" . $trigger );
+		return '_open_pdv_cp_fired_' . md5( $printer_id . "\0" . $template_id . "\0" . $trigger );
 	}
 
 	/**
@@ -286,8 +286,8 @@ class Cloud_Print_Trigger_Service {
 		 * @param array     $assignments Global assignments.
 		 * @param \WC_Order $order       The order being processed.
 		 */
-		$assignments = apply_filters( 'wcpos_cloud_print_assignments', $assignments, $order );
-		$assignments = apply_filters_deprecated( 'woocommerce_pos_cloud_print_assignments', array( $assignments, $order ), '2.0.0', 'wcpos_cloud_print_assignments' );
+		$assignments = apply_filters( 'open_pdv_cloud_print_assignments', $assignments, $order );
+		$assignments = apply_filters_deprecated( 'open_pdv_cloud_print_assignments', array( $assignments, $order ), '2.0.0', 'open_pdv_cloud_print_assignments' );
 		if ( ! \is_array( $assignments ) ) {
 			$assignments = array();
 		}
@@ -296,7 +296,7 @@ class Cloud_Print_Trigger_Service {
 			return;
 		}
 
-		$is_pos = 'woocommerce-pos' === $order->get_created_via();
+		$is_pos = 'open-pdv-for-woocommerce' === $order->get_created_via();
 
 		foreach ( $assignments as $assignment ) {
 			if ( empty( $assignment['printer_id'] ) || empty( $assignment['template_id'] ) ) {
@@ -313,13 +313,13 @@ class Cloud_Print_Trigger_Service {
 			$printer_id  = (string) $assignment['printer_id'];
 			$template_id = (string) $assignment['template_id'];
 			$order_id    = $order->get_id();
-			$lock        = 'wcpos_cloud_print_assignment_lock_' . md5( $order_id . "\0" . $printer_id . "\0" . $template_id );
+			$lock        = 'open_pdv_cloud_print_assignment_lock_' . md5( $order_id . "\0" . $printer_id . "\0" . $template_id );
 			if ( ! $this->acquire_assignment_lock( $lock ) ) {
 				continue;
 			}
 			try {
 				// Not a duplicate of the Settings Section's clamp: this one guards
-				// the output of the wcpos_cloud_print_assignments filter,
+				// the output of the open_pdv_cloud_print_assignments filter,
 				// which Pro substitutes rows into (Cloud_Print_Per_Outlet). Rows
 				// that arrive through the filter never passed the section's
 				// sanitizer, so an extension can hand us copies: 999. Keep it.

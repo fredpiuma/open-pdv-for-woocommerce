@@ -2,10 +2,10 @@
 /**
  * POS payment gateway adapter interface.
  *
- * @package WCPOS\WooCommercePOS\Payments
+ * @package OpenPDV\Payments
  */
 
-namespace WCPOS\WooCommercePOS\Payments;
+namespace OpenPDV\Payments;
 
 \defined( 'ABSPATH' ) || die;
 

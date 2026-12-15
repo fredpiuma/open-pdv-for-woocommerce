@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS;
+namespace OpenPDV\Vendor\Sabberworm\CSS;
 
 /**
  * Represents any entity in the CSS that is encapsulated by a class.

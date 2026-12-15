@@ -43,17 +43,17 @@ export interface ComboboxProps {
 }
 
 const TRIGGER_CLASSES =
-	'wcpos:relative wcpos:flex wcpos:w-full wcpos:items-center wcpos:rounded-md wcpos:border wcpos:border-gray-300 wcpos:bg-white wcpos:text-sm wcpos:shadow-xs wcpos:transition-colors wcpos:duration-150 wcpos:focus-within:border-wp-admin-theme-color wcpos:focus-within:ring-2 wcpos:focus-within:ring-wp-admin-theme-color';
+	'openpdv:relative openpdv:flex openpdv:w-full openpdv:items-center openpdv:rounded-md openpdv:border openpdv:border-gray-300 openpdv:bg-white openpdv:text-sm openpdv:shadow-xs openpdv:transition-colors openpdv:duration-150 openpdv:focus-within:border-wp-admin-theme-color openpdv:focus-within:ring-2 openpdv:focus-within:ring-wp-admin-theme-color';
 
-const TRIGGER_DISABLED_CLASSES = 'wcpos:bg-gray-50 wcpos:text-gray-500 wcpos:cursor-not-allowed';
+const TRIGGER_DISABLED_CLASSES = 'openpdv:bg-gray-50 openpdv:text-gray-500 openpdv:cursor-not-allowed';
 
 // Inherits font-size/family/color from the trigger so callers can restyle via
-// className (e.g. wcpos:font-mono wcpos:text-xs for the tax-id override field).
+// className (e.g. openpdv:font-mono openpdv:text-xs for the tax-id override field).
 const INPUT_CLASSES =
-	'wcpos:block wcpos:w-full wcpos:flex-1 wcpos:border-0 wcpos:bg-transparent wcpos:px-2.5 wcpos:py-1.5 wcpos:pr-0 wcpos:text-inherit wcpos:focus:outline-none wcpos:focus:ring-0';
+	'openpdv:block openpdv:w-full openpdv:flex-1 openpdv:border-0 openpdv:bg-transparent openpdv:px-2.5 openpdv:py-1.5 openpdv:pr-0 openpdv:text-inherit openpdv:focus:outline-none openpdv:focus:ring-0';
 
 const CHEVRON_BUTTON_CLASSES =
-	'wcpos:flex wcpos:h-full wcpos:items-center wcpos:px-1.5 wcpos:text-gray-400 wcpos:hover:text-gray-600 wcpos:focus:outline-none wcpos:disabled:cursor-not-allowed wcpos:disabled:hover:text-gray-400';
+	'openpdv:flex openpdv:h-full openpdv:items-center openpdv:px-1.5 openpdv:text-gray-400 openpdv:hover:text-gray-600 openpdv:focus:outline-none openpdv:disabled:cursor-not-allowed openpdv:disabled:hover:text-gray-400';
 
 function normalize(text: string): string {
 	return text.toLowerCase();
@@ -389,7 +389,7 @@ export function Combobox({
 					className={CHEVRON_BUTTON_CLASSES}
 				>
 					<svg
-						className="wcpos:h-4 wcpos:w-4"
+						className="openpdv:h-4 openpdv:w-4"
 						viewBox="0 0 20 20"
 						fill="currentColor"
 						aria-hidden="true"
@@ -406,7 +406,7 @@ export function Combobox({
 				ReactDOM.createPortal(
 					<div
 						ref={popoverRef}
-						className="wcpos:fixed wcpos:z-[99999] wcpos:rounded-md wcpos:border wcpos:border-gray-200 wcpos:bg-white wcpos:shadow-lg"
+						className="openpdv:fixed openpdv:z-[99999] openpdv:rounded-md openpdv:border openpdv:border-gray-200 openpdv:bg-white openpdv:shadow-lg"
 						style={{ top: coords.top, left: coords.left, width: coords.width }}
 					>
 						<ul
@@ -414,19 +414,19 @@ export function Combobox({
 							id={listboxId}
 							role="listbox"
 							aria-label={ariaLabel}
-							className="wcpos:m-0 wcpos:max-h-60 wcpos:list-none wcpos:overflow-auto wcpos:p-1"
+							className="openpdv:m-0 openpdv:max-h-60 openpdv:list-none openpdv:overflow-auto openpdv:p-1"
 						>
 							{loading ? (
 								<li
 									role="presentation"
-									className="wcpos:px-2 wcpos:py-2 wcpos:text-sm wcpos:text-gray-500"
+									className="openpdv:px-2 openpdv:py-2 openpdv:text-sm openpdv:text-gray-500"
 								>
 									{loadingLabel ?? 'Loading…'}
 								</li>
 							) : filteredOptions.length === 0 ? (
 								<li
 									role="presentation"
-									className="wcpos:px-2 wcpos:py-2 wcpos:text-sm wcpos:text-gray-500"
+									className="openpdv:px-2 openpdv:py-2 openpdv:text-sm openpdv:text-gray-500"
 								>
 									{noResultsLabel ?? 'No results'}
 								</li>
@@ -445,13 +445,13 @@ export function Combobox({
 											onMouseEnter={() => setActiveIndex(index)}
 											onClick={() => commitOption(option)}
 											className={classNames(
-												'wcpos:flex wcpos:cursor-pointer wcpos:items-center wcpos:rounded wcpos:px-2 wcpos:py-1 wcpos:text-sm',
-												option.isCreate ? 'wcpos:text-wp-admin-theme-color' : 'wcpos:text-gray-700',
-												isActive && 'wcpos:bg-gray-100',
-												isSelected && 'wcpos:font-medium'
+												'openpdv:flex openpdv:cursor-pointer openpdv:items-center openpdv:rounded openpdv:px-2 openpdv:py-1 openpdv:text-sm',
+												option.isCreate ? 'openpdv:text-wp-admin-theme-color' : 'openpdv:text-gray-700',
+												isActive && 'openpdv:bg-gray-100',
+												isSelected && 'openpdv:font-medium'
 											)}
 										>
-											<span className="wcpos:truncate">{option.label}</span>
+											<span className="openpdv:truncate">{option.label}</span>
 										</li>
 									);
 								})

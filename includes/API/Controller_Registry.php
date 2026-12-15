@@ -1,13 +1,13 @@
 <?php
 /**
- * WCPOS REST controller registry.
+ * Open PDV REST controller registry.
  *
- * @package WCPOS\WooCommercePOS\API
+ * @package OpenPDV\API
  */
 
-namespace WCPOS\WooCommercePOS\API;
+namespace OpenPDV\API;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /**
  * Owns both controller maps, their instances, route attribution and classification merge.
@@ -32,7 +32,7 @@ final class Controller_Registry {
 
 	/**
 	 * Gate exemptions for a filtered replacement of these three services that
-	 * predates `wcpos_route_classifications()` (the gate carried them itself
+	 * predates `open_pdv_route_classifications()` (the gate carried them itself
 	 * before 1.10.0). Applied under whichever lane the replacement registers on,
 	 * so a legacy auth replacement that now reaches wcpos/v2 keeps anonymous
 	 * login there too. Not a list to extend: a service declares its own.
@@ -62,16 +62,16 @@ final class Controller_Registry {
 	/**
 	 * Get the filtered v1 controller map.
 	 *
-	 * @return array<string, class-string> The v1 map after wcpos_rest_api_controllers.
+	 * @return array<string, class-string> The v1 map after open_pdv_rest_api_controllers.
 	 */
 	public static function v1_map(): array {
 		/**
-		 * Filter the list of controller classes used in the WCPOS REST API.
+		 * Filter the list of controller classes used in the Open PDV REST API.
 		 *
 		 * This filter allows customizing or extending the set of controller classes that handle
-		 * REST API routes for the WCPOS. By filtering these controllers, plugins can
+		 * REST API routes for the Open PDV. By filtering these controllers, plugins can
 		 * modify existing endpoints or add new controllers for additional functionality.
-		 * Core legacy controllers use their versioned WCPOS\WooCommercePOS\API\V1 FQCNs.
+		 * Core legacy controllers use their versioned OpenPDV\API\V1 FQCNs.
 		 *
 		 * @since 1.5.0
 		 *
@@ -90,8 +90,8 @@ final class Controller_Registry {
 		 *                           - 'tax_classes'           => Fully qualified name of the class handling tax classes.
 		 *                           - 'order_statuses'        => Fully qualified name of the class handling order statuses.
 		 */
-		$filtered = apply_filters( 'wcpos_rest_api_controllers', self::core_v1_map() );
-		return apply_filters_deprecated( 'woocommerce_pos_rest_api_controllers', array( $filtered ), '2.0.0', 'wcpos_rest_api_controllers' );
+		$filtered = apply_filters( 'open_pdv_rest_api_controllers', self::core_v1_map() );
+		return apply_filters_deprecated( 'open_pdv_rest_api_controllers', array( $filtered ), '2.0.0', 'open_pdv_rest_api_controllers' );
 	}
 
 	/**
@@ -101,7 +101,7 @@ final class Controller_Registry {
 	 */
 	public static function core_v1_map(): array {
 		return array(
-			// WCPOS rest api controllers.
+			// Open PDV rest api controllers.
 			'auth'                  => V1\Auth::class,
 			'settings'              => V1\Settings::class,
 			'cashier'               => V1\Cashier::class,
@@ -170,8 +170,8 @@ final class Controller_Registry {
 		 *
 		 * @param array $controllers Associative array of v2 service controller class names.
 		 */
-		$filtered = apply_filters( 'wcpos_rest_api_v2_controllers', $map );
-		return apply_filters_deprecated( 'woocommerce_pos_rest_api_v2_controllers', array( $filtered ), '2.0.0', 'wcpos_rest_api_v2_controllers' );
+		$filtered = apply_filters( 'open_pdv_rest_api_v2_controllers', $map );
+		return apply_filters_deprecated( 'open_pdv_rest_api_v2_controllers', array( $filtered ), '2.0.0', 'open_pdv_rest_api_v2_controllers' );
 	}
 
 	/**
@@ -252,8 +252,8 @@ final class Controller_Registry {
 			$routes[]               = $route;
 		}
 
-		if ( method_exists( $controller, 'wcpos_route_classifications' ) ) {
-			$classifier->merge( $controller->wcpos_route_classifications() );
+		if ( method_exists( $controller, 'open_pdv_route_classifications' ) ) {
+			$classifier->merge( $controller->open_pdv_route_classifications() );
 		} elseif ( isset( self::LEGACY_CLASSIFICATIONS[ $key ] ) ) {
 			$classifier->merge( self::legacy_classifications( $key, $lane ) );
 		}
@@ -322,7 +322,7 @@ final class Controller_Registry {
 	 * Find the controller that registered a route.
 	 *
 	 * @param string $route Route pattern.
-	 * @return object|null Controller, or null when no WCPOS controller registered it.
+	 * @return object|null Controller, or null when no Open PDV controller registered it.
 	 */
 	public function controller_for_route( string $route ): ?object {
 		$key = $this->routes()[ $route ] ?? null;
@@ -430,7 +430,7 @@ final class Controller_Registry {
 			// decided it and PHP refuses the write even from inside the class.
 			// Left alone it registers where its own register_routes() says, as it
 			// did before the map was derived; rethrowing would abort rest_api_init
-			// and take every WCPOS route with it. The bound closure does nothing
+			// and take every Open PDV route with it. The bound closure does nothing
 			// else, so there is no other Error this can swallow.
 			Logger::log( 'wcpos/v2 promotion left ' . \get_class( $controller ) . ' on its own namespace: ' . $e->getMessage() );
 		}

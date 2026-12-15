@@ -2,13 +2,13 @@
 /**
  * AJAX.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
-use WCPOS\WooCommercePOS\Admin\Products\Single_Product;
-use WCPOS\WooCommercePOS\Admin\Products\List_Products;
+use OpenPDV\Admin\Products\Single_Product;
+use OpenPDV\Admin\Products\List_Products;
 
 /**
  * AJAX class.
@@ -58,7 +58,7 @@ class AJAX {
 		add_action(
 			'woocommerce_product_quick_edit_save',
 			array(
-				'\WCPOS\WooCommercePOS\Admin\Products\List_Products',
+				'\OpenPDV\Admin\Products\List_Products',
 				'quick_edit_save',
 			)
 		);
@@ -84,8 +84,8 @@ class AJAX {
 	 * @return void
 	 */
 	public function load_single_product_class() {
-		$single_product_class = apply_filters( 'wcpos_single_product_admin_ajax_class', Single_Product::class );
-		$single_product_class = apply_filters_deprecated( 'woocommerce_pos_single_product_admin_ajax_class', array( $single_product_class ), '2.0.0', 'wcpos_single_product_admin_ajax_class' );
+		$single_product_class = apply_filters( 'open_pdv_single_product_admin_ajax_class', Single_Product::class );
+		$single_product_class = apply_filters_deprecated( 'open_pdv_single_product_admin_ajax_class', array( $single_product_class ), '2.0.0', 'open_pdv_single_product_admin_ajax_class' );
 		new $single_product_class();
 	}
 

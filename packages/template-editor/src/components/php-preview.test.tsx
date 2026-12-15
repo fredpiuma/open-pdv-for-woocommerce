@@ -78,7 +78,7 @@ describe('PhpPreview', () => {
 		const frame = getPhpPreviewFrame({ preview_html: '<p>Preview HTML</p>' });
 
 		expect(frame.src).toBeNull();
-		expect(frame.srcDoc).toContain('wcpos-preview-paper');
+		expect(frame.srcDoc).toContain('open-pdv-preview-paper');
 		expect(frame.srcDoc).toContain('width:210mm');
 		expect(frame.srcDoc).toContain('<p>Preview HTML</p>');
 	});

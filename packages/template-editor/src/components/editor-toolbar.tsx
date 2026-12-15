@@ -11,7 +11,7 @@ import {
 } from '@codemirror/language';
 import { openSearchPanel } from '@codemirror/search';
 
-import { Tooltip } from '@wcpos/ui';
+import { Tooltip } from '@open-pdv/ui';
 
 import { t } from '../translations';
 
@@ -39,12 +39,12 @@ function ToolButton({ label, onClick, pressed, children }: ToolButtonProps) {
 				aria-label={label}
 				aria-pressed={typeof pressed === 'boolean' ? pressed : undefined}
 				className={[
-					'wcpos:inline-flex wcpos:items-center wcpos:justify-center',
-					'wcpos:w-7 wcpos:h-7 wcpos:rounded wcpos:border-0 wcpos:cursor-pointer',
-					'wcpos:transition-colors wcpos:duration-150',
+					'openpdv:inline-flex openpdv:items-center openpdv:justify-center',
+					'openpdv:w-7 openpdv:h-7 openpdv:rounded openpdv:border-0 openpdv:cursor-pointer',
+					'openpdv:transition-colors openpdv:duration-150',
 					pressed
-						? 'wcpos:bg-blue-100 wcpos:text-wp-admin-theme-color'
-						: 'wcpos:bg-transparent wcpos:text-gray-600 wcpos:hover:bg-gray-200 wcpos:hover:text-gray-900',
+						? 'openpdv:bg-blue-100 openpdv:text-wp-admin-theme-color'
+						: 'openpdv:bg-transparent openpdv:text-gray-600 openpdv:hover:bg-gray-200 openpdv:hover:text-gray-900',
 				].join(' ')}
 			>
 				{children}
@@ -180,7 +180,7 @@ export function EditorToolbar({ viewRef, wrap, onToggleWrap }: EditorToolbarProp
 	);
 
 	return (
-		<div className="wcpos:flex wcpos:items-center wcpos:gap-1 wcpos:px-2 wcpos:py-1.5 wcpos:border-b wcpos:border-gray-200 wcpos:bg-gray-50">
+		<div className="openpdv:flex openpdv:items-center openpdv:gap-1 openpdv:px-2 openpdv:py-1.5 openpdv:border-b openpdv:border-gray-200 openpdv:bg-gray-50">
 			<ToolButton label={t('editor.toolbar.undo')} onClick={withView(undo)}>
 				{Icons.undo}
 			</ToolButton>
@@ -188,7 +188,7 @@ export function EditorToolbar({ viewRef, wrap, onToggleWrap }: EditorToolbarProp
 				{Icons.redo}
 			</ToolButton>
 
-			<span className="wcpos:w-px wcpos:h-5 wcpos:bg-gray-200 wcpos:mx-1" aria-hidden="true" />
+			<span className="openpdv:w-px openpdv:h-5 openpdv:bg-gray-200 openpdv:mx-1" aria-hidden="true" />
 
 			<ToolButton label={t('editor.toolbar.find')} onClick={withView(openSearchPanel)}>
 				{Icons.find}
@@ -197,7 +197,7 @@ export function EditorToolbar({ viewRef, wrap, onToggleWrap }: EditorToolbarProp
 				{Icons.wrap}
 			</ToolButton>
 
-			<span className="wcpos:w-px wcpos:h-5 wcpos:bg-gray-200 wcpos:mx-1" aria-hidden="true" />
+			<span className="openpdv:w-px openpdv:h-5 openpdv:bg-gray-200 openpdv:mx-1" aria-hidden="true" />
 
 			<ToolButton label={t('editor.toolbar.fold_all')} onClick={withView(runFoldAllRecursively)}>
 				{Icons.fold}

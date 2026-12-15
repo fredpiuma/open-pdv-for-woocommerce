@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS sync store scope.
+ * Open PDV sync store scope.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 use WP_REST_Request;
 
@@ -44,7 +44,7 @@ use WP_REST_Request;
  *
  * It does not authorize the store. Stores are a Pro concept; the free plugin
  * has no store registry and no notion of which stores a cashier may act as.
- * This is the same split as `wcpos_order_store_reassignment_allowed`
+ * This is the same split as `open_pdv_order_store_reassignment_allowed`
  * (free#1550 / pro#426): free carries and shapes the scalar, Pro rules on it.
  *
  * It also never invents a scope. A missing, blank, zero or non-numeric header
@@ -79,7 +79,7 @@ final class Store_Scope {
 	private static $lane_depth = 0;
 
 	/**
-	 * Resolve the store scope of an incoming WCPOS request.
+	 * Resolve the store scope of an incoming Open PDV request.
 	 *
 	 * A usable header always wins. When NO header arrived at all, the
 	 * `store_id` param is honoured on both lanes — v1's native wire form, and

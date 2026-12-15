@@ -125,7 +125,7 @@ $currency_args = array( 'currency' => $receipt_data['order']['currency'] ?? get_
 <head>
 	<meta charset="utf-8">
 	<title>Receipt</title>
-	<?php do_action( 'wcpos_receipt_head' ); ?>
+	<?php do_action( 'open_pdv_receipt_head' ); ?>
 </head>
 <body style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; line-height: 1.45; color: #1f2937; margin: 0; padding: 32px 36px;">
 
@@ -139,7 +139,7 @@ $currency_args = array( 'currency' => $receipt_data['order']['currency'] ?? get_
 			<?php endif; ?>
 		</div>
 		<div style="flex: 0 0 auto; text-align: right;">
-			<div style="font-size: 11px; letter-spacing: 0.16em; color: #6b7280; text-transform: uppercase;"><?php echo esc_html( $i18n['order'] ?? __( 'Order', 'woocommerce-pos' ) ); ?></div>
+			<div style="font-size: 11px; letter-spacing: 0.16em; color: #6b7280; text-transform: uppercase;"><?php echo esc_html( $i18n['order'] ?? __( 'Order', 'open-pdv-for-woocommerce' ) ); ?></div>
 			<div style="font-size: 22px; font-weight: 700; margin-top: 2px;">#<?php echo esc_html( $receipt_data['order']['number'] ?? '' ); ?></div>
 			<div style="margin-top: 6px; color: #6b7280; font-size: 12px;"><?php echo esc_html( $receipt_data['order']['created']['datetime'] ?? '' ); ?></div>
 		</div>
@@ -148,9 +148,9 @@ $currency_args = array( 'currency' => $receipt_data['order']['currency'] ?? get_
 	<table style="width: 100%; border-collapse: collapse; margin-top: 22px;">
 		<thead>
 			<tr>
-				<th style="text-align: left; font-weight: 600; color: #6b7280; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;"><?php echo esc_html( $i18n['item_short'] ?? __( 'Item', 'woocommerce-pos' ) ); ?></th>
-				<th style="text-align: right; font-weight: 600; color: #6b7280; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;"><?php echo esc_html( $i18n['qty_short'] ?? __( 'Qty', 'woocommerce-pos' ) ); ?></th>
-				<th style="text-align: right; font-weight: 600; color: #6b7280; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;"><?php echo esc_html( $i18n['total'] ?? __( 'Total', 'woocommerce-pos' ) ); ?></th>
+				<th style="text-align: left; font-weight: 600; color: #6b7280; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;"><?php echo esc_html( $i18n['item_short'] ?? __( 'Item', 'open-pdv-for-woocommerce' ) ); ?></th>
+				<th style="text-align: right; font-weight: 600; color: #6b7280; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;"><?php echo esc_html( $i18n['qty_short'] ?? __( 'Qty', 'open-pdv-for-woocommerce' ) ); ?></th>
+				<th style="text-align: right; font-weight: 600; color: #6b7280; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;"><?php echo esc_html( $i18n['total'] ?? __( 'Total', 'open-pdv-for-woocommerce' ) ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -166,48 +166,48 @@ $currency_args = array( 'currency' => $receipt_data['order']['currency'] ?? get_
 
 	<div style="margin-top: 20px; margin-left: auto; max-width: 280px;">
 		<div style="display: flex; justify-content: space-between; padding: 2px 0;">
-			<span style="color: #6b7280;"><?php echo esc_html( $i18n['subtotal'] ?? __( 'Subtotal', 'woocommerce-pos' ) ); ?></span>
+			<span style="color: #6b7280;"><?php echo esc_html( $i18n['subtotal'] ?? __( 'Subtotal', 'open-pdv-for-woocommerce' ) ); ?></span>
 			<span style="font-variant-numeric: tabular-nums;"><?php echo wp_kses_post( wc_price( $receipt_data['totals']['subtotal'] ?? 0, $currency_args ) ); ?></span>
 		</div>
 		<div style="border-top: 2px solid #111827; margin: 8px 0;"></div>
 		<div style="display: flex; justify-content: space-between; padding: 4px 0; font-size: 18px; font-weight: 700;">
-			<span><?php echo esc_html( $i18n['total'] ?? __( 'Total', 'woocommerce-pos' ) ); ?></span>
+			<span><?php echo esc_html( $i18n['total'] ?? __( 'Total', 'open-pdv-for-woocommerce' ) ); ?></span>
 			<span style="font-variant-numeric: tabular-nums;"><?php echo wp_kses_post( wc_price( $receipt_data['totals']['total_incl'] ?? 0, $currency_args ) ); ?></span>
 		</div>
 	</div>
 
-	<div style="margin-top: 24px; padding-top: 14px; border-top: 1px solid #e5e7eb; text-align: center; color: #6b7280; font-size: 12px; font-style: italic;"><?php echo esc_html( $i18n['thank_you_purchase'] ?? __( 'Thank you for your purchase!', 'woocommerce-pos' ) ); ?></div>
+	<div style="margin-top: 24px; padding-top: 14px; border-top: 1px solid #e5e7eb; text-align: center; color: #6b7280; font-size: 12px; font-style: italic;"><?php echo esc_html( $i18n['thank_you_purchase'] ?? __( 'Thank you for your purchase!', 'open-pdv-for-woocommerce' ) ); ?></div>
 
 </body>
 </html>`,
 };
 
 export const DISPLAY_STARTER_SHELL = `<div style="font-family: sans-serif; padding: 24px; color: #1f2937;">
-  <section data-wcpos-state="idle">
+  <section data-open-pdv-state="idle">
     <h1>{{store.name}}</h1>
     <p>{{i18n.welcome}}</p>
   </section>
-  <section data-wcpos-state="cart.empty">
+  <section data-open-pdv-state="cart.empty">
     <h1>{{store.name}}</h1>
     <p>{{i18n.items_appear_here}}</p>
   </section>
-  <section data-wcpos-state="cart">
+  <section data-open-pdv-state="cart">
     <h1>{{i18n.your_items}}</h1>
     {{#lines}}<p>{{name}} × {{qty}} {{line_total_display}}</p>{{/lines}}
     <p style="font-size: 24px; font-weight: bold;">{{totals.total_incl_display}}</p>
   </section>
-  <section data-wcpos-state="payment.started">
+  <section data-open-pdv-state="payment.started">
     <h1>{{i18n.present_card}}</h1>
     <p>{{ledger.due}}</p>
   </section>
-  <section data-wcpos-state="payment.approved">
+  <section data-open-pdv-state="payment.approved">
     <h1>{{i18n.approved}}</h1>
   </section>
-  <section data-wcpos-state="payment.declined">
+  <section data-open-pdv-state="payment.declined">
     <h1>{{i18n.declined}}</h1>
     <p>{{i18n.try_another_card}}</p>
   </section>
-  <section data-wcpos-state="payment.complete">
+  <section data-open-pdv-state="payment.complete">
     <h1>{{i18n.paid_in_full}}</h1>
     <p>{{ledger.total}}</p>
   </section>
@@ -265,27 +265,27 @@ function TemplateInfoBar({
 	if (type === 'display') {
 		icon = '\uD83D\uDDA5\uFE0F';
 		text = t('editor.info_display');
-		bgClass = 'wcpos:bg-gray-50 wcpos:border-gray-200 wcpos:text-gray-700';
+		bgClass = 'openpdv:bg-gray-50 openpdv:border-gray-200 openpdv:text-gray-700';
 	} else if (engine === 'thermal') {
 		icon = '\uD83D\uDDA8\uFE0F';
 		const size = paperWidth === '58mm' ? '58mm' : '80mm';
 		text = t('editor.info_thermal', { size });
-		bgClass = 'wcpos:bg-blue-50 wcpos:border-blue-200 wcpos:text-blue-800';
+		bgClass = 'openpdv:bg-blue-50 openpdv:border-blue-200 openpdv:text-blue-800';
 	} else if (engine === 'legacy-php') {
 		icon = '\uD83D\uDDA5\uFE0F';
 		text = t('editor.info_legacy_php');
-		bgClass = 'wcpos:bg-amber-50 wcpos:border-amber-200 wcpos:text-amber-800';
+		bgClass = 'openpdv:bg-amber-50 openpdv:border-amber-200 openpdv:text-amber-800';
 	} else {
 		icon = '\uD83D\uDDA5\uFE0F';
 		text = t('editor.info_browser');
-		bgClass = 'wcpos:bg-gray-50 wcpos:border-gray-200 wcpos:text-gray-700';
+		bgClass = 'openpdv:bg-gray-50 openpdv:border-gray-200 openpdv:text-gray-700';
 	}
 
 	return (
 		<div
-			className={`wcpos:flex wcpos:items-start wcpos:gap-2 wcpos:px-3 wcpos:py-2 wcpos:rounded wcpos:border wcpos:text-sm wcpos:mb-4 ${bgClass}`}
+			className={`openpdv:flex openpdv:items-start openpdv:gap-2 openpdv:px-3 openpdv:py-2 openpdv:rounded openpdv:border openpdv:text-sm openpdv:mb-4 ${bgClass}`}
 		>
-			<span className="wcpos:shrink-0">{icon}</span>
+			<span className="openpdv:shrink-0">{icon}</span>
 			<span>{text}</span>
 		</div>
 	);
@@ -456,7 +456,7 @@ export function App({ config }: AppProps) {
 		<>
 			<TemplateInfoBar type={config.type} engine={engine} paperWidth={paperWidth} />
 			<div
-				className="wcpos:flex wcpos:gap-3 wcpos:mt-4 wcpos:items-stretch"
+				className="openpdv:flex openpdv:gap-3 openpdv:mt-4 openpdv:items-stretch"
 				style={getEditorLayoutStyle()}
 			>
 				{showFieldPicker && (
@@ -475,7 +475,7 @@ export function App({ config }: AppProps) {
 				/>
 			</div>
 
-			<div className="wcpos:mt-4">
+			<div className="openpdv:mt-4">
 				{config.type === 'display' ? (
 					<DisplayPreview
 						content={content}

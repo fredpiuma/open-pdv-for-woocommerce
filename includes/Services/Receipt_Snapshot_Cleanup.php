@@ -2,27 +2,27 @@
 /**
  * Retire order-meta receipt snapshots in bounded background batches.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use RuntimeException;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /** Deletes only the retired keys and complete snapshot notes, never saves orders. */
 final class Receipt_Snapshot_Cleanup {
-	const OPTION = 'wcpos_receipt_snapshot_cleanup';
-	const HOOK   = 'wcpos_receipt_snapshot_cleanup';
+	const OPTION = 'open_pdv_receipt_snapshot_cleanup';
+	const HOOK   = 'open_pdv_receipt_snapshot_cleanup';
 	// Bound each table's work so a large store drains across background requests.
 	const BATCH = 1000;
 	const META_KEYS = array(
-		'_wcpos_receipt_snapshot',
-		'_wcpos_receipt_snapshot_checksum',
-		'_wcpos_receipt_sequence',
-		'_wcpos_receipt_snapshot_created_at_gmt',
-		'_wcpos_receipt_submission_status',
-		'_wcpos_receipt_submission_status_updated_at',
+		'_open_pdv_receipt_snapshot',
+		'_open_pdv_receipt_snapshot_checksum',
+		'_open_pdv_receipt_sequence',
+		'_open_pdv_receipt_snapshot_created_at_gmt',
+		'_open_pdv_receipt_submission_status',
+		'_open_pdv_receipt_submission_status_updated_at',
 	);
 	const NOTE_FORMAT = 'POS fiscal receipt snapshot created (receipt #%d).';
 
@@ -109,7 +109,7 @@ final class Receipt_Snapshot_Cleanup {
 	 * and the counter simply goes.
 	 */
 	public static function finish(): void {
-		$store = '\\WCPOS\\WooCommercePOS\\Services\\Fiscal_Record_Store';
+		$store = '\\OpenPDV\\Services\\Fiscal_Record_Store';
 		if ( class_exists( $store ) ) {
 			$seed = array( new $store(), 'seed_sale_sequence' );
 			if ( is_callable( $seed ) ) {
@@ -121,7 +121,7 @@ final class Receipt_Snapshot_Cleanup {
 				}
 			}
 		}
-		delete_option( 'wcpos_receipt_sequence_counter' );
+		delete_option( 'open_pdv_receipt_sequence_counter' );
 		update_option( self::OPTION, 'done', true );
 	}
 
@@ -175,7 +175,7 @@ final class Receipt_Snapshot_Cleanup {
 		global $wpdb;
 		$switched = switch_to_locale( get_locale() );
 		/* translators: %d: receipt sequence number. */
-		$translated = __( 'POS fiscal receipt snapshot created (receipt #%d).', 'woocommerce-pos' );
+		$translated = __( 'POS fiscal receipt snapshot created (receipt #%d).', 'open-pdv-for-woocommerce' );
 		if ( $switched ) {
 			restore_previous_locale();
 		}

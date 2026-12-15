@@ -5,7 +5,7 @@ import universeWeb from 'eslint-config-universe/flat/web.js';
 /**
  * Shared ESLint flat config for all JS/TS packages in this workspace.
  *
- * Replaces the eslintrc-style `@wcpos/eslint-config-wordpress` shared config,
+ * Replaces the eslintrc-style `@open-pdv/eslint-config-wordpress` shared config,
  * which ESLint 10 can no longer load. Each package runs `eslint src` and picks
  * this file up from the repo root.
  */
@@ -81,7 +81,7 @@ export default defineConfig([
 							position: 'before',
 						},
 						{
-							pattern: '@wcpos/**',
+							pattern: '@open-pdv/**',
 							group: 'external',
 							position: 'after',
 						},

@@ -6,15 +6,15 @@
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
 // FIXME: Need to sanity check inputs to this class
-namespace WCPOS\Vendor\Dompdf\Adapter;
+namespace OpenPDV\Vendor\Dompdf\Adapter;
 
-use WCPOS\Vendor\Dompdf\Canvas;
-use WCPOS\Vendor\Dompdf\Dompdf;
-use WCPOS\Vendor\Dompdf\Exception;
-use WCPOS\Vendor\Dompdf\FontMetrics;
-use WCPOS\Vendor\Dompdf\Helpers;
-use WCPOS\Vendor\Dompdf\Image\Cache;
-use WCPOS\Vendor\FontLib\Exception\FontNotFoundException;
+use OpenPDV\Vendor\Dompdf\Canvas;
+use OpenPDV\Vendor\Dompdf\Dompdf;
+use OpenPDV\Vendor\Dompdf\Exception;
+use OpenPDV\Vendor\Dompdf\FontMetrics;
+use OpenPDV\Vendor\Dompdf\Helpers;
+use OpenPDV\Vendor\Dompdf\Image\Cache;
+use OpenPDV\Vendor\FontLib\Exception\FontNotFoundException;
 /**
  * PDF rendering interface
  *
@@ -102,7 +102,7 @@ class CPDF implements Canvas
         } else {
             $this->_dompdf = $dompdf;
         }
-        $this->_pdf = new \WCPOS\Vendor\Dompdf\Cpdf($size, \true, $this->_dompdf->getOptions()->getFontCache(), $this->_dompdf->getOptions()->getTempDir());
+        $this->_pdf = new \OpenPDV\Vendor\Dompdf\Cpdf($size, \true, $this->_dompdf->getOptions()->getFontCache(), $this->_dompdf->getOptions()->getTempDir());
         $this->_pdf->addInfo("Producer", \sprintf("%s + CPDF", $this->_dompdf->version));
         $time = \substr_replace(\date('YmdHisO'), '\'', -2, 0) . '\'';
         $this->_pdf->addInfo("CreationDate", "D:{$time}");
@@ -545,8 +545,8 @@ class CPDF implements Canvas
         if (!isset($pdf->acroFormId)) {
             $pdf->addForm();
         }
-        $ft = \WCPOS\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_CHOICE;
-        $ff = \WCPOS\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_CHOICE_COMBO;
+        $ft = \OpenPDV\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_CHOICE;
+        $ff = \OpenPDV\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_CHOICE_COMBO;
         $id = $pdf->addFormField($ft, \rand(), $x, $this->y($y) - $h, $x + $w, $this->y($y), $ff, $size, $color);
         $pdf->setFormFieldOpt($id, $opts);
     }
@@ -557,8 +557,8 @@ class CPDF implements Canvas
         if (!isset($pdf->acroFormId)) {
             $pdf->addForm();
         }
-        $ft = \WCPOS\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT;
-        $ff = \WCPOS\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT_MULTILINE;
+        $ft = \OpenPDV\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT;
+        $ff = \OpenPDV\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT_MULTILINE;
         $pdf->addFormField($ft, \rand(), $x, $this->y($y) - $h, $x + $w, $this->y($y), $ff, $size, $color);
     }
     public function input($x, $y, $w, $h, $type, $font, $size, $color = [0, 0, 0])
@@ -568,18 +568,18 @@ class CPDF implements Canvas
         if (!isset($pdf->acroFormId)) {
             $pdf->addForm();
         }
-        $ft = \WCPOS\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT;
+        $ft = \OpenPDV\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT;
         $ff = 0;
         switch ($type) {
             case 'text':
-                $ft = \WCPOS\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT;
+                $ft = \OpenPDV\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT;
                 break;
             case 'password':
-                $ft = \WCPOS\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT;
-                $ff = \WCPOS\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT_PASSWORD;
+                $ft = \OpenPDV\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT;
+                $ff = \OpenPDV\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_TEXT_PASSWORD;
                 break;
             case 'submit':
-                $ft = \WCPOS\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_BUTTON;
+                $ft = \OpenPDV\Vendor\Dompdf\Cpdf::ACROFORM_FIELD_BUTTON;
                 break;
         }
         $pdf->addFormField($ft, \rand(), $x, $this->y($y) - $h, $x + $w, $this->y($y), $ff, $size, $color);

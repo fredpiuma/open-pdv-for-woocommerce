@@ -3,7 +3,7 @@
 /**
  * A handler for processor instructions.
  */
-namespace WCPOS\Vendor\Masterminds\HTML5;
+namespace OpenPDV\Vendor\Masterminds\HTML5;
 
 /**
  * Provide an processor to handle embedded instructions.

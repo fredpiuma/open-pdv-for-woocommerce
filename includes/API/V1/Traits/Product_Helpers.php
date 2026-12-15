@@ -2,15 +2,15 @@
 /**
  * Product_Helpers.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1\Traits;
+namespace OpenPDV\API\V1\Traits;
 
 use WC_Product;
 use WC_Product_Variation;
-use WCPOS\WooCommercePOS\Services\Barcode_Field;
-use WCPOS\WooCommercePOS\Services\Settings;
+use OpenPDV\Services\Barcode_Field;
+use OpenPDV\Services\Settings;
 
 trait Product_Helpers {
 	/**
@@ -23,7 +23,7 @@ trait Product_Helpers {
 	 *
 	 * @return string
 	 */
-	public function wcpos_get_barcode( $object ) {
+	public function open_pdv_get_barcode( $object ) {
 		return Barcode_Field::read( $object );
 	}
 
@@ -32,7 +32,7 @@ trait Product_Helpers {
 	 *
 	 * @return bool
 	 */
-	public function wcpos_pos_only_products_enabled() {
+	public function open_pdv_pos_only_products_enabled() {
 		return Settings::instance()->pos_only_products_enabled();
 	}
 }

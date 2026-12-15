@@ -25,9 +25,9 @@ export function buildPreviewFrameHtml({ bodyHtml, paperWidth }: BuildPreviewFram
 <style>
 html,body{margin:0;padding:0;background:#fff;color:#000;}
 body{overflow:auto;}
-.wcpos-preview-paper{width:${paperWidthCss};background:#fff;color:#000;}
+.open-pdv-preview-paper{width:${paperWidthCss};background:#fff;color:#000;}
 </style>
 </head>
-<body><div class="wcpos-preview-paper">${bodyHtml}</div></body>
+<body><div class="open-pdv-preview-paper">${bodyHtml}</div></body>
 </html>`;
 }

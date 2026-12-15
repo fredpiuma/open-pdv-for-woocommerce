@@ -1,19 +1,19 @@
 <?php
 /**
- * Cloud printer registry (reads woocommerce_pos_settings_cloud_print).
+ * Cloud printer registry (reads open_pdv_settings_cloud_print).
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Cloud_Print_Registry class.
  */
 class Cloud_Print_Registry {
-	const OPTION = 'woocommerce_pos_settings_cloud_print';
+	const OPTION = 'open_pdv_settings_cloud_print';
 
-	const RUNTIME_OPTION = 'woocommerce_pos_cloud_print_runtime';
+	const RUNTIME_OPTION = 'open_pdv_cloud_print_runtime';
 	const SEEN_TTL       = 150; // Seconds; connected if seen within this window.
 	const PN_STATUS_TTL  = 60;  // Seconds; status cache window.
 
@@ -22,7 +22,7 @@ class Cloud_Print_Registry {
 	 *
 	 * Separate from RUNTIME_OPTION, whose values are bare last-seen timestamps.
 	 */
-	const CAPABILITIES_OPTION = 'woocommerce_pos_cloud_print_capabilities';
+	const CAPABILITIES_OPTION = 'open_pdv_cloud_print_capabilities';
 
 	/**
 	 * Seconds before a printer's capability answers are asked for again.
@@ -36,7 +36,7 @@ class Cloud_Print_Registry {
 	/**
 	 * Mutex guarding read-modify-write of the shared capabilities option.
 	 */
-	const CAPABILITIES_LOCK = 'wcpos_cloud_print_caps_lock';
+	const CAPABILITIES_LOCK = 'open_pdv_cloud_print_caps_lock';
 
 	/**
 	 * Seconds after which a capabilities lock is treated as abandoned.

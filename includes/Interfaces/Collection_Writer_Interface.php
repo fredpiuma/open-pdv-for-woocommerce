@@ -2,12 +2,12 @@
 /**
  * Collection writer lifecycle contract.
  *
- * @package WCPOS\WooCommercePOS\Interfaces
+ * @package OpenPDV\Interfaces
  */
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Lifecycle docblocks are intentionally concise.
 
-namespace WCPOS\WooCommercePOS\Interfaces;
+namespace OpenPDV\Interfaces;
 
 /**
  * Adapts collection behavior around the controller-owned mutation protocol.

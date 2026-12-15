@@ -8,11 +8,11 @@
  * @copyright    2020 smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Data;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Data;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\BitBuffer;
-use WCPOS\Vendor\chillerlan\QRCode\Common\ECICharset;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Mode;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\BitBuffer;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\ECICharset;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Mode;
 use function mb_convert_encoding, mb_detect_encoding, mb_internal_encoding, sprintf;
 /**
  * Adds an ECI Designator

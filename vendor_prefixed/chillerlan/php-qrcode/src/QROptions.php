@@ -8,9 +8,9 @@
  * @copyright    2015 Smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode;
+namespace OpenPDV\Vendor\chillerlan\QRCode;
 
-use WCPOS\Vendor\chillerlan\Settings\SettingsContainerAbstract;
+use OpenPDV\Vendor\chillerlan\Settings\SettingsContainerAbstract;
 /**
  * The QRCode settings container
  */

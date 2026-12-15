@@ -8,13 +8,13 @@
  * @copyright    2015 Smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Data;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Data;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\BitBuffer;
-use WCPOS\Vendor\chillerlan\QRCode\Common\EccLevel;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Mode;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Version;
-use WCPOS\Vendor\chillerlan\Settings\SettingsContainerInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\BitBuffer;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\EccLevel;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Mode;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Version;
+use OpenPDV\Vendor\chillerlan\Settings\SettingsContainerInterface;
 use function count, sprintf;
 /**
  * Processes the binary data and maps it on a QRMatrix which is then being returned

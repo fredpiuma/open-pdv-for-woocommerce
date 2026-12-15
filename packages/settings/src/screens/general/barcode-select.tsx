@@ -10,7 +10,7 @@ interface BarcodeSelectProps {
 
 function BarcodeSelect({ selected, onSelect }: BarcodeSelectProps) {
 	const options = React.useMemo(() => {
-		const barcodes = window?.wcpos?.settings?.barcodes ?? [];
+		const barcodes = window?.openpdv?.settings?.barcodes ?? [];
 		return barcodes.map((barcode) => ({ value: barcode, label: barcode }));
 	}, []);
 

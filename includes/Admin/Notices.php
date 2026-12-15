@@ -5,11 +5,11 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin;
+namespace OpenPDV\Admin;
 
 /**
  * Notices class.
@@ -57,10 +57,10 @@ class Notices {
 		 *
 		 * @return array $notices
 		 *
-		 * @hook wcpos_admin_notices
+		 * @hook open_pdv_admin_notices
 		 */
-		$notices = apply_filters( 'wcpos_admin_notices', self::$notices );
-		$notices = apply_filters_deprecated( 'woocommerce_pos_admin_notices', array( $notices ), '2.0.0', 'wcpos_admin_notices' );
+		$notices = apply_filters( 'open_pdv_admin_notices', self::$notices );
+		$notices = apply_filters_deprecated( 'open_pdv_admin_notices', array( $notices ), '2.0.0', 'open_pdv_admin_notices' );
 		if ( empty( $notices ) ) {
 			return;
 		}

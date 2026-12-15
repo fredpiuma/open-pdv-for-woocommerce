@@ -2,10 +2,10 @@
 /**
  * Product_Tags_Controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -20,32 +20,32 @@ use WP_REST_Response;
 /**
  * Product Tags controller class.
  *
- * @NOTE: methods not prefixed with wcpos_ will override WC_REST_Product_Tags_Controller methods
+ * @NOTE: methods not prefixed with open_pdv_ will override WC_REST_Product_Tags_Controller methods
  */
 class Product_Tags_Controller extends WC_REST_Product_Tags_Controller {
 	use Traits\Term_Controller;
 	use Traits\Uuid_Handler;
-	use Traits\WCPOS_REST_API;
+	use Traits\OPEN_PDV_REST_API;
 
 	/**
 	 * Taxonomy served by this controller; also builds both WC hook names.
 	 */
-	protected const WCPOS_TAXONOMY = 'product_tag';
+	protected const OPEN_PDV_TAXONOMY = 'product_tag';
 
 	/**
 	 * Method registered on woocommerce_rest_prepare_product_tag.
 	 */
-	protected const WCPOS_RESPONSE_FILTER = 'wcpos_product_tags_response';
+	protected const OPEN_PDV_RESPONSE_FILTER = 'open_pdv_product_tags_response';
 
 	/**
 	 * Method registered on woocommerce_rest_product_tag_query.
 	 */
-	protected const WCPOS_QUERY_FILTER = 'wcpos_product_tag_query';
+	protected const OPEN_PDV_QUERY_FILTER = 'open_pdv_product_tag_query';
 
 	/**
 	 * Collection label used in bulk-ID fast-path error messages.
 	 */
-	protected const WCPOS_ID_ERROR_LABEL = 'product tags';
+	protected const OPEN_PDV_ID_ERROR_LABEL = 'product tags';
 
 	/**
 	 * Endpoint namespace.
@@ -66,8 +66,8 @@ class Product_Tags_Controller extends WC_REST_Product_Tags_Controller {
 	 *
 	 * @return WP_REST_Response $response The response object.
 	 */
-	public function wcpos_product_tags_response( WP_REST_Response $response, object $item, WP_REST_Request $request ): WP_REST_Response {
-		return $this->wcpos_term_response( $response, $item );
+	public function open_pdv_product_tags_response( WP_REST_Response $response, object $item, WP_REST_Request $request ): WP_REST_Response {
+		return $this->open_pdv_term_response( $response, $item );
 	}
 
 	/**
@@ -81,7 +81,7 @@ class Product_Tags_Controller extends WC_REST_Product_Tags_Controller {
 	 *
 	 * @return array
 	 */
-	public function wcpos_product_tag_query( array $args, WP_REST_Request $request ): array {
-		return $this->wcpos_term_query( $args );
+	public function open_pdv_product_tag_query( array $args, WP_REST_Request $request ): array {
+		return $this->open_pdv_term_query( $args );
 	}
 }

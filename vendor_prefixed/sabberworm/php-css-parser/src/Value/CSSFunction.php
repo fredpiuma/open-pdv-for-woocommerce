@@ -1,13 +1,13 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Value;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Value;
 
-use WCPOS\Vendor\Sabberworm\CSS\OutputFormat;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\ParserState;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\SourceException;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedEOFException;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
+use OpenPDV\Vendor\Sabberworm\CSS\OutputFormat;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\ParserState;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\SourceException;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedEOFException;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
 /**
  * A `CSSFunction` represents a special kind of value that also contains a function name and where the values are the
  * function’s arguments. It also handles equals-sign-separated argument lists like `filter: alpha(opacity=90);`.

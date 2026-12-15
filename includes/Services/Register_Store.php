@@ -2,18 +2,18 @@
 /**
  * Register resource storage.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Payments\Contract\Order_Lock;
+use OpenPDV\Logger;
+use OpenPDV\Payments\Contract\Order_Lock;
 
 /** Registers through the bound repository; callers validate fields. */
 final class Register_Store {
 	/** Named lock every writer of the register option shares: Free's repository and Pro's retired-map writes. */
-	public const DEFAULT_LOCK = 'wcpos_register_default';
+	public const DEFAULT_LOCK = 'open_pdv_register_default';
 
 	/** A close stamps every session leg, so allow longer than Order_Lock's wait. */
 	private const LOCK_WAIT_SECONDS = 10;
@@ -24,7 +24,7 @@ final class Register_Store {
 	 */
 	public function lock( string $register_id ): bool {
 		global $wpdb;
-		return '1' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, %d )', 'wcpos_register_' . strtolower( $register_id ), self::LOCK_WAIT_SECONDS ) );
+		return '1' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, %d )', 'open_pdv_register_' . strtolower( $register_id ), self::LOCK_WAIT_SECONDS ) );
 	}
 
 	/** Release the register after the write or closure transaction ends.
@@ -33,7 +33,7 @@ final class Register_Store {
 	 */
 	public function unlock( string $register_id ): void {
 		global $wpdb;
-		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', 'wcpos_register_' . strtolower( $register_id ) ) );
+		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', 'open_pdv_register_' . strtolower( $register_id ) ) );
 	}
 
 	/** Run an operation under the register lock.
@@ -92,11 +92,11 @@ final class Register_Store {
 		$fields['id'] = $id;
 		if ( null !== $request ) {
 			/** Filter initial registration fields; Pro may set store_id, or refuse with a WP_Error. */
-			$fields = apply_filters( 'wcpos_register_upsert_fields', $fields, $request );
+			$fields = apply_filters( 'open_pdv_register_upsert_fields', $fields, $request );
 			if ( is_wp_error( $fields ) ) {
 				return $fields;
 			}
-			$fields = apply_filters_deprecated( 'woocommerce_pos_register_upsert_fields', array( $fields, $request ), '2.0.0', 'wcpos_register_upsert_fields' );
+			$fields = apply_filters_deprecated( 'open_pdv_register_upsert_fields', array( $fields, $request ), '2.0.0', 'open_pdv_register_upsert_fields' );
 		}
 		$fields['id'] = $id;
 		$this->insert_row( $fields );
@@ -146,7 +146,7 @@ final class Register_Store {
 			$this->insert_row(
 				array(
 					'id' => wp_generate_uuid4(),
-					'name' => __( 'Register', 'woocommerce-pos' ),
+					'name' => __( 'Register', 'open-pdv-for-woocommerce' ),
 				)
 			);
 		} catch ( \RuntimeException $error ) {
@@ -300,16 +300,16 @@ final class Register_Store {
 		if ( $row ) {
 			return (string) $row['name'];
 		}
-		return $this->repository()->retired_name( $id ) ?? __( 'Register', 'woocommerce-pos' );
+		return $this->repository()->retired_name( $id ) ?? __( 'Register', 'open-pdv-for-woocommerce' );
 	}
 
 	/** Resolve the repository once: Free's option, or the one Pro binds. */
 	private function repository(): Register_Repository {
 		if ( null === $this->repository ) {
-			$repository = apply_filters( 'wcpos_register_repository', new Option_Register_Repository() );
-			$repository = apply_filters_deprecated( 'woocommerce_pos_register_repository', array( $repository ), '2.0.0', 'wcpos_register_repository' );
+			$repository = apply_filters( 'open_pdv_register_repository', new Option_Register_Repository() );
+			$repository = apply_filters_deprecated( 'open_pdv_register_repository', array( $repository ), '2.0.0', 'open_pdv_register_repository' );
 			if ( ! $repository instanceof Register_Repository ) {
-				Logger::warning( 'woocommerce_pos_register_repository did not return a Register_Repository; using the option' );
+				Logger::warning( 'open_pdv_register_repository did not return a Register_Repository; using the option' );
 				$repository = new Option_Register_Repository();
 			}
 			$this->repository = $repository;

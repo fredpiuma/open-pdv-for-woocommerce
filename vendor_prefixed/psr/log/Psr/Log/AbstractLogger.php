@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Psr\Log;
+namespace OpenPDV\Vendor\Psr\Log;
 
 /**
  * This is a simple Logger implementation that other Loggers can inherit from.

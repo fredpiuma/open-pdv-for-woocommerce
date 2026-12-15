@@ -10,14 +10,14 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS\Services
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Templates\Thermal\Html_Thermal_Emitter;
-use WCPOS\WooCommercePOS\Templates\Thermal\Thermal_Renderer;
+use OpenPDV\Templates\Thermal\Html_Thermal_Emitter;
+use OpenPDV\Templates\Thermal\Thermal_Renderer;
 use WC_Abstract_Order;
 
 /**
@@ -120,8 +120,8 @@ class Template_Pdf_Service {
 			return null;
 		}
 
-		$document = apply_filters( 'wcpos_wp_overnight_pdf_document', null, $document_type, $order );
-		$document = apply_filters_deprecated( 'woocommerce_pos_wp_overnight_pdf_document', array( $document, $document_type, $order ), '2.0.0', 'wcpos_wp_overnight_pdf_document' );
+		$document = apply_filters( 'open_pdv_wp_overnight_pdf_document', null, $document_type, $order );
+		$document = apply_filters_deprecated( 'open_pdv_wp_overnight_pdf_document', array( $document, $document_type, $order ), '2.0.0', 'open_pdv_wp_overnight_pdf_document' );
 		if ( null === $document && \function_exists( 'wcpdf_get_document' ) ) {
 			$document = wcpdf_get_document( $document_type, $order, true );
 		}
@@ -131,7 +131,7 @@ class Template_Pdf_Service {
 				esc_html(
 					sprintf(
 						/* translators: %s: WP Overnight document type. */
-						__( 'WP Overnight %s PDF could not be generated.', 'woocommerce-pos' ),
+						__( 'WP Overnight %s PDF could not be generated.', 'open-pdv-for-woocommerce' ),
 						$document_type
 					)
 				)
@@ -144,7 +144,7 @@ class Template_Pdf_Service {
 				esc_html(
 					sprintf(
 						/* translators: %s: WP Overnight document type. */
-						__( 'WP Overnight %s PDF could not be generated.', 'woocommerce-pos' ),
+						__( 'WP Overnight %s PDF could not be generated.', 'open-pdv-for-woocommerce' ),
 						$document_type
 					)
 				)
@@ -165,7 +165,7 @@ class Template_Pdf_Service {
 	}
 
 	/**
-	 * Map WCPOS virtual template IDs to WP Overnight document types.
+	 * Map Open PDV virtual template IDs to WP Overnight document types.
 	 *
 	 * @param array $template Template metadata/content.
 	 *

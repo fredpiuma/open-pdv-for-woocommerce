@@ -8,7 +8,7 @@
  * @copyright    2021 smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Output;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Output;
 
 /**
  * @deprecated 5.0.0 backward compatibility, use QRGdImage instead

@@ -2,21 +2,21 @@
 /**
  * Sync REST API registration.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\API\V2\Catalog_Proxy_Controller;
-use WCPOS\WooCommercePOS\API\V2\Changes_Controller;
-use WCPOS\WooCommercePOS\API\V2\Digests_Controller;
-use WCPOS\WooCommercePOS\API\V2\Integrity_Controller;
-use WCPOS\WooCommercePOS\API\V2\Orders_Controller;
-use WCPOS\WooCommercePOS\API\V2\Resolve_Controller;
-use WCPOS\WooCommercePOS\API\V2\Status_Controller;
-use WCPOS\WooCommercePOS\API\V2\Uuid_Backfill_Controller;
-use WCPOS\WooCommercePOS\API\V2\Variations_Controller;
-use WCPOS\WooCommercePOS\API\V2\Write_Controller;
+use OpenPDV\API\V2\Catalog_Proxy_Controller;
+use OpenPDV\API\V2\Changes_Controller;
+use OpenPDV\API\V2\Digests_Controller;
+use OpenPDV\API\V2\Integrity_Controller;
+use OpenPDV\API\V2\Orders_Controller;
+use OpenPDV\API\V2\Resolve_Controller;
+use OpenPDV\API\V2\Status_Controller;
+use OpenPDV\API\V2\Uuid_Backfill_Controller;
+use OpenPDV\API\V2\Variations_Controller;
+use OpenPDV\API\V2\Write_Controller;
 
 /**
  * Sync REST API configuration and controller registration.
@@ -32,11 +32,11 @@ final class Api {
 	// 9: sessions bind manager approval to counted and expected snapshots.
 	// 10: closures fold into their session rows; the legacy closures table is copied and dropped.
 	// 11: cash movements fold into a JSON array on their session rows; the legacy movements table is copied and dropped.
-	// 12: Free's one register moves into the wcpos_register option; the legacy registers table is copied and dropped.
+	// 12: Free's one register moves into the open_pdv_register option; the legacy registers table is copied and dropped.
 	// 13: sessions record who started the count (counting_by) beside when.
 	// 14: sessions record carried float provenance.
 	public const SCHEMA_VERSION  = '14';
-	public const SCHEMA_OPTION   = 'wcpos_sync_schema_version';
+	public const SCHEMA_OPTION   = 'open_pdv_sync_schema_version';
 
 	/**
 	 * Declare routes with special permission-gate handling.
@@ -66,7 +66,7 @@ final class Api {
 	public static function register_controllers( array $controllers ): array {
 		// Reason: Init::hook_rows() retains these registrars here, not at plugins_loaded.
 		// Moving them earlier changes hook visibility and same-priority extension ordering
-		// before wcpos_rest_api_controllers runs (including unmarked requests).
+		// before open_pdv_rest_api_controllers runs (including unmarked requests).
 		Response_Telemetry::register_hooks();
 		Retry_After_Mirror::register_hooks();
 		Response_Envelope::register_hooks();

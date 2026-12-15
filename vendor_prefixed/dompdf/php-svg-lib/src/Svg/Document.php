@@ -5,27 +5,27 @@
  * @link    http://github.com/dompdf/php-svg-lib
  * @license GNU LGPLv3+ http://www.gnu.org/copyleft/lesser.html
  */
-namespace WCPOS\Vendor\Svg;
+namespace OpenPDV\Vendor\Svg;
 
-use WCPOS\Vendor\Svg\Surface\SurfaceInterface;
-use WCPOS\Vendor\Svg\Tag\AbstractTag;
-use WCPOS\Vendor\Svg\Tag\Anchor;
-use WCPOS\Vendor\Svg\Tag\Circle;
-use WCPOS\Vendor\Svg\Tag\Ellipse;
-use WCPOS\Vendor\Svg\Tag\Group;
-use WCPOS\Vendor\Svg\Tag\ClipPath;
-use WCPOS\Vendor\Svg\Tag\Image;
-use WCPOS\Vendor\Svg\Tag\Line;
-use WCPOS\Vendor\Svg\Tag\LinearGradient;
-use WCPOS\Vendor\Svg\Tag\Path;
-use WCPOS\Vendor\Svg\Tag\Polygon;
-use WCPOS\Vendor\Svg\Tag\Polyline;
-use WCPOS\Vendor\Svg\Tag\Rect;
-use WCPOS\Vendor\Svg\Tag\Stop;
-use WCPOS\Vendor\Svg\Tag\Symbol;
-use WCPOS\Vendor\Svg\Tag\Text;
-use WCPOS\Vendor\Svg\Tag\StyleTag;
-use WCPOS\Vendor\Svg\Tag\UseTag;
+use OpenPDV\Vendor\Svg\Surface\SurfaceInterface;
+use OpenPDV\Vendor\Svg\Tag\AbstractTag;
+use OpenPDV\Vendor\Svg\Tag\Anchor;
+use OpenPDV\Vendor\Svg\Tag\Circle;
+use OpenPDV\Vendor\Svg\Tag\Ellipse;
+use OpenPDV\Vendor\Svg\Tag\Group;
+use OpenPDV\Vendor\Svg\Tag\ClipPath;
+use OpenPDV\Vendor\Svg\Tag\Image;
+use OpenPDV\Vendor\Svg\Tag\Line;
+use OpenPDV\Vendor\Svg\Tag\LinearGradient;
+use OpenPDV\Vendor\Svg\Tag\Path;
+use OpenPDV\Vendor\Svg\Tag\Polygon;
+use OpenPDV\Vendor\Svg\Tag\Polyline;
+use OpenPDV\Vendor\Svg\Tag\Rect;
+use OpenPDV\Vendor\Svg\Tag\Stop;
+use OpenPDV\Vendor\Svg\Tag\Symbol;
+use OpenPDV\Vendor\Svg\Tag\Text;
+use OpenPDV\Vendor\Svg\Tag\StyleTag;
+use OpenPDV\Vendor\Svg\Tag\UseTag;
 class Document extends AbstractTag
 {
     protected $filename;

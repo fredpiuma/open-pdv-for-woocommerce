@@ -2,15 +2,15 @@
 /**
  * The completion history of a sale, read.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
+use OpenPDV\Services\Order_Meta_Store;
 
 /**
  * One decode of `_wcpos_completions` (ADR 0040 rule 1c), oldest entry first, and every question

@@ -2,10 +2,10 @@
 /**
  * Receipt payload assembler service.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Receipt_Payload_Assembler class.

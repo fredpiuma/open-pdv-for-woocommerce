@@ -2,10 +2,10 @@
 /**
  * Read-only till provenance diagnostics.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use DateTimeImmutable;
 use DateTimeZone;
@@ -104,7 +104,7 @@ final class Provenance_Health {
 						WHERE stamp.{$foreign_key} = o.id AND stamp.meta_key IN ('_wcpos_register', '_wcpos_session'))
 					ORDER BY o.{$date} DESC, o.id DESC LIMIT %d) recent
 				INNER JOIN {$meta} m ON m.{$foreign_key} = recent.id
-				WHERE m.meta_key IN ('_wcpos_session', '_wcpos_register', '_wcpos_till', '_wcpos_sale_counter', '_wcpos_sale_time', '_wcpos_sale_received_gmt', '_pos_store')
+				WHERE m.meta_key IN ('_wcpos_session', '_wcpos_register', '_wcpos_till', '_wcpos_sale_counter', '_wcpos_sale_time', '_open_pdv_sale_received_gmt', '_pos_store')
 				ORDER BY recent.id DESC",
 				gmdate( 'Y-m-d H:i:s', time() - self::WINDOW_DAYS * DAY_IN_SECONDS ),
 				self::ORDER_CAP
@@ -243,7 +243,7 @@ final class Provenance_Health {
 	 */
 	private function order_skew( int $id, array $meta, string $till ): ?array {
 		$sale = $meta['_wcpos_sale_time'] ?? '';
-		$received = $meta['_wcpos_sale_received_gmt'] ?? '';
+		$received = $meta['_open_pdv_sale_received_gmt'] ?? '';
 		if ( ! Pos_Order_Audit::is_valid_till_value( '_wcpos_sale_time', $sale ) ) {
 			return null;
 		}

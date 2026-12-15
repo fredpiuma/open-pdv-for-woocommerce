@@ -10,20 +10,20 @@ const SETTINGS_URL =
 
 describe('HposNotice', () => {
 	beforeEach(() => {
-		window.wcpos = { settings: {} };
+		window.openpdv = { settings: {} };
 	});
 	afterEach(() => {
-		delete window.wcpos;
+		delete window.openpdv;
 	});
 
 	it('renders nothing when order_storage is absent', () => {
-		window.wcpos = { settings: { environment: {} } };
+		window.openpdv = { settings: { environment: {} } };
 		const { container } = render(<HposNotice />);
 		expect(container).toBeEmptyDOMElement();
 	});
 
 	it('renders nothing when the store uses HPOS', () => {
-		window.wcpos = {
+		window.openpdv = {
 			settings: { environment: { order_storage: { hpos: true, settings_url: SETTINGS_URL } } },
 		};
 		const { container } = render(<HposNotice />);
@@ -31,7 +31,7 @@ describe('HposNotice', () => {
 	});
 
 	it('shows the recommendation with the settings link on legacy order storage', () => {
-		window.wcpos = {
+		window.openpdv = {
 			settings: { environment: { order_storage: { hpos: false, settings_url: SETTINGS_URL } } },
 		};
 		render(<HposNotice />);
@@ -47,7 +47,7 @@ describe('HposNotice', () => {
 	});
 
 	it('has no dismiss control', () => {
-		window.wcpos = {
+		window.openpdv = {
 			settings: { environment: { order_storage: { hpos: false, settings_url: SETTINGS_URL } } },
 		};
 		render(<HposNotice />);

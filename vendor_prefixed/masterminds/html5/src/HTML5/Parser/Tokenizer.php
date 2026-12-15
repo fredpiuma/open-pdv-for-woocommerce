@@ -1,8 +1,8 @@
 <?php
 
-namespace WCPOS\Vendor\Masterminds\HTML5\Parser;
+namespace OpenPDV\Vendor\Masterminds\HTML5\Parser;
 
-use WCPOS\Vendor\Masterminds\HTML5\Elements;
+use OpenPDV\Vendor\Masterminds\HTML5\Elements;
 /**
  * The HTML5 tokenizer.
  *

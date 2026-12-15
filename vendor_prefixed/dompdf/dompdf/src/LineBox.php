@@ -5,14 +5,14 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf;
+namespace OpenPDV\Vendor\Dompdf;
 
-use WCPOS\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameDecorator\Block;
-use WCPOS\Vendor\Dompdf\FrameDecorator\ListBullet;
-use WCPOS\Vendor\Dompdf\FrameDecorator\Page;
-use WCPOS\Vendor\Dompdf\FrameReflower\Text as TextFrameReflower;
-use WCPOS\Vendor\Dompdf\Positioner\Inline as InlinePositioner;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\Block;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\ListBullet;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\Page;
+use OpenPDV\Vendor\Dompdf\FrameReflower\Text as TextFrameReflower;
+use OpenPDV\Vendor\Dompdf\Positioner\Inline as InlinePositioner;
 use Iterator;
 /**
  * The line box class

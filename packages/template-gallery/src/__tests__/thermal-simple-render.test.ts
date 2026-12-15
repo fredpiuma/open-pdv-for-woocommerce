@@ -3,7 +3,7 @@ import path from 'path';
 
 import { describe, expect, it } from 'vitest';
 
-import { renderThermalPreview } from '@wcpos/thermal-utils';
+import { renderThermalPreview } from '@open-pdv/thermal-utils';
 
 const galleryDir = path.resolve(__dirname, '../../../../templates/gallery');
 

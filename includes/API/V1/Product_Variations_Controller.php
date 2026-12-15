@@ -2,10 +2,10 @@
 /**
  * Product_Variations_Controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -16,11 +16,11 @@ if ( ! class_exists( 'WC_REST_Product_Variations_Controller' ) ) {
 use Exception;
 use WC_Data;
 use WC_REST_Product_Variations_Controller;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Barcode_Field;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules_Plan;
-use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
+use OpenPDV\Logger;
+use OpenPDV\Services\Barcode_Field;
+use OpenPDV\Sync\Collection_Rules;
+use OpenPDV\Sync\Collection_Rules_Plan;
+use OpenPDV\Sync\Pos_Visibility;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -29,12 +29,12 @@ use WP_REST_Server;
 /**
  * Product Tgas controller class.
  *
- * @NOTE: methods not prefixed with wcpos_ will override WC_REST_Product_Variations_Controller methods
+ * @NOTE: methods not prefixed with open_pdv_ will override WC_REST_Product_Variations_Controller methods
  */
 class Product_Variations_Controller extends WC_REST_Product_Variations_Controller {
 	use Traits\Product_Helpers;
 	use Traits\Uuid_Handler;
-	use Traits\WCPOS_REST_API;
+	use Traits\OPEN_PDV_REST_API;
 
 	/**
 	 * Endpoint namespace.
@@ -52,20 +52,20 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	 *
 	 * @var null|WP_REST_Request
 	 */
-	protected $wcpos_request;
+	protected $open_pdv_request;
 
 	/**
 	 * Request keys the variation Collection Rules plan reads on this lane
-	 * (sort, search, and the `wcpos_include`/`wcpos_exclude` id sets).
+	 * (sort, search, and the `open_pdv_include`/`open_pdv_exclude` id sets).
 	 *
 	 * @var array
 	 */
-	private const WCPOS_SORT_PARAM_MAP = array(
+	private const OPEN_PDV_SORT_PARAM_MAP = array(
 		'orderby' => 'orderby',
 		'order'   => 'order',
 		'search'  => 'search',
-		'include' => 'wcpos_include',
-		'exclude' => 'wcpos_exclude',
+		'include' => 'open_pdv_include',
+		'exclude' => 'open_pdv_exclude',
 	);
 
 	/**
@@ -77,17 +77,17 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	 * @param array           $handler         Route handler used for the request.
 	 */
 	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
-		$this->wcpos_request = $request;
+		$this->open_pdv_request = $request;
 
-		add_filter( 'woocommerce_rest_prepare_product_variation_object', array( $this, 'wcpos_variation_response' ), 10, 3 );
-		add_filter( 'woocommerce_rest_pre_insert_product_variation_object', array( $this, 'wcpos_pre_insert_product_variation_object' ), 10, 3 );
+		add_filter( 'woocommerce_rest_prepare_product_variation_object', array( $this, 'open_pdv_variation_response' ), 10, 3 );
+		add_filter( 'woocommerce_rest_pre_insert_product_variation_object', array( $this, 'open_pdv_pre_insert_product_variation_object' ), 10, 3 );
 
 		/*
 		 * Check if the request is for all products and if the 'posts_per_page' is set to -1.
 		 * Optimised query for getting all product IDs.
 		 */
 		if ( Bulk_ID_Fast_Path::supports_request( $request ) ) {
-			return $this->wcpos_get_all_posts( $request );
+			return $this->open_pdv_get_all_posts( $request );
 		}
 
 		return $dispatch_result;
@@ -100,7 +100,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	 * @return \WP_Error|\WP_REST_Response
 	 */
 	public function get_items( $request ) {
-		$plan = Collection_Rules::for_request( 'variations', $request, self::WCPOS_SORT_PARAM_MAP );
+		$plan = Collection_Rules::for_request( 'variations', $request, self::OPEN_PDV_SORT_PARAM_MAP );
 		return $plan->around(
 			function () use ( $request ) {
 				return parent::get_items( $request );
@@ -120,7 +120,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 			array(
 				array(
 					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => array( $this, 'wcpos_get_all_items' ),
+					'callback'            => array( $this, 'open_pdv_get_all_items' ),
 					'permission_callback' => array( $this, 'get_items_permissions_check' ),
 					'args'                => $this->get_collection_params(),
 				),
@@ -137,7 +137,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function create_item( $request ) {
-		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		$invalid_meta = $this->open_pdv_sanitize_meta_data_param( $request );
 		if ( is_wp_error( $invalid_meta ) ) {
 			return $invalid_meta;
 		}
@@ -153,7 +153,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function update_item( $request ) {
-		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		$invalid_meta = $this->open_pdv_sanitize_meta_data_param( $request );
 		if ( is_wp_error( $invalid_meta ) ) {
 			return $invalid_meta;
 		}
@@ -170,7 +170,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 		// Add the 'barcode' property if 'properties' exists and is an array.
 		if ( isset( $schema['properties'] ) && \is_array( $schema['properties'] ) ) {
 			$schema['properties']['barcode'] = array(
-				'description' => /* translators: REST API schema field label or error message. */ __( 'Barcode', 'woocommerce-pos' ),
+				'description' => /* translators: REST API schema field label or error message. */ __( 'Barcode', 'open-pdv-for-woocommerce' ),
 				'type'        => 'string',
 				'context'     => array( 'view', 'edit' ),
 				'readonly'    => false,
@@ -179,7 +179,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 
 		// Check for 'stock_quantity' and allow decimal
 		// Note: 'number' is the valid JSON schema type for decimals (not 'float').
-		if ( $this->wcpos_allow_decimal_quantities() &&
+		if ( $this->open_pdv_allow_decimal_quantities() &&
 			isset( $schema['properties']['stock_quantity'] ) &&
 			\is_array( $schema['properties']['stock_quantity'] ) ) {
 			$schema['properties']['stock_quantity']['type'] = 'number';
@@ -226,14 +226,14 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	 *
 	 * @return WP_REST_Response $response The response object.
 	 */
-	public function wcpos_variation_response( WP_REST_Response $response, WC_Data $variation, WP_REST_Request $request ): WP_REST_Response {
+	public function open_pdv_variation_response( WP_REST_Response $response, WC_Data $variation, WP_REST_Request $request ): WP_REST_Response {
 		$data = $response->get_data();
 
 		// Add the UUID to the product response.
 		$this->maybe_add_post_uuid( $variation );
 
 		// Add the barcode to the product response.
-		$data['barcode'] = $this->wcpos_get_barcode( $variation ); // @phpstan-ignore-line
+		$data['barcode'] = $this->open_pdv_get_barcode( $variation ); // @phpstan-ignore-line
 
 		// Check if the response has an image.
 		if ( isset( $data['image'] ) && ! empty( $data['image'] ) && isset( $data['image']['id'] ) ) {
@@ -258,10 +258,10 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 		}
 
 		// Parse the meta data before returning the response.
-		$data['meta_data'] = $this->wcpos_parse_meta_data( $variation );
+		$data['meta_data'] = $this->open_pdv_parse_meta_data( $variation );
 
 		// Estimate response size and log if excessive.
-		$this->wcpos_estimate_response_size( $data, $variation->get_id(), 'Variation' );
+		$this->open_pdv_estimate_response_size( $data, $variation->get_id(), 'Variation' );
 
 		$response->set_data( $data );
 
@@ -281,7 +281,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	 *
 	 * @return WC_Data|WP_Error
 	 */
-	public function wcpos_pre_insert_product_variation_object( $object, WP_REST_Request $request, $creating ) {
+	public function open_pdv_pre_insert_product_variation_object( $object, WP_REST_Request $request, $creating ) {
 		if ( is_wp_error( $object ) || ! $object instanceof WC_Data ) {
 			return $object;
 		}
@@ -300,11 +300,11 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	 *
 	 * @return WP_Error|WP_REST_Response
 	 */
-	public function wcpos_get_all_posts( $request ) {
+	public function open_pdv_get_all_posts( $request ) {
 		global $wpdb;
 
 		$start_time = microtime( true );
-		$parent_id             = (int) $this->wcpos_request->get_param( 'product_id' );
+		$parent_id             = (int) $this->open_pdv_request->get_param( 'product_id' );
 		$select_fields         = Bulk_ID_Fast_Path::select_fields( $request, 'ID', 'post_modified_gmt' );
 
 		// Initialize the SQL query.
@@ -340,7 +340,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	 *
 	 * @param WP_REST_Request $request Full details about the request.
 	 */
-	public function wcpos_get_all_items( $request ) {
+	public function open_pdv_get_all_items( $request ) {
 		return $this->get_items( $request );
 	}
 
@@ -363,7 +363,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 		 * applies them as a LEFT JOIN, on this lane and on `wcpos/v2` alike.
 		 */
 
-		$plan = Collection_Rules::for_request( 'variations', $request, self::WCPOS_SORT_PARAM_MAP );
+		$plan = Collection_Rules::for_request( 'variations', $request, self::OPEN_PDV_SORT_PARAM_MAP );
 		return $plan->filter( Collection_Rules_Plan::HOOK_PREPARE_ARGS, $args );
 	}
 }

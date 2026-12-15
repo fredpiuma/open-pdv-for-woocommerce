@@ -9,7 +9,7 @@
     ]
   },
   "scripts": {
-    "build": "pnpm --filter @wcpos/settings build && pnpm --filter @wcpos/template-gallery build && pnpm --filter @wcpos/template-editor build"
+    "build": "pnpm --filter @open-pdv/settings build && pnpm --filter @open-pdv/template-gallery build && pnpm --filter @open-pdv/template-editor build"
   },
   "packageManager": "pnpm@11.22.0"
 }

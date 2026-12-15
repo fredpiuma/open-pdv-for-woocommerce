@@ -75,7 +75,7 @@ describe.each([
 		for (const key of ['discounts', 'items_sold', 'average_sale_display', 'drawer_openings', 'variance_note', 'denominations']) delete data.closure.breakdowns[key];
 		for (const key of ['has_discounts', 'has_variance_note', 'has_denominations', 'net_sales_display']) delete data.closure[key];
 		const html = render(template, data);
-		for (const label of ['Discounts', 'Items sold', 'Average sale', 'Drawer openings', 'Difference note', 'Count by denomination', 'Net sales', 'WCPOS record hash']) expect(html).not.toContain(label);
+		for (const label of ['Discounts', 'Items sold', 'Average sale', 'Drawer openings', 'Difference note', 'Count by denomination', 'Net sales', 'Open PDV record hash']) expect(html).not.toContain(label);
 		expect(html).toContain('£178.00');
 		data.fiscal.hash = 'hash-123';
 		if (!slip) expect(render(template, data)).toContain('hash-123');

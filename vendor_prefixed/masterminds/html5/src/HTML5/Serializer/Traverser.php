@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Masterminds\HTML5\Serializer;
+namespace OpenPDV\Vendor\Masterminds\HTML5\Serializer;
 
 /**
  * Traverser for walking a DOM tree.

@@ -3,7 +3,7 @@ import * as React from 'react';
 import { Outlet, useLocation } from '@tanstack/react-router';
 import { ErrorBoundary } from 'react-error-boundary';
 
-import { ShellLayout } from '@wcpos/ui';
+import { ShellLayout } from '@open-pdv/ui';
 
 import { Footer } from './footer';
 import { SettingsNavSidebar } from './nav-sidebar';
@@ -43,7 +43,7 @@ export function RootLayout() {
 				/>
 			}
 			title={
-				<h1 className="wcpos:text-lg wcpos:font-semibold wcpos:text-gray-900 wcpos:m-0">
+				<h1 className="openpdv:text-lg openpdv:font-semibold openpdv:text-gray-900 openpdv:m-0">
 					{pageTitle}
 				</h1>
 			}
@@ -52,7 +52,7 @@ export function RootLayout() {
 			footer={<Footer />}
 		>
 			{notice && (
-				<div className="wcpos:mb-4">
+				<div className="openpdv:mb-4">
 					<Notice status={notice.type} onRemove={() => setNotice(null)}>
 						{notice.message}
 					</Notice>

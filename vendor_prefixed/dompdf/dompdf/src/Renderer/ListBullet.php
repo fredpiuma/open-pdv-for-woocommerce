@@ -5,13 +5,13 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Renderer;
+namespace OpenPDV\Vendor\Dompdf\Renderer;
 
-use WCPOS\Vendor\Dompdf\Helpers;
-use WCPOS\Vendor\Dompdf\Frame;
-use WCPOS\Vendor\Dompdf\FrameDecorator\ListBullet as ListBulletFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameDecorator\ListBulletImage;
-use WCPOS\Vendor\Dompdf\Image\Cache;
+use OpenPDV\Vendor\Dompdf\Helpers;
+use OpenPDV\Vendor\Dompdf\Frame;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\ListBullet as ListBulletFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\ListBulletImage;
+use OpenPDV\Vendor\Dompdf\Image\Cache;
 /**
  * Renders list bullets
  *

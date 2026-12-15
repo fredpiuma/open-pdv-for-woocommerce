@@ -1,5 +1,5 @@
 {
-  "name": "@wcpos/template-editor",
+  "name": "@open-pdv/template-editor",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -18,9 +18,9 @@
     "@codemirror/search": "^6.7.0",
     "@codemirror/state": "^6.6.0",
     "@codemirror/view": "^6.42.0",
-    "@wcpos/i18n": "workspace:*",
-    "@wcpos/thermal-utils": "workspace:*",
-    "@wcpos/ui": "workspace:*",
+    "@open-pdv/i18n": "workspace:*",
+    "@open-pdv/thermal-utils": "workspace:*",
+    "@open-pdv/ui": "workspace:*",
     "@wordpress/api-fetch": "^8",
     "codemirror": "^6.0.1",
     "mustache": "^4.2.0",

@@ -1,19 +1,19 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\API\V2\Proxy\Fast_Path_Behavior;
-use WCPOS\WooCommercePOS\API\V2\Proxy\Null_Proxy_Behavior;
-use WCPOS\WooCommercePOS\API\V2\Proxy\Proxy_Behavior;
-use WCPOS\WooCommercePOS\Sync\Api;
-use WCPOS\WooCommercePOS\Sync\Collections;
-use WCPOS\WooCommercePOS\Sync\Endpoint_Permissions;
-use WCPOS\WooCommercePOS\Sync\Store_Scope;
+use OpenPDV\API\V2\Proxy\Fast_Path_Behavior;
+use OpenPDV\API\V2\Proxy\Null_Proxy_Behavior;
+use OpenPDV\API\V2\Proxy\Proxy_Behavior;
+use OpenPDV\Sync\Api;
+use OpenPDV\Sync\Collections;
+use OpenPDV\Sync\Endpoint_Permissions;
+use OpenPDV\Sync\Store_Scope;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Server;
@@ -27,16 +27,16 @@ use WP_REST_Server;
  * duck-punch for replication WITHOUT editing wc/v3 or the client).
  *
  * Routes forward to their wc/v3 counterparts via `rest_do_request`, preserving
- * query params except where WCPOS adapts them (such as multi-term customer search
- * and the WCPOS-extended customer sorts),
+ * query params except where Open PDV adapts them (such as multi-term customer search
+ * and the OpenPDV-extended customer sorts),
  * plus the underlying status + pagination headers
  * (so the client's existing array-shaped parsing and `length < per_page`
- * pagination keep working), then exposes a single `wcpos_sync_proxy_response`
+ * pagination keep working), then exposes a single `open_pdv_sync_proxy_response`
  * filter seam — `($data, $resource, $request)` — so replication can shape the
  * batch in one place. Today it is a faithful pass-through; the point is the
  * controlled seam + decoupling the client from wc/v3 routes/versioning.
  *
- * Per-object serialization customization (`wcpos_sync_serialized_product`
+ * Per-object serialization customization (`open_pdv_sync_serialized_product`
  * etc.) stays on the per-id paths — variations/resolve/changes — where the WC
  * object is actually loaded; this list proxy keeps wc/v3's own serialization and
  * filters the batch as a whole.
@@ -96,8 +96,8 @@ class Catalog_Proxy_Controller extends WP_REST_Controller {
 		if ( $response->is_error() ) {
 			return $response;
 		}
-		$data = apply_filters( 'wcpos_sync_proxy_response', $response->get_data(), $resource, $request );
-		$data = apply_filters_deprecated( 'woocommerce_pos_sync_proxy_response', array( $data, $resource, $request ), '2.0.0', 'wcpos_sync_proxy_response' );
+		$data = apply_filters( 'open_pdv_sync_proxy_response', $response->get_data(), $resource, $request );
+		$data = apply_filters_deprecated( 'open_pdv_sync_proxy_response', array( $data, $resource, $request ), '2.0.0', 'open_pdv_sync_proxy_response' );
 		$response->set_data( $behavior->post_process( $data ) );
 
 		return $response;

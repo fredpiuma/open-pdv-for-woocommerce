@@ -1,5 +1,5 @@
-@import "tailwindcss/theme" prefix(wcpos);
-@import "tailwindcss/utilities" prefix(wcpos) important;
+@import "tailwindcss/theme" prefix(openpdv);
+@import "tailwindcss/utilities" prefix(openpdv) important;
 
 @source "../../ui/src";
 

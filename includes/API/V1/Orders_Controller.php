@@ -2,10 +2,10 @@
 /**
  * Orders_Controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -13,7 +13,7 @@ if ( ! class_exists( 'WC_REST_Orders_Controller' ) ) {
 	return;
 }
 
-use WCPOS\WooCommercePOS\Services\Permission_Rules;
+use OpenPDV\Services\Permission_Rules;
 use Exception;
 use WC_Abstract_Order;
 use WC_Data;
@@ -22,20 +22,20 @@ use WC_Order;
 use WC_Order_Item;
 use WC_REST_Orders_Controller;
 use WC_Tax;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
-use WCPOS\WooCommercePOS\Services\Order_Write_Intent;
-use WCPOS\WooCommercePOS\Services\Pos_Order_Audit;
-use WCPOS\WooCommercePOS\Services\Quick_Discount;
-use WCPOS\WooCommercePOS\Services\Settings as SettingsService;
-use WCPOS\WooCommercePOS\Services\Stock_Validator;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Reader;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules_Plan;
-use WCPOS\WooCommercePOS\Sync\Order_Serializer;
-use WCPOS\WooCommercePOS\Sync\Order_Write_Payload;
-use const WCPOS\WooCommercePOS\PLUGIN_NAME;
-use const WCPOS\WooCommercePOS\VERSION;
+use OpenPDV\Logger;
+use OpenPDV\Services\Order_Meta_Store;
+use OpenPDV\Services\Order_Write_Intent;
+use OpenPDV\Services\Pos_Order_Audit;
+use OpenPDV\Services\Quick_Discount;
+use OpenPDV\Services\Settings as SettingsService;
+use OpenPDV\Services\Stock_Validator;
+use OpenPDV\Services\Tax_Id_Reader;
+use OpenPDV\Sync\Collection_Rules;
+use OpenPDV\Sync\Collection_Rules_Plan;
+use OpenPDV\Sync\Order_Serializer;
+use OpenPDV\Sync\Order_Write_Payload;
+use const OpenPDV\PLUGIN_NAME;
+use const OpenPDV\VERSION;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -45,11 +45,11 @@ use WP_REST_Server;
 /**
  * Orders controller class.
  *
- * @NOTE: methods not prefixed with wcpos_ will override WC_REST_Orders_Controller methods
+ * @NOTE: methods not prefixed with open_pdv_ will override WC_REST_Orders_Controller methods
  */
 class Orders_Controller extends WC_REST_Orders_Controller {
 	use Traits\Uuid_Handler;
-	use Traits\WCPOS_REST_API;
+	use Traits\OPEN_PDV_REST_API;
 
 	/**
 	 * Endpoint namespace.
@@ -72,11 +72,11 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @var array<string, string>
 	 */
-	private const WCPOS_COLLECTION_PARAM_MAP = array(
+	private const OPEN_PDV_COLLECTION_PARAM_MAP = array(
 		'orderby'     => 'orderby',
 		'order'       => 'order',
-		'include'     => 'wcpos_include',
-		'exclude'     => 'wcpos_exclude',
+		'include'     => 'open_pdv_include',
+		'exclude'     => 'open_pdv_exclude',
 		'pos_cashier' => 'pos_cashier',
 		'pos_store'   => 'pos_store',
 		'pos_register' => 'pos_register',
@@ -87,7 +87,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @var WP_REST_Request|null
 	 */
-	protected $wcpos_request;
+	protected $open_pdv_request;
 
 	/**
 	 * Whether High Performance Orders is enabled.
@@ -137,7 +137,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 		}
 
 		$validator = Stock_Validator::instance();
-		if ( ! $creating || ! \wcpos_request() || ! SettingsService::instance()->prevent_overselling_enabled() || ! $validator->should_validate_create_request( $request ) ) {
+		if ( ! $creating || ! \open_pdv_request() || ! SettingsService::instance()->prevent_overselling_enabled() || ! $validator->should_validate_create_request( $request ) ) {
 			return parent::save_object( $request, $creating );
 		}
 
@@ -210,8 +210,8 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 		 * @param bool $restore_stock Whether to restore stock. Default from settings.
 		 * @param int  $order_id      The order ID being deleted.
 		 */
-		$restore_stock = apply_filters( 'wcpos_restore_stock_on_delete', $setting, $order_id );
-		$restore_stock = apply_filters_deprecated( 'woocommerce_pos_restore_stock_on_delete', array( $restore_stock, $order_id ), '2.0.0', 'wcpos_restore_stock_on_delete' );
+		$restore_stock = apply_filters( 'open_pdv_restore_stock_on_delete', $setting, $order_id );
+		$restore_stock = apply_filters_deprecated( 'open_pdv_restore_stock_on_delete', array( $restore_stock, $order_id ), '2.0.0', 'open_pdv_restore_stock_on_delete' );
 		$force         = (bool) $request->get_param( 'force' );
 
 		// Force-delete permanently removes the order, so restore stock beforehand.
@@ -254,14 +254,14 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 		 */
 		$request->set_param( 'dp', '6' );
 
-		$this->wcpos_request = $request;
+		$this->open_pdv_request = $request;
 		// set hpos_enabled again for tests to work @TODO - fix this.
 		$this->hpos_enabled = Order_Meta_Store::hpos();
 
-		add_filter( 'woocommerce_rest_prepare_shop_order_object', array( $this, 'wcpos_order_response' ), 10, 3 );
-		add_filter( 'woocommerce_order_get_items', array( $this, 'wcpos_order_get_items' ), 10, 3 );
-		add_action( 'woocommerce_before_order_object_save', array( $this, 'wcpos_before_order_object_save' ), 10, 1 );
-		// Negative-fee tax handling is registered globally by WCPOS\WooCommercePOS\Orders
+		add_filter( 'woocommerce_rest_prepare_shop_order_object', array( $this, 'open_pdv_order_response' ), 10, 3 );
+		add_filter( 'woocommerce_order_get_items', array( $this, 'open_pdv_order_get_items' ), 10, 3 );
+		add_action( 'woocommerce_before_order_object_save', array( $this, 'open_pdv_before_order_object_save' ), 10, 1 );
+		// Negative-fee tax handling is registered globally by OpenPDV\Orders
 		// (request-gated) so the v2 push forward shares it — no per-dispatch registration.
 
 		/*
@@ -269,7 +269,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 		 * Optimised query for getting all order IDs.
 		 */
 		if ( Bulk_ID_Fast_Path::supports_request( $request ) ) {
-			return $this->wcpos_get_all_posts( $request );
+			return $this->open_pdv_get_all_posts( $request );
 		}
 
 		return $dispatch_result;
@@ -287,26 +287,26 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 			array(
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,
-					'callback'            => array( $this, 'wcpos_send_email' ),
-					'permission_callback' => array( $this, 'wcpos_send_email_permissions_check' ),
+					'callback'            => array( $this, 'open_pdv_send_email' ),
+					'permission_callback' => array( $this, 'open_pdv_send_email_permissions_check' ),
 					'args'                => array_merge(
 						$this->get_endpoint_args_for_item_schema( WP_REST_Server::CREATABLE ),
 						array(
 							'email'   => array(
 								'type'        => 'string',
 								'format'      => 'email',
-								'description' => /* translators: REST API schema field label or error message. */ __( 'Email address', 'woocommerce-pos' ),
+								'description' => /* translators: REST API schema field label or error message. */ __( 'Email address', 'open-pdv-for-woocommerce' ),
 								'required'    => true,
 							),
 							'save_to' => array(
 								'type'        => 'string',
-								'description' => __( 'Save email to order', 'woocommerce-pos' ),
+								'description' => __( 'Save email to order', 'open-pdv-for-woocommerce' ),
 								'required'    => false,
 							),
 						)
 					),
 				),
-				'schema' => array( $this, 'wcpos_get_public_send_email_schema' ),
+				'schema' => array( $this, 'open_pdv_get_public_send_email_schema' ),
 			)
 		);
 
@@ -316,10 +316,10 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 			array(
 				array(
 					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => array( $this, 'wcpos_get_order_statuses' ),
+					'callback'            => array( $this, 'open_pdv_get_order_statuses' ),
 					'permission_callback' => array( $this, 'get_item_permissions_check' ),
 				),
-				'schema' => array( $this, 'wcpos_get_public_order_statuses_schema' ),
+				'schema' => array( $this, 'open_pdv_get_public_order_statuses_schema' ),
 			)
 		);
 	}
@@ -335,7 +335,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 		// Add structured tax_ids property (TaxId[]) snapshotted from the customer
 		// at create time. Editable via update for corrections.
 		$schema['properties']['tax_ids'] = array(
-			'description' => __( 'Customer tax IDs snapshotted at sale time.', 'woocommerce-pos' ),
+			'description' => __( 'Customer tax IDs snapshotted at sale time.', 'open-pdv-for-woocommerce' ),
 			'type'        => 'array',
 			'context'     => array( 'view', 'edit' ),
 			'items'       => array( 'type' => 'object' ),
@@ -353,7 +353,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 		}
 
 		// Check for 'stock_quantity' and allow decimal.
-		if ( $this->wcpos_allow_decimal_quantities() &&
+		if ( $this->open_pdv_allow_decimal_quantities() &&
 			   isset( $schema['properties']['line_items'] ) &&
 			   \is_array( $schema['properties']['line_items']['items']['properties'] ) ) {
 			$schema['properties']['line_items']['items']['properties']['quantity']['type'] = array( 'number' );
@@ -373,7 +373,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function create_item( $request ) {
-		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		$invalid_meta = $this->open_pdv_sanitize_meta_data_param( $request );
 		if ( is_wp_error( $invalid_meta ) ) {
 			return $invalid_meta;
 		}
@@ -398,12 +398,12 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 						Logger::log( 'UUID already in use, return existing order.', $order_id );
 
 						// Pre-flight: check meta count before WC loads the full order.
-						$meta_count      = $this->wcpos_preflight_meta_count( $order_id, 'order' );
-						$error_threshold = apply_filters( 'wcpos_meta_data_error_threshold', 500 );
-						$error_threshold = (int) apply_filters_deprecated( 'woocommerce_pos_meta_data_error_threshold', array( $error_threshold ), '2.0.0', 'wcpos_meta_data_error_threshold' );
+						$meta_count      = $this->open_pdv_preflight_meta_count( $order_id, 'order' );
+						$error_threshold = apply_filters( 'open_pdv_meta_data_error_threshold', 500 );
+						$error_threshold = (int) apply_filters_deprecated( 'open_pdv_meta_data_error_threshold', array( $error_threshold ), '2.0.0', 'open_pdv_meta_data_error_threshold' );
 
 						if ( $meta_count >= $error_threshold ) {
-							return $this->wcpos_build_safe_order_response( $order_id, $meta_count );
+							return $this->open_pdv_build_safe_order_response( $order_id, $meta_count );
 						}
 
 						// Create a new WP_REST_Request object for the GET request.
@@ -421,7 +421,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 			}
 		}
 
-		$valid_email = $this->wcpos_validate_billing_email( $request );
+		$valid_email = $this->open_pdv_validate_billing_email( $request );
 		if ( is_wp_error( $valid_email ) ) {
 			return $valid_email;
 		}
@@ -434,7 +434,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 			$request->set_param( 'meta_data', Pos_Order_Audit::sanitize_create_meta( $request['meta_data'] ) );
 		}
 
-		$this->wcpos_shape_request_payload( $request, $this->order_payload->for_create( $request->get_params() ) );
+		$this->open_pdv_shape_request_payload( $request, $this->order_payload->for_create( $request->get_params() ) );
 
 		$response = Order_Write_Intent::open(
 			array(
@@ -443,17 +443,17 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 				'set_paid'         => $request->has_param( 'set_paid' ) && rest_sanitize_boolean( $request->get_param( 'set_paid' ) ),
 			),
 			function () use ( $request ) {
-				add_filter( 'woocommerce_rest_pre_insert_shop_order_object', array( $this, 'wcpos_preserve_client_created_date_gmt' ), 10, 3 );
+				add_filter( 'woocommerce_rest_pre_insert_shop_order_object', array( $this, 'open_pdv_preserve_client_created_date_gmt' ), 10, 3 );
 				try {
 					// Proceed with the parent method to handle the creation.
 					return parent::create_item( $request );
 				} finally {
-					remove_filter( 'woocommerce_rest_pre_insert_shop_order_object', array( $this, 'wcpos_preserve_client_created_date_gmt' ), 10 );
+					remove_filter( 'woocommerce_rest_pre_insert_shop_order_object', array( $this, 'open_pdv_preserve_client_created_date_gmt' ), 10 );
 				}
 			}
 		);
 
-		$this->wcpos_refresh_tax_ids_response( $response, $request, true );
+		$this->open_pdv_refresh_tax_ids_response( $response, $request, true );
 
 		return $response;
 	}
@@ -466,7 +466,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 * @param bool             $creating Whether this is a create.
 	 * @return WC_Data|WP_Error
 	 */
-	public function wcpos_preserve_client_created_date_gmt( $order, WP_REST_Request $request, bool $creating ) {
+	public function open_pdv_preserve_client_created_date_gmt( $order, WP_REST_Request $request, bool $creating ) {
 		if ( ! $creating || ! ( $order instanceof WC_Abstract_Order ) ) {
 			return $order;
 		}
@@ -487,12 +487,12 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function update_item( $request ) {
-		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		$invalid_meta = $this->open_pdv_sanitize_meta_data_param( $request );
 		if ( is_wp_error( $invalid_meta ) ) {
 			return $invalid_meta;
 		}
 
-		$valid_email = $this->wcpos_validate_billing_email( $request );
+		$valid_email = $this->open_pdv_validate_billing_email( $request );
 		if ( is_wp_error( $valid_email ) ) {
 			return $valid_email;
 		}
@@ -511,7 +511,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 			);
 		}
 
-		$this->wcpos_shape_request_payload( $request, $this->order_payload->for_partial_update( (int) $request['id'], $request->get_params() ) );
+		$this->open_pdv_shape_request_payload( $request, $this->order_payload->for_partial_update( (int) $request['id'], $request->get_params() ) );
 
 		$response = Order_Write_Intent::open(
 			array(
@@ -524,7 +524,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 				return parent::update_item( $request );
 			}
 		);
-		$this->wcpos_refresh_tax_ids_response( $response, $request, false );
+		$this->open_pdv_refresh_tax_ids_response( $response, $request, false );
 
 		return $response;
 	}
@@ -535,7 +535,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 * @param WP_REST_Request $request Validated request.
 	 * @param array           $shaped  Shaped create or partial-update payload.
 	 */
-	private function wcpos_shape_request_payload( WP_REST_Request $request, array $shaped ): void {
+	private function open_pdv_shape_request_payload( WP_REST_Request $request, array $shaped ): void {
 		// Neither for_create nor for_partial_update removes a top-level key; present-key replacement is sufficient.
 		foreach ( array( 'billing', 'line_items', 'shipping_lines', 'fee_lines', 'coupon_lines', 'meta_data' ) as $key ) {
 			if ( array_key_exists( $key, $shaped ) ) {
@@ -551,7 +551,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 * @param WP_REST_Request $request    Original request.
 	 * @param bool            $is_create  True for create, false for update.
 	 */
-	private function wcpos_refresh_tax_ids_response( $response, WP_REST_Request $request, bool $is_create ): void {
+	private function open_pdv_refresh_tax_ids_response( $response, WP_REST_Request $request, bool $is_create ): void {
 		if ( ! ( $response instanceof WP_REST_Response ) ) {
 			return;
 		}
@@ -576,7 +576,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return bool|WP_Error
 	 */
-	public function wcpos_validate_billing_email( WP_REST_Request $request ) {
+	public function open_pdv_validate_billing_email( WP_REST_Request $request ) {
 		$billing = $request['billing'] ?? null;
 		$email   = \is_array( $billing ) ? ( $billing['email'] ?? null ) : null;
 
@@ -584,7 +584,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 			return new WP_Error(
 				'rest_invalid_param',
 				// translators: Use default WordPress translation.
-				__( 'Invalid email address.', 'woocommerce-pos' ),
+				__( 'Invalid email address.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -626,8 +626,8 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return WP_Error|WP_REST_Response
 	 */
-	public function wcpos_send_email( WP_REST_Request $request ) {
-		$this->wcpos_request = $request;
+	public function open_pdv_send_email( WP_REST_Request $request ) {
+		$this->open_pdv_request = $request;
 		$order               = wc_get_order( (int) $request['order_id'] );
 		$email               = $request['email'];
 
@@ -639,16 +639,16 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 			// Saving the address to the order needs the right to edit that order.
 			$lane = 'wcpos/v2' === $this->namespace ? 'v2' : 'v1';
 			if ( true !== Permission_Rules::verdict( 'orders', 'edit', $order->get_id(), 0, $lane ) ) {
-				return new WP_Error( 'wcpos_rest_cannot_edit_order', __( 'Sorry, you are not allowed to edit this order.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+				return new WP_Error( 'open_pdv_rest_cannot_edit_order', __( 'Sorry, you are not allowed to edit this order.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 			}
 			$order->set_billing_email( $email );
 			$order->save();
 			// translators: %s: email address.
-			$order->add_order_note( \sprintf( __( 'Email address %s added to billing details from WCPOS.', 'woocommerce-pos' ), $email ), 0, true );
+			$order->add_order_note( \sprintf( __( 'Email address %s added to billing details from Open PDV.', 'open-pdv-for-woocommerce' ), $email ), 0, true );
 		}
 
 		do_action( 'woocommerce_before_resend_order_emails', $order, 'customer_invoice' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce core hook.
-		add_filter( 'woocommerce_email_recipient_customer_invoice', array( $this, 'wcpos_recipient_email_address' ), 99 );
+		add_filter( 'woocommerce_email_recipient_customer_invoice', array( $this, 'open_pdv_recipient_email_address' ), 99 );
 
 		// Send the customer invoice email.
 		WC()->payment_gateways();
@@ -657,7 +657,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 
 		// Note the event.
 		// translators: %s: email address.
-		$order->add_order_note( \sprintf( __( 'Order details manually sent to %s from WCPOS.', 'woocommerce-pos' ), $email ), 0, true );
+		$order->add_order_note( \sprintf( __( 'Order details manually sent to %s from Open PDV.', 'open-pdv-for-woocommerce' ), $email ), 0, true );
 
 		do_action( 'woocommerce_after_resend_order_email', $order, 'customer_invoice' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce core hook.
 
@@ -671,7 +671,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	/**
 	 * Send email permissions check.
 	 */
-	public function wcpos_send_email_permissions_check() {
+	public function open_pdv_send_email_permissions_check() {
 		if ( ! wc_rest_check_post_permissions( $this->post_type, 'create' ) ) {
 			return new WP_Error( 'woocommerce_rest_cannot_create', __( 'Sorry, you are not allowed to create resources.', 'woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 		}
@@ -684,8 +684,8 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return string
 	 */
-	public function wcpos_recipient_email_address() {
-		return $this->wcpos_request['email'];
+	public function open_pdv_recipient_email_address() {
+		return $this->open_pdv_request['email'];
 	}
 
 	/**
@@ -693,7 +693,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return WP_REST_Response
 	 */
-	public function wcpos_get_order_statuses() {
+	public function open_pdv_get_order_statuses() {
 		$statuses           = wc_get_order_statuses();
 		$formatted_statuses = array();
 
@@ -715,20 +715,20 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return array
 	 */
-	public function wcpos_get_public_order_statuses_schema() {
+	public function open_pdv_get_public_order_statuses_schema() {
 		return array(
 			'$schema'    => 'http://json-schema.org/draft-04/schema#',
 			'title'      => 'order_status',
 			'type'       => 'object',
 			'properties' => array(
 				'id' => array(
-					'description' => __( 'Unique identifier for the order status.', 'woocommerce-pos' ),
+					'description' => __( 'Unique identifier for the order status.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view', 'edit' ),
 					'readonly'    => true,
 				),
 				'name' => array(
-					'description' => __( 'Display name of the order status.', 'woocommerce-pos' ),
+					'description' => __( 'Display name of the order status.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view', 'edit' ),
 					'readonly'    => true,
@@ -747,14 +747,14 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return array
 	 */
-	public function wcpos_get_public_send_email_schema() {
+	public function open_pdv_get_public_send_email_schema() {
 		return array(
 			'$schema'    => 'http://json-schema.org/draft-04/schema#',
 			'title'      => 'order_email',
 			'type'       => 'object',
 			'properties' => array(
 				'success' => array(
-					'description' => __( 'Whether the order email was sent.', 'woocommerce-pos' ),
+					'description' => __( 'Whether the order email was sent.', 'open-pdv-for-woocommerce' ),
 					'type'        => 'boolean',
 					'context'     => array( 'view', 'edit' ),
 					'readonly'    => true,
@@ -772,7 +772,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return WP_REST_Response
 	 */
-	public function wcpos_order_response( WP_REST_Response $response, WC_Abstract_Order $order, WP_REST_Request $request ): WP_REST_Response {
+	public function open_pdv_order_response( WP_REST_Response $response, WC_Abstract_Order $order, WP_REST_Request $request ): WP_REST_Response {
 		$data = $response->get_data();
 
 		// Add UUID to order.
@@ -784,7 +784,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 				'pay_for_order' => true,
 				'key'           => method_exists( $order, 'get_order_key' ) ? $order->get_order_key() : '',
 			),
-			wcpos_checkout_url( 'order-pay/' . $order->get_id() )
+			open_pdv_checkout_url( 'order-pay/' . $order->get_id() )
 		);
 
 		$response->add_link( 'payment', $pos_payment_url, array( 'foo' => 'bar' ) );
@@ -794,7 +794,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 			array(
 				'key' => method_exists( $order, 'get_order_key' ) ? $order->get_order_key() : '',
 			),
-			wcpos_checkout_url( 'wcpos-receipt/' . $order->get_id() )
+			open_pdv_checkout_url( 'wcpos-receipt/' . $order->get_id() )
 		);
 		$response->add_link( 'receipt', $pos_receipt_url );
 
@@ -805,13 +805,13 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 		$data = Order_Serializer::cast_line_item_image_ids( $data );
 
 		// Parse the meta data before returning the response.
-		$data['meta_data'] = $this->wcpos_parse_meta_data( $order );
+		$data['meta_data'] = $this->open_pdv_parse_meta_data( $order );
 
 		// Add structured tax_ids list (read fallback across legacy plugin meta keys).
 		$data['tax_ids'] = ( new Tax_Id_Reader() )->read_for_order( $order );
 
 		// Estimate response size and log if excessive.
-		$this->wcpos_estimate_response_size( $data, $order->get_id(), 'Order' );
+		$this->open_pdv_estimate_response_size( $data, $order->get_id(), 'Order' );
 
 		$response->set_data( $data );
 
@@ -830,19 +830,19 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return WP_REST_Response|WP_Error
 	 */
-	private function wcpos_build_safe_order_response( int $order_id, int $meta_count ) {
+	private function open_pdv_build_safe_order_response( int $order_id, int $meta_count ) {
 		Logger::error(
 			"Order #{$order_id} has {$meta_count} meta_data entries. Returning response with essential meta only to prevent out-of-memory."
 		);
 
 		// Suppress meta loading during WC's response preparation.
-		add_filter( 'woocommerce_order_get_meta_data', array( $this, 'wcpos_return_empty_meta' ), 999 );
+		add_filter( 'woocommerce_order_get_meta_data', array( $this, 'open_pdv_return_empty_meta' ), 999 );
 
 		$get_request = new WP_REST_Request( 'GET', $this->namespace . '/' . $this->rest_base . '/' . $order_id );
 		$get_request->set_param( 'id', $order_id );
 		$response = $this->get_item( $get_request );
 
-		remove_filter( 'woocommerce_order_get_meta_data', array( $this, 'wcpos_return_empty_meta' ), 999 );
+		remove_filter( 'woocommerce_order_get_meta_data', array( $this, 'open_pdv_return_empty_meta' ), 999 );
 
 		if ( is_wp_error( $response ) ) {
 			return $response;
@@ -850,7 +850,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 
 		// Replace the empty meta_data with our essential subset.
 		$data              = $response->get_data();
-		$data['meta_data'] = $this->wcpos_get_essential_meta( $order_id, 'order' );
+		$data['meta_data'] = $this->open_pdv_get_essential_meta( $order_id, 'order' );
 		$response->set_data( $data );
 
 		return $response;
@@ -863,7 +863,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return array Empty array.
 	 */
-	public function wcpos_return_empty_meta(): array {
+	public function open_pdv_return_empty_meta(): array {
 		return array();
 	}
 
@@ -878,7 +878,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return WC_Order_Item[]
 	 */
-	public function wcpos_order_get_items( array $items, WC_Abstract_Order $order, array $item_type ): array {
+	public function open_pdv_order_get_items( array $items, WC_Abstract_Order $order, array $item_type ): array {
 		foreach ( $items as $item ) {
 			$this->maybe_add_order_item_uuid( $item );
 		}
@@ -894,7 +894,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @throws \WC_Data_Exception If order data is invalid.
 	 */
-	public function wcpos_before_order_object_save( WC_Abstract_Order $order ): void {
+	public function open_pdv_before_order_object_save( WC_Abstract_Order $order ): void {
 		$intent            = Order_Write_Intent::current();
 		$is_pos_write      = null !== $intent && $intent->is_subject( $order );
 		$is_creating_order = $is_pos_write && $intent->is_create();
@@ -903,10 +903,10 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 			$order->set_created_via( PLUGIN_NAME );
 			// Record provenance only; receipt calculations continue to infer historical
 			// pricing from the persisted line-item data of offline-synced orders.
-			$order->update_meta_data( '_woocommerce_pos_version', VERSION );
+			$order->update_meta_data( '_open_pdv_version', VERSION );
 			// A till-stamped sale time gets its server-received twin on v1 too.
-			if ( '' !== (string) $order->get_meta( '_wcpos_sale_time' ) && '' === (string) $order->get_meta( '_wcpos_sale_received_gmt' ) ) {
-				$order->update_meta_data( '_wcpos_sale_received_gmt', gmdate( 'Y-m-d\TH:i:s\Z' ) );
+			if ( '' !== (string) $order->get_meta( '_wcpos_sale_time' ) && '' === (string) $order->get_meta( '_open_pdv_sale_received_gmt' ) ) {
+				$order->update_meta_data( '_open_pdv_sale_received_gmt', gmdate( 'Y-m-d\TH:i:s\Z' ) );
 			}
 		}
 
@@ -940,7 +940,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function get_items( $request ) {
-		return $this->wcpos_collection_plan( $request )->around(
+		return $this->open_pdv_collection_plan( $request )->around(
 			function () use ( $request ) {
 				return parent::get_items( $request );
 			}
@@ -956,11 +956,11 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return Collection_Rules_Plan
 	 */
-	private function wcpos_collection_plan( WP_REST_Request $request ): Collection_Rules_Plan {
+	private function open_pdv_collection_plan( WP_REST_Request $request ): Collection_Rules_Plan {
 		return Collection_Rules::for_request(
 			'orders',
 			$request,
-			self::WCPOS_COLLECTION_PARAM_MAP,
+			self::OPEN_PDV_COLLECTION_PARAM_MAP,
 			$this->hpos_enabled ? Collection_Rules::STORAGE_HPOS : Collection_Rules::STORAGE_POSTS
 		);
 	}
@@ -972,7 +972,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 *
 	 * @return WP_Error|WP_REST_Response
 	 */
-	public function wcpos_get_all_posts( $request ) {
+	public function open_pdv_get_all_posts( $request ) {
 		global $wpdb;
 
 		$start_time = microtime( true );

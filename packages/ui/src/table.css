@@ -16,12 +16,12 @@
  * - Import it outside any `@layer`, next to wp-admin-reset.css.
  */
 
-.wcpos-table {
+.open-pdv-table {
 	display: flex;
 }
 
-.wcpos-table::before,
-.wcpos-table::after {
+.open-pdv-table::before,
+.open-pdv-table::after {
 	content: "";
 	position: sticky;
 	z-index: 1;
@@ -32,59 +32,59 @@
 }
 
 /* Start edge: appears once the table has scrolled away from it. */
-.wcpos-table::before {
+.open-pdv-table::before {
 	inset-inline-start: 0;
 	margin-inline-end: -1rem;
 	background: linear-gradient(
 		to right,
-		color-mix(in srgb, var(--wcpos-color-gray-900) 15%, transparent),
+		color-mix(in srgb, var(--open-pdv-color-gray-900) 15%, transparent),
 		transparent
 	);
 }
 
 /* End edge: shown while more is hidden past it, gone at the end. */
-.wcpos-table::after {
+.open-pdv-table::after {
 	inset-inline-end: 0;
 	margin-inline-start: -1rem;
 	background: linear-gradient(
 		to left,
-		color-mix(in srgb, var(--wcpos-color-gray-900) 15%, transparent),
+		color-mix(in srgb, var(--open-pdv-color-gray-900) 15%, transparent),
 		transparent
 	);
 }
 
 @supports (animation-timeline: scroll(nearest inline)) {
-	.wcpos-table::before,
-	.wcpos-table::after {
+	.open-pdv-table::before,
+	.open-pdv-table::after {
 		animation-timing-function: linear;
 		animation-fill-mode: both;
 		animation-timeline: scroll(nearest inline);
 	}
 
-	.wcpos-table::before {
-		animation-name: wcpos-table-shadow-in;
+	.open-pdv-table::before {
+		animation-name: open-pdv-table-shadow-in;
 		animation-range: 0 1rem;
 	}
 
-	.wcpos-table::after {
-		animation-name: wcpos-table-shadow-out;
+	.open-pdv-table::after {
+		animation-name: open-pdv-table-shadow-out;
 		animation-range: calc(100% - 1rem) 100%;
 	}
 }
 
 /* The gradients are physical; mirror them where start is the right edge. */
-[dir="rtl"] .wcpos-table::before,
-[dir="rtl"] .wcpos-table::after {
+[dir="rtl"] .open-pdv-table::before,
+[dir="rtl"] .open-pdv-table::after {
 	scale: -1 1;
 }
 
-@keyframes wcpos-table-shadow-in {
+@keyframes open-pdv-table-shadow-in {
 	to {
 		opacity: 1;
 	}
 }
 
-@keyframes wcpos-table-shadow-out {
+@keyframes open-pdv-table-shadow-out {
 	from {
 		opacity: 1;
 	}

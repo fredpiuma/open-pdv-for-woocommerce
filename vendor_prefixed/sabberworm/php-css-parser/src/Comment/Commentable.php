@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Comment;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Comment;
 
 /**
  * A standard implementation of this interface is available in the `CommentContainer` trait.

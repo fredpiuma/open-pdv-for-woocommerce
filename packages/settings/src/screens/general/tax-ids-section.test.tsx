@@ -30,8 +30,8 @@ function renderBanner(plugins: string[]) {
 function bannerLine(names: string) {
 	const span = screen.getByText(names);
 	expect(span.tagName).toBe('SPAN');
-	expect(span).toHaveClass('wcpos:font-medium');
-	expect(span.parentElement).toHaveClass('wcpos:font-normal');
+	expect(span).toHaveClass('openpdv:font-medium');
+	expect(span.parentElement).toHaveClass('openpdv:font-normal');
 	return span.parentElement?.textContent;
 }
 

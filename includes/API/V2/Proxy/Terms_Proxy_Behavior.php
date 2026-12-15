@@ -2,12 +2,12 @@
 /**
  * Term catalog proxy behavior (categories, tags, brands).
  *
- * @package WCPOS\WooCommercePOS\API\V2\Proxy
+ * @package OpenPDV\API\V2\Proxy
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Proxy;
+namespace OpenPDV\API\V2\Proxy;
 
-use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
+use OpenPDV\Sync\Pos_Visibility;
 use WP_Term;
 
 /**

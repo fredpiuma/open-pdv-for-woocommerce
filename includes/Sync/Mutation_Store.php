@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS sync store component.
+ * Open PDV sync store component.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Ported lab documentation is preserved verbatim.
 // phpcs:disable WordPress.DB.PreparedSQL.NotPrepared -- Queries use internal table names and generated SQL fragments.
@@ -46,8 +46,8 @@ class Mutation_Store {
 	 * we err large. Filterable for unusual setups.
 	 */
 	public function reservation_ttl(): int {
-		$filtered = apply_filters( 'wcpos_sync_reservation_ttl', 900 );
-		$filtered = apply_filters_deprecated( 'woocommerce_pos_sync_reservation_ttl', array( $filtered ), '2.0.0', 'wcpos_sync_reservation_ttl' );
+		$filtered = apply_filters( 'open_pdv_sync_reservation_ttl', 900 );
+		$filtered = apply_filters_deprecated( 'open_pdv_sync_reservation_ttl', array( $filtered ), '2.0.0', 'open_pdv_sync_reservation_ttl' );
 		return max( 60, (int) $filtered );
 	}
 
@@ -332,7 +332,7 @@ class Mutation_Store {
 	 * whose client identity was never stamped, so the uuid guard cannot catch a
 	 * replay. They are rare (bounded by failures, not traffic) and are kept
 	 * forever unless a site opts into a window via
-	 * `wcpos_sync_mutation_failure_retention_days`.
+	 * `open_pdv_sync_mutation_failure_retention_days`.
 	 *
 	 * @param string $cutoff_gmt UTC datetime; only rows created before it are pruned.
 	 * @param int    $limit      Maximum rows to delete.
@@ -392,7 +392,7 @@ class Mutation_Store {
 	 * GET_LOCK names are capped at 64 chars, so hash the collection+uuid pair.
 	 */
 	private function record_lock_name( string $collection, string $uuid ): string {
-		return 'wcpos_rec_' . md5( $collection . '|' . strtolower( $uuid ) );
+		return 'open_pdv_rec_' . md5( $collection . '|' . strtolower( $uuid ) );
 	}
 
 	/**
@@ -413,8 +413,8 @@ class Mutation_Store {
 	 */
 	public function acquire_record_lock( string $collection, string $uuid ): bool {
 		global $wpdb;
-		$filtered = apply_filters( 'wcpos_sync_record_lock_timeout', 5 );
-		$filtered = apply_filters_deprecated( 'woocommerce_pos_sync_record_lock_timeout', array( $filtered ), '2.0.0', 'wcpos_sync_record_lock_timeout' );
+		$filtered = apply_filters( 'open_pdv_sync_record_lock_timeout', 5 );
+		$filtered = apply_filters_deprecated( 'open_pdv_sync_record_lock_timeout', array( $filtered ), '2.0.0', 'open_pdv_sync_record_lock_timeout' );
 		$timeout = max( 0, (int) $filtered );
 		$got     = $wpdb->get_var(
 			$wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $this->record_lock_name( $collection, $uuid ), $timeout )

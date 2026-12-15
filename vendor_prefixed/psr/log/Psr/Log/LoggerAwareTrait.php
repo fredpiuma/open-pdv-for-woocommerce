@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Psr\Log;
+namespace OpenPDV\Vendor\Psr\Log;
 
 /**
  * Basic Implementation of LoggerAwareInterface.

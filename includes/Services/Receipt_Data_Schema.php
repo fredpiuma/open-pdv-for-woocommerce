@@ -2,12 +2,12 @@
 /**
  * Receipt data schema constants.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /**
  * Receipt_Data_Schema class.
@@ -203,1077 +203,1077 @@ class Receipt_Data_Schema {
 	public static function get_field_tree( string $type = 'receipt' ): array {
 		$tree = array(
 			'order'       => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Order', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Order', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'id'           => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Order ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Order ID', 'open-pdv-for-woocommerce' ),
 					),
 					'number'       => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Order Number', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Order Number', 'open-pdv-for-woocommerce' ),
 					),
 					'currency'     => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Currency', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Currency', 'open-pdv-for-woocommerce' ),
 					),
 					'customer_note' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Customer Note', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Customer Note', 'open-pdv-for-woocommerce' ),
 					),
 					'wc_status'    => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'WC Status', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'WC Status', 'open-pdv-for-woocommerce' ),
 					),
 					'status_label' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Status Label', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Status Label', 'open-pdv-for-woocommerce' ),
 					),
 					'created_via'  => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Created Via', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Created Via', 'open-pdv-for-woocommerce' ),
 					),
 					'needs_payment' => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Needs Payment', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Needs Payment', 'open-pdv-for-woocommerce' ),
 					),
 					'payment_url'  => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Payment URL', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Payment URL', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'order.created' => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Order Created', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Order Created', 'open-pdv-for-woocommerce' ),
 				'fields' => self::get_date_field_tree_fields(),
 			),
 			'order.paid' => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Order Paid', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Order Paid', 'open-pdv-for-woocommerce' ),
 				'fields' => self::get_date_field_tree_fields(),
 			),
 			'order.completed' => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Order Completed', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Order Completed', 'open-pdv-for-woocommerce' ),
 				'fields' => self::get_date_field_tree_fields(),
 			),
 			'order.printed' => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Receipt Printed', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Receipt Printed', 'open-pdv-for-woocommerce' ),
 				'fields' => self::get_date_field_tree_fields(),
 			),
 			'store'       => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Store', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Store', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'id'                      => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Store ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Store ID', 'open-pdv-for-woocommerce' ),
 					),
 					'name'                    => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Store Name', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Store Name', 'open-pdv-for-woocommerce' ),
 					),
 					'address_lines'           => array(
 						'type'  => 'string[]',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Address Lines', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Address Lines', 'open-pdv-for-woocommerce' ),
 					),
 					'phone'                   => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Phone', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Phone', 'open-pdv-for-woocommerce' ),
 					),
 					'email'                   => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Email', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Email', 'open-pdv-for-woocommerce' ),
 					),
 					'logo'                    => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Logo URL', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Logo URL', 'open-pdv-for-woocommerce' ),
 					),
 					'opening_hours'           => array(
 						'type'     => 'string',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Opening Hours', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Opening Hours', 'open-pdv-for-woocommerce' ),
 					),
 					'opening_hours_vertical' => array(
 						'type'     => 'string',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Opening Hours (Vertical)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Opening Hours (Vertical)', 'open-pdv-for-woocommerce' ),
 					),
 					'opening_hours_inline'   => array(
 						'type'     => 'string',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Opening Hours (Inline)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Opening Hours (Inline)', 'open-pdv-for-woocommerce' ),
 					),
 					'opening_hours_notes'    => array(
 						'type'     => 'string',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Opening Hours Notes', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Opening Hours Notes', 'open-pdv-for-woocommerce' ),
 					),
 					'personal_notes'          => array(
 						'type'     => 'string',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Personal Notes', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Personal Notes', 'open-pdv-for-woocommerce' ),
 					),
 					'policies_and_conditions' => array(
 						'type'     => 'string',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Policies & Conditions', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Policies & Conditions', 'open-pdv-for-woocommerce' ),
 					),
 					'footer_imprint'          => array(
 						'type'     => 'string',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Footer Imprint', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Footer Imprint', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'cashier'     => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Cashier', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Cashier', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'id'   => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Cashier ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Cashier ID', 'open-pdv-for-woocommerce' ),
 					),
 					'name' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Cashier Name', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Cashier Name', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'customer'    => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Customer', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Customer', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'id'               => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Customer ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Customer ID', 'open-pdv-for-woocommerce' ),
 					),
 					'name'             => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Customer Name', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Customer Name', 'open-pdv-for-woocommerce' ),
 					),
 					'first_name'       => array(
 						'type'  => 'string',
 						'label' => /* translators: Label for a receipt data field in the template editor. */ __(
 							'Customer First Name',
-							'woocommerce-pos'
+							'open-pdv-for-woocommerce'
 						),
 					),
 					'billing_address'  => array(
 						'type'  => 'object',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Billing Address', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Billing Address', 'open-pdv-for-woocommerce' ),
 					),
 					'shipping_address' => array(
 						'type'  => 'object',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Address', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Address', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'customer.tax_ids' => array(
-				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Customer Tax IDs', 'woocommerce-pos' ),
+				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Customer Tax IDs', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'type'    => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Type', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Type', 'open-pdv-for-woocommerce' ),
 					),
 					'value'   => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Value', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Value', 'open-pdv-for-woocommerce' ),
 					),
 					'country' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Country', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Country', 'open-pdv-for-woocommerce' ),
 					),
 					'label'   => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Label', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Label', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'store.tax_ids' => array(
-				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Store Tax IDs', 'woocommerce-pos' ),
+				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Store Tax IDs', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'type'    => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Type', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Type', 'open-pdv-for-woocommerce' ),
 					),
 					'value'   => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Value', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Value', 'open-pdv-for-woocommerce' ),
 					),
 					'country' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Country', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Country', 'open-pdv-for-woocommerce' ),
 					),
 					'label'   => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Label', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Label', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'store.address' => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Store Address', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Store Address', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'address_1' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Address line 1', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Address line 1', 'open-pdv-for-woocommerce' ),
 					),
 					'address_2' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Address line 2', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Address line 2', 'open-pdv-for-woocommerce' ),
 					),
 					'city'      => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'City', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'City', 'open-pdv-for-woocommerce' ),
 					),
 					'state'     => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'State / Region', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'State / Region', 'open-pdv-for-woocommerce' ),
 					),
 					'postcode'  => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Postcode', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Postcode', 'open-pdv-for-woocommerce' ),
 					),
 					'country'   => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Country', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Country', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'lines'       => array(
-				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Items', 'woocommerce-pos' ),
+				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Items', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'key'                => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Item Key', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Item Key', 'open-pdv-for-woocommerce' ),
 					),
 					'sku'                => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'SKU', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'SKU', 'open-pdv-for-woocommerce' ),
 					),
 					'name'               => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Product Name', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Product Name', 'open-pdv-for-woocommerce' ),
 					),
 					'qty'                => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Quantity', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Quantity', 'open-pdv-for-woocommerce' ),
 					),
 					'qty_refunded'       => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Quantity Refunded', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Quantity Refunded', 'open-pdv-for-woocommerce' ),
 					),
 					'regular_price'      => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular price per item', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular price per item', 'open-pdv-for-woocommerce' ),
 					),
 					'regular_price_incl' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular price per item (incl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular price per item (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'regular_price_excl' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular price per item (excl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular price per item (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'selling_price'      => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling price per item, before coupons', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling price per item, before coupons', 'open-pdv-for-woocommerce' ),
 					),
 					'selling_price_incl' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling price per item, before coupons (incl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling price per item, before coupons (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'selling_price_excl' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling price per item, before coupons (excl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling price per item, before coupons (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'unit_savings'       => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Savings per item', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Savings per item', 'open-pdv-for-woocommerce' ),
 					),
 					'unit_savings_incl'  => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Savings per item (incl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Savings per item (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'unit_savings_excl'  => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Savings per item (excl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Savings per item (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'line_regular_total' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular-price total', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular-price total', 'open-pdv-for-woocommerce' ),
 					),
 					'line_regular_total_incl' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular-price total (incl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular-price total (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'line_regular_total_excl' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular-price total (excl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Regular-price total (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'line_selling_total' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling-price total, before coupons', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling-price total, before coupons', 'open-pdv-for-woocommerce' ),
 					),
 					'line_selling_total_incl' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling-price total, before coupons (incl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling-price total, before coupons (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'line_selling_total_excl' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling-price total, before coupons (excl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Selling-price total, before coupons (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'line_savings'       => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total savings for this item', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total savings for this item', 'open-pdv-for-woocommerce' ),
 					),
 					'line_savings_incl'  => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total savings for this item (incl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total savings for this item (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'line_savings_excl'  => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total savings for this item (excl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total savings for this item (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'savings_in_discounts' => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Savings already included in WooCommerce discounts', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Savings already included in WooCommerce discounts', 'open-pdv-for-woocommerce' ),
 					),
 					'unit_subtotal'      => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Subtotal', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Subtotal', 'open-pdv-for-woocommerce' ),
 					),
 					'unit_subtotal_incl' => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Subtotal (incl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Subtotal (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'unit_subtotal_excl' => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Subtotal (excl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Subtotal (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'unit_price'         => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Price', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Price', 'open-pdv-for-woocommerce' ),
 					),
 					'unit_price_incl'    => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Price (incl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Price (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'unit_price_excl'    => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Price (excl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Unit Price (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'line_subtotal'      => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal', 'open-pdv-for-woocommerce' ),
 					),
 					'line_subtotal_incl' => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal (incl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'line_subtotal_excl' => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal (excl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'discounts'          => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discounts', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discounts', 'open-pdv-for-woocommerce' ),
 					),
 					'discounts_incl'     => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discounts (incl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discounts (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'discounts_excl'     => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discounts (excl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discounts (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'line_total'         => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Total', 'open-pdv-for-woocommerce' ),
 					),
 					'line_total_incl'    => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Total (incl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Total (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'line_total_excl'    => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Total (excl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Total (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'total_refunded'     => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Refunded', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Refunded', 'open-pdv-for-woocommerce' ),
 					),
 					'taxes'              => array(
 						'type'  => 'array',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Taxes', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Taxes', 'open-pdv-for-woocommerce' ),
 					),
 					'meta'               => array(
 						'type'  => 'array',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Item Meta', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Item Meta', 'open-pdv-for-woocommerce' ),
 					),
 					'attributes'         => array(
 						'type'  => 'array',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Product Attributes', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Product Attributes', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'fees'        => array(
-				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Fees', 'woocommerce-pos' ),
+				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Fees', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'label'      => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Fee Label', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Fee Label', 'open-pdv-for-woocommerce' ),
 					),
 					'total'      => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total', 'open-pdv-for-woocommerce' ),
 					),
 					'total_incl' => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (incl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'total_excl' => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (excl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'taxes'      => array(
 						'type'  => 'array',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Fee Taxes', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Fee Taxes', 'open-pdv-for-woocommerce' ),
 					),
 					'meta'       => array(
 						'type'  => 'array',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Fee Meta', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Fee Meta', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'shipping'    => array(
-				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping', 'woocommerce-pos' ),
+				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'label'      => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Label', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Label', 'open-pdv-for-woocommerce' ),
 					),
 					'method_id'  => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Method ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Method ID', 'open-pdv-for-woocommerce' ),
 					),
 					'total'      => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total', 'open-pdv-for-woocommerce' ),
 					),
 					'total_incl' => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (incl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'total_excl' => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (excl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'taxes'      => array(
 						'type'  => 'array',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Taxes', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Taxes', 'open-pdv-for-woocommerce' ),
 					),
 					'meta'       => array(
 						'type'  => 'array',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Meta', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Meta', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'discounts'   => array(
-				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Discounts', 'woocommerce-pos' ),
+				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Discounts', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'label'         => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discount Label', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discount Label', 'open-pdv-for-woocommerce' ),
 					),
 					'code'          => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Coupon Code', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Coupon Code', 'open-pdv-for-woocommerce' ),
 					),
 					'discount_type' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Coupon Type', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Coupon Type', 'open-pdv-for-woocommerce' ),
 					),
 					'total'         => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total', 'open-pdv-for-woocommerce' ),
 					),
 					'total_incl'    => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (incl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'total_excl'    => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (excl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'totals'      => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Totals', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Totals', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'subtotal'                => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal', 'open-pdv-for-woocommerce' ),
 					),
 					'subtotal_incl'           => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal (incl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'subtotal_excl'           => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal (excl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Subtotal (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'discount_total'          => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discount Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discount Total', 'open-pdv-for-woocommerce' ),
 					),
 					'discount_total_incl'     => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discount Total (incl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discount Total (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'discount_total_excl'     => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discount Total (excl tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Discount Total (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'sale_savings_total'      => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Savings Total', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Savings Total', 'open-pdv-for-woocommerce' ),
 					),
 					'sale_savings_total_incl' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Savings Total (incl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Savings Total (incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'sale_savings_total_excl' => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Savings Total (excl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Savings Total (excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'total_saved'             => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Saved (sale savings + discounts)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Saved (sale savings + discounts)', 'open-pdv-for-woocommerce' ),
 					),
 					'total_saved_incl'        => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Saved (sale savings + discounts, incl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Saved (sale savings + discounts, incl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'total_saved_excl'        => array(
 						'type'     => 'money',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Saved (sale savings + discounts, excl tax)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Saved (sale savings + discounts, excl tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'total_saved_complete'    => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Saved Is Complete', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Saved Is Complete', 'open-pdv-for-woocommerce' ),
 					),
 					'tax_total'               => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Total', 'open-pdv-for-woocommerce' ),
 					),
 					'total'                   => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total', 'open-pdv-for-woocommerce' ),
 					),
 					'total_incl'              => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (incl. tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (incl. tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'total_excl'              => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (excl. tax)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total (excl. tax)', 'open-pdv-for-woocommerce' ),
 					),
 					'paid_total'              => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Paid Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Paid Total', 'open-pdv-for-woocommerce' ),
 					),
 					'change_total'            => array(
 						'type'  => 'money',
-						'label' => /* translators: Template-editor field label for total cash returned to the customer after payments; not "change" meaning modify. */ __( 'Change', 'woocommerce-pos' ),
+						'label' => /* translators: Template-editor field label for total cash returned to the customer after payments; not "change" meaning modify. */ __( 'Change', 'open-pdv-for-woocommerce' ),
 					),
 					'refund_total'            => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Total', 'open-pdv-for-woocommerce' ),
 					),
 					'net_total'               => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Net Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Net Total', 'open-pdv-for-woocommerce' ),
 					),
 					'total_qty'               => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Quantity', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Total Quantity', 'open-pdv-for-woocommerce' ),
 					),
 					'line_count'              => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Count', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Line Count', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 
 			'tax'         => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'display'            => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Display Mode', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Display Mode', 'open-pdv-for-woocommerce' ),
 					),
 					'display_incl'       => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Display Is Inclusive', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Display Is Inclusive', 'open-pdv-for-woocommerce' ),
 					),
 					'display_excl'       => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Display Is Exclusive', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Display Is Exclusive', 'open-pdv-for-woocommerce' ),
 					),
 					'breakdown'          => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Breakdown Mode', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Breakdown Mode', 'open-pdv-for-woocommerce' ),
 					),
 					'breakdown_hidden'   => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Breakdown Hidden', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Breakdown Hidden', 'open-pdv-for-woocommerce' ),
 					),
 					'breakdown_single'   => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Breakdown Single', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Breakdown Single', 'open-pdv-for-woocommerce' ),
 					),
 					'breakdown_itemized' => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Breakdown Itemized', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Breakdown Itemized', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'has_tax_summary' => array(
 				'type'   => 'boolean',
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Has Tax Summary', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Has Tax Summary', 'open-pdv-for-woocommerce' ),
 				'fields' => array(),
 			),
 			'tax_summary' => array(
-				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Summary', 'woocommerce-pos' ),
+				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Summary', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'code'                => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Code', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Code', 'open-pdv-for-woocommerce' ),
 					),
 					'label'               => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Label', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Label', 'open-pdv-for-woocommerce' ),
 					),
 					'rate'                => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Rate (%)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Rate (%)', 'open-pdv-for-woocommerce' ),
 					),
 					'compound'            => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Compound Tax', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Compound Tax', 'open-pdv-for-woocommerce' ),
 					),
 					'taxable_amount_excl' => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Taxable Amount (excl)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Taxable Amount (excl)', 'open-pdv-for-woocommerce' ),
 					),
 					'tax_amount'          => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Amount', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Amount', 'open-pdv-for-woocommerce' ),
 					),
 					'taxable_amount_incl' => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Taxable Amount (incl)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Taxable Amount (incl)', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'payments'    => array(
-				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Payments', 'woocommerce-pos' ),
+				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Payments', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'method_id'    => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Method ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Method ID', 'open-pdv-for-woocommerce' ),
 					),
 					'method_title' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Payment Method', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Payment Method', 'open-pdv-for-woocommerce' ),
 					),
 					'amount'       => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Amount', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Amount', 'open-pdv-for-woocommerce' ),
 					),
 					'tendered'     => array(
 						'type'  => 'money',
-						'label' => /* translators: Template-editor field label for the money received from the customer at checkout; use the target-language equivalent of "Received", not procurement tender/bid language. */ __( 'Tendered', 'woocommerce-pos' ),
+						'label' => /* translators: Template-editor field label for the money received from the customer at checkout; use the target-language equivalent of "Received", not procurement tender/bid language. */ __( 'Tendered', 'open-pdv-for-woocommerce' ),
 					),
 					'change'       => array(
 						'type'  => 'money',
-						'label' => /* translators: Template-editor field label for cash returned to the customer after payment; not "change" meaning modify. */ __( 'Change', 'woocommerce-pos' ),
+						'label' => /* translators: Template-editor field label for cash returned to the customer after payment; not "change" meaning modify. */ __( 'Change', 'open-pdv-for-woocommerce' ),
 					),
 					'transaction_id' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Transaction ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Transaction ID', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
 			'refunds'     => array(
-				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Refunds', 'woocommerce-pos' ),
+				'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Refunds', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'id'                => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund ID', 'open-pdv-for-woocommerce' ),
 					),
 					'date'              => array(
 						'type'  => 'object',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Date', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Date', 'open-pdv-for-woocommerce' ),
 					),
 					'amount'            => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Amount', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Amount', 'open-pdv-for-woocommerce' ),
 					),
 					'subtotal'          => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Subtotal', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Subtotal', 'open-pdv-for-woocommerce' ),
 					),
 					'tax_total'         => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Tax Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Tax Total', 'open-pdv-for-woocommerce' ),
 					),
 					'shipping_total'    => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Total', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Total', 'open-pdv-for-woocommerce' ),
 					),
 					'shipping_tax'      => array(
 						'type'  => 'money',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Tax', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Tax', 'open-pdv-for-woocommerce' ),
 					),
 					'reason'            => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Reason', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Reason', 'open-pdv-for-woocommerce' ),
 					),
 					'refunded_by_id'    => array(
 						'type'     => 'number',
 						'nullable' => true,
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Refunded By (User ID)', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Refunded By (User ID)', 'open-pdv-for-woocommerce' ),
 					),
 					'refunded_by_name'  => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refunded By (Name)', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refunded By (Name)', 'open-pdv-for-woocommerce' ),
 					),
 					'refunded_payment'  => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refunded Payment', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refunded Payment', 'open-pdv-for-woocommerce' ),
 					),
 					'destination'       => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Destination', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Destination', 'open-pdv-for-woocommerce' ),
 					),
 					'gateway_id'        => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Gateway ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Gateway ID', 'open-pdv-for-woocommerce' ),
 					),
 					'gateway_title'     => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Gateway Title', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Gateway Title', 'open-pdv-for-woocommerce' ),
 					),
 					'processing_mode'   => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Processing Mode', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Processing Mode', 'open-pdv-for-woocommerce' ),
 					),
 					'lines'             => array(
 						'type'     => 'array',
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Lines', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Lines', 'open-pdv-for-woocommerce' ),
 						'is_array' => true,
 						'fields'   => array(
 							'name'       => array(
 								'type'  => 'string',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Product Name', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Product Name', 'open-pdv-for-woocommerce' ),
 							),
 							'sku'        => array(
 								'type'  => 'string',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'SKU', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'SKU', 'open-pdv-for-woocommerce' ),
 							),
 							'qty'        => array(
 								'type'  => 'number',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Quantity', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Quantity', 'open-pdv-for-woocommerce' ),
 							),
 							'total'      => array(
 								'type'  => 'money',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Line Total', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Line Total', 'open-pdv-for-woocommerce' ),
 							),
 							'total_incl' => array(
 								'type'  => 'money',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Line Total (incl tax)', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Line Total (incl tax)', 'open-pdv-for-woocommerce' ),
 							),
 							'total_excl' => array(
 								'type'  => 'money',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Line Total (excl tax)', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Line Total (excl tax)', 'open-pdv-for-woocommerce' ),
 							),
 							'taxes'      => array(
 								'type'  => 'array',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Line Taxes', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Line Taxes', 'open-pdv-for-woocommerce' ),
 							),
 						),
 					),
 					'fees'              => array(
 						'type'     => 'array',
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Fees', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Fees', 'open-pdv-for-woocommerce' ),
 						'is_array' => true,
 						'fields'   => array(
 							'label'      => array(
 								'type'  => 'string',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Fee Label', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Fee Label', 'open-pdv-for-woocommerce' ),
 							),
 							'total'      => array(
 								'type'  => 'money',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Fee Total', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Fee Total', 'open-pdv-for-woocommerce' ),
 							),
 							'total_incl' => array(
 								'type'  => 'money',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Fee Total (incl tax)', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Fee Total (incl tax)', 'open-pdv-for-woocommerce' ),
 							),
 							'total_excl' => array(
 								'type'  => 'money',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Fee Total (excl tax)', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Fee Total (excl tax)', 'open-pdv-for-woocommerce' ),
 							),
 							'taxes'      => array(
 								'type'  => 'array',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Fee Taxes', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Fee Taxes', 'open-pdv-for-woocommerce' ),
 							),
 						),
 					),
 					'shipping'          => array(
 						'type'     => 'array',
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping', 'open-pdv-for-woocommerce' ),
 						'is_array' => true,
 						'fields'   => array(
 							'label'      => array(
 								'type'  => 'string',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Label', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Label', 'open-pdv-for-woocommerce' ),
 							),
 							'method_id'  => array(
 								'type'  => 'string',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Method ID', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Shipping Method ID', 'open-pdv-for-woocommerce' ),
 							),
 							'total'      => array(
 								'type'  => 'money',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Total', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Total', 'open-pdv-for-woocommerce' ),
 							),
 							'total_incl' => array(
 								'type'  => 'money',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Total (incl tax)', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Total (incl tax)', 'open-pdv-for-woocommerce' ),
 							),
 							'total_excl' => array(
 								'type'  => 'money',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Total (excl tax)', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Total (excl tax)', 'open-pdv-for-woocommerce' ),
 							),
 							'taxes'      => array(
 								'type'  => 'array',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Taxes', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Refund Shipping Taxes', 'open-pdv-for-woocommerce' ),
 							),
 						),
 					),
 				),
 			),
 			'software' => array(
-				'label' => /* translators: Receipt section in the template editor. */ __( 'Software', 'woocommerce-pos' ),
+				'label' => /* translators: Receipt section in the template editor. */ __( 'Software', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'name' => array(
 						'type' => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Software Name', 'woocommerce-pos' ),
-						'default' => 'WCPOS',
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Software Name', 'open-pdv-for-woocommerce' ),
+						'default' => 'Open PDV',
 					),
 					'plugin_version' => array(
 						'type' => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Plugin Version', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Plugin Version', 'open-pdv-for-woocommerce' ),
 						'default' => '',
 					),
 					'app_version' => array(
 						'type' => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'App Version', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'App Version', 'open-pdv-for-woocommerce' ),
 						'default' => '',
 					),
 					'app_build' => array(
 						'type' => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'App Build', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'App Build', 'open-pdv-for-woocommerce' ),
 						'default' => '',
 					),
 					'platform' => array(
 						'type' => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Platform', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Platform', 'open-pdv-for-woocommerce' ),
 						'default' => '',
 					),
 				),
 			),
 			'register' => array(
-				'label' => /* translators: Receipt section in the template editor. */ __( 'Register', 'woocommerce-pos' ),
+				'label' => /* translators: Receipt section in the template editor. */ __( 'Register', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'id' => array(
 						'type' => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Register ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Register ID', 'open-pdv-for-woocommerce' ),
 						'default' => '',
 					),
 					'name' => array(
 						'type' => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Register Name', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Register Name', 'open-pdv-for-woocommerce' ),
 						'default' => '',
 					),
 				),
 			),
 			'fiscal'      => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Fiscal', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Fiscal', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'document_type' => array(
 						'type' => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Document Type', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Document Type', 'open-pdv-for-woocommerce' ),
 						'default' => 'sale',
 					),
 					'sale_time' => array(
 						'type' => 'object',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Time', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Time', 'open-pdv-for-woocommerce' ),
 						'default' => null,
 						'nullable' => true,
 						'fields' => self::get_date_field_tree_fields(),
 					),
 					'received_at' => array(
 						'type' => 'object',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Received At', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Received At', 'open-pdv-for-woocommerce' ),
 						'default' => null,
 						'nullable' => true,
 						'fields' => self::get_date_field_tree_fields(),
 					),
 					'sale_tz' => array(
 						'type' => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Timezone', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Timezone', 'open-pdv-for-woocommerce' ),
 						'default' => '',
 					),
 					'sale_counter' => array(
 						'type' => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Counter', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Sale Counter', 'open-pdv-for-woocommerce' ),
 						'default' => null,
 						'nullable' => true,
 					),
 					'corrects' => array(
 						'type' => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Corrects', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Corrects', 'open-pdv-for-woocommerce' ),
 						'default' => '',
 					),
 					'is_sale_document' => array(
 						'type' => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Sale Document', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Sale Document', 'open-pdv-for-woocommerce' ),
 						'default' => true,
 					),
 					'is_refund_document' => array(
 						'type' => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Refund Document', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Refund Document', 'open-pdv-for-woocommerce' ),
 						'default' => false,
 					),
 					'is_void_document' => array(
 						'type' => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Void Document', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Void Document', 'open-pdv-for-woocommerce' ),
 						'default' => false,
 					),
 					'is_cancellation_document' => array(
 						'type' => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Cancellation Document', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Cancellation Document', 'open-pdv-for-woocommerce' ),
 						'default' => false,
 					),
 					'is_closure_document' => array(
 						'type' => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Closure Document', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Closure Document', 'open-pdv-for-woocommerce' ),
 						'default' => false,
 					),
 					'is_handover' => array(
 						'type' => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Hand-over slip', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Hand-over slip', 'open-pdv-for-woocommerce' ),
 						'default' => false,
 					),
 					'is_x_report' => array(
 						'type' => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is X Report', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is X Report', 'open-pdv-for-woocommerce' ),
 						'default' => false,
 					),
 					'immutable_id'      => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Immutable ID', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Immutable ID', 'open-pdv-for-woocommerce' ),
 					),
 					'receipt_number'    => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Receipt Number', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Receipt Number', 'open-pdv-for-woocommerce' ),
 					),
 					'sequence'          => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Sequence', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Sequence', 'open-pdv-for-woocommerce' ),
 					),
 					'hash'              => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Hash', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Hash', 'open-pdv-for-woocommerce' ),
 					),
 					'qr_payload'        => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'QR Payload', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'QR Payload', 'open-pdv-for-woocommerce' ),
 					),
 					'tax_agency_code'   => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Agency Code', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Tax Agency Code', 'open-pdv-for-woocommerce' ),
 					),
 					'signed_at'         => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Signed At', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Signed At', 'open-pdv-for-woocommerce' ),
 					),
 					'signature_excerpt' => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Signature Excerpt', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Signature Excerpt', 'open-pdv-for-woocommerce' ),
 					),
 					'document_label'    => array(
 						'type'  => 'string',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Document Label', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Document Label', 'open-pdv-for-woocommerce' ),
 					),
 					'is_reprint'        => array(
 						'type'  => 'boolean',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Reprint', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Is Reprint', 'open-pdv-for-woocommerce' ),
 					),
 					'reprint_count'     => array(
 						'type'  => 'number',
-						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Reprint Count', 'woocommerce-pos' ),
+						'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Reprint Count', 'open-pdv-for-woocommerce' ),
 					),
 					'extra_fields'      => array(
 						'type'     => 'array',
-						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Extra Fields', 'woocommerce-pos' ),
+						'label'    => /* translators: Label for a receipt data field in the template editor. */ __( 'Extra Fields', 'open-pdv-for-woocommerce' ),
 						'is_array' => true,
 						'fields'   => array(
 							'label' => array(
 								'type'  => 'string',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Label', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Label', 'open-pdv-for-woocommerce' ),
 							),
 							'value' => array(
 								'type'  => 'string',
-								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Value', 'woocommerce-pos' ),
+								'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Value', 'open-pdv-for-woocommerce' ),
 							),
 						),
 					),
 				),
 			),
 			'i18n'        => array(
-				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Labels (i18n)', 'woocommerce-pos' ),
+				'label'  => /* translators: Label for a receipt data field in the template editor. */ __( 'Labels (i18n)', 'open-pdv-for-woocommerce' ),
 				'fields' => self::get_i18n_field_tree_fields(),
 			),
 		);
@@ -1285,11 +1285,11 @@ class Receipt_Data_Schema {
 			$tree['order']['fields'] = array_intersect_key( $tree['order']['fields'], array_flip( array( 'currency' ) ) );
 			$tree['register']['fields']['store_id'] = array(
 				'type'  => 'number',
-				'label' => __( 'Store ID', 'woocommerce-pos' ),
+				'label' => __( 'Store ID', 'open-pdv-for-woocommerce' ),
 			);
 			$tree['software']['fields'] = array_intersect_key( $tree['software']['fields'], array_flip( array( 'name', 'plugin_version' ) ) );
 			$tree['closure'] = array(
-				'label' => __( 'Closure', 'woocommerce-pos' ),
+				'label' => __( 'Closure', 'open-pdv-for-woocommerce' ),
 				'fields' => array(),
 			);
 			foreach ( array(
@@ -1312,49 +1312,49 @@ class Receipt_Data_Schema {
 			$field_types += array_fill_keys( array( 'breakdowns.discounts.amount', 'breakdowns.average_sale', 'net_sales' ), 'money' );
 			$field_types += array_fill_keys( array( 'breakdowns.discounts.count', 'breakdowns.drawer_openings' ), 'number' );
 			foreach ( array(
-				'id' => __( 'Closure ID', 'woocommerce-pos' ),
-				'number' => __( 'Closure Number', 'woocommerce-pos' ),
-				'printed_number' => __( 'Printed Number', 'woocommerce-pos' ),
-				'register_id' => __( 'Register ID', 'woocommerce-pos' ),
-				'session_id' => __( 'Session ID', 'woocommerce-pos' ),
-				'business_day' => __( 'Business Day', 'woocommerce-pos' ),
-				'opened_at_gmt' => __( 'Opened (UTC)', 'woocommerce-pos' ),
-				'closed_at_gmt' => __( 'Closed (UTC)', 'woocommerce-pos' ),
-				'breakdowns.currency' => __( 'Currency recorded at closure (older documents use current store currency)', 'woocommerce-pos' ),
-				'breakdowns.timezone' => __( 'Timezone recorded at closure (older documents use current store timezone)', 'woocommerce-pos' ),
-				'breakdowns.labels.cashier_name' => __( 'Printed By', 'woocommerce-pos' ),
-				'breakdowns.labels.register_name' => __( 'Register Name', 'woocommerce-pos' ),
-				'breakdowns.labels.opened_by_name' => __( 'Opened By', 'woocommerce-pos' ),
-				'breakdowns.labels.closed_by_name' => __( 'Closed By', 'woocommerce-pos' ),
-				'breakdowns.labels.approved_by_name' => __( 'Approved By', 'woocommerce-pos' ),
-				'counted.cash' => __( 'Counted Cash', 'woocommerce-pos' ),
-				'counted.card' => __( 'Counted Card', 'woocommerce-pos' ),
-				'expected.cash' => __( 'Expected Cash', 'woocommerce-pos' ),
-				'expected.card' => __( 'Expected Card', 'woocommerce-pos' ),
-				'variance.cash' => __( 'Cash Variance', 'woocommerce-pos' ),
-				'variance.card' => __( 'Card Variance', 'woocommerce-pos' ),
-				'breakdowns.opening_float.expected' => __( 'Expected Opening Float', 'woocommerce-pos' ),
-				'breakdowns.opening_float.counted' => __( 'Counted Opening Float', 'woocommerce-pos' ),
-				'breakdowns.opening_float.variance' => __( 'Opening Variance', 'woocommerce-pos' ),
-				'breakdowns.discounts.count' => __( 'Discount count', 'woocommerce-pos' ),
-				'breakdowns.discounts.amount' => __( 'Discounts', 'woocommerce-pos' ),
-				'breakdowns.items_sold' => __( 'Items sold', 'woocommerce-pos' ),
-				'breakdowns.average_sale' => __( 'Average sale', 'woocommerce-pos' ),
-				'breakdowns.drawer_openings' => __( 'Drawer openings', 'woocommerce-pos' ),
-				'breakdowns.variance_note' => __( 'Difference note', 'woocommerce-pos' ),
-				'breakdowns.transaction_count' => __( 'Transactions', 'woocommerce-pos' ),
-				'breakdowns.refund_count' => __( 'Refunds', 'woocommerce-pos' ),
-				'unsynced_count' => __( 'Unsynced Sales', 'woocommerce-pos' ),
-				'unsynced_total' => __( 'Unsynced Total', 'woocommerce-pos' ),
-				'period_sales_total' => __( 'Period Sales', 'woocommerce-pos' ),
-				'period_refunds_total' => __( 'Period Refunds', 'woocommerce-pos' ),
-				'net_sales' => __( 'Net Sales', 'woocommerce-pos' ),
-				'perpetual_sales_total' => __( 'Perpetual Sales', 'woocommerce-pos' ),
-				'perpetual_refunds_total' => __( 'Perpetual Refunds', 'woocommerce-pos' ),
-				'software_version' => __( 'Software Version', 'woocommerce-pos' ),
-				'printed_at_gmt' => __( 'Printed At (UTC)', 'woocommerce-pos' ),
-				'print_count' => __( 'Print Count', 'woocommerce-pos' ),
-				'last_printed_at_gmt' => __( 'Last Printed At (UTC)', 'woocommerce-pos' ),
+				'id' => __( 'Closure ID', 'open-pdv-for-woocommerce' ),
+				'number' => __( 'Closure Number', 'open-pdv-for-woocommerce' ),
+				'printed_number' => __( 'Printed Number', 'open-pdv-for-woocommerce' ),
+				'register_id' => __( 'Register ID', 'open-pdv-for-woocommerce' ),
+				'session_id' => __( 'Session ID', 'open-pdv-for-woocommerce' ),
+				'business_day' => __( 'Business Day', 'open-pdv-for-woocommerce' ),
+				'opened_at_gmt' => __( 'Opened (UTC)', 'open-pdv-for-woocommerce' ),
+				'closed_at_gmt' => __( 'Closed (UTC)', 'open-pdv-for-woocommerce' ),
+				'breakdowns.currency' => __( 'Currency recorded at closure (older documents use current store currency)', 'open-pdv-for-woocommerce' ),
+				'breakdowns.timezone' => __( 'Timezone recorded at closure (older documents use current store timezone)', 'open-pdv-for-woocommerce' ),
+				'breakdowns.labels.cashier_name' => __( 'Printed By', 'open-pdv-for-woocommerce' ),
+				'breakdowns.labels.register_name' => __( 'Register Name', 'open-pdv-for-woocommerce' ),
+				'breakdowns.labels.opened_by_name' => __( 'Opened By', 'open-pdv-for-woocommerce' ),
+				'breakdowns.labels.closed_by_name' => __( 'Closed By', 'open-pdv-for-woocommerce' ),
+				'breakdowns.labels.approved_by_name' => __( 'Approved By', 'open-pdv-for-woocommerce' ),
+				'counted.cash' => __( 'Counted Cash', 'open-pdv-for-woocommerce' ),
+				'counted.card' => __( 'Counted Card', 'open-pdv-for-woocommerce' ),
+				'expected.cash' => __( 'Expected Cash', 'open-pdv-for-woocommerce' ),
+				'expected.card' => __( 'Expected Card', 'open-pdv-for-woocommerce' ),
+				'variance.cash' => __( 'Cash Variance', 'open-pdv-for-woocommerce' ),
+				'variance.card' => __( 'Card Variance', 'open-pdv-for-woocommerce' ),
+				'breakdowns.opening_float.expected' => __( 'Expected Opening Float', 'open-pdv-for-woocommerce' ),
+				'breakdowns.opening_float.counted' => __( 'Counted Opening Float', 'open-pdv-for-woocommerce' ),
+				'breakdowns.opening_float.variance' => __( 'Opening Variance', 'open-pdv-for-woocommerce' ),
+				'breakdowns.discounts.count' => __( 'Discount count', 'open-pdv-for-woocommerce' ),
+				'breakdowns.discounts.amount' => __( 'Discounts', 'open-pdv-for-woocommerce' ),
+				'breakdowns.items_sold' => __( 'Items sold', 'open-pdv-for-woocommerce' ),
+				'breakdowns.average_sale' => __( 'Average sale', 'open-pdv-for-woocommerce' ),
+				'breakdowns.drawer_openings' => __( 'Drawer openings', 'open-pdv-for-woocommerce' ),
+				'breakdowns.variance_note' => __( 'Difference note', 'open-pdv-for-woocommerce' ),
+				'breakdowns.transaction_count' => __( 'Transactions', 'open-pdv-for-woocommerce' ),
+				'breakdowns.refund_count' => __( 'Refunds', 'open-pdv-for-woocommerce' ),
+				'unsynced_count' => __( 'Unsynced Sales', 'open-pdv-for-woocommerce' ),
+				'unsynced_total' => __( 'Unsynced Total', 'open-pdv-for-woocommerce' ),
+				'period_sales_total' => __( 'Period Sales', 'open-pdv-for-woocommerce' ),
+				'period_refunds_total' => __( 'Period Refunds', 'open-pdv-for-woocommerce' ),
+				'net_sales' => __( 'Net Sales', 'open-pdv-for-woocommerce' ),
+				'perpetual_sales_total' => __( 'Perpetual Sales', 'open-pdv-for-woocommerce' ),
+				'perpetual_refunds_total' => __( 'Perpetual Refunds', 'open-pdv-for-woocommerce' ),
+				'software_version' => __( 'Software Version', 'open-pdv-for-woocommerce' ),
+				'printed_at_gmt' => __( 'Printed At (UTC)', 'open-pdv-for-woocommerce' ),
+				'print_count' => __( 'Print Count', 'open-pdv-for-woocommerce' ),
+				'last_printed_at_gmt' => __( 'Last Printed At (UTC)', 'open-pdv-for-woocommerce' ),
 			) as $field => $label ) {
 				$tree['closure']['fields'][ $field ] = array(
 					'type' => $field_types[ $field ] ?? 'string',
@@ -1363,15 +1363,15 @@ class Receipt_Data_Schema {
 			}
 			$tree['closure']['fields']['breakdowns.money_format'] = array(
 				'type' => 'object',
-				'label' => __( 'Money format recorded at closure', 'woocommerce-pos' ),
+				'label' => __( 'Money format recorded at closure', 'open-pdv-for-woocommerce' ),
 				'fields' => array(),
 			);
 			foreach ( array(
-				'currency_position' => __( 'Currency Position', 'woocommerce-pos' ),
-				'currency_symbol' => __( 'Currency Symbol', 'woocommerce-pos' ),
-				'price_decimal_separator' => __( 'Decimal Separator', 'woocommerce-pos' ),
-				'price_thousand_separator' => __( 'Thousand Separator', 'woocommerce-pos' ),
-				'price_num_decimals' => __( 'Number of Decimals', 'woocommerce-pos' ),
+				'currency_position' => __( 'Currency Position', 'open-pdv-for-woocommerce' ),
+				'currency_symbol' => __( 'Currency Symbol', 'open-pdv-for-woocommerce' ),
+				'price_decimal_separator' => __( 'Decimal Separator', 'open-pdv-for-woocommerce' ),
+				'price_thousand_separator' => __( 'Thousand Separator', 'open-pdv-for-woocommerce' ),
+				'price_num_decimals' => __( 'Number of Decimals', 'open-pdv-for-woocommerce' ),
 			) as $field => $label ) {
 				$tree['closure']['fields']['breakdowns.money_format']['fields'][ $field ] = array(
 					'type' => 'price_num_decimals' === $field ? 'number' : 'string',
@@ -1379,36 +1379,36 @@ class Receipt_Data_Schema {
 				);
 			}
 			$tree['closure.tenders'] = array(
-				'label' => __( 'Tenders', 'woocommerce-pos' ),
+				'label' => __( 'Tenders', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields' => array(
 					'name' => array(
 						'type' => 'string',
-						'label' => __( 'Tender', 'woocommerce-pos' ),
+						'label' => __( 'Tender', 'open-pdv-for-woocommerce' ),
 					),
 					'expected' => array(
 						'type' => 'money',
-						'label' => __( 'Expected', 'woocommerce-pos' ),
+						'label' => __( 'Expected', 'open-pdv-for-woocommerce' ),
 					),
 					'counted' => array(
 						'type' => 'money',
-						'label' => __( 'Counted', 'woocommerce-pos' ),
+						'label' => __( 'Counted', 'open-pdv-for-woocommerce' ),
 					),
 					'variance' => array(
 						'type' => 'money',
-						'label' => __( 'Variance', 'woocommerce-pos' ),
+						'label' => __( 'Variance', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			);
 			foreach ( array(
-				'counted' => __( 'Counted by Tender', 'woocommerce-pos' ),
-				'expected' => __( 'Expected by Tender', 'woocommerce-pos' ),
-				'variance' => __( 'Variance by Tender', 'woocommerce-pos' ),
-				'breakdowns.payment_methods' => __( 'Payment Methods', 'woocommerce-pos' ),
-				'breakdowns.tax_rates' => __( 'Tax Rates', 'woocommerce-pos' ),
-				'breakdowns.movements' => __( 'Cash Movements', 'woocommerce-pos' ),
-				'breakdowns.denominations' => __( 'Denominations', 'woocommerce-pos' ),
-				'breakdowns.cashiers' => __( 'Cashiers', 'woocommerce-pos' ),
+				'counted' => __( 'Counted by Tender', 'open-pdv-for-woocommerce' ),
+				'expected' => __( 'Expected by Tender', 'open-pdv-for-woocommerce' ),
+				'variance' => __( 'Variance by Tender', 'open-pdv-for-woocommerce' ),
+				'breakdowns.payment_methods' => __( 'Payment Methods', 'open-pdv-for-woocommerce' ),
+				'breakdowns.tax_rates' => __( 'Tax Rates', 'open-pdv-for-woocommerce' ),
+				'breakdowns.movements' => __( 'Cash Movements', 'open-pdv-for-woocommerce' ),
+				'breakdowns.denominations' => __( 'Denominations', 'open-pdv-for-woocommerce' ),
+				'breakdowns.cashiers' => __( 'Cashiers', 'open-pdv-for-woocommerce' ),
 			) as $field => $label ) {
 				$tree['closure']['fields'][ $field ] = array(
 					'type' => 'array',
@@ -1419,67 +1419,67 @@ class Receipt_Data_Schema {
 			$tree['closure']['fields']['corrections'] = array(
 				'type' => 'array',
 				'is_array' => true,
-				'label' => __( 'Corrections', 'woocommerce-pos' ),
+				'label' => __( 'Corrections', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'id' => array(
 						'type' => 'number',
-						'label' => __( 'Record ID', 'woocommerce-pos' ),
+						'label' => __( 'Record ID', 'open-pdv-for-woocommerce' ),
 					),
 					'type' => array(
 						'type' => 'string',
-						'label' => __( 'Correction Type', 'woocommerce-pos' ),
+						'label' => __( 'Correction Type', 'open-pdv-for-woocommerce' ),
 					),
 					'actor.id' => array(
 						'type' => 'number',
-						'label' => __( 'Actor ID', 'woocommerce-pos' ),
+						'label' => __( 'Actor ID', 'open-pdv-for-woocommerce' ),
 					),
 					'actor.name' => array(
 						'type' => 'string',
-						'label' => __( 'Actor Name', 'woocommerce-pos' ),
+						'label' => __( 'Actor Name', 'open-pdv-for-woocommerce' ),
 					),
 					'approver.id' => array(
 						'type' => 'number',
-						'label' => __( 'Approver ID', 'woocommerce-pos' ),
+						'label' => __( 'Approver ID', 'open-pdv-for-woocommerce' ),
 					),
 					'approver.name' => array(
 						'type' => 'string',
-						'label' => __( 'Approver Name', 'woocommerce-pos' ),
+						'label' => __( 'Approver Name', 'open-pdv-for-woocommerce' ),
 					),
 					'reason' => array(
 						'type' => 'string',
-						'label' => __( 'Reason', 'woocommerce-pos' ),
+						'label' => __( 'Reason', 'open-pdv-for-woocommerce' ),
 					),
 					'created_at' => array(
 						'type' => 'string',
-						'label' => __( 'Created (UTC)', 'woocommerce-pos' ),
+						'label' => __( 'Created (UTC)', 'open-pdv-for-woocommerce' ),
 					),
 					// Type-specific figures; tender maps and scalar amounts are four-place decimal strings.
 					'figures' => array(
-						'label' => __( 'Correction Figures', 'woocommerce-pos' ),
+						'label' => __( 'Correction Figures', 'open-pdv-for-woocommerce' ),
 						'fields' => array(
 							'expected_delta' => array(
 								'type' => 'array',
-								'label' => __( 'Expected Delta by Tender', 'woocommerce-pos' ),
+								'label' => __( 'Expected Delta by Tender', 'open-pdv-for-woocommerce' ),
 							),
 							'sales_delta' => array(
 								'type' => 'money',
-								'label' => __( 'Late Sale Sales Delta', 'woocommerce-pos' ),
+								'label' => __( 'Late Sale Sales Delta', 'open-pdv-for-woocommerce' ),
 							),
 							'refunds_delta' => array(
 								'type' => 'money',
-								'label' => __( 'Refunds Delta', 'woocommerce-pos' ),
+								'label' => __( 'Refunds Delta', 'open-pdv-for-woocommerce' ),
 							),
 							'cash_delta' => array(
 								'type' => 'money',
-								'label' => __( 'Late Movement Cash Delta', 'woocommerce-pos' ),
+								'label' => __( 'Late Movement Cash Delta', 'open-pdv-for-woocommerce' ),
 							),
 							'counted' => array(
 								'type' => 'array',
-								'label' => __( 'Recount Counted by Tender', 'woocommerce-pos' ),
+								'label' => __( 'Recount Counted by Tender', 'open-pdv-for-woocommerce' ),
 							),
 							'variance' => array(
 								'type' => 'array',
-								'label' => __( 'Recount Variance by Tender', 'woocommerce-pos' ),
+								'label' => __( 'Recount Variance by Tender', 'open-pdv-for-woocommerce' ),
 							),
 						),
 					),
@@ -1487,8 +1487,8 @@ class Receipt_Data_Schema {
 			);
 
 			foreach ( array(
-				'opened_at' => __( 'Opened', 'woocommerce-pos' ),
-				'closed_at' => __( 'Closed', 'woocommerce-pos' ),
+				'opened_at' => __( 'Opened', 'open-pdv-for-woocommerce' ),
+				'closed_at' => __( 'Closed', 'open-pdv-for-woocommerce' ),
 			) as $field => $label ) {
 				$tree[ 'closure.' . $field ] = array(
 					'label' => $label,
@@ -1497,39 +1497,39 @@ class Receipt_Data_Schema {
 			}
 			$tree['closure.tenders']['fields']['variance_label'] = array(
 				'type' => 'string',
-				'label' => __( 'Variance Label (Over / Short / Exact)', 'woocommerce-pos' ),
+				'label' => __( 'Variance Label (Over / Short / Exact)', 'open-pdv-for-woocommerce' ),
 			);
 			$tree['closure.tenders']['fields']['label'] = array(
 				'type' => 'string',
-				'label' => __( 'Tender Title', 'woocommerce-pos' ),
+				'label' => __( 'Tender Title', 'open-pdv-for-woocommerce' ),
 			);
 			$tree['closure.tenders']['fields']['has_variance'] = array(
 				'type' => 'boolean',
-				'label' => __( 'Non-zero Variance', 'woocommerce-pos' ),
+				'label' => __( 'Non-zero Variance', 'open-pdv-for-woocommerce' ),
 			);
 			$tree['closure.tenders']['fields']['variance_absolute_display'] = array(
 				'type' => 'string',
-				'label' => __( 'Absolute Variance (Formatted)', 'woocommerce-pos' ),
+				'label' => __( 'Absolute Variance (Formatted)', 'open-pdv-for-woocommerce' ),
 			);
 			foreach ( array(
 				'payment_methods' => array(
-					'method' => __( 'Tender Key', 'woocommerce-pos' ),
-					'name' => __( 'Payment Method', 'woocommerce-pos' ),
-					'sales' => __( 'Sales', 'woocommerce-pos' ),
-					'refunds' => __( 'Refunds', 'woocommerce-pos' ),
-					'corrections' => __( 'Corrections', 'woocommerce-pos' ),
+					'method' => __( 'Tender Key', 'open-pdv-for-woocommerce' ),
+					'name' => __( 'Payment Method', 'open-pdv-for-woocommerce' ),
+					'sales' => __( 'Sales', 'open-pdv-for-woocommerce' ),
+					'refunds' => __( 'Refunds', 'open-pdv-for-woocommerce' ),
+					'corrections' => __( 'Corrections', 'open-pdv-for-woocommerce' ),
 				),
 				'tax_rates' => array(
-					'name' => __( 'Tax Rate', 'woocommerce-pos' ),
-					'net' => __( 'Net', 'woocommerce-pos' ),
-					'tax' => __( 'Tax', 'woocommerce-pos' ),
-					'gross' => __( 'Gross', 'woocommerce-pos' ),
+					'name' => __( 'Tax Rate', 'open-pdv-for-woocommerce' ),
+					'net' => __( 'Net', 'open-pdv-for-woocommerce' ),
+					'tax' => __( 'Tax', 'open-pdv-for-woocommerce' ),
+					'gross' => __( 'Gross', 'open-pdv-for-woocommerce' ),
 				),
-				'movements' => array( 'amount' => __( 'Amount', 'woocommerce-pos' ) ),
+				'movements' => array( 'amount' => __( 'Amount', 'open-pdv-for-woocommerce' ) ),
 				'denominations' => array(
-					'value' => __( 'Value', 'woocommerce-pos' ),
-					'pieces' => __( 'Pieces', 'woocommerce-pos' ),
-					'amount' => __( 'Amount', 'woocommerce-pos' ),
+					'value' => __( 'Value', 'open-pdv-for-woocommerce' ),
+					'pieces' => __( 'Pieces', 'open-pdv-for-woocommerce' ),
+					'amount' => __( 'Amount', 'open-pdv-for-woocommerce' ),
 				),
 			) as $section => $fields ) {
 				$key = 'closure.breakdowns.' . $section;
@@ -1547,33 +1547,33 @@ class Receipt_Data_Schema {
 			}
 			$tree['closure.breakdowns.payment_methods']['fields']['has_corrections'] = array(
 				'type'  => 'boolean',
-				'label' => __( 'Non-zero Corrections', 'woocommerce-pos' ),
+				'label' => __( 'Non-zero Corrections', 'open-pdv-for-woocommerce' ),
 			);
 			$tree['closure']['fields']['has_corrections_line'] = array(
 				'type'  => 'boolean',
-				'label' => __( 'Any Tender Corrected', 'woocommerce-pos' ),
+				'label' => __( 'Any Tender Corrected', 'open-pdv-for-woocommerce' ),
 			);
 			$tree['closure.breakdowns.cashiers'] = array(
-				'label'    => __( 'Cashiers', 'woocommerce-pos' ),
+				'label'    => __( 'Cashiers', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'id'   => array(
 						'type'  => 'number',
-						'label' => __( 'Cashier ID', 'woocommerce-pos' ),
+						'label' => __( 'Cashier ID', 'open-pdv-for-woocommerce' ),
 					),
 					'name' => array(
 						'type'  => 'string',
-						'label' => __( 'Cashier Name', 'woocommerce-pos' ),
+						'label' => __( 'Cashier Name', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			);
 			unset( $tree['closure']['fields']['breakdowns.cashiers'] );
 			$movement_fields = &$tree['closure.breakdowns.movements']['fields'];
 			foreach ( array(
-				'type' => __( 'Type', 'woocommerce-pos' ),
-				'type_label' => __( 'Movement Label', 'woocommerce-pos' ),
-				'reason' => __( 'Reason', 'woocommerce-pos' ),
-				'created_at_gmt' => __( 'Created (UTC)', 'woocommerce-pos' ),
+				'type' => __( 'Type', 'open-pdv-for-woocommerce' ),
+				'type_label' => __( 'Movement Label', 'open-pdv-for-woocommerce' ),
+				'reason' => __( 'Reason', 'open-pdv-for-woocommerce' ),
+				'created_at_gmt' => __( 'Created (UTC)', 'open-pdv-for-woocommerce' ),
 			) as $field => $label ) {
 				$movement_fields[ $field ] = array(
 					'type' => 'string',
@@ -1582,11 +1582,11 @@ class Receipt_Data_Schema {
 			}
 			$movement_fields['voided'] = array(
 				'type' => 'boolean',
-				'label' => __( 'Voided', 'woocommerce-pos' ),
+				'label' => __( 'Voided', 'open-pdv-for-woocommerce' ),
 			);
 			$movement_fields['created_at'] = array(
 				'type' => 'object',
-				'label' => __( 'Created', 'woocommerce-pos' ),
+				'label' => __( 'Created', 'open-pdv-for-woocommerce' ),
 				'fields' => self::get_date_field_tree_fields(),
 			);
 			unset( $movement_fields );
@@ -1595,7 +1595,7 @@ class Receipt_Data_Schema {
 					if ( 'money' === $definition['type'] && ( 'closure' !== $section || ! preg_match( '/^(counted|expected|variance)\./', $field ) ) ) {
 						$tree[ $section ]['fields'][ $field . '_display' ] = array(
 							'type' => 'string',
-							'label' => $definition['label'] . ' (' . __( 'Formatted', 'woocommerce-pos' ) . ')',
+							'label' => $definition['label'] . ' (' . __( 'Formatted', 'open-pdv-for-woocommerce' ) . ')',
 						);
 					}
 				}
@@ -1603,111 +1603,111 @@ class Receipt_Data_Schema {
 		}
 		if ( 'display' === $type ) {
 			$tree['ledger'] = array(
-				'label'  => __( 'Ledger', 'woocommerce-pos' ),
+				'label'  => __( 'Ledger', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'status'     => array(
 						'type'  => 'string',
-						'label' => __( 'Status', 'woocommerce-pos' ),
+						'label' => __( 'Status', 'open-pdv-for-woocommerce' ),
 					),
 					'total'      => array(
 						'type'  => 'string',
-						'label' => __( 'Total', 'woocommerce-pos' ),
+						'label' => __( 'Total', 'open-pdv-for-woocommerce' ),
 					),
 					'total_raw'  => array(
 						'type'  => 'number',
-						'label' => __( 'Total (raw)', 'woocommerce-pos' ),
+						'label' => __( 'Total (raw)', 'open-pdv-for-woocommerce' ),
 					),
 					'paid'       => array(
 						'type'  => 'string',
-						'label' => __( 'Paid', 'woocommerce-pos' ),
+						'label' => __( 'Paid', 'open-pdv-for-woocommerce' ),
 					),
 					'paid_raw'   => array(
 						'type'  => 'number',
-						'label' => __( 'Paid (raw)', 'woocommerce-pos' ),
+						'label' => __( 'Paid (raw)', 'open-pdv-for-woocommerce' ),
 					),
 					'due'        => array(
 						'type'  => 'string',
-						'label' => __( 'Due', 'woocommerce-pos' ),
+						'label' => __( 'Due', 'open-pdv-for-woocommerce' ),
 					),
 					'due_raw'    => array(
 						'type'  => 'number',
-						'label' => __( 'Due (raw)', 'woocommerce-pos' ),
+						'label' => __( 'Due (raw)', 'open-pdv-for-woocommerce' ),
 					),
 					'change'     => array(
 						'type'  => 'string',
-						'label' => __( 'Change', 'woocommerce-pos' ),
+						'label' => __( 'Change', 'open-pdv-for-woocommerce' ),
 					),
 					'change_raw' => array(
 						'type'  => 'number',
-						'label' => __( 'Change (raw)', 'woocommerce-pos' ),
+						'label' => __( 'Change (raw)', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			);
 			$tree['ledger.payments'] = array(
-				'label'    => __( 'Ledger payments', 'woocommerce-pos' ),
+				'label'    => __( 'Ledger payments', 'open-pdv-for-woocommerce' ),
 				'is_array' => true,
 				'fields'   => array(
 					'id'           => array(
 						'type'  => 'string',
-						'label' => __( 'ID', 'woocommerce-pos' ),
+						'label' => __( 'ID', 'open-pdv-for-woocommerce' ),
 					),
 					'method'       => array(
 						'type'  => 'string',
-						'label' => __( 'Method', 'woocommerce-pos' ),
+						'label' => __( 'Method', 'open-pdv-for-woocommerce' ),
 					),
 					'kind'         => array(
 						'type'  => 'string',
-						'label' => __( 'Kind', 'woocommerce-pos' ),
+						'label' => __( 'Kind', 'open-pdv-for-woocommerce' ),
 					),
 					'status'       => array(
 						'type'  => 'string',
-						'label' => __( 'Status', 'woocommerce-pos' ),
+						'label' => __( 'Status', 'open-pdv-for-woocommerce' ),
 					),
 					'amount'       => array(
 						'type'  => 'string',
-						'label' => __( 'Amount', 'woocommerce-pos' ),
+						'label' => __( 'Amount', 'open-pdv-for-woocommerce' ),
 					),
 					'amount_raw'   => array(
 						'type'  => 'number',
-						'label' => __( 'Amount (raw)', 'woocommerce-pos' ),
+						'label' => __( 'Amount (raw)', 'open-pdv-for-woocommerce' ),
 					),
 					'tendered'     => array(
 						'type'  => 'string',
-						'label' => __( 'Tendered', 'woocommerce-pos' ),
+						'label' => __( 'Tendered', 'open-pdv-for-woocommerce' ),
 					),
 					'tendered_raw' => array(
 						'type'  => 'number',
-						'label' => __( 'Tendered (raw)', 'woocommerce-pos' ),
+						'label' => __( 'Tendered (raw)', 'open-pdv-for-woocommerce' ),
 					),
 					'change'       => array(
 						'type'  => 'string',
-						'label' => __( 'Change', 'woocommerce-pos' ),
+						'label' => __( 'Change', 'open-pdv-for-woocommerce' ),
 					),
 					'change_raw'   => array(
 						'type'  => 'number',
-						'label' => __( 'Change (raw)', 'woocommerce-pos' ),
+						'label' => __( 'Change (raw)', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			);
 			$tree['assets'] = array(
-				'label'  => __( 'Assets', 'woocommerce-pos' ),
+				'label'  => __( 'Assets', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'url' => array(
 						'type'  => 'string',
-						'label' => __( 'Plugin image folder URL (example pictures)', 'woocommerce-pos' ),
+						'label' => __( 'Plugin image folder URL (example pictures)', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			);
 			$tree['payment'] = array(
-				'label'  => __( 'Payment', 'woocommerce-pos' ),
+				'label'  => __( 'Payment', 'open-pdv-for-woocommerce' ),
 				'fields' => array(
 					'state'      => array(
 						'type'  => 'string',
-						'label' => __( 'State', 'woocommerce-pos' ),
+						'label' => __( 'State', 'open-pdv-for-woocommerce' ),
 					),
 					'message'    => array(
 						'type'  => 'string',
-						'label' => __( 'Message', 'woocommerce-pos' ),
+						'label' => __( 'Message', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			);
@@ -1743,79 +1743,79 @@ class Receipt_Data_Schema {
 		return array(
 			'datetime'       => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Date & Time', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Date & Time', 'open-pdv-for-woocommerce' ),
 			),
 			'date'           => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Date', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Date', 'open-pdv-for-woocommerce' ),
 			),
 			'time'           => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Time', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Time', 'open-pdv-for-woocommerce' ),
 			),
 			'datetime_short' => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Short Date & Time', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Short Date & Time', 'open-pdv-for-woocommerce' ),
 			),
 			'datetime_long'  => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Long Date & Time', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Long Date & Time', 'open-pdv-for-woocommerce' ),
 			),
 			'datetime_full'  => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Full Date & Time', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Full Date & Time', 'open-pdv-for-woocommerce' ),
 			),
 			'date_short'     => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Short Date', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Short Date', 'open-pdv-for-woocommerce' ),
 			),
 			'date_long'      => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Long Date', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Long Date', 'open-pdv-for-woocommerce' ),
 			),
 			'date_full'      => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Full Date', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Full Date', 'open-pdv-for-woocommerce' ),
 			),
 			'date_ymd'       => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'YYYY-MM-DD', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'YYYY-MM-DD', 'open-pdv-for-woocommerce' ),
 			),
 			'date_dmy'       => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'DD/MM/YYYY', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'DD/MM/YYYY', 'open-pdv-for-woocommerce' ),
 			),
 			'date_mdy'       => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'MM/DD/YYYY', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'MM/DD/YYYY', 'open-pdv-for-woocommerce' ),
 			),
 			'weekday_short'  => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Weekday Short', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Weekday Short', 'open-pdv-for-woocommerce' ),
 			),
 			'weekday_long'   => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Weekday Long', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Weekday Long', 'open-pdv-for-woocommerce' ),
 			),
 			'day'            => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Day', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Day', 'open-pdv-for-woocommerce' ),
 			),
 			'month'          => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Month Number', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Month Number', 'open-pdv-for-woocommerce' ),
 			),
 			'month_short'    => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Month Short', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Month Short', 'open-pdv-for-woocommerce' ),
 			),
 			'month_long'     => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Month Long', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Month Long', 'open-pdv-for-woocommerce' ),
 			),
 			'year'           => array(
 				'type'  => 'string',
-				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Year', 'woocommerce-pos' ),
+				'label' => /* translators: Label for a receipt data field in the template editor. */ __( 'Year', 'open-pdv-for-woocommerce' ),
 			),
 		);
 	}
@@ -1831,63 +1831,63 @@ class Receipt_Data_Schema {
 		$identity = array(
 			'key' => array(
 				'type' => 'string',
-				'label' => __( 'Key', 'woocommerce-pos' ),
+				'label' => __( 'Key', 'open-pdv-for-woocommerce' ),
 			),
 			'label' => array(
 				'type' => 'string',
-				'label' => __( 'Label', 'woocommerce-pos' ),
+				'label' => __( 'Label', 'open-pdv-for-woocommerce' ),
 			),
 		);
 		$first = array(
 			'type' => 'boolean',
-			'label' => __( 'First entry', 'woocommerce-pos' ),
+			'label' => __( 'First entry', 'open-pdv-for-woocommerce' ),
 		);
 		$cells = array(
 			'type' => 'array',
 			'is_array' => true,
-			'label' => __( 'Cells', 'woocommerce-pos' ),
+			'label' => __( 'Cells', 'open-pdv-for-woocommerce' ),
 			'fields' => array(
 				'key' => $identity['key'],
 				'is_first' => $first,
 				'label' => array(
 					'type' => 'string',
-					'label' => __( 'Column label', 'woocommerce-pos' ),
+					'label' => __( 'Column label', 'open-pdv-for-woocommerce' ),
 				),
 				'is_label' => array(
 					'type' => 'boolean',
-					'label' => __( 'Repeats the row heading', 'woocommerce-pos' ),
+					'label' => __( 'Repeats the row heading', 'open-pdv-for-woocommerce' ),
 				),
 				'value' => array(
 					'type' => 'string',
-					'label' => __( 'Value', 'woocommerce-pos' ),
+					'label' => __( 'Value', 'open-pdv-for-woocommerce' ),
 				),
 				'formatted' => array(
 					'type' => 'string',
-					'label' => __( 'Formatted', 'woocommerce-pos' ),
+					'label' => __( 'Formatted', 'open-pdv-for-woocommerce' ),
 				),
 				// The column's alignment, copied onto every cell so a logic-less template
 				// can align a number without knowing which column it is rendering.
 				'align' => array(
 					'type' => 'string',
-					'label' => __( 'Alignment', 'woocommerce-pos' ),
+					'label' => __( 'Alignment', 'open-pdv-for-woocommerce' ),
 				),
 			),
 		);
 		$rows = array(
 			'type' => 'array',
 			'is_array' => true,
-			'label' => __( 'Rows', 'woocommerce-pos' ),
+			'label' => __( 'Rows', 'open-pdv-for-woocommerce' ),
 			'fields' => $identity + array( 'cells' => $cells ),
 		);
 		$totals = array(
 			'type' => 'object',
-			'label' => __( 'Totals', 'woocommerce-pos' ),
+			'label' => __( 'Totals', 'open-pdv-for-woocommerce' ),
 			'fields' => array( 'cells' => $cells ),
 		);
 		$scope = array(
 			'mode' => array(
 				'type' => 'string',
-				'label' => __( 'Mode', 'woocommerce-pos' ),
+				'label' => __( 'Mode', 'open-pdv-for-woocommerce' ),
 			),
 			'label' => $identity['label'],
 			'store_id' => $receipt['store']['fields']['id'],
@@ -1895,22 +1895,22 @@ class Receipt_Data_Schema {
 			'register_name' => $receipt['register']['fields']['name'],
 			'business_day' => array(
 				'type' => 'string',
-				'label' => __( 'Business Day', 'woocommerce-pos' ),
+				'label' => __( 'Business Day', 'open-pdv-for-woocommerce' ),
 			),
 			'session_id' => array(
 				'type' => 'string',
-				'label' => __( 'Session ID', 'woocommerce-pos' ),
+				'label' => __( 'Session ID', 'open-pdv-for-woocommerce' ),
 			),
 			'session_number' => array(
 				'type' => 'number',
-				'label' => __( 'Session Number', 'woocommerce-pos' ),
+				'label' => __( 'Session Number', 'open-pdv-for-woocommerce' ),
 			),
 		);
 		foreach ( array(
-			'opened_at' => __( 'Opened At', 'woocommerce-pos' ),
-			'closed_at' => __( 'Closed At', 'woocommerce-pos' ),
-			'from' => __( 'From', 'woocommerce-pos' ),
-			'to' => __( 'To', 'woocommerce-pos' ),
+			'opened_at' => __( 'Opened At', 'open-pdv-for-woocommerce' ),
+			'closed_at' => __( 'Closed At', 'open-pdv-for-woocommerce' ),
+			'from' => __( 'From', 'open-pdv-for-woocommerce' ),
+			'to' => __( 'To', 'open-pdv-for-woocommerce' ),
 		) as $key => $label ) {
 			$scope[ $key ] = array(
 				'type' => 'object',
@@ -1919,89 +1919,89 @@ class Receipt_Data_Schema {
 			);
 		}
 		$tree['report'] = array(
-			'label' => __( 'Report', 'woocommerce-pos' ),
+			'label' => __( 'Report', 'open-pdv-for-woocommerce' ),
 			'fields' => array(
 				'key' => $identity['key'],
 				'title' => array(
 					'type' => 'string',
-					'label' => __( 'Title', 'woocommerce-pos' ),
+					'label' => __( 'Title', 'open-pdv-for-woocommerce' ),
 				),
 				'subtitle' => array(
 					'type' => 'string',
-					'label' => __( 'Subtitle', 'woocommerce-pos' ),
+					'label' => __( 'Subtitle', 'open-pdv-for-woocommerce' ),
 				),
 				'scope' => array(
 					'type' => 'object',
-					'label' => __( 'Scope', 'woocommerce-pos' ),
+					'label' => __( 'Scope', 'open-pdv-for-woocommerce' ),
 					'fields' => $scope,
 				),
 				'group_by' => array(
 					'type' => 'object',
 					'nullable' => true,
-					'label' => __( 'Group By', 'woocommerce-pos' ),
+					'label' => __( 'Group By', 'open-pdv-for-woocommerce' ),
 					'fields' => $identity,
 				),
 				'columns' => array(
 					'type' => 'array',
 					'is_array' => true,
-					'label' => __( 'Columns', 'woocommerce-pos' ),
+					'label' => __( 'Columns', 'open-pdv-for-woocommerce' ),
 					'fields' => $identity + array(
 						'is_first' => $first,
 						'type' => array(
 							'type' => 'string',
-							'label' => __( 'Type', 'woocommerce-pos' ),
+							'label' => __( 'Type', 'open-pdv-for-woocommerce' ),
 						),
 						'align' => array(
 							'type' => 'string',
-							'label' => __( 'Alignment', 'woocommerce-pos' ),
+							'label' => __( 'Alignment', 'open-pdv-for-woocommerce' ),
 						),
 					),
 				),
 				'column_count' => array(
 					'type'  => 'number',
-					'label' => __( 'Column Count', 'woocommerce-pos' ),
+					'label' => __( 'Column Count', 'open-pdv-for-woocommerce' ),
 				),
 				'rows' => $rows,
 				'groups' => array(
 					'type' => 'array',
 					'is_array' => true,
-					'label' => __( 'Groups', 'woocommerce-pos' ),
+					'label' => __( 'Groups', 'open-pdv-for-woocommerce' ),
 					'fields' => $identity + array(
 						'rows' => $rows,
-						'subtotal' => array_merge( $totals, array( 'label' => __( 'Subtotal', 'woocommerce-pos' ) ) ),
+						'subtotal' => array_merge( $totals, array( 'label' => __( 'Subtotal', 'open-pdv-for-woocommerce' ) ) ),
 					),
 				),
 				'totals' => $totals,
 				'count' => array(
 					'type' => 'number',
-					'label' => __( 'Count', 'woocommerce-pos' ),
+					'label' => __( 'Count', 'open-pdv-for-woocommerce' ),
 				),
 				'has_groups' => array(
 					'type' => 'boolean',
-					'label' => __( 'Has Groups', 'woocommerce-pos' ),
+					'label' => __( 'Has Groups', 'open-pdv-for-woocommerce' ),
 				),
 				'has_rows' => array(
 					'type' => 'boolean',
-					'label' => __( 'Has Rows', 'woocommerce-pos' ),
+					'label' => __( 'Has Rows', 'open-pdv-for-woocommerce' ),
 				),
 				'generated_at' => array(
 					'type' => 'object',
-					'label' => __( 'Generated At', 'woocommerce-pos' ),
+					'label' => __( 'Generated At', 'open-pdv-for-woocommerce' ),
 					'fields' => self::get_date_field_tree_fields(),
 				),
 				'is_partial' => array(
 					'type' => 'boolean',
-					'label' => __( 'Is Partial', 'woocommerce-pos' ),
+					'label' => __( 'Is Partial', 'open-pdv-for-woocommerce' ),
 				),
 				'partial_reason' => array(
 					'type' => 'string',
-					'label' => __( 'Partial Reason', 'woocommerce-pos' ),
+					'label' => __( 'Partial Reason', 'open-pdv-for-woocommerce' ),
 				),
 			),
 		);
 		$tree['fiscal']['fields']['is_report_document'] = array(
 			'type' => 'boolean',
-			'label' => __( 'Is Report Document', 'woocommerce-pos' ),
+			'label' => __( 'Is Report Document', 'open-pdv-for-woocommerce' ),
 		);
 		$core_roots = array_keys( $tree );
 		foreach ( Reports_Registry::all() as $key => $report ) {
@@ -2067,7 +2067,7 @@ class Receipt_Data_Schema {
 		if ( 'report' === $type ) {
 			$schema = array(
 				'$schema' => 'https://json-schema.org/draft/2020-12/schema',
-				'$id' => 'https://wcpos.com/schemas/report-data.schema.json',
+				'$id' => 'https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/schemas/report-data.schema.json',
 				'title' => 'ReportDocument',
 				'type' => 'object',
 				'required' => array( 'report', 'store', 'register', 'software', 'fiscal', 'i18n' ),
@@ -2126,7 +2126,7 @@ class Receipt_Data_Schema {
 		}
 		$schema = array(
 			'$schema'              => 'https://json-schema.org/draft/2020-12/schema',
-			'$id'                  => 'https://wcpos.com/schemas/receipt-data.schema.json',
+			'$id'                  => 'https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/schemas/receipt-data.schema.json',
 			'x-schema-version'     => self::SCHEMA_VERSION,
 			'title'                => 'ReceiptData',
 			'type'                 => 'object',

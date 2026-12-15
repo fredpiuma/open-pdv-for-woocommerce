@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Masterminds\HTML5;
+namespace OpenPDV\Vendor\Masterminds\HTML5;
 
 /**
  * Entity lookup tables.

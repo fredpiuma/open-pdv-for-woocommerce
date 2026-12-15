@@ -2,10 +2,10 @@
 /**
  * Customers_Controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -16,15 +16,15 @@ if ( ! class_exists( 'WC_REST_Customers_Controller' ) ) {
 use Exception;
 use WC_Customer;
 use WC_REST_Customers_Controller;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Permission_Rules;
-use WCPOS\WooCommercePOS\Services\Settings as SettingsService;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Reader;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Types;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Writer;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
-use WCPOS\WooCommercePOS\Sync\Customer_Search;
-use WCPOS\WooCommercePOS\Sync\Meta_Normalizer;
+use OpenPDV\Logger;
+use OpenPDV\Services\Permission_Rules;
+use OpenPDV\Services\Settings as SettingsService;
+use OpenPDV\Services\Tax_Id_Reader;
+use OpenPDV\Services\Tax_Id_Types;
+use OpenPDV\Services\Tax_Id_Writer;
+use OpenPDV\Sync\Collection_Rules;
+use OpenPDV\Sync\Customer_Search;
+use OpenPDV\Sync\Meta_Normalizer;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -34,11 +34,11 @@ use WP_User_Query;
 /**
  * Product Tgas controller class.
  *
- * @NOTE: methods not prefixed with wcpos_ will override WC_REST_Customers_Controller methods
+ * @NOTE: methods not prefixed with open_pdv_ will override WC_REST_Customers_Controller methods
  */
 class Customers_Controller extends WC_REST_Customers_Controller {
 	use Traits\Uuid_Handler;
-	use Traits\WCPOS_REST_API;
+	use Traits\OPEN_PDV_REST_API;
 
 	/**
 	 * Endpoint namespace.
@@ -52,14 +52,14 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 *
 	 * @var array
 	 */
-	protected $wcpos_user_search_results = array();
+	protected $open_pdv_user_search_results = array();
 
 	/**
 	 * Store the request object for use in lifecycle methods.
 	 *
 	 * @var WP_REST_Request
 	 */
-	protected $wcpos_request;
+	protected $open_pdv_request;
 
 	/**
 	 * Dispatch request to parent controller, or override if needed.
@@ -70,18 +70,18 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 * @param array           $handler         Route handler used for the request.
 	 */
 	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
-		$this->wcpos_request = $request;
+		$this->open_pdv_request = $request;
 
-		add_filter( 'woocommerce_rest_prepare_customer', array( $this, 'wcpos_customer_response' ), 10, 3 );
+		add_filter( 'woocommerce_rest_prepare_customer', array( $this, 'open_pdv_customer_response' ), 10, 3 );
 		add_filter( 'woocommerce_rest_customer_query', array( $this, 'wcpos_customer_query' ), 10, 2 );
-		add_filter( 'is_protected_meta', array( $this, 'wcpos_allow_uuid_meta' ), 10, 3 );
+		add_filter( 'is_protected_meta', array( $this, 'open_pdv_allow_uuid_meta' ), 10, 3 );
 
 		/*
 		 * Check if the request is for all customers and if the 'posts_per_page' is set to -1.
 		 * Optimised query for getting all customer IDs.
 		 */
 		if ( Bulk_ID_Fast_Path::supports_request( $request ) ) {
-			return $this->wcpos_get_all_posts( $request );
+			return $this->open_pdv_get_all_posts( $request );
 		}
 
 		return $dispatch_result;
@@ -100,7 +100,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 
 		// Add structured tax_ids property (TaxId[]).
 		$schema['properties']['tax_ids'] = array(
-			'description' => /* translators: REST API schema field label or error message. */ __( 'Customer tax IDs.', 'woocommerce-pos' ),
+			'description' => /* translators: REST API schema field label or error message. */ __( 'Customer tax IDs.', 'open-pdv-for-woocommerce' ),
 			'type'        => 'array',
 			'context'     => array( 'view', 'edit' ),
 			'items'       => array(
@@ -109,19 +109,19 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 					'type'    => array(
 						'type'        => 'string',
 						'enum'        => Tax_Id_Types::all_types(),
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Tax ID type.', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Tax ID type.', 'open-pdv-for-woocommerce' ),
 					),
 					'value'   => array(
 						'type'        => 'string',
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Tax ID value.', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Tax ID value.', 'open-pdv-for-woocommerce' ),
 					),
 					'country' => array(
 						'type'        => array( 'string', 'null' ),
-						'description' => __( 'ISO 3166-1 alpha-2 country code.', 'woocommerce-pos' ),
+						'description' => __( 'ISO 3166-1 alpha-2 country code.', 'open-pdv-for-woocommerce' ),
 					),
 					'label'   => array(
 						'type'        => array( 'string', 'null' ),
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Optional human-readable label.', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Optional human-readable label.', 'open-pdv-for-woocommerce' ),
 					),
 				),
 			),
@@ -164,7 +164,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 
 		/*
 		 * The POS customer space is every user on this site, not only the users
-		 * holding the `customer` role. `wcpos_get_all_posts()` has always enumerated
+		 * holding the `customer` role. `open_pdv_get_all_posts()` has always enumerated
 		 * `wp_users` unfiltered, and the proxy Read Lane defaults `role` to `all`
 		 * (see Customers_Proxy_Behavior); only this paged list inherited wc/v3's
 		 * `role => customer` default, so the same query answered differently on each
@@ -179,7 +179,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 		if ( isset( $params['orderby'] ) && \is_array( $params['orderby']['enum'] ) ) {
 			/*
 			 * A PROJECTION of the customer sort rows, so this schema enum and the proxy
-			 * lane's claim list cannot disagree about which sorts WCPOS implements.
+			 * lane's claim list cannot disagree about which sorts Open PDV implements.
 			 */
 			$new_orderby_options = Collection_Rules::orderby_enum( 'customers' );
 			foreach ( $new_orderby_options as $option ) {
@@ -191,7 +191,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 
 		// Add 'roles' filter, this allows us to filter by multiple roles.
 		$params['roles'] = array(
-			'description'       => __( 'Filter customers by roles.', 'woocommerce-pos' ),
+			'description'       => __( 'Filter customers by roles.', 'open-pdv-for-woocommerce' ),
 			'type'              => 'array',
 			'items'             => array(
 				'type'          => 'string',
@@ -210,12 +210,12 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function create_item( $request ) {
-		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		$invalid_meta = $this->open_pdv_sanitize_meta_data_param( $request );
 		if ( is_wp_error( $invalid_meta ) ) {
 			return $invalid_meta;
 		}
 
-		$valid_email = $this->wcpos_validate_billing_email( $request );
+		$valid_email = $this->open_pdv_validate_billing_email( $request );
 		if ( is_wp_error( $valid_email ) ) {
 			return $valid_email;
 		}
@@ -247,7 +247,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 
 		// Proceed with the parent method to handle the creation.
 		$response = parent::create_item( $request );
-		$this->wcpos_persist_tax_ids_from_request( $response, $request );
+		$this->open_pdv_persist_tax_ids_from_request( $response, $request );
 
 		return $response;
 	}
@@ -260,19 +260,19 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function update_item( $request ) {
-		$invalid_meta = $this->wcpos_sanitize_meta_data_param( $request );
+		$invalid_meta = $this->open_pdv_sanitize_meta_data_param( $request );
 		if ( is_wp_error( $invalid_meta ) ) {
 			return $invalid_meta;
 		}
 
-		$valid_email = $this->wcpos_validate_billing_email( $request );
+		$valid_email = $this->open_pdv_validate_billing_email( $request );
 		if ( is_wp_error( $valid_email ) ) {
 			return $valid_email;
 		}
 
 		// Proceed with the parent method to handle the creation.
 		$response = parent::update_item( $request );
-		$this->wcpos_persist_tax_ids_from_request( $response, $request );
+		$this->open_pdv_persist_tax_ids_from_request( $response, $request );
 
 		return $response;
 	}
@@ -286,7 +286,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 * @param mixed           $response Response from the parent controller.
 	 * @param WP_REST_Request $request  Original request.
 	 */
-	protected function wcpos_persist_tax_ids_from_request( $response, WP_REST_Request $request ): void {
+	protected function open_pdv_persist_tax_ids_from_request( $response, WP_REST_Request $request ): void {
 		if ( ! ( $response instanceof WP_REST_Response ) ) {
 			return;
 		}
@@ -316,7 +316,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 *
 	 * @return bool|WP_Error
 	 */
-	public function wcpos_validate_billing_email( WP_REST_Request $request ) {
+	public function open_pdv_validate_billing_email( WP_REST_Request $request ) {
 		// Your custom validation logic for the request data.
 		$billing = $request['billing'] ?? null;
 		$email   = \is_array( $billing ) ? ( $billing['email'] ?? null ) : null;
@@ -325,7 +325,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 			return new WP_Error(
 				'rest_invalid_param',
 				// translators: Use default WordPress translation.
-				__( 'Invalid email address.', 'woocommerce-pos' ),
+				__( 'Invalid email address.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -340,7 +340,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 * @param WP_User          $user_data User object used to create response.
 	 * @param WP_REST_Request  $request   Request object.
 	 */
-	public function wcpos_customer_response( WP_REST_Response $response, WP_User $user_data, WP_REST_Request $request ): WP_REST_Response {
+	public function open_pdv_customer_response( WP_REST_Response $response, WP_User $user_data, WP_REST_Request $request ): WP_REST_Response {
 		$data = $response->get_data();
 
 		// Add the uuid to the response.
@@ -365,7 +365,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 			$raw_meta_data = $customer->get_meta_data();
 
 			// Monitor meta count.
-			$this->wcpos_monitor_meta_count( $customer, $raw_meta_data );
+			$this->open_pdv_monitor_meta_count( $customer, $raw_meta_data );
 
 			$filtered_meta_data = array_filter(
 				$raw_meta_data,
@@ -404,7 +404,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 		$data['tax_ids'] = ( new Tax_Id_Reader() )->read_for_user( $user_data->ID );
 
 		// Estimate response size and log if excessive.
-		$this->wcpos_estimate_response_size( $data, $user_data->ID, 'Customer' );
+		$this->open_pdv_estimate_response_size( $data, $user_data->ID, 'Customer' );
 
 		// Set any changes to the response data.
 		$response->set_data( $data );
@@ -423,7 +423,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 *
 	 * @return WP_Error|WP_REST_Response
 	 */
-	public function wcpos_get_all_posts( $request ) {
+	public function open_pdv_get_all_posts( $request ) {
 		global $wpdb;
 
 		$start_time            = microtime( true );
@@ -541,7 +541,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 			 * compares the numbers, which is what the bulk-id fast path below has always
 			 * done by binding the same value with `%d`.
 			 */
-			$prepared_args['meta_query'] = $this->wcpos_merge_meta_queries(
+			$prepared_args['meta_query'] = $this->open_pdv_merge_meta_queries(
 				array(
 					array(
 						'key'     => 'last_update',
@@ -584,8 +584,8 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 					 * `orderby`/`meta_key` untouched (no WP meta join to fight)
 					 * and mark the query so the callback only touches ours.
 					 */
-					$prepared_args['_wcpos_orderby_role'] = true;
-					add_action( 'pre_user_query', array( $this, 'wcpos_orderby_role' ) );
+					$prepared_args['_open_pdv_orderby_role'] = true;
+					add_action( 'pre_user_query', array( $this, 'open_pdv_orderby_role' ) );
 
 					break;
 
@@ -609,15 +609,15 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 			 * We will unset the search param and add a hook to modify the user query to search the user table
 			 */
 			unset( $prepared_args['search'] );
-			$prepared_args['_wcpos_search'] = $search_keyword; // store the search keyword for later use.
-			add_action( 'pre_user_query', array( $this, 'wcpos_search_user_table' ) );
+			$prepared_args['_open_pdv_search'] = $search_keyword; // store the search keyword for later use.
+			add_action( 'pre_user_query', array( $this, 'open_pdv_search_user_table' ) );
 		} elseif ( isset( $query_params['search'] ) ) {
 			unset( $prepared_args['search'] );
 		}
 
 		// Handle include/exclude.
-		if ( isset( $request['wcpos_include'] ) || isset( $request['wcpos_exclude'] ) ) {
-			add_action( 'pre_user_query', array( $this, 'wcpos_include_exclude_users_by_id' ) );
+		if ( isset( $request['open_pdv_include'] ) || isset( $request['open_pdv_exclude'] ) ) {
+			add_action( 'pre_user_query', array( $this, 'open_pdv_include_exclude_users_by_id' ) );
 		}
 
 		// Filter by roles (this is a comma separated list of roles).
@@ -641,7 +641,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 *
 	 * @return array Combined meta query array.
 	 */
-	private function wcpos_merge_meta_queries( $meta_query1, $meta_query2 ) {
+	private function open_pdv_merge_meta_queries( $meta_query1, $meta_query2 ) {
 		// If either meta_query is empty, return the other.
 		if ( empty( $meta_query1 ) ) {
 			return $meta_query2;
@@ -674,11 +674,11 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 *
 	 * @param WP_User_Query $query The WP_User_Query instance (passed by reference).
 	 */
-	public function wcpos_search_user_table( $query ): void {
+	public function open_pdv_search_user_table( $query ): void {
 		global $wpdb;
 
 		// Remove the hook.
-		remove_action( 'pre_user_query', array( $this, 'wcpos_search_user_table' ) );
+		remove_action( 'pre_user_query', array( $this, 'open_pdv_search_user_table' ) );
 
 		$query_params = $query->query_vars;
 
@@ -688,11 +688,11 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 		 * short-circuited (eg. via the users_pre_query filter) before it runs. Without our search
 		 * marker there is nothing to do, and appending a condition would corrupt that other query.
 		 */
-		if ( empty( $query_params['_wcpos_search'] ) ) {
+		if ( empty( $query_params['_open_pdv_search'] ) ) {
 			return;
 		}
 
-		$query->query_where .= ' AND ' . Customer_Search::where( (string) $query_params['_wcpos_search'] );
+		$query->query_where .= ' AND ' . Customer_Search::where( (string) $query_params['_open_pdv_search'] );
 	}
 
 	/**
@@ -700,23 +700,23 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 *
 	 * @param WP_User_Query $query The WP_User_Query instance (passed by reference).
 	 */
-	public function wcpos_include_exclude_users_by_id( $query ): void {
+	public function open_pdv_include_exclude_users_by_id( $query ): void {
 		global $wpdb;
 
 		// Remove the hook.
-		remove_action( 'pre_user_query', array( $this, 'wcpos_include_exclude_users_by_id' ) );
+		remove_action( 'pre_user_query', array( $this, 'open_pdv_include_exclude_users_by_id' ) );
 
-		// Handle 'wcpos_include'.
-		if ( ! empty( $this->wcpos_request['wcpos_include'] ) ) {
-			$include_ids = array_map( 'intval', (array) $this->wcpos_request['wcpos_include'] );
+		// Handle 'open_pdv_include'.
+		if ( ! empty( $this->open_pdv_request['open_pdv_include'] ) ) {
+			$include_ids = array_map( 'intval', (array) $this->open_pdv_request['open_pdv_include'] );
 			$ids_format  = implode( ',', array_fill( 0, \count( $include_ids ), '%d' ) );
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $ids_format is a safe placeholder string.
 			$query->query_where .= $wpdb->prepare( " AND {$wpdb->users}.ID IN ($ids_format) ", $include_ids );
 		}
 
-		// Handle 'wcpos_exclude'.
-		if ( ! empty( $this->wcpos_request['wcpos_exclude'] ) ) {
-			$exclude_ids = array_map( 'intval', (array) $this->wcpos_request['wcpos_exclude'] );
+		// Handle 'open_pdv_exclude'.
+		if ( ! empty( $this->open_pdv_request['open_pdv_exclude'] ) ) {
+			$exclude_ids = array_map( 'intval', (array) $this->open_pdv_request['open_pdv_exclude'] );
 			$ids_format  = implode( ',', array_fill( 0, \count( $exclude_ids ), '%d' ) );
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $ids_format is a safe placeholder string.
 			$query->query_where .= $wpdb->prepare( " AND {$wpdb->users}.ID NOT IN ($ids_format) ", $exclude_ids );
@@ -747,19 +747,19 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 *
 	 * @param WP_User_Query $query The WP_User_Query instance (passed by reference).
 	 */
-	public function wcpos_orderby_role( $query ): void {
+	public function open_pdv_orderby_role( $query ): void {
 		global $wpdb;
 
 		// Remove the hook.
-		remove_action( 'pre_user_query', array( $this, 'wcpos_orderby_role' ) );
+		remove_action( 'pre_user_query', array( $this, 'open_pdv_orderby_role' ) );
 
 		/*
 		 * Only act on the customer query we prepared. WordPress fires
 		 * pre_user_query for every WP_User_Query, and this callback can survive
 		 * onto an unrelated one if our own query is short-circuited (eg. via the
-		 * users_pre_query filter) before it runs. See wcpos_search_user_table.
+		 * users_pre_query filter) before it runs. See open_pdv_search_user_table.
 		 */
-		if ( empty( $query->query_vars['_wcpos_orderby_role'] ) ) {
+		if ( empty( $query->query_vars['_open_pdv_orderby_role'] ) ) {
 			return;
 		}
 
@@ -769,7 +769,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 
 		// Role privilege hierarchy, highest first. Matched on the quoted slug so
 		// the serialized length prefix (s:N:) never affects the comparison.
-		// `cashier` is WCPOS's own registered POS-staff role (see Activator), so
+		// `cashier` is Open PDV's own registered POS-staff role (see Activator), so
 		// it groups with staff — above the content roles — rather than falling
 		// into the trailing bucket with customers/subscribers.
 		$hierarchy = array(
@@ -799,11 +799,11 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 		// carry more than one registered instance of this controller (each adds
 		// its own pre_user_query action), so this callback may run several times
 		// for one query. Appending the join unconditionally would emit two
-		// `wcpos_role_meta` aliases and fail with "Not unique table/alias".
-		if ( false === strpos( $query->query_from, 'wcpos_role_meta' ) ) {
+		// `open_pdv_role_meta` aliases and fail with "Not unique table/alias".
+		if ( false === strpos( $query->query_from, 'open_pdv_role_meta' ) ) {
 			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table names come from $wpdb; the meta key is passed to prepare() as %s.
 			$query->query_from .= $wpdb->prepare(
-				" LEFT JOIN {$wpdb->usermeta} AS wcpos_role_meta ON ( {$wpdb->users}.ID = wcpos_role_meta.user_id AND wcpos_role_meta.meta_key = %s )",
+				" LEFT JOIN {$wpdb->usermeta} AS open_pdv_role_meta ON ( {$wpdb->users}.ID = open_pdv_role_meta.user_id AND open_pdv_role_meta.meta_key = %s )",
 				$cap_key
 			);
 		}
@@ -812,7 +812,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 		$when_args     = array();
 		$rank          = 1;
 		foreach ( $hierarchy as $role_slug ) {
-			$when_sql   .= ' WHEN wcpos_role_meta.meta_value LIKE %s THEN ' . $rank;
+			$when_sql   .= ' WHEN open_pdv_role_meta.meta_value LIKE %s THEN ' . $rank;
 			$when_args[] = '%' . $wpdb->esc_like( '"' . $role_slug . '"' ) . '%';
 			++$rank;
 		}
@@ -838,7 +838,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 *
 	 * @return bool Whether the meta key should be protected.
 	 */
-	public function wcpos_allow_uuid_meta( $protected, $meta_key, $meta_type ) {
+	public function open_pdv_allow_uuid_meta( $protected, $meta_key, $meta_type ) {
 		if ( '_woocommerce_pos_uuid' === $meta_key && 'user' === $meta_type ) {
 			return false;
 		}

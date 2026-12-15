@@ -23,16 +23,16 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates;
+namespace OpenPDV\Templates;
 
-use WCPOS\WooCommercePOS\i18n;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Receipt_I18n_Labels;
-use WCPOS\WooCommercePOS\Templates;
+use OpenPDV\i18n;
+use OpenPDV\Logger;
+use OpenPDV\Services\Receipt_I18n_Labels;
+use OpenPDV\Templates;
 
 /**
  * Gallery_Update_Status class.
@@ -229,14 +229,14 @@ final class Gallery_Update_Status {
 	 * @return array<string, int> Versions keyed by gallery key.
 	 */
 	private static function registry_versions(): array {
-		wp_cache_add_non_persistent_groups( 'wcpos-gallery' );
-		$versions = wp_cache_get( 'registry-versions', 'wcpos-gallery' );
+		wp_cache_add_non_persistent_groups( 'open-pdv-gallery' );
+		$versions = wp_cache_get( 'registry-versions', 'open-pdv-gallery' );
 		if ( false === $versions ) {
 			$versions = array();
 			foreach ( Gallery_Registry::all() as $key => $metadata ) {
 				$versions[ (string) $key ] = max( 1, (int) ( $metadata['version'] ?? 1 ) );
 			}
-			wp_cache_set( 'registry-versions', $versions, 'wcpos-gallery' );
+			wp_cache_set( 'registry-versions', $versions, 'open-pdv-gallery' );
 		}
 
 		return $versions;
@@ -245,7 +245,7 @@ final class Gallery_Update_Status {
 	/**
 	 * Option holding the registry fingerprint the gallery maintenance last completed for.
 	 */
-	public const OPTION_SYNCED_SIGNATURE = 'woocommerce_pos_gallery_synced_signature';
+	public const OPTION_SYNCED_SIGNATURE = 'open_pdv_gallery_synced_signature';
 
 	/**
 	 * Run the gallery maintenance once per plugin version, self-healing.
@@ -288,7 +288,7 @@ final class Gallery_Update_Status {
 	 * A fingerprint of every key and version the EFFECTIVE registry currently offers.
 	 *
 	 * Keyed to the registry rather than the plugin version so that a template contributed through
-	 * `wcpos_gallery_templates` — by Pro, say — can bump its own version and be picked
+	 * `open_pdv_gallery_templates` — by Pro, say — can bump its own version and be picked
 	 * up without waiting for a free-plugin release. Keying on VERSION made the documented
 	 * extension point unusable for the one thing versions are for.
 	 *

@@ -3,12 +3,12 @@ import { describe, it, expect } from 'vitest';
 import { generateBarcodeSvg } from './generate-barcode-svg';
 
 describe('generateBarcodeSvg', () => {
-	// Every symbology WCPOS offers (mirrors the server-side picqer map in
+	// Every symbology Open PDV offers (mirrors the server-side picqer map in
 	// Barcode_Image.php) with a payload valid for that symbology.
 	const cases: Array<[string, string]> = [
-		['code128', 'WCPOS-123'],
-		['code39', 'WCPOS123'],
-		['code93', 'WCPOS123'],
+		['code128', 'OpenPDV-123'],
+		['code39', 'OpenPDV123'],
+		['code93', 'OpenPDV123'],
 		['ean13', '012345678905'],
 		['ean8', '9638507'],
 		['upca', '01234567890'],
@@ -32,7 +32,7 @@ describe('generateBarcodeSvg', () => {
 	});
 
 	it('renders a QR code without a human-readable text line', () => {
-		const html = generateBarcodeSvg('https://wcpos.com', { type: 'qr', kind: 'qrcode' });
+		const html = generateBarcodeSvg('https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce', { type: 'qr', kind: 'qrcode' });
 		expect(html).toContain('<svg');
 		expect(html).toContain('data-barcode-kind="qrcode"');
 		expect(html).not.toContain('data-barcode-error');

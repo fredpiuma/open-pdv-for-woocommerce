@@ -1,10 +1,10 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\InvalidCheckDigitException;
-use WCPOS\Vendor\Picqer\Barcode\Helpers\BinarySequenceConverter;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\InvalidCheckDigitException;
+use OpenPDV\Vendor\Picqer\Barcode\Helpers\BinarySequenceConverter;
 /*
  * UPC-Based Extensions
  * 2-Digit Ext.: Used to indicate magazines and newspaper issue numbers

@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Dompdf\Css\Content;
+namespace OpenPDV\Vendor\Dompdf\Css\Content;
 
 final class Counters extends ContentPart
 {

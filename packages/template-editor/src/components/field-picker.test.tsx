@@ -480,12 +480,12 @@ describe('FieldPicker', () => {
 			expect(handle.getAttribute('aria-orientation')).toBe('vertical');
 			expect(handle.getAttribute('aria-label')).toBe('Resize fields panel');
 			expect(handle.getAttribute('aria-valuenow')).toBe('280');
-			expect(handle.getAttribute('aria-controls')).toBe('wcpos-template-editor-fields-panel');
+			expect(handle.getAttribute('aria-controls')).toBe('open-pdv-template-editor-fields-panel');
 			expect(handle.tabIndex).toBe(0);
 		});
 
 		it('restores a persisted width, clamped to the allowed range', async () => {
-			window.localStorage.setItem('wcpos-template-editor-fields-width', '9999');
+			window.localStorage.setItem('open-pdv-template-editor-fields-width', '9999');
 
 			const { container, root, onInsertField } = renderPicker(schema);
 
@@ -498,7 +498,7 @@ describe('FieldPicker', () => {
 			expect(getPanel(container).style.width).toBe('520px');
 			// Mounting must never rewrite the stored preference — only
 			// explicit drag/keyboard resizes persist.
-			expect(window.localStorage.getItem('wcpos-template-editor-fields-width')).toBe('9999');
+			expect(window.localStorage.getItem('open-pdv-template-editor-fields-width')).toBe('9999');
 		});
 
 		it('resizes with arrow keys and persists the new width', async () => {
@@ -516,7 +516,7 @@ describe('FieldPicker', () => {
 			});
 
 			expect(getPanel(container).style.width).toBe('296px');
-			expect(window.localStorage.getItem('wcpos-template-editor-fields-width')).toBe('296');
+			expect(window.localStorage.getItem('open-pdv-template-editor-fields-width')).toBe('296');
 
 			await act(async () => {
 				handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
@@ -572,7 +572,7 @@ describe('FieldPicker', () => {
 
 			expect(panel.style.width).toBe('340px');
 			// Width persists once the drag completes.
-			expect(window.localStorage.getItem('wcpos-template-editor-fields-width')).toBe('340');
+			expect(window.localStorage.getItem('open-pdv-template-editor-fields-width')).toBe('340');
 
 			// After the drag ends, further moves must not resize the panel.
 			await act(async () => {

@@ -2,10 +2,10 @@
 /**
  * Validate the tabular report document contract.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WP_Error;
 
@@ -28,7 +28,7 @@ class Report_Document_Validator {
 		}
 		$columns = array_column( $document['report']['columns'], 'key' );
 		if ( \count( $columns ) !== (int) $document['report']['column_count'] ) {
-			return new WP_Error( 'wcpos_report_invalid_column_count', __( 'report.column_count must equal the number of columns.', 'woocommerce-pos' ) );
+			return new WP_Error( 'open_pdv_report_invalid_column_count', __( 'report.column_count must equal the number of columns.', 'open-pdv-for-woocommerce' ) );
 		}
 		return self::validate_cells( $document['report'], $columns, 'report' );
 	}
@@ -45,7 +45,7 @@ class Report_Document_Validator {
 		foreach ( $node as $key => $value ) {
 			if ( 'cells' === $key && array_column( $value, 'key' ) !== $columns ) {
 				/* translators: %s: path of the invalid cells array. */
-				return new WP_Error( 'wcpos_report_invalid_cells', sprintf( __( '%s must match the column keys in order.', 'woocommerce-pos' ), $path . '.cells' ) );
+				return new WP_Error( 'open_pdv_report_invalid_cells', sprintf( __( '%s must match the column keys in order.', 'open-pdv-for-woocommerce' ), $path . '.cells' ) );
 			}
 			if ( \is_array( $value ) ) {
 				$result = self::validate_cells( $value, $columns, $path . '.' . $key );

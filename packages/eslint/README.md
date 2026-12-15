@@ -1,1 +1,1 @@
-# Shared Eslint configuration for [WCPOS](https://wcpos.com) React Native app
+# Shared Eslint configuration for [Open PDV](https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce) React Native app

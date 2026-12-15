@@ -4,19 +4,19 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com.au>
  *
- * @see     http://www.wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin;
+namespace OpenPDV\Admin;
 
-use const WCPOS\WooCommercePOS\PLUGIN_NAME;
+use const OpenPDV\PLUGIN_NAME;
 
 /**
  * Permalink class.
  */
 class Permalink {
-	public const DB_KEY = 'woocommerce_pos_settings_permalink';
+	public const DB_KEY = 'open_pdv_settings_permalink';
 
 	/** The slug served when the merchant never customised it. */
 	public const DEFAULT_SLUG = 'pos';
@@ -37,8 +37,8 @@ class Permalink {
 		if ( self::DEFAULT_SLUG === $slug ) {
 			$slug = ''; // use placeholder.
 		}
-		echo '<input name="woocommerce_pos_permalink" type="text" class="regular-text code" value="' . esc_attr( $slug ) . '" placeholder="' . esc_attr( self::DEFAULT_SLUG ) . '" />';
-		wp_nonce_field( 'wcpos-permalinks', 'wcpos-permalinks-nonce' );
+		echo '<input name="open_pdv_permalink" type="text" class="regular-text code" value="' . esc_attr( $slug ) . '" placeholder="' . esc_attr( self::DEFAULT_SLUG ) . '" />';
+		wp_nonce_field( 'open-pdv-permalinks', 'open-pdv-permalinks-nonce' );
 	}
 
 	/**
@@ -46,8 +46,8 @@ class Permalink {
 	 * - sanitize field and remove slash from start and end.
 	 */
 	public function save(): void {
-		if ( isset( $_POST['woocommerce_pos_permalink'], $_POST['wcpos-permalinks-nonce'] ) && wp_verify_nonce( wp_unslash( $_POST['wcpos-permalinks-nonce'] ), 'wcpos-permalinks' ) ) {
-			$permalink = trim( sanitize_text_field( wp_unslash( $_POST['woocommerce_pos_permalink'] ) ), '/\\' );
+		if ( isset( $_POST['open_pdv_permalink'], $_POST['open-pdv-permalinks-nonce'] ) && wp_verify_nonce( wp_unslash( $_POST['open-pdv-permalinks-nonce'] ), 'open-pdv-permalinks' ) ) {
+			$permalink = trim( sanitize_text_field( wp_unslash( $_POST['open_pdv_permalink'] ) ), '/\\' );
 			// Autoloaded: Template_Router reads the slug on every request.
 			update_option( self::DB_KEY, $permalink, true );
 		}
@@ -86,9 +86,9 @@ class Permalink {
 	 */
 	private function init(): void {
 		add_settings_field(
-			'woocommerce-pos-permalink',
+			'open-pdv-for-woocommerce-permalink',
 			/* translators: Permalink settings label for the POS base URL. */
-			_x( 'POS base', 'Permalink setting, eg: /pos', 'woocommerce-pos' ),
+			_x( 'POS base', 'Permalink setting, eg: /pos', 'open-pdv-for-woocommerce' ),
 			array( $this, 'pos_slug_input' ),
 			'permalink',
 			'optional'

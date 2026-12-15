@@ -5,10 +5,10 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib;
+namespace OpenPDV\Vendor\FontLib;
 
-use WCPOS\Vendor\FontLib\Table\Type\name;
-use WCPOS\Vendor\FontLib\TrueType\File;
+use OpenPDV\Vendor\FontLib\Table\Type\name;
+use OpenPDV\Vendor\FontLib\TrueType\File;
 /**
  * Adobe Font Metrics file creation utility class.
  *

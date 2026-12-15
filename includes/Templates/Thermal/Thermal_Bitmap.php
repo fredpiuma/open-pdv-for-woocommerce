@@ -16,13 +16,13 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Thermal;
+namespace OpenPDV\Templates\Thermal;
 
-use WCPOS\WooCommercePOS\Services\Local_Image_Resolver;
+use OpenPDV\Services\Local_Image_Resolver;
 
 /**
  * Thermal_Bitmap class.

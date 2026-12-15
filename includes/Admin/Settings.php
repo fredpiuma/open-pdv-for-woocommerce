@@ -4,19 +4,19 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin;
+namespace OpenPDV\Admin;
 
-use WCPOS\WooCommercePOS\API\V1\Logs;
-use WCPOS\WooCommercePOS\Services\Cloudflare_Detector;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
-use WCPOS\WooCommercePOS\Services\Settings as SettingsService;
-use const WCPOS\WooCommercePOS\PLUGIN_NAME;
-use const WCPOS\WooCommercePOS\PLUGIN_URL;
-use const WCPOS\WooCommercePOS\TRANSLATION_VERSION;
+use OpenPDV\API\V1\Logs;
+use OpenPDV\Services\Cloudflare_Detector;
+use OpenPDV\Services\Order_Meta_Store;
+use OpenPDV\Services\Settings as SettingsService;
+use const OpenPDV\PLUGIN_NAME;
+use const OpenPDV\PLUGIN_URL;
+use const OpenPDV\TRANSLATION_VERSION;
 
 /**
  * Class Settings.
@@ -31,17 +31,17 @@ class Settings {
 		add_action( 'in_admin_header', array( $this, 'remove_admin_notices' ) );
 
 		/*
-		 * Initializes the settings for WCPOS in the admin panel.
+		 * Initializes the settings for Open PDV in the admin panel.
 		 *
 		 * This action hook can be used to run additional initialization routines
-		 * when the WCPOS settings are being set up in the admin panel.
+		 * when the Open PDV settings are being set up in the admin panel.
 		 *
 		 * @since 1.0.0
 		 *
 		 * @param Settings $this Settings class instance for the current admin context.
 		 */
-		do_action( 'wcpos_admin_settings_init', $this );
-		do_action_deprecated( 'woocommerce_pos_admin_settings_init', array( $this ), '2.0.0', 'wcpos_admin_settings_init' );
+		do_action( 'open_pdv_admin_settings_init', $this );
+		do_action_deprecated( 'open_pdv_admin_settings_init', array( $this ), '2.0.0', 'open_pdv_admin_settings_init' );
 	}
 
 	/**
@@ -49,15 +49,15 @@ class Settings {
 	 */
 	public static function display_settings_page(): void {
 		printf(
-			'<div id="woocommerce-pos-settings" class="wcpos-admin-app">
-			<div id="woocommerce-pos-js-error" class="wrap">
+			'<div id="open-pdv-for-woocommerce-settings" class="open-pdv-admin-app">
+			<div id="open-pdv-for-woocommerce-js-error" class="wrap">
 				<h1>%s</h1>
-				<p>%s <a href="mailto:support@wcpos.com">support@wcpos.com</a></p>
+				<p>%s <a href="mailto:contato@fredericodecastro.com.br">contato@fredericodecastro.com.br</a></p>
 			</div>
 		</div>',
-			/* translators: Short WCPOS UI label; keep concise. */
-			esc_html__( 'Error', 'woocommerce-pos' ),
-			esc_html__( 'Settings failed to load, please contact support', 'woocommerce-pos' )
+			/* translators: Short Open PDV UI label; keep concise. */
+			esc_html__( 'Error', 'open-pdv-for-woocommerce' ),
+			esc_html__( 'Settings failed to load, please contact support', 'open-pdv-for-woocommerce' )
 		);
 	}
 
@@ -110,7 +110,7 @@ class Settings {
 				'react',
 				'react-dom',
 				'wp-api-fetch',
-				\WCPOS\WooCommercePOS\Admin::API_FETCH_METHOD_PARAM_HANDLE,
+				\OpenPDV\Admin::API_FETCH_METHOD_PARAM_HANDLE,
 				'wp-url',
 				'lodash',
 			),
@@ -149,13 +149,13 @@ class Settings {
 		$store_country    = function_exists( 'WC' )
 			? WC()->countries->get_base_country()
 			: '';
-		$store_options = apply_filters( 'wcpos_cloud_print_store_options', array() );
-		$store_options = apply_filters_deprecated( 'woocommerce_pos_cloud_print_store_options', array( $store_options ), '2.0.0', 'wcpos_cloud_print_store_options' );
+		$store_options = apply_filters( 'open_pdv_cloud_print_store_options', array() );
+		$store_options = apply_filters_deprecated( 'open_pdv_cloud_print_store_options', array( $store_options ), '2.0.0', 'open_pdv_cloud_print_store_options' );
 		// Embedded data is encoded with markup characters hex-escaped.
 		$json_flags      = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 
 		return \sprintf(
-			'var wcpos = wcpos || {}; wcpos.settings = {
+			'var openpdv = openpdv || {}; openpdv.settings = {
             environment: %s,
             barcodes: %s,
             order_statuses: %s,
@@ -166,7 +166,7 @@ class Settings {
             cloudPrintStoreOptions: %s,
             unreadLogCounts: %s,
             currentUserId: %s
-        }; wcpos.translationVersion = %s;',
+        }; openpdv.translationVersion = %s;',
 			wp_json_encode(
 				array(
 					'cloudflare'    => ( new Cloudflare_Detector() )->detect(),

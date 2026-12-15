@@ -105,7 +105,7 @@ export function DropdownMenu({
 		<>
 			<span
 				ref={triggerRef}
-				className={classNames('wcpos:inline-flex', className)}
+				className={classNames('openpdv:inline-flex', className)}
 				onClick={toggle}
 				onKeyDown={(event) => {
 					if (event.key === 'Enter' || event.key === ' ') {
@@ -128,7 +128,7 @@ export function DropdownMenu({
 						id={menuId}
 						role="menu"
 						aria-label={label}
-						className="wcpos:fixed wcpos:z-[99999] wcpos:min-w-[180px] wcpos:rounded-md wcpos:border wcpos:border-gray-200 wcpos:bg-white wcpos:py-1 wcpos:shadow-lg"
+						className="openpdv:fixed openpdv:z-[99999] openpdv:min-w-[180px] openpdv:rounded-md openpdv:border openpdv:border-gray-200 openpdv:bg-white openpdv:py-1 openpdv:shadow-lg"
 						style={{ top: coords.top, left: coords.left }}
 					>
 						<MenuContext.Provider value={contextValue}>{children}</MenuContext.Provider>
@@ -151,11 +151,11 @@ export function DropdownMenuItem({
 	const menu = React.useContext(MenuContext);
 
 	const baseClasses =
-		'wcpos:flex wcpos:w-full wcpos:items-center wcpos:px-3 wcpos:py-1.5 wcpos:text-sm wcpos:text-left wcpos:no-underline wcpos:bg-transparent wcpos:border-0 wcpos:cursor-pointer wcpos:focus:outline-none';
+		'openpdv:flex openpdv:w-full openpdv:items-center openpdv:px-3 openpdv:py-1.5 openpdv:text-sm openpdv:text-left openpdv:no-underline openpdv:bg-transparent openpdv:border-0 openpdv:cursor-pointer openpdv:focus:outline-none';
 	const toneClasses = destructive
-		? 'wcpos:text-red-600 wcpos:hover:bg-red-50 wcpos:focus:bg-red-50'
-		: 'wcpos:text-gray-700 wcpos:hover:bg-gray-100 wcpos:focus:bg-gray-100';
-	const disabledClasses = 'wcpos:opacity-50 wcpos:cursor-not-allowed wcpos:hover:bg-transparent';
+		? 'openpdv:text-red-600 openpdv:hover:bg-red-50 openpdv:focus:bg-red-50'
+		: 'openpdv:text-gray-700 openpdv:hover:bg-gray-100 openpdv:focus:bg-gray-100';
+	const disabledClasses = 'openpdv:opacity-50 openpdv:cursor-not-allowed openpdv:hover:bg-transparent';
 	const className = classNames(baseClasses, toneClasses, disabled && disabledClasses);
 
 	const handleSelect = (event: React.SyntheticEvent) => {

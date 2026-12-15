@@ -5,7 +5,7 @@
  * @link    http://github.com/dompdf/php-svg-lib
  * @license GNU LGPLv3+ http://www.gnu.org/copyleft/lesser.html
  */
-namespace WCPOS\Vendor\Svg;
+namespace OpenPDV\Vendor\Svg;
 
 class DefaultStyle extends Style
 {

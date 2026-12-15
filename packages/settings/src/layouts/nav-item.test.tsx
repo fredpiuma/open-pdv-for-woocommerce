@@ -29,15 +29,15 @@ describe('RouteNavItem', () => {
 
 		const link = await screen.findByTestId('settings-nav-extensions');
 		expect(link.getAttribute('href')).toBe('/extensions');
-		expect(screen.getByText('3').className).toContain('wcpos:bg-wp-admin-theme-color');
+		expect(screen.getByText('3').className).toContain('openpdv:bg-wp-admin-theme-color');
 	});
 
 	it('renders error and warning counts as critical and warning chips', async () => {
 		renderAt('/', <RouteNavItem to="/logs" label="Logs" badge={{ error: 2, warning: 1 }} />);
 
 		await screen.findByTestId('settings-nav-logs');
-		expect(screen.getByText('2').className).toContain('wcpos:bg-red-100');
-		expect(screen.getByText('1').className).toContain('wcpos:bg-amber-50');
+		expect(screen.getByText('2').className).toContain('openpdv:bg-red-100');
+		expect(screen.getByText('1').className).toContain('openpdv:bg-amber-50');
 	});
 
 	it('renders nothing for a zero count', async () => {

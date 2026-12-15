@@ -2,10 +2,10 @@
 /**
  * POS order write intent.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Names the subject and client intent before priority-10 order-write readers run.
@@ -73,7 +73,7 @@ final class Order_Write_Intent {
 					$order->set_date_created( $intent->data['created_gmt'] );
 				}
 			}
-		} elseif ( \wcpos_request() ) {
+		} elseif ( \open_pdv_request() ) {
 			$intent = new self();
 			$intent->data = array(
 				'operation'        => $creating ? 'create' : 'update',

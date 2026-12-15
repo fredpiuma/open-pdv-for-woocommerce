@@ -4,7 +4,7 @@
  * @file
  * The interface definition for Rules to generate output.
  */
-namespace WCPOS\Vendor\Masterminds\HTML5\Serializer;
+namespace OpenPDV\Vendor\Masterminds\HTML5\Serializer;
 
 /**
  * To create a new rule set for writing output the RulesInterface needs to be implemented.

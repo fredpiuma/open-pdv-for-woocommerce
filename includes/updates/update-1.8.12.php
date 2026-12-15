@@ -16,11 +16,11 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -28,7 +28,7 @@ namespace WCPOS\WooCommercePOS;
 
 global $wpdb;
 
-$wcpos_deleted = $wpdb->query(
+$open_pdv_deleted = $wpdb->query(
 	"DELETE pm FROM {$wpdb->postmeta} pm
 	INNER JOIN (
 		SELECT post_id, meta_key, MAX(meta_id) AS keep_id
@@ -45,16 +45,16 @@ $wcpos_deleted = $wpdb->query(
 );
 
 if ( \function_exists( 'wc_get_logger' ) ) {
-	$wcpos_logger = wc_get_logger();
-	if ( false === $wcpos_deleted ) {
-		$wcpos_logger->error(
-			'WCPOS 1.8.12 migration: database query failed when removing duplicate meta rows.',
-			array( 'source' => 'woocommerce-pos' )
+	$open_pdv_logger = wc_get_logger();
+	if ( false === $open_pdv_deleted ) {
+		$open_pdv_logger->error(
+			'Open PDV 1.8.12 migration: database query failed when removing duplicate meta rows.',
+			array( 'source' => 'open-pdv-for-woocommerce' )
 		);
 	} else {
-		$wcpos_logger->info(
-			sprintf( 'WCPOS 1.8.12 migration: removed %d duplicate meta rows from POS-touched posts.', (int) $wcpos_deleted ),
-			array( 'source' => 'woocommerce-pos' )
+		$open_pdv_logger->info(
+			sprintf( 'Open PDV 1.8.12 migration: removed %d duplicate meta rows from POS-touched posts.', (int) $open_pdv_deleted ),
+			array( 'source' => 'open-pdv-for-woocommerce' )
 		);
 	}
 }

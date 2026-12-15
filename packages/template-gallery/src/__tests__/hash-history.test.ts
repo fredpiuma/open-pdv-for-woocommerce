@@ -8,7 +8,7 @@ it('loads Display from the hash and preserves the WordPress admin query when nav
 	window.history.replaceState(
 		null,
 		'',
-		'/wp-admin/admin.php?page=wcpos-templates#/?type=display'
+		'/wp-admin/admin.php?page=open-pdv-templates#/?type=display'
 	);
 	const { router } = await import('../router');
 	const { queryClient } = await import('../query-client');
@@ -19,7 +19,7 @@ it('loads Display from the hash and preserves the WordPress admin query when nav
 		await router.navigate({ to: '/', search: { type: 'receipt' } });
 		expect(router.state.location.search).toEqual({ type: 'receipt' });
 		expect(window.location.hash).toBe('#/?type=receipt');
-		expect(window.location.search).toBe('?page=wcpos-templates');
+		expect(window.location.search).toBe('?page=open-pdv-templates');
 		expect(window.location.pathname).toBe('/wp-admin/admin.php');
 	} finally {
 		router.history.destroy();

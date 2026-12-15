@@ -1,12 +1,12 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Value;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Value;
 
-use WCPOS\Vendor\Sabberworm\CSS\OutputFormat;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\ParserState;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedEOFException;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
+use OpenPDV\Vendor\Sabberworm\CSS\OutputFormat;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\ParserState;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedEOFException;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
 /**
  * `Color's can be input in the form #rrggbb, #rgb or schema(val1, val2, …) but are always stored as an array of
  * ('s' => val1, 'c' => val2, 'h' => val3, …) and output in the second form.

@@ -2,10 +2,10 @@
 /**
  * Tax catalog proxy behavior.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Proxy
+ * @package OpenPDV\API\V2\Proxy
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Proxy;
+namespace OpenPDV\API\V2\Proxy;
 
 use WP_REST_Request;
 
@@ -45,7 +45,7 @@ final class Taxes_Proxy_Behavior extends Scoped_Proxy_Behavior {
 		foreach ( array( 'include', 'exclude' ) as $param ) {
 			if ( isset( $params[ $param ] ) ) {
 				$this->{$param}                   = wp_parse_id_list( $params[ $param ] );
-				$params[ 'wcpos_' . $param ] = $this->{$param};
+				$params[ 'open_pdv_' . $param ] = $this->{$param};
 				unset( $params[ $param ] );
 			}
 		}
@@ -70,7 +70,7 @@ final class Taxes_Proxy_Behavior extends Scoped_Proxy_Behavior {
 		 * finally rather than by removing itself on first match.
 		 *
 		 * v1's method self-removes, but it removes the array callback
-		 * `array( $this, 'wcpos_tax_add_include_exclude_to_sql' )` — while the
+		 * `array( $this, 'open_pdv_tax_add_include_exclude_to_sql' )` — while the
 		 * proxy lane registered a CLOSURE wrapping that method, so the removal
 		 * never matched and the filter went on to narrow the pagination COUNT
 		 * query too. Self-removing here really does unhook, which left the

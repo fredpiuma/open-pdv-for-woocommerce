@@ -2,18 +2,18 @@
 /**
  * WePOS.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Integrations;
+namespace OpenPDV\Integrations;
 
-use const WCPOS\WooCommercePOS\PLUGIN_FILE;
+use const OpenPDV\PLUGIN_FILE;
 
 /**
  * WePOS Integration.
  *
  * WePOS alters the WC REST API response for variable products, it includes the full list of variations
- * instead of just the variation IDs. This breaks variations for WCPOS (and anyone else).
+ * instead of just the variation IDs. This breaks variations for Open PDV (and anyone else).
  */
 class WePOS {
 	/**
@@ -39,7 +39,7 @@ class WePOS {
 	 */
 	public function render_conflict_notice(): void {
 		echo '<div class="notice notice-error is-dismissible">
-            <p>' . esc_html__( 'WCPOS cannot run alongside the wePOS plugin due to compatibility issues. WCPOS has been deactivated.', 'woocommerce-pos' ) . '</p>
+            <p>' . esc_html__( 'Open PDV cannot run alongside the wePOS plugin due to compatibility issues. Open PDV has been deactivated.', 'open-pdv-for-woocommerce' ) . '</p>
         </div>';
 	}
 }

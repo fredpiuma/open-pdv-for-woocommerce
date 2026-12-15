@@ -9,7 +9,7 @@
  * @license      MIT
  */
 declare (strict_types=1);
-namespace WCPOS\Vendor\chillerlan\Settings;
+namespace OpenPDV\Vendor\chillerlan\Settings;
 
 use JsonException, ReflectionClass, ReflectionProperty;
 use function array_keys, get_object_vars, json_decode, json_encode, json_last_error_msg, method_exists, property_exists;

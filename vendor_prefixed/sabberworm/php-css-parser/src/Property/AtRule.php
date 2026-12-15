@@ -1,9 +1,9 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Property;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Property;
 
-use WCPOS\Vendor\Sabberworm\CSS\CSSList\CSSListItem;
+use OpenPDV\Vendor\Sabberworm\CSS\CSSList\CSSListItem;
 /**
  * Note that `CSSListItem` extends both `Commentable` and `Renderable`,
  * so concrete classes implementing this interface must also implement those.

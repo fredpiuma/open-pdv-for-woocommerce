@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS client protocol signal (read only; used by the protocol gate).
+ * Open PDV client protocol signal (read only; used by the protocol gate).
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WP_REST_Request;
 

@@ -1,18 +1,18 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 use Exception;
 use Ramsey\Uuid\Uuid;
 use WC_Customer;
 use WC_Order_Item;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
+use OpenPDV\Logger;
+use OpenPDV\Services\Order_Meta_Store;
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Ported lab documentation is preserved verbatim.
 // phpcs:disable WordPress.DB.PreparedSQL.NotPrepared -- Queries are prepared before execution.
@@ -297,7 +297,7 @@ class Pos_Uuid {
 	 * Promote a legacy per-blog cashier uuid to the network-wide key.
 	 *
 	 * Before identity consolidated here, the cashier endpoint minted
-	 * `_woocommerce_pos_uuid_{blog_id}` on multisite while every other reader used
+	 * `_open_pdv_uuid_{blog_id}` on multisite while every other reader used
 	 * the plain network-wide key — forking one user into two RxDB identities. When
 	 * the plain key holds no valid uuid yet, adopt the current blog's legacy value
 	 * so existing multisite cashiers keep their identity regardless of which
@@ -343,7 +343,7 @@ class Pos_Uuid {
 		global $wpdb;
 
 		$user_id   = (int) $customer->get_id();
-		$lock_name = 'wcpos_user_uuid_' . $user_id;
+		$lock_name = 'open_pdv_user_uuid_' . $user_id;
 		$acquired  = $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $lock_name, 5 ) );
 		if ( '1' !== (string) $acquired ) {
 			// The lock holder is (or was) stamping this user. This uuid is the
@@ -434,7 +434,7 @@ class Pos_Uuid {
 	}
 
 	/**
-	 * Hook for the per-collection `woocommerce_pos_sync_serialized_*` filters (product,
+	 * Hook for the per-collection `open_pdv_sync_serialized_*` filters (product,
 	 * order, …): stamp the served record's stable uuid (persisting a new one if
 	 * needed) and mirror it into the payload, so EVERY read carries the identity the
 	 * client keys on — regardless of how the record was born. A non-array payload or
@@ -747,7 +747,7 @@ class Pos_Uuid {
 
 	/**
 	 * Adoption-gate twin of uuid_owned_by_other_user(): also checks the CURRENT
-	 * blog's legacy per-blog key (`_woocommerce_pos_uuid_{blog}`), because a
+	 * blog's legacy per-blog key (`_open_pdv_uuid_{blog}`), because a
 	 * value another user still holds under that legacy key is the same RxDB
 	 * primary key, and adopting it would fork that user's identity (#1465).
 	 *

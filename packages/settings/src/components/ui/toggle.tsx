@@ -1,1 +1,1 @@
-export { Toggle, type ToggleProps } from '@wcpos/ui';
+export { Toggle, type ToggleProps } from '@open-pdv/ui';

@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { Button, Callout, FormSection, useSnackbar } from '@wcpos/ui';
+import { Button, Callout, FormSection, useSnackbar } from '@open-pdv/ui';
 
 import { AddPrinterWizard, type NewPrinterInput } from './add-printer-wizard';
 import { AutoPrintRules } from './auto-print-rules';
@@ -43,7 +43,7 @@ type WizardState = {
 function CloudPrint() {
 	const { settings, save } = useCloudPrintSettings();
 	const templateOptions = useReceiptTemplateOptions();
-	const rawStoreOptions = window.wcpos?.settings?.cloudPrintStoreOptions;
+	const rawStoreOptions = window.openpdv?.settings?.cloudPrintStoreOptions;
 	const storeOptions = Array.isArray(rawStoreOptions) ? rawStoreOptions : [];
 	const { addSnackbar } = useSnackbar();
 
@@ -197,7 +197,7 @@ function CloudPrint() {
 	);
 
 	return (
-		<div className="wcpos:flex wcpos:flex-col wcpos:gap-6 wcpos:px-4 wcpos:pb-5">
+		<div className="openpdv:flex openpdv:flex-col openpdv:gap-6 openpdv:px-4 openpdv:pb-5">
 			<Callout status="info" title={t('cloud_print.intro_title', 'What is cloud printing?')}>
 				<p>
 					{t(
@@ -205,19 +205,19 @@ function CloudPrint() {
 						"Cloud printing lets your store send a receipt to a printer over the internet — the printer fetches each job itself, so it doesn't need to be connected to the POS device."
 					)}
 				</p>
-				<p className="wcpos:mt-2">
+				<p className="openpdv:mt-2">
 					{t(
 						'cloud_print.intro_p2',
 						'Use it when a receipt printer is on a different network from the till, or when you want orders to print automatically. For example:'
 					)}
 				</p>
-				<ul className="wcpos:mt-1 wcpos:list-disc wcpos:pl-5">
+				<ul className="openpdv:mt-1 openpdv:list-disc openpdv:pl-5">
 					<li>
 						{t('cloud_print.intro_li1', 'send every order straight to the kitchen printer, or')}
 					</li>
 					<li>{t('cloud_print.intro_li2', 'print a packing slip for every online sale.')}</li>
 				</ul>
-				<p className="wcpos:mt-2">
+				<p className="openpdv:mt-2">
 					{t(
 						'cloud_print.intro_p3',
 						'Cashiers can also print to a cloud printer manually from the POS.'
@@ -233,7 +233,7 @@ function CloudPrint() {
 				)}
 			>
 				{draft.printers.length === 0 ? (
-					<p data-testid="cloud-print-empty" className="wcpos:text-sm wcpos:text-gray-500">
+					<p data-testid="cloud-print-empty" className="openpdv:text-sm openpdv:text-gray-500">
 						{t('cloud_print.no_printers', 'No cloud printers yet.')}
 					</p>
 				) : (
@@ -251,7 +251,7 @@ function CloudPrint() {
 					</CardGrid>
 				)}
 
-				<div className="wcpos:mt-4">
+				<div className="openpdv:mt-4">
 					<Button
 						variant="outline"
 						data-testid="cloud-print-add"

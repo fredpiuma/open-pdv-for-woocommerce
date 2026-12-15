@@ -6,7 +6,7 @@
       "name": "Front counter"
     },
     "software": {
-      "name": "WCPOS",
+      "name": "Open PDV",
       "plugin_version": "preview",
       "app_version": "preview"
     },
@@ -27,7 +27,7 @@
       "customer_note": "Please gift wrap the ceramic mug.",
       "wc_status": "completed",
       "status_label": "Completed",
-      "created_via": "woocommerce-pos",
+      "created_via": "open-pdv-for-woocommerce",
       "needs_payment": false,
       "payment_url": ""
     },

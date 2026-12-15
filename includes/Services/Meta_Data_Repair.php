@@ -2,10 +2,10 @@
 /**
  * Safe repair helpers for duplicated postmeta rows.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Metadata repair service.

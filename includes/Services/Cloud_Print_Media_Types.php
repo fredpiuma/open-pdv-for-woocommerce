@@ -17,12 +17,12 @@
  *   Line Mode-only model (TSP650II/TSP700II/TSP800II) does not list StarPRNT,
  *   and offering it a StarPRNT-only list guarantees the 510.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Templates\Thermal\Raster_Thermal_Emitter;
+use OpenPDV\Templates\Thermal\Raster_Thermal_Emitter;
 
 /**
  * Cloud_Print_Media_Types class.

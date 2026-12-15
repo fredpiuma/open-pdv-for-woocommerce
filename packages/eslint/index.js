@@ -25,7 +25,7 @@ module.exports = {
 						position: 'before',
 					},
 					{
-						pattern: '@wcpos/**',
+						pattern: '@open-pdv/**',
 						group: 'external',
 						position: 'after',
 					},

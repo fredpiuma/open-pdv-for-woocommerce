@@ -4,11 +4,11 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     https://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 /**
  * Gateways class.
@@ -59,7 +59,7 @@ class Gateways {
 	/**
 	 * Add POS gateways
 	 * BEWARE: some gateways/themes/plugins call this very early on every page!!
-	 * We cannot guarantee that $wp is set, so we cannot use wcpos_request.
+	 * We cannot guarantee that $wp is set, so we cannot use open_pdv_request.
 	 *
 	 * @param array $gateways The registered payment gateways.
 	 *
@@ -77,10 +77,10 @@ class Gateways {
 		return array_merge(
 			$gateways,
 			array(
-				'WCPOS\WooCommercePOS\Gateways\Cash',
-				'WCPOS\WooCommercePOS\Gateways\Card',
-				'WCPOS\WooCommercePOS\Gateways\Pix',
-				'WCPOS\WooCommercePOS\Gateways\Debit',
+				'OpenPDV\Gateways\Cash',
+				'OpenPDV\Gateways\Card',
+				'OpenPDV\Gateways\Pix',
+				'OpenPDV\Gateways\Debit',
 			)
 		);
 	}
@@ -119,12 +119,12 @@ class Gateways {
 	 */
 	public function available_payment_gateways( ?array $gateways ): ?array {
 		// early exit.
-		if ( ! wcpos_request() ) {
+		if ( ! open_pdv_request() ) {
 			return $gateways;
 		}
 
 		// use POS settings.
-		$settings = wcpos_get_settings( 'payment_gateways' );
+		$settings = open_pdv_get_settings( 'payment_gateways' );
 
 		/*
 		 * Get all payment gateways.

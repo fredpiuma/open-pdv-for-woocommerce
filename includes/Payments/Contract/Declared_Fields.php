@@ -2,15 +2,15 @@
 /**
  * Normalized host-owned gateway fields.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Payment_Gateway;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /** Keeps gateway declarations inside the flat host-component vocabulary. */
 class Declared_Fields {
@@ -29,12 +29,12 @@ class Declared_Fields {
 		 * Filters the POS payment method's declared host components.
 		 *
 		 * @since 2.0.0
-		 * @hook wcpos_payment_method_fields
+		 * @hook open_pdv_payment_method_fields
 		 *
 		 * @param array|null         $fields  Declared fields, or null when absent.
 		 * @param WC_Payment_Gateway $gateway Gateway instance.
 		 */
-		$block = apply_filters( 'wcpos_payment_method_fields', null, $gateway );
+		$block = apply_filters( 'open_pdv_payment_method_fields', null, $gateway );
 		if ( ! is_array( $block ) ) {
 			return null;
 		}
@@ -47,7 +47,7 @@ class Declared_Fields {
 			$type = $component['component'] ?? null;
 			$id = $text( $component['id'] ?? null );
 			if ( ! in_array( $type, self::COMPONENTS, true ) || ( 'note' === $type ? '' === $text( $component['text'] ?? null ) : ( '' === $id || isset( $seen[ $id ] ) ) ) ) {
-				Logger::log( sprintf( 'Skipped invalid WCPOS field component for gateway "%s".', $gateway->id ) );
+				Logger::log( sprintf( 'Skipped invalid Open PDV field component for gateway "%s".', $gateway->id ) );
 				continue;
 			}
 			if ( 'note' === $type ) {
@@ -69,7 +69,7 @@ class Declared_Fields {
 				);
 			}
 			if ( 'select' === $type && ! $options ) {
-				Logger::log( sprintf( 'Skipped invalid WCPOS select component for gateway "%s".', $gateway->id ) );
+				Logger::log( sprintf( 'Skipped invalid Open PDV select component for gateway "%s".', $gateway->id ) );
 				continue;
 			}
 			$item = array(

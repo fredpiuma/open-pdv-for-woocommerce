@@ -1,17 +1,17 @@
 <?php
 /**
- * WCPOS sync store component.
+ * Open PDV sync store component.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Ported lab documentation is preserved verbatim.
 
 use WC_Order;
 use WC_REST_Orders_Controller;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Reader;
+use OpenPDV\Services\Tax_Id_Reader;
 use WP_REST_Request;
 final class Order_Serializer {
 	/**
@@ -23,8 +23,8 @@ final class Order_Serializer {
 
 	/**
 	 * The pull lane's set: the shared v2 augmentations plus the public
-	 * `wcpos_sync_serialized_order` filter. The filter is pull-only —
-	 * the proxy lane runs `wcpos_sync_proxy_response` instead, and the
+	 * `open_pdv_sync_serialized_order` filter. The filter is pull-only —
+	 * the proxy lane runs `open_pdv_sync_proxy_response` instead, and the
 	 * write path deliberately keeps third-party read filters off its acks.
 	 */
 	public const PULL_AUGMENTATIONS = array( 'tax_ids', 'image_cast', 'item_uuids', 'links', 'serialized_filter' );
@@ -56,9 +56,9 @@ final class Order_Serializer {
 		'_woocommerce_pos_tax_based_on',
 		'_wcpos_money_owner_hint',
 		'is_vat_exempt',
-		'_wcpos_tax_ids',
-		'_wcpos_tax_ids_owned_keys',
-		'_wcpos_tax_ids_verified',
+		'_open_pdv_tax_ids',
+		'_open_pdv_tax_ids_owned_keys',
+		'_open_pdv_tax_ids_verified',
 		// Server-applied reporting day.
 		'_wcpos_sale_day',
 		// Server money.
@@ -72,7 +72,7 @@ final class Order_Serializer {
 		'_wcpos_checkout_state',
 		// POS line meta.
 		'_woocommerce_pos_data',
-		'_woocommerce_pos_tax_status',
+		'_open_pdv_tax_status',
 		'coupon_info',
 		'_wcpos_tip_payment_id',
 	);
@@ -85,7 +85,7 @@ final class Order_Serializer {
 	 * them again (it did: the write-ack lane was left without item uuids or the
 	 * image.id cast when the read lanes gained them).
 	 *
-	 * The v1 lane (`API\V1\Orders_Controller::wcpos_order_response`) is FROZEN and
+	 * The v1 lane (`API\V1\Orders_Controller::open_pdv_order_response`) is FROZEN and
 	 * deliberately NOT routed through this method — it serves a different wire
 	 * shape (HAL `_links` via `add_link()`, not a plain `links` key) that Pro and
 	 * deployed clients depend on.
@@ -141,8 +141,8 @@ final class Order_Serializer {
 			 * Allows explicit lab inspection without bypassing WooCommerce/WP REST response preparation.
 			 * This filter is additive and must not remove WooCommerce REST fields.
 			 */
-			$payload = apply_filters( 'wcpos_sync_serialized_order', $payload, $order, $request );
-			$payload = (array) apply_filters_deprecated( 'woocommerce_pos_sync_serialized_order', array( $payload, $order, $request ), '2.0.0', 'wcpos_sync_serialized_order' );
+			$payload = apply_filters( 'open_pdv_sync_serialized_order', $payload, $order, $request );
+			$payload = (array) apply_filters_deprecated( 'open_pdv_sync_serialized_order', array( $payload, $order, $request ), '2.0.0', 'open_pdv_sync_serialized_order' );
 		}
 
 		return $payload;
@@ -151,7 +151,7 @@ final class Order_Serializer {
 	/**
 	 * The pull lane's order document — and the form its revision hashes.
 	 *
-	 * NOT a pre-augmentation form: `wcpos_sync_serialized_order` is
+	 * NOT a pre-augmentation form: `open_pdv_sync_serialized_order` is
 	 * where this lane runs `Meta_Normalizer::normalize` (priority 5), and the
 	 * other two revision sites normalize too (the CAS re-read through
 	 * `Product_Serializer::dispatched_bare_read()`, the proxy stamp behind that
@@ -197,7 +197,7 @@ final class Order_Serializer {
 	 * `meta_data`, stamping the order item first when it has none.
 	 *
 	 * Coupon lines are load-bearing here (v1 stamps every item type but tax —
-	 * V1/Orders_Controller::wcpos_order_get_items): the client pairs pushed
+	 * V1/Orders_Controller::open_pdv_order_get_items): the client pairs pushed
 	 * vs acked lines strictly by uuid with no positional fallback, so a
 	 * served coupon line WITHOUT a uuid can never be paired — a server-side
 	 * change to a coupon's discount/discount_tax would silently evade the
@@ -238,12 +238,12 @@ final class Order_Serializer {
 	/**
 	 * Augment a serialized order payload with the POS checkout payment link.
 	 *
-	 * Uses the WCPOS checkout route, NOT get_checkout_payment_url(): the custom
+	 * Uses the Open PDV checkout route, NOT get_checkout_payment_url(): the custom
 	 * route exists to avoid checkout-page framing conflicts (X-Frame-Options),
 	 * establish the POS checkout context, and honor the force_ssl policy.
 	 *
 	 * The URL matches the one the frozen v1 lane builds inline in
-	 * `API\V1\Orders_Controller::wcpos_order_response()`; v1 attaches it as a HAL
+	 * `API\V1\Orders_Controller::open_pdv_order_response()`; v1 attaches it as a HAL
 	 * link (`$response->add_link( 'payment', … )`) while the v2 lanes serve it
 	 * under a plain top-level `links` key, so the two wire shapes differ even
 	 * though the href does not. Existing links entries (e.g. supplied by the proxy
@@ -258,7 +258,7 @@ final class Order_Serializer {
 				'pay_for_order' => true,
 				'key'           => method_exists( $order, 'get_order_key' ) ? $order->get_order_key() : '',
 			),
-			wcpos_checkout_url( 'order-pay/' . $order->get_id() )
+			open_pdv_checkout_url( 'order-pay/' . $order->get_id() )
 		);
 
 		$links            = is_array( $payload['links'] ?? null ) ? $payload['links'] : array();
@@ -278,7 +278,7 @@ final class Order_Serializer {
 			array(
 				'key' => method_exists( $order, 'get_order_key' ) ? $order->get_order_key() : '',
 			),
-			wcpos_checkout_url( 'wcpos-receipt/' . $order->get_id() )
+			open_pdv_checkout_url( 'wcpos-receipt/' . $order->get_id() )
 		);
 
 		$links            = is_array( $payload['links'] ?? null ) ? $payload['links'] : array();
@@ -329,7 +329,7 @@ final class Order_Serializer {
 		$data     = $response->get_data();
 		if ( $response->get_status() >= 400 || ! is_array( $data ) ) {
 			$error = is_array( $data ) ? $data : array();
-			return new \WP_Error( (string) ( $error['code'] ?? 'wcpos_order_unreadable' ), (string) ( $error['message'] ?? '' ), array( 'status' => max( 400, $response->get_status() ) ) );
+			return new \WP_Error( (string) ( $error['code'] ?? 'open_pdv_order_unreadable' ), (string) ( $error['message'] ?? '' ), array( 'status' => max( 400, $response->get_status() ) ) );
 		}
 		return array(
 			'document' => $data,
@@ -365,7 +365,7 @@ final class Order_Serializer {
 	 * schema, read from a subclass that keeps `register_rest_field` additions out
 	 * and rebuilt per call — schema membership is site-dependent and must never
 	 * freeze for a process. That closes free#1744 by construction: third-party REST
-	 * fields and anything the public `wcpos_sync_serialized_order` filter
+	 * fields and anything the public `open_pdv_sync_serialized_order` filter
 	 * adds sit outside the hash, so a read-time decoration can never 409 a till.
 	 * The generated timestamps are excluded too: WooCommerce moves `date_modified`
 	 * on every save, a semantic no-op included, so hashing it would 409 the next
@@ -484,7 +484,7 @@ final class Order_Serializer {
 		 *
 		 * @param string[] $keys Order meta keys and hidden line meta keys inside the hash.
 		 */
-		return array_map( 'strval', (array) apply_filters( 'wcpos_sync_order_revision_meta_keys', self::REVISION_META_KEYS ) );
+		return array_map( 'strval', (array) apply_filters( 'open_pdv_sync_order_revision_meta_keys', self::REVISION_META_KEYS ) );
 	}
 
 	/** The 2.0.2 recipe: every meta row hashed, #2663 exclusions included. */
@@ -521,8 +521,8 @@ final class Order_Serializer {
 		 *
 		 * @param string[] $fields Top-level order keys inside the hash.
 		 */
-		$fields = apply_filters( 'wcpos_sync_order_revision_fields', $fields );
-		$fields = (array) apply_filters_deprecated( 'woocommerce_pos_sync_order_revision_fields', array( $fields ), '2.0.0', 'wcpos_sync_order_revision_fields' );
+		$fields = apply_filters( 'open_pdv_sync_order_revision_fields', $fields );
+		$fields = (array) apply_filters_deprecated( 'open_pdv_sync_order_revision_fields', array( $fields ), '2.0.0', 'open_pdv_sync_order_revision_fields' );
 
 		// tax_ids is a read-time decoration (Tax_Id_Reader) wc/v3 never carries and
 		// _rxdb_digest is transport metadata; neither is a schema key, so scoping
@@ -540,7 +540,7 @@ final class Order_Serializer {
 		 *
 		 * @param string[] $keys Meta keys left out of the hash. Default empty.
 		 */
-		$excluded_meta = array_map( 'strval', (array) apply_filters( 'wcpos_sync_order_revision_excluded_meta_keys', array() ) );
+		$excluded_meta = array_map( 'strval', (array) apply_filters( 'open_pdv_sync_order_revision_excluded_meta_keys', array() ) );
 
 		$allowed = $allow_list ? self::revision_meta_keys() : null;
 

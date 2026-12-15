@@ -10,15 +10,15 @@
  *
  * Money fields are pre-formatted as currency before rendering.
  *
- * @package WCPOS\WooCommercePOS\Templates\Renderers
+ * @package OpenPDV\Templates\Renderers
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Renderers;
+namespace OpenPDV\Templates\Renderers;
 
 use Mustache\Engine as Mustache_Engine;
-use WCPOS\WooCommercePOS\Interfaces\Receipt_Renderer_Interface;
-use WCPOS\WooCommercePOS\Services\Receipt_Money_Formatter;
-use WCPOS\WooCommercePOS\Templates\Barcode_Image;
+use OpenPDV\Interfaces\Receipt_Renderer_Interface;
+use OpenPDV\Services\Receipt_Money_Formatter;
+use OpenPDV\Templates\Barcode_Image;
 use WC_Abstract_Order;
 
 /**

@@ -2,10 +2,10 @@
 /**
  * POS gateway contract helper.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Payments;
+namespace OpenPDV\Payments;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -96,7 +96,7 @@ class Gateway_Contract {
 	 * @param WC_Payment_Gateway $gateway Gateway object.
 	 */
 	public function is_pos_enabled( WC_Payment_Gateway $gateway ): bool {
-		$settings = wcpos_get_settings( 'payment_gateways' );
+		$settings = open_pdv_get_settings( 'payment_gateways' );
 
 		if ( is_wp_error( $settings ) ) {
 			return wc_string_to_bool( $gateway->enabled );
@@ -185,7 +185,7 @@ class Gateway_Contract {
 			return '';
 		}
 
-		$stored = get_option( 'woocommerce_pos_settings_payment_gateways', array() );
+		$stored = get_option( 'open_pdv_settings_payment_gateways', array() );
 
 		if ( ! \is_array( $stored ) || ! isset( $stored['gateways'][ $gateway_id ] ) || ! \is_array( $stored['gateways'][ $gateway_id ] ) ) {
 			return '';
@@ -201,7 +201,7 @@ class Gateway_Contract {
 			return $gateway['order_status'];
 		}
 
-		$checkout = get_option( 'woocommerce_pos_settings_checkout', array() );
+		$checkout = get_option( 'open_pdv_settings_checkout', array() );
 
 		return \is_array( $checkout ) && isset( $checkout['order_status'] ) && \is_string( $checkout['order_status'] )
 			? $checkout['order_status']
@@ -254,7 +254,7 @@ class Gateway_Contract {
 		}
 
 		return (array) apply_filters(
-			'wcpos_payment_gateway_bootstrap',
+			'open_pdv_payment_gateway_bootstrap',
 			array(
 				'gateway_id'    => $gateway_id,
 				'status'        => 'ready',

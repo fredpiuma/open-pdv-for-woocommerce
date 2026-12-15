@@ -2,12 +2,12 @@
 /**
  * Abstract option-backed Settings Section.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services\Settings;
+namespace OpenPDV\Services\Settings;
 
-use WCPOS\WooCommercePOS\Interfaces\Settings_Section_Interface;
+use OpenPDV\Interfaces\Settings_Section_Interface;
 use WP_Error;
 
 /**
@@ -27,7 +27,7 @@ abstract class Abstract_Section implements Settings_Section_Interface {
 	 *
 	 * @var string
 	 */
-	const DB_PREFIX = 'woocommerce_pos_settings_';
+	const DB_PREFIX = 'open_pdv_settings_';
 
 	/**
 	 * Section id.
@@ -128,7 +128,7 @@ abstract class Abstract_Section implements Settings_Section_Interface {
 	 * Pro-prefixed), and a child cannot narrow a public parent method — making
 	 * option_name() public fatalled every Pro site (#1846/#1849). Deriving the
 	 * key from id() instead flipped the wrong row for that section and seeded a
-	 * stray `woocommerce_pos_settings_license` (measured 2026-09-03 on dev-pro:
+	 * stray `open_pdv_settings_license` (measured 2026-09-03 on dev-pro:
 	 * one query per page for the license row).
 	 *
 	 * @return string
@@ -195,10 +195,10 @@ abstract class Abstract_Section implements Settings_Section_Interface {
 		 *
 		 * @param array $settings The section settings.
 		 *
-		 * @hook wcpos_{$id}_settings
+		 * @hook open_pdv_{$id}_settings
 		 */
-		$settings = apply_filters( "wcpos_{$this->id()}_settings", $settings );
-		$settings = apply_filters_deprecated( "woocommerce_pos_{$this->id()}_settings", array( $settings ), '2.0.0', "wcpos_{$this->id()}_settings" );
+		$settings = apply_filters( "open_pdv_{$this->id()}_settings", $settings );
+		$settings = apply_filters_deprecated( "open_pdv_{$this->id()}_settings", array( $settings ), '2.0.0', "open_pdv_{$this->id()}_settings" );
 
 		return $this->redact( $settings );
 	}
@@ -232,10 +232,10 @@ abstract class Abstract_Section implements Settings_Section_Interface {
 		 * @param array  $settings The settings array about to be saved.
 		 * @param string $id       The ID of the settings section being saved.
 		 *
-		 * @hook wcpos_pre_save_{$id}_settings
+		 * @hook open_pdv_pre_save_{$id}_settings
 		 */
-		$settings = apply_filters( "wcpos_pre_save_{$this->id()}_settings", $settings, $this->id() );
-		$settings = apply_filters_deprecated( "woocommerce_pos_pre_save_{$this->id()}_settings", array( $settings, $this->id() ), '2.0.0', "wcpos_pre_save_{$this->id()}_settings" );
+		$settings = apply_filters( "open_pdv_pre_save_{$this->id()}_settings", $settings, $this->id() );
+		$settings = apply_filters_deprecated( "open_pdv_pre_save_{$this->id()}_settings", array( $settings, $this->id() ), '2.0.0', "open_pdv_pre_save_{$this->id()}_settings" );
 
 		$option_name    = $this->option_name();
 		$previous_value = get_option( $option_name, null );
@@ -250,9 +250,9 @@ abstract class Abstract_Section implements Settings_Section_Interface {
 
 			if ( ! $is_noop ) {
 				return new WP_Error(
-					'woocommerce_pos_settings_error',
+					'open_pdv_settings_error',
 					// translators: %s: Settings group id, ie: 'general' or 'checkout'.
-					\sprintf( __( 'Can not save settings with id %s', 'woocommerce-pos' ), $this->id() ),
+					\sprintf( __( 'Can not save settings with id %s', 'open-pdv-for-woocommerce' ), $this->id() ),
 					array( 'status' => 400 )
 				);
 			}
@@ -269,10 +269,10 @@ abstract class Abstract_Section implements Settings_Section_Interface {
 			 * @param array  $saved_settings The settings array that was just saved.
 			 * @param string $id             The ID of the settings section that was saved.
 			 *
-			 * @hook wcpos_saved_{$id}_settings
+			 * @hook open_pdv_saved_{$id}_settings
 			 */
-			do_action( "wcpos_saved_{$this->id()}_settings", $saved_settings, $this->id() );
-			do_action_deprecated( "woocommerce_pos_saved_{$this->id()}_settings", array( $saved_settings, $this->id() ), '2.0.0', "wcpos_saved_{$this->id()}_settings" );
+			do_action( "open_pdv_saved_{$this->id()}_settings", $saved_settings, $this->id() );
+			do_action_deprecated( "open_pdv_saved_{$this->id()}_settings", array( $saved_settings, $this->id() ), '2.0.0', "open_pdv_saved_{$this->id()}_settings" );
 		}
 
 		return $saved_settings;

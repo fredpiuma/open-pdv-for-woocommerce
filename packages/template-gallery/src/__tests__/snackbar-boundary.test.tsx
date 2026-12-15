@@ -4,7 +4,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { SnackbarProvider, useSnackbar } from '@wcpos/ui';
+import { SnackbarProvider, useSnackbar } from '@open-pdv/ui';
 
 function TriggerSnackbar() {
 	const { addSnackbar } = useSnackbar();

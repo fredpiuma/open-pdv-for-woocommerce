@@ -2,10 +2,10 @@
 /**
  * Storefront receipt links.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 use WC_Abstract_Order;
 
@@ -17,9 +17,9 @@ class Storefront_Receipts {
 	 * Register storefront hooks.
 	 */
 	public function __construct() {
-		add_shortcode( 'wcpos_receipt', array( $this, 'receipt_shortcode' ) );
+		add_shortcode( 'open_pdv_receipt', array( $this, 'receipt_shortcode' ) );
 
-		if ( ! wcpos_request() ) {
+		if ( ! open_pdv_request() ) {
 			add_filter( 'woocommerce_my_account_my_orders_actions', array( $this, 'add_my_account_action' ), 10, 2 );
 		}
 	}
@@ -35,14 +35,14 @@ class Storefront_Receipts {
 		$attributes = shortcode_atts(
 			array(
 				'order_id' => '',
-				'link_text' => __( 'Download receipt (PDF)', 'woocommerce-pos' ),
+				'link_text' => __( 'Download receipt (PDF)', 'open-pdv-for-woocommerce' ),
 				'format'    => 'pdf',
 				'template'  => '',
 				'id'        => '',
-				'class'     => 'wcpos-receipt-link',
+				'class'     => 'open-pdv-receipt-link',
 			),
 			$attributes,
-			'wcpos_receipt'
+			'open_pdv_receipt'
 		);
 
 		$explicit_order_id = '' !== trim( (string) $attributes['order_id'] );
@@ -98,11 +98,11 @@ class Storefront_Receipts {
 		 *
 		 * @since 1.9.11
 		 *
-		 * @hook wcpos_storefront_receipt_my_account_button
+		 * @hook open_pdv_storefront_receipt_my_account_button
 		 */
-		$default_enabled = wp_validate_boolean( wcpos_get_settings( 'general', 'storefront_receipt_enabled' ) );
-		$enabled = apply_filters( 'wcpos_storefront_receipt_my_account_button', $default_enabled, $order );
-		$enabled = (bool) apply_filters_deprecated( 'woocommerce_pos_storefront_receipt_my_account_button', array( $enabled, $order ), '2.0.0', 'wcpos_storefront_receipt_my_account_button' );
+		$default_enabled = wp_validate_boolean( open_pdv_get_settings( 'general', 'storefront_receipt_enabled' ) );
+		$enabled = apply_filters( 'open_pdv_storefront_receipt_my_account_button', $default_enabled, $order );
+		$enabled = (bool) apply_filters_deprecated( 'open_pdv_storefront_receipt_my_account_button', array( $enabled, $order ), '2.0.0', 'open_pdv_storefront_receipt_my_account_button' );
 		if ( ! $enabled || null === Templates::get_active_template_id( 'receipt' ) ) {
 			return $actions;
 		}
@@ -117,14 +117,14 @@ class Storefront_Receipts {
 		 *
 		 * @since 1.9.11
 		 *
-		 * @hook wcpos_storefront_receipt_order_statuses
+		 * @hook open_pdv_storefront_receipt_order_statuses
 		 */
 		$statuses = apply_filters(
-			'wcpos_storefront_receipt_order_statuses',
+			'open_pdv_storefront_receipt_order_statuses',
 			array( 'processing', 'completed', 'refunded' ),
 			$order
 		);
-		$statuses = (array) apply_filters_deprecated( 'woocommerce_pos_storefront_receipt_order_statuses', array( $statuses, $order ), '2.0.0', 'wcpos_storefront_receipt_order_statuses' );
+		$statuses = (array) apply_filters_deprecated( 'open_pdv_storefront_receipt_order_statuses', array( $statuses, $order ), '2.0.0', 'open_pdv_storefront_receipt_order_statuses' );
 		if ( ! $order->has_status( $statuses ) ) {
 			return $actions;
 		}
@@ -133,13 +133,13 @@ class Storefront_Receipts {
 		// value is passed through the existing, already-validated ?template= path
 		// (published receipt templates only); an invalid value simply falls back
 		// to the active template when the receipt renders.
-		$template = sanitize_text_field( (string) wcpos_get_settings( 'general', 'storefront_receipt_template' ) );
+		$template = sanitize_text_field( (string) open_pdv_get_settings( 'general', 'storefront_receipt_template' ) );
 
 		$actions['wcpos-receipt'] = array(
 			'url'        => self::get_receipt_url( $order, 'pdf', $template ),
-			'name'       => __( 'Receipt', 'woocommerce-pos' ),
+			'name'       => __( 'Receipt', 'open-pdv-for-woocommerce' ),
 			/* translators: %s: order number. */
-			'aria-label' => sprintf( __( 'Download receipt for order #%s', 'woocommerce-pos' ), $order->get_order_number() ),
+			'aria-label' => sprintf( __( 'Download receipt for order #%s', 'open-pdv-for-woocommerce' ), $order->get_order_number() ),
 		);
 
 		return $actions;
@@ -201,6 +201,6 @@ class Storefront_Receipts {
 			$args['template'] = $template;
 		}
 
-		return add_query_arg( $args, wcpos_checkout_url( 'wcpos-receipt/' . $order->get_id() ) );
+		return add_query_arg( $args, open_pdv_checkout_url( 'wcpos-receipt/' . $order->get_id() ) );
 	}
 }

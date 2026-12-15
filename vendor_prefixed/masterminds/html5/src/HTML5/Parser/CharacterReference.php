@@ -1,8 +1,8 @@
 <?php
 
-namespace WCPOS\Vendor\Masterminds\HTML5\Parser;
+namespace OpenPDV\Vendor\Masterminds\HTML5\Parser;
 
-use WCPOS\Vendor\Masterminds\HTML5\Entities;
+use OpenPDV\Vendor\Masterminds\HTML5\Entities;
 /**
  * Manage entity references.
  *

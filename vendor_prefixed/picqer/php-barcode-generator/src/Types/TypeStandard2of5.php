@@ -1,10 +1,10 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\InvalidCharacterException;
-use WCPOS\Vendor\Picqer\Barcode\Helpers\BinarySequenceConverter;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\InvalidCharacterException;
+use OpenPDV\Vendor\Picqer\Barcode\Helpers\BinarySequenceConverter;
 /*
  * Standard 2 of 5 barcodes.
  * Used in airline ticket marking, photofinishing

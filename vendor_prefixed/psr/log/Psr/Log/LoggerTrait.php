@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Psr\Log;
+namespace OpenPDV\Vendor\Psr\Log;
 
 /**
  * This is a simple Logger trait that classes unable to extend AbstractLogger

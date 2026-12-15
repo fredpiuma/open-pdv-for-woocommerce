@@ -45,8 +45,8 @@ export function Toggle({
 			className={classNames(
 				// With a description the switch lines up with the label (both 20px tall)
 				// instead of floating between the label and its help line.
-				'wcpos:flex wcpos:gap-3',
-				description ? 'wcpos:items-start' : 'wcpos:items-center',
+				'openpdv:flex openpdv:gap-3',
+				description ? 'openpdv:items-start' : 'openpdv:items-center',
 				className
 			)}
 		>
@@ -67,15 +67,15 @@ export function Toggle({
 					// intentional: with the default `background-clip: border-box`
 					// the colored fill extends through it, giving the 16px knob
 					// 2px of vertical breathing room inside the 20px visible track.
-					'wcpos:relative wcpos:inline-flex wcpos:items-center wcpos:h-5 wcpos:w-9 wcpos:shrink-0 wcpos:rounded-full wcpos:border-2 wcpos:border-transparent wcpos:p-0 wcpos:m-0 wcpos:align-middle wcpos:transition-colors wcpos:duration-200 wcpos:ease-in-out wcpos:focus:outline-none wcpos:focus:ring-2 wcpos:focus:ring-wp-admin-theme-color wcpos:focus:ring-offset-2',
-					checked ? 'wcpos:bg-wp-admin-theme-color' : 'wcpos:bg-gray-200',
-					disabled ? 'wcpos:opacity-50 wcpos:cursor-not-allowed' : 'wcpos:cursor-pointer'
+					'openpdv:relative openpdv:inline-flex openpdv:items-center openpdv:h-5 openpdv:w-9 openpdv:shrink-0 openpdv:rounded-full openpdv:border-2 openpdv:border-transparent openpdv:p-0 openpdv:m-0 openpdv:align-middle openpdv:transition-colors openpdv:duration-200 openpdv:ease-in-out openpdv:focus:outline-none openpdv:focus:ring-2 openpdv:focus:ring-wp-admin-theme-color openpdv:focus:ring-offset-2',
+					checked ? 'openpdv:bg-wp-admin-theme-color' : 'openpdv:bg-gray-200',
+					disabled ? 'openpdv:opacity-50 openpdv:cursor-not-allowed' : 'openpdv:cursor-pointer'
 				)}
 			>
 				<span
 					className={classNames(
-						'wcpos:pointer-events-none wcpos:block wcpos:h-4 wcpos:w-4 wcpos:transform wcpos:rounded-full wcpos:bg-white wcpos:shadow wcpos:ring-0 wcpos:transition wcpos:duration-200 wcpos:ease-in-out',
-						checked ? 'wcpos:translate-x-4' : 'wcpos:translate-x-0'
+						'openpdv:pointer-events-none openpdv:block openpdv:h-4 openpdv:w-4 openpdv:transform openpdv:rounded-full openpdv:bg-white openpdv:shadow openpdv:ring-0 openpdv:transition openpdv:duration-200 openpdv:ease-in-out',
+						checked ? 'openpdv:translate-x-4' : 'openpdv:translate-x-0'
 					)}
 				/>
 			</button>
@@ -84,8 +84,8 @@ export function Toggle({
 					<label
 						id={labelId}
 						className={classNames(
-							disabled ? 'wcpos:cursor-not-allowed' : 'wcpos:cursor-pointer',
-							labelClassName ?? 'wcpos:text-sm wcpos:font-medium wcpos:text-gray-900'
+							disabled ? 'openpdv:cursor-not-allowed' : 'openpdv:cursor-pointer',
+							labelClassName ?? 'openpdv:text-sm openpdv:font-medium openpdv:text-gray-900'
 						)}
 					>
 						{label}
@@ -95,7 +95,7 @@ export function Toggle({
 							id={descriptionId}
 							// Same help-line style as FormRow's description; `m-0` strips the
 							// 1em wp-admin paragraph margin that pushed it away from the label.
-							className="wcpos:m-0 wcpos:mt-1 wcpos:text-xs wcpos:text-gray-500"
+							className="openpdv:m-0 openpdv:mt-1 openpdv:text-xs openpdv:text-gray-500"
 						>
 							{description}
 						</p>

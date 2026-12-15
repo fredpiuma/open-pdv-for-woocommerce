@@ -2,22 +2,22 @@
 /**
  * Construct the POS service groups for the current request.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Emails;
-use WCPOS\WooCommercePOS\Gateways;
-use WCPOS\WooCommercePOS\i18n;
-use WCPOS\WooCommercePOS\Orders;
-use WCPOS\WooCommercePOS\Payments\Contract\Webview_Passthrough;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Payments\Contract\Attempts;
-use WCPOS\WooCommercePOS\Payments\Contract\Completion_Stamp;
-use WCPOS\WooCommercePOS\Products;
-use WCPOS\WooCommercePOS\Services\Settings\Payment_Gateways_Section;
-use WCPOS\WooCommercePOS\Templates;
+use OpenPDV\Emails;
+use OpenPDV\Gateways;
+use OpenPDV\i18n;
+use OpenPDV\Orders;
+use OpenPDV\Payments\Contract\Webview_Passthrough;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Payments\Contract\Attempts;
+use OpenPDV\Payments\Contract\Completion_Stamp;
+use OpenPDV\Products;
+use OpenPDV\Services\Settings\Payment_Gateways_Section;
+use OpenPDV\Templates;
 
 /**
  * One module for "which POS services does this request need, and do they exist yet?".
@@ -214,8 +214,8 @@ final class Service_Groups {
 		 *
 		 * @since 1.10.8
 		 */
-		do_action( 'wcpos_order_services_ready' );
-		do_action_deprecated( 'woocommerce_pos_order_services_ready', array(), '2.0.0', 'wcpos_order_services_ready' );
+		do_action( 'open_pdv_order_services_ready' );
+		do_action_deprecated( 'open_pdv_order_services_ready', array(), '2.0.0', 'open_pdv_order_services_ready' );
 	}
 
 	/**

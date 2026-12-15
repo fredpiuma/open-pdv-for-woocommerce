@@ -1,10 +1,10 @@
 <?php
 
-namespace WCPOS\Vendor\Psr\Log\Test;
+namespace OpenPDV\Vendor\Psr\Log\Test;
 
-use WCPOS\Vendor\Psr\Log\LoggerInterface;
-use WCPOS\Vendor\Psr\Log\LogLevel;
-use WCPOS\Vendor\PHPUnit\Framework\TestCase;
+use OpenPDV\Vendor\Psr\Log\LoggerInterface;
+use OpenPDV\Vendor\Psr\Log\LogLevel;
+use OpenPDV\Vendor\PHPUnit\Framework\TestCase;
 /**
  * Provides a base test class for ensuring compliance with the LoggerInterface.
  *
@@ -29,7 +29,7 @@ abstract class LoggerInterfaceTest extends TestCase
     public abstract function getLogs();
     public function testImplements()
     {
-        $this->assertInstanceOf('WCPOS\\Vendor\\Psr\\Log\\LoggerInterface', $this->getLogger());
+        $this->assertInstanceOf('OpenPDV\\Vendor\\Psr\\Log\\LoggerInterface', $this->getLogger());
     }
     /**
      * @dataProvider provideLevelsAndMessages
@@ -64,9 +64,9 @@ abstract class LoggerInterfaceTest extends TestCase
     public function testObjectCastToString()
     {
         if (\method_exists($this, 'createPartialMock')) {
-            $dummy = $this->createPartialMock('WCPOS\\Vendor\\Psr\\Log\\Test\\DummyTest', array('__toString'));
+            $dummy = $this->createPartialMock('OpenPDV\\Vendor\\Psr\\Log\\Test\\DummyTest', array('__toString'));
         } else {
-            $dummy = $this->getMock('WCPOS\\Vendor\\Psr\\Log\\Test\\DummyTest', array('__toString'));
+            $dummy = $this->getMock('OpenPDV\\Vendor\\Psr\\Log\\Test\\DummyTest', array('__toString'));
         }
         $dummy->expects($this->once())->method('__toString')->will($this->returnValue('DUMMY'));
         $this->getLogger()->warning($dummy);

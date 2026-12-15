@@ -2,13 +2,13 @@
 /**
  * Order catalog proxy behavior.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Proxy
+ * @package OpenPDV\API\V2\Proxy
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Proxy;
+namespace OpenPDV\API\V2\Proxy;
 
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
-use WCPOS\WooCommercePOS\Sync\Order_Serializer;
+use OpenPDV\Sync\Collection_Rules;
+use OpenPDV\Sync\Order_Serializer;
 use WP_REST_Request;
 
 /**
@@ -44,7 +44,7 @@ final class Orders_Proxy_Behavior extends Scoped_Proxy_Behavior {
 	/**
 	 * The Collection Rules plan for the request in flight.
 	 *
-	 * @var null|\WCPOS\WooCommercePOS\Sync\Collection_Rules_Plan
+	 * @var null|\OpenPDV\Sync\Collection_Rules_Plan
 	 */
 	private $plan;
 

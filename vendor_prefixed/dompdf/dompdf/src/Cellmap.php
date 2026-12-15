@@ -5,11 +5,11 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf;
+namespace OpenPDV\Vendor\Dompdf;
 
-use WCPOS\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameDecorator\Table as TableFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameDecorator\TableCell as TableCellFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\Table as TableFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\TableCell as TableCellFrameDecorator;
 /**
  * Maps table cells to the table grid.
  *

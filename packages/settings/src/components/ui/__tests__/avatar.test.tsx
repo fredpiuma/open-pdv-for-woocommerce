@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { Avatar, getInitials } from '@wcpos/ui';
+import { Avatar, getInitials } from '@open-pdv/ui';
 
 describe('getInitials', () => {
 	it('returns two letters for multi-word names', () => {

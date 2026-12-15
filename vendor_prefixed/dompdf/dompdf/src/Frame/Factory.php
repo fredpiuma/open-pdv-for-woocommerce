@@ -5,15 +5,15 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Frame;
+namespace OpenPDV\Vendor\Dompdf\Frame;
 
-use WCPOS\Vendor\Dompdf\Dompdf;
-use WCPOS\Vendor\Dompdf\Exception;
-use WCPOS\Vendor\Dompdf\Frame;
-use WCPOS\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameDecorator\Page as PageFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameReflower\Page as PageFrameReflower;
-use WCPOS\Vendor\Dompdf\Positioner\AbstractPositioner;
+use OpenPDV\Vendor\Dompdf\Dompdf;
+use OpenPDV\Vendor\Dompdf\Exception;
+use OpenPDV\Vendor\Dompdf\Frame;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\Page as PageFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameReflower\Page as PageFrameReflower;
+use OpenPDV\Vendor\Dompdf\Positioner\AbstractPositioner;
 use DOMXPath;
 /**
  * Contains frame decorating logic
@@ -165,8 +165,8 @@ class Factory
             $decorator = "Image";
             $reflower = "Image";
         }
-        $decorator = "WCPOS\\Vendor\\Dompdf\\FrameDecorator\\{$decorator}";
-        $reflower = "WCPOS\\Vendor\\Dompdf\\FrameReflower\\{$reflower}";
+        $decorator = "OpenPDV\\Vendor\\Dompdf\\FrameDecorator\\{$decorator}";
+        $reflower = "OpenPDV\\Vendor\\Dompdf\\FrameReflower\\{$reflower}";
         /** @var AbstractFrameDecorator $deco */
         $deco = new $decorator($frame, $dompdf);
         $deco->set_positioner(self::getPositionerInstance($positioner));
@@ -218,7 +218,7 @@ class Factory
     protected static function getPositionerInstance(string $type) : AbstractPositioner
     {
         if (!isset(self::$_positioners[$type])) {
-            $class = '\\WCPOS\\Vendor\\Dompdf\\Positioner\\' . $type;
+            $class = '\\OpenPDV\\Vendor\\Dompdf\\Positioner\\' . $type;
             self::$_positioners[$type] = new $class();
         }
         return self::$_positioners[$type];

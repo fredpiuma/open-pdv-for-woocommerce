@@ -6,11 +6,11 @@
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  * @version $Id: Font_Table_glyf.php 46 2012-04-02 20:22:38Z fabien.menager $
  */
-namespace WCPOS\Vendor\FontLib\Glyph;
+namespace OpenPDV\Vendor\FontLib\Glyph;
 
-use WCPOS\Vendor\FontLib\Table\Type\glyf;
-use WCPOS\Vendor\FontLib\TrueType\File;
-use WCPOS\Vendor\FontLib\BinaryStream;
+use OpenPDV\Vendor\FontLib\Table\Type\glyf;
+use OpenPDV\Vendor\FontLib\TrueType\File;
+use OpenPDV\Vendor\FontLib\BinaryStream;
 /**
  * `glyf` font table.
  *

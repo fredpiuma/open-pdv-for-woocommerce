@@ -2,10 +2,10 @@
 /**
  * Shared ESC/POS QR command builder.
  *
- * @package WCPOS\WooCommercePOS\Templates\Thermal
+ * @package OpenPDV\Templates\Thermal
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Thermal;
+namespace OpenPDV\Templates\Thermal;
 
 /**
  * Build native model-2 QR commands without modifying emitter state.

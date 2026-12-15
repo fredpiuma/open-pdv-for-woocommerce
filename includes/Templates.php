@@ -8,16 +8,16 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 use WP_Query;
-use WCPOS\WooCommercePOS\Services\Receipt_I18n_Labels;
-use WCPOS\WooCommercePOS\Templates\Gallery_Registry;
-use WCPOS\WooCommercePOS\Templates\Gallery_Update_Status;
+use OpenPDV\Services\Receipt_I18n_Labels;
+use OpenPDV\Templates\Gallery_Registry;
+use OpenPDV\Templates\Gallery_Update_Status;
 
 /**
  * Templates class.
@@ -66,7 +66,7 @@ class Templates {
 	public const DEFAULT_TERMS_VERSION = 7;
 
 	/** Autoloaded latch: read on every request, so it must ride in alloptions. */
-	public const DEFAULT_TERMS_OPTION = 'woocommerce_pos_template_default_terms_version';
+	public const DEFAULT_TERMS_OPTION = 'open_pdv_template_default_terms_version';
 
 	/**
 	 * Constructor.
@@ -91,7 +91,7 @@ class Templates {
 	 * behind an autoloaded latch), so every static reader calls this first.
 	 */
 	public static function ensure_registered(): void {
-		if ( taxonomy_exists( 'wcpos_template_type' ) && post_type_exists( 'wcpos_template' ) ) {
+		if ( taxonomy_exists( 'open_pdv_template_type' ) && post_type_exists( 'wcpos_template' ) ) {
 			return;
 		}
 		new self();
@@ -156,7 +156,7 @@ class Templates {
 				),
 				'tax_query'      => array(
 					array(
-						'taxonomy' => 'wcpos_template_category',
+						'taxonomy' => 'open_pdv_template_category',
 						'field'    => 'slug',
 						'terms'    => $legacy_slugs,
 					),
@@ -168,7 +168,7 @@ class Templates {
 		// the term-taxonomy id of a missing slug without checking for it (a warning on PHP 8).
 		$legacy = array();
 		foreach ( $legacy_slugs as $slug ) {
-			if ( term_exists( $slug, 'wcpos_template_category' ) ) {
+			if ( term_exists( $slug, 'open_pdv_template_category' ) ) {
 				$legacy[] = $slug;
 			}
 		}
@@ -178,8 +178,8 @@ class Templates {
 			// Add first, remove second: a post that fails half-way keeps its legacy term and is
 			// selected again on the retry instead of being stranded without a category.
 			$category = $categories[ get_post_meta( $post_id, '_template_gallery_key', true ) ];
-			$added    = wp_set_object_terms( $post_id, $category, 'wcpos_template_category', true );
-			if ( is_wp_error( $added ) || ( $legacy && true !== wp_remove_object_terms( $post_id, $legacy, 'wcpos_template_category' ) ) ) {
+			$added    = wp_set_object_terms( $post_id, $category, 'open_pdv_template_category', true );
+			if ( is_wp_error( $added ) || ( $legacy && true !== wp_remove_object_terms( $post_id, $legacy, 'open_pdv_template_category' ) ) ) {
 				$ok = false;
 			}
 		}
@@ -192,12 +192,12 @@ class Templates {
 		// Every supported type is seeded, so every one is verified — a list kept
 		// here by hand let `display` seed without being checked (next, 2026-09).
 		foreach ( self::SUPPORTED_TYPES as $slug ) {
-			if ( ! term_exists( $slug, 'wcpos_template_type' ) ) {
+			if ( ! term_exists( $slug, 'open_pdv_template_type' ) ) {
 				return false;
 			}
 		}
 		foreach ( array_keys( self::default_template_categories() ) as $slug ) {
-			if ( ! term_exists( $slug, 'wcpos_template_category' ) ) {
+			if ( ! term_exists( $slug, 'open_pdv_template_category' ) ) {
 				return false;
 			}
 		}
@@ -212,41 +212,41 @@ class Templates {
 	 */
 	public function register_post_type(): void {
 		$labels = array(
-			'name'                  => /* translators: Receipt template post type or template option label. */ _x( 'Templates', 'Post Type General Name', 'woocommerce-pos' ),
-			'singular_name'         => /* translators: Receipt template post type or template option label. */ _x( 'Template', 'Post Type Singular Name', 'woocommerce-pos' ),
-			'menu_name'             => /* translators: Receipt template post type or template option label. */ __( 'Templates', 'woocommerce-pos' ),
-			'name_admin_bar'        => /* translators: Receipt template post type or template option label. */ __( 'Template', 'woocommerce-pos' ),
-			'archives'              => /* translators: Receipt template post type or template option label. */ __( 'Template Archives', 'woocommerce-pos' ),
-			'attributes'            => /* translators: Receipt template post type or template option label. */ __( 'Template Attributes', 'woocommerce-pos' ),
-			'parent_item_colon'     => /* translators: Receipt template post type or template option label. */ __( 'Parent Template:', 'woocommerce-pos' ),
-			'all_items'             => /* translators: Receipt template post type or template option label. */ __( 'Templates', 'woocommerce-pos' ),
-			'add_new_item'          => /* translators: Receipt template post type or template option label. */ __( 'Add New Template', 'woocommerce-pos' ),
-			'add_new'               => /* translators: Receipt template post type or template option label. */ __( 'Add New', 'woocommerce-pos' ),
-			'new_item'              => /* translators: Receipt template post type or template option label. */ __( 'New Template', 'woocommerce-pos' ),
-			'edit_item'             => /* translators: Receipt template post type or template option label. */ __( 'Edit Template', 'woocommerce-pos' ),
-			'update_item'           => /* translators: Receipt template post type or template option label. */ __( 'Update Template', 'woocommerce-pos' ),
-			'view_item'             => /* translators: Receipt template post type or template option label. */ __( 'View Template', 'woocommerce-pos' ),
-			'view_items'            => /* translators: Receipt template post type or template option label. */ __( 'View Templates', 'woocommerce-pos' ),
-			'search_items'          => /* translators: Receipt template post type or template option label. */ __( 'Search Template', 'woocommerce-pos' ),
-			'not_found'             => /* translators: Receipt template post type or template option label. */ __( 'Not found', 'woocommerce-pos' ),
-			'not_found_in_trash'    => __( 'Not found in Trash', 'woocommerce-pos' ),
-			'featured_image'        => /* translators: Receipt template post type or template option label. */ __( 'Featured Image', 'woocommerce-pos' ),
-			'set_featured_image'    => /* translators: Receipt template post type or template option label. */ __( 'Set featured image', 'woocommerce-pos' ),
-			'remove_featured_image' => /* translators: Receipt template post type or template option label. */ __( 'Remove featured image', 'woocommerce-pos' ),
-			'use_featured_image'    => __( 'Use as featured image', 'woocommerce-pos' ),
-			'insert_into_item'      => /* translators: Receipt template post type or template option label. */ __( 'Insert into template', 'woocommerce-pos' ),
-			'uploaded_to_this_item' => __( 'Uploaded to this template', 'woocommerce-pos' ),
-			'items_list'            => /* translators: Receipt template post type or template option label. */ __( 'Templates list', 'woocommerce-pos' ),
-			'items_list_navigation' => /* translators: Receipt template post type or template option label. */ __( 'Templates list navigation', 'woocommerce-pos' ),
-			'filter_items_list'     => /* translators: Receipt template post type or template option label. */ __( 'Filter templates list', 'woocommerce-pos' ),
+			'name'                  => /* translators: Receipt template post type or template option label. */ _x( 'Templates', 'Post Type General Name', 'open-pdv-for-woocommerce' ),
+			'singular_name'         => /* translators: Receipt template post type or template option label. */ _x( 'Template', 'Post Type Singular Name', 'open-pdv-for-woocommerce' ),
+			'menu_name'             => /* translators: Receipt template post type or template option label. */ __( 'Templates', 'open-pdv-for-woocommerce' ),
+			'name_admin_bar'        => /* translators: Receipt template post type or template option label. */ __( 'Template', 'open-pdv-for-woocommerce' ),
+			'archives'              => /* translators: Receipt template post type or template option label. */ __( 'Template Archives', 'open-pdv-for-woocommerce' ),
+			'attributes'            => /* translators: Receipt template post type or template option label. */ __( 'Template Attributes', 'open-pdv-for-woocommerce' ),
+			'parent_item_colon'     => /* translators: Receipt template post type or template option label. */ __( 'Parent Template:', 'open-pdv-for-woocommerce' ),
+			'all_items'             => /* translators: Receipt template post type or template option label. */ __( 'Templates', 'open-pdv-for-woocommerce' ),
+			'add_new_item'          => /* translators: Receipt template post type or template option label. */ __( 'Add New Template', 'open-pdv-for-woocommerce' ),
+			'add_new'               => /* translators: Receipt template post type or template option label. */ __( 'Add New', 'open-pdv-for-woocommerce' ),
+			'new_item'              => /* translators: Receipt template post type or template option label. */ __( 'New Template', 'open-pdv-for-woocommerce' ),
+			'edit_item'             => /* translators: Receipt template post type or template option label. */ __( 'Edit Template', 'open-pdv-for-woocommerce' ),
+			'update_item'           => /* translators: Receipt template post type or template option label. */ __( 'Update Template', 'open-pdv-for-woocommerce' ),
+			'view_item'             => /* translators: Receipt template post type or template option label. */ __( 'View Template', 'open-pdv-for-woocommerce' ),
+			'view_items'            => /* translators: Receipt template post type or template option label. */ __( 'View Templates', 'open-pdv-for-woocommerce' ),
+			'search_items'          => /* translators: Receipt template post type or template option label. */ __( 'Search Template', 'open-pdv-for-woocommerce' ),
+			'not_found'             => /* translators: Receipt template post type or template option label. */ __( 'Not found', 'open-pdv-for-woocommerce' ),
+			'not_found_in_trash'    => __( 'Not found in Trash', 'open-pdv-for-woocommerce' ),
+			'featured_image'        => /* translators: Receipt template post type or template option label. */ __( 'Featured Image', 'open-pdv-for-woocommerce' ),
+			'set_featured_image'    => /* translators: Receipt template post type or template option label. */ __( 'Set featured image', 'open-pdv-for-woocommerce' ),
+			'remove_featured_image' => /* translators: Receipt template post type or template option label. */ __( 'Remove featured image', 'open-pdv-for-woocommerce' ),
+			'use_featured_image'    => __( 'Use as featured image', 'open-pdv-for-woocommerce' ),
+			'insert_into_item'      => /* translators: Receipt template post type or template option label. */ __( 'Insert into template', 'open-pdv-for-woocommerce' ),
+			'uploaded_to_this_item' => __( 'Uploaded to this template', 'open-pdv-for-woocommerce' ),
+			'items_list'            => /* translators: Receipt template post type or template option label. */ __( 'Templates list', 'open-pdv-for-woocommerce' ),
+			'items_list_navigation' => /* translators: Receipt template post type or template option label. */ __( 'Templates list navigation', 'open-pdv-for-woocommerce' ),
+			'filter_items_list'     => /* translators: Receipt template post type or template option label. */ __( 'Filter templates list', 'open-pdv-for-woocommerce' ),
 		);
 
 		$args = array(
-			'label'               => /* translators: Receipt template post type or template option label. */ __( 'Template', 'woocommerce-pos' ),
-			'description'         => /* translators: Receipt template post type or template option label. */ __( 'POS Templates', 'woocommerce-pos' ),
+			'label'               => /* translators: Receipt template post type or template option label. */ __( 'Template', 'open-pdv-for-woocommerce' ),
+			'description'         => /* translators: Receipt template post type or template option label. */ __( 'POS Templates', 'open-pdv-for-woocommerce' ),
 			'labels'              => $labels,
 			'supports'            => array( 'title', 'editor', 'revisions' ),
-			'taxonomies'          => array( 'wcpos_template_type', 'wcpos_template_category' ),
+			'taxonomies'          => array( 'open_pdv_template_type', 'open_pdv_template_category' ),
 			'hierarchical'        => false,
 			'public'              => false,
 			'show_ui'             => true,
@@ -270,7 +270,7 @@ class Templates {
 				'read_private_posts' => 'manage_woocommerce_pos',
 			),
 			'show_in_rest'        => false, // Disable Gutenberg.
-			'rest_base'           => 'wcpos_templates',
+			'rest_base'           => 'open_pdv_templates',
 		);
 
 		register_post_type( 'wcpos_template', $args );
@@ -283,26 +283,26 @@ class Templates {
 	 */
 	public function register_taxonomy(): void {
 		$labels = array(
-			'name'                       => /* translators: Receipt template post type or template option label. */ _x( 'Template Types', 'Taxonomy General Name', 'woocommerce-pos' ),
-			'singular_name'              => /* translators: Receipt template post type or template option label. */ _x( 'Template Type', 'Taxonomy Singular Name', 'woocommerce-pos' ),
-			'menu_name'                  => /* translators: Receipt template post type or template option label. */ __( 'Template Types', 'woocommerce-pos' ),
-			'all_items'                  => /* translators: Receipt template post type or template option label. */ __( 'All Template Types', 'woocommerce-pos' ),
-			'parent_item'                => /* translators: Receipt template post type or template option label. */ __( 'Parent Template Type', 'woocommerce-pos' ),
-			'parent_item_colon'          => /* translators: Receipt template post type or template option label. */ __( 'Parent Template Type:', 'woocommerce-pos' ),
-			'new_item_name'              => /* translators: Receipt template post type or template option label. */ __( 'New Template Type Name', 'woocommerce-pos' ),
-			'add_new_item'               => /* translators: Receipt template post type or template option label. */ __( 'Add New Template Type', 'woocommerce-pos' ),
-			'edit_item'                  => /* translators: Receipt template post type or template option label. */ __( 'Edit Template Type', 'woocommerce-pos' ),
-			'update_item'                => /* translators: Receipt template post type or template option label. */ __( 'Update Template Type', 'woocommerce-pos' ),
-			'view_item'                  => /* translators: Receipt template post type or template option label. */ __( 'View Template Type', 'woocommerce-pos' ),
-			'separate_items_with_commas' => __( 'Separate template types with commas', 'woocommerce-pos' ),
-			'add_or_remove_items'        => __( 'Add or remove template types', 'woocommerce-pos' ),
-			'choose_from_most_used'      => __( 'Choose from the most used', 'woocommerce-pos' ),
-			'popular_items'              => /* translators: Receipt template post type or template option label. */ __( 'Popular Template Types', 'woocommerce-pos' ),
-			'search_items'               => /* translators: Receipt template post type or template option label. */ __( 'Search Template Types', 'woocommerce-pos' ),
-			'not_found'                  => /* translators: Receipt template post type or template option label. */ __( 'Not Found', 'woocommerce-pos' ),
-			'no_terms'                   => /* translators: Receipt template post type or template option label. */ __( 'No template types', 'woocommerce-pos' ),
-			'items_list'                 => /* translators: Receipt template post type or template option label. */ __( 'Template types list', 'woocommerce-pos' ),
-			'items_list_navigation'      => /* translators: Receipt template post type or template option label. */ __( 'Template types list navigation', 'woocommerce-pos' ),
+			'name'                       => /* translators: Receipt template post type or template option label. */ _x( 'Template Types', 'Taxonomy General Name', 'open-pdv-for-woocommerce' ),
+			'singular_name'              => /* translators: Receipt template post type or template option label. */ _x( 'Template Type', 'Taxonomy Singular Name', 'open-pdv-for-woocommerce' ),
+			'menu_name'                  => /* translators: Receipt template post type or template option label. */ __( 'Template Types', 'open-pdv-for-woocommerce' ),
+			'all_items'                  => /* translators: Receipt template post type or template option label. */ __( 'All Template Types', 'open-pdv-for-woocommerce' ),
+			'parent_item'                => /* translators: Receipt template post type or template option label. */ __( 'Parent Template Type', 'open-pdv-for-woocommerce' ),
+			'parent_item_colon'          => /* translators: Receipt template post type or template option label. */ __( 'Parent Template Type:', 'open-pdv-for-woocommerce' ),
+			'new_item_name'              => /* translators: Receipt template post type or template option label. */ __( 'New Template Type Name', 'open-pdv-for-woocommerce' ),
+			'add_new_item'               => /* translators: Receipt template post type or template option label. */ __( 'Add New Template Type', 'open-pdv-for-woocommerce' ),
+			'edit_item'                  => /* translators: Receipt template post type or template option label. */ __( 'Edit Template Type', 'open-pdv-for-woocommerce' ),
+			'update_item'                => /* translators: Receipt template post type or template option label. */ __( 'Update Template Type', 'open-pdv-for-woocommerce' ),
+			'view_item'                  => /* translators: Receipt template post type or template option label. */ __( 'View Template Type', 'open-pdv-for-woocommerce' ),
+			'separate_items_with_commas' => __( 'Separate template types with commas', 'open-pdv-for-woocommerce' ),
+			'add_or_remove_items'        => __( 'Add or remove template types', 'open-pdv-for-woocommerce' ),
+			'choose_from_most_used'      => __( 'Choose from the most used', 'open-pdv-for-woocommerce' ),
+			'popular_items'              => /* translators: Receipt template post type or template option label. */ __( 'Popular Template Types', 'open-pdv-for-woocommerce' ),
+			'search_items'               => /* translators: Receipt template post type or template option label. */ __( 'Search Template Types', 'open-pdv-for-woocommerce' ),
+			'not_found'                  => /* translators: Receipt template post type or template option label. */ __( 'Not Found', 'open-pdv-for-woocommerce' ),
+			'no_terms'                   => /* translators: Receipt template post type or template option label. */ __( 'No template types', 'open-pdv-for-woocommerce' ),
+			'items_list'                 => /* translators: Receipt template post type or template option label. */ __( 'Template types list', 'open-pdv-for-woocommerce' ),
+			'items_list_navigation'      => /* translators: Receipt template post type or template option label. */ __( 'Template types list navigation', 'open-pdv-for-woocommerce' ),
 		);
 
 		$args = array(
@@ -323,18 +323,18 @@ class Templates {
 			),
 		);
 
-		register_taxonomy( 'wcpos_template_type', array( 'wcpos_template' ), $args );
+		register_taxonomy( 'open_pdv_template_type', array( 'wcpos_template' ), $args );
 
 		// Default terms are seeded by maybe_seed_default_terms(), behind a latch.
 
 		// Register category taxonomy for gallery filtering.
 		register_taxonomy(
-			'wcpos_template_category',
+			'open_pdv_template_category',
 			array( 'wcpos_template' ),
 			array(
 				'labels'            => array(
-					'name'          => /* translators: Receipt template post type or template option label. */ _x( 'Template Categories', 'Taxonomy General Name', 'woocommerce-pos' ),
-					'singular_name' => /* translators: Receipt template post type or template option label. */ _x( 'Template Category', 'Taxonomy Singular Name', 'woocommerce-pos' ),
+					'name'          => /* translators: Receipt template post type or template option label. */ _x( 'Template Categories', 'Taxonomy General Name', 'open-pdv-for-woocommerce' ),
+					'singular_name' => /* translators: Receipt template post type or template option label. */ _x( 'Template Category', 'Taxonomy Singular Name', 'open-pdv-for-woocommerce' ),
 				),
 				'hierarchical'      => false,
 				'public'            => false,
@@ -380,8 +380,8 @@ class Templates {
 	 * @return bool True on success, false if the guards rejected the call or the DB write failed.
 	 */
 	public static function save_raw_post_content( int $post_id, string $content ): bool {
-		// Refuse anything that isn't a WCPOS template — the bypass is only safe
-		// for content that flows through the WCPOS render pipeline.
+		// Refuse anything that isn't a Open PDV template — the bypass is only safe
+		// for content that flows through the Open PDV render pipeline.
 		if ( 'wcpos_template' !== get_post_type( $post_id ) ) {
 			return false;
 		}
@@ -426,37 +426,37 @@ class Templates {
 	public static function get_fallback_template_title( int $template_id, string $type = 'receipt', string $engine = '', string $paper_width = '' ): string {
 		if ( 'report' === $type ) {
 			/* translators: %d: template post ID. */
-			return sprintf( __( 'Report Template #%d', 'woocommerce-pos' ), $template_id );
+			return sprintf( __( 'Report Template #%d', 'open-pdv-for-woocommerce' ), $template_id );
 		}
 
 		if ( 'display' === $type ) {
 			// A display is a screen, never a printer: engine and paper width do not name it.
 			/* translators: %d: template post ID. */
-			return sprintf( __( 'Display Template #%d', 'woocommerce-pos' ), $template_id );
+			return sprintf( __( 'Display Template #%d', 'open-pdv-for-woocommerce' ), $template_id );
 		}
 
 		if ( 'thermal' === $engine ) {
 			if ( '' !== $paper_width ) {
 				/* translators: 1: thermal paper width, 2: template post ID. */
-				return sprintf( __( 'Thermal Receipt Template (%1$s) #%2$d', 'woocommerce-pos' ), $paper_width, $template_id );
+				return sprintf( __( 'Thermal Receipt Template (%1$s) #%2$d', 'open-pdv-for-woocommerce' ), $paper_width, $template_id );
 			}
 
 			/* translators: %d: template post ID. */
-			return sprintf( __( 'Thermal Receipt Template #%d', 'woocommerce-pos' ), $template_id );
+			return sprintf( __( 'Thermal Receipt Template #%d', 'open-pdv-for-woocommerce' ), $template_id );
 		}
 
 		if ( 'logicless' === $engine ) {
 			/* translators: %d: template post ID. */
-			return sprintf( __( 'HTML Receipt Template #%d', 'woocommerce-pos' ), $template_id );
+			return sprintf( __( 'HTML Receipt Template #%d', 'open-pdv-for-woocommerce' ), $template_id );
 		}
 
 		if ( 'legacy-php' === $engine ) {
 			/* translators: %d: template post ID. */
-			return sprintf( __( 'PHP Receipt Template #%d', 'woocommerce-pos' ), $template_id );
+			return sprintf( __( 'PHP Receipt Template #%d', 'open-pdv-for-woocommerce' ), $template_id );
 		}
 
 		/* translators: %d: template post ID. */
-		return sprintf( __( 'Receipt Template #%d', 'woocommerce-pos' ), $template_id );
+		return sprintf( __( 'Receipt Template #%d', 'open-pdv-for-woocommerce' ), $template_id );
 	}
 
 	/**
@@ -474,7 +474,7 @@ class Templates {
 			return null;
 		}
 
-		$terms = wp_get_post_terms( $template_id, 'wcpos_template_type' );
+		$terms = wp_get_post_terms( $template_id, 'open_pdv_template_type' );
 		$type  = ! empty( $terms ) && ! is_wp_error( $terms ) ? $terms[0]->slug : 'receipt';
 
 		$description     = get_post_meta( $template_id, '_template_description', true );
@@ -541,7 +541,7 @@ class Templates {
 	 * @return string Category slug or empty string.
 	 */
 	private static function get_template_category( int $template_id ): string {
-		$terms = wp_get_post_terms( $template_id, 'wcpos_template_category' );
+		$terms = wp_get_post_terms( $template_id, 'open_pdv_template_category' );
 		if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
 			return $terms[0]->slug;
 		}
@@ -567,35 +567,35 @@ class Templates {
 		$is_logicless = $is_display || 'report' === $type || ( 'closure' === $type && self::TEMPLATE_PLUGIN_CORE === $template_id );
 		$metadata   = array(
 			self::TEMPLATE_THEME                     => array(
-				'title'       => $is_display ? __( 'Theme Display', 'woocommerce-pos' ) : /* translators: Receipt template post type or template option label. */ __( 'Theme Receipt Template', 'woocommerce-pos' ),
+				'title'       => $is_display ? __( 'Theme Display', 'open-pdv-for-woocommerce' ) : /* translators: Receipt template post type or template option label. */ __( 'Theme Receipt Template', 'open-pdv-for-woocommerce' ),
 				'description' => '',
 				'category'    => $is_display ? '' : 'receipt',
 			),
 			self::TEMPLATE_PLUGIN_PRO                => array(
-				'title'       => $is_display ? __( 'Pro Display', 'woocommerce-pos' ) : /* translators: Receipt template post type or template option label. */ __( 'Pro Receipt Template', 'woocommerce-pos' ),
+				'title'       => $is_display ? __( 'Pro Display', 'open-pdv-for-woocommerce' ) : /* translators: Receipt template post type or template option label. */ __( 'Pro Receipt Template', 'open-pdv-for-woocommerce' ),
 				'description' => '',
 				'category'    => $is_display ? '' : 'receipt',
 			),
 			self::TEMPLATE_PLUGIN_CORE               => array(
-				'title'       => $is_display ? __( 'Core Display', 'woocommerce-pos' ) : /* translators: Receipt template post type or template option label. */ __( 'Legacy PHP Template', 'woocommerce-pos' ),
+				'title'       => $is_display ? __( 'Core Display', 'open-pdv-for-woocommerce' ) : /* translators: Receipt template post type or template option label. */ __( 'Legacy PHP Template', 'open-pdv-for-woocommerce' ),
 				'description' => '',
 				'category'    => $is_display ? '' : 'receipt',
 			),
 			self::TEMPLATE_WP_OVERNIGHT_INVOICE      => array(
-				'title'       => __( 'Invoice (WP Overnight)', 'woocommerce-pos' ),
-				'description' => __( 'Renders the PDF Invoices & Packing Slips invoice HTML through the WP Overnight document API.', 'woocommerce-pos' ),
+				'title'       => __( 'Invoice (WP Overnight)', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'Renders the PDF Invoices & Packing Slips invoice HTML through the WP Overnight document API.', 'open-pdv-for-woocommerce' ),
 				'category'    => 'invoice',
 			),
 			self::TEMPLATE_WP_OVERNIGHT_PACKING_SLIP => array(
-				'title'       => __( 'Packing Slip (WP Overnight)', 'woocommerce-pos' ),
-				'description' => __( 'Renders the PDF Invoices & Packing Slips packing slip HTML through the WP Overnight document API.', 'woocommerce-pos' ),
+				'title'       => __( 'Packing Slip (WP Overnight)', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'Renders the PDF Invoices & Packing Slips packing slip HTML through the WP Overnight document API.', 'open-pdv-for-woocommerce' ),
 				'category'    => 'receipt',
 			),
 		);
 
 		return array(
 			'id'                => $template_id,
-			'title'             => 'report' === $type ? __( 'Report', 'woocommerce-pos' ) : ( 'closure' === $type ? __( 'Closure', 'woocommerce-pos' ) : ( $metadata[ $template_id ]['title'] ?? $template_id ) ),
+			'title'             => 'report' === $type ? __( 'Report', 'open-pdv-for-woocommerce' ) : ( 'closure' === $type ? __( 'Closure', 'open-pdv-for-woocommerce' ) : ( $metadata[ $template_id ]['title'] ?? $template_id ) ),
 			'description'       => $metadata[ $template_id ]['description'] ?? '',
 			'content'           => file_get_contents( $file_path ),
 			'type'              => $type,
@@ -680,7 +680,7 @@ class Templates {
 
 		switch ( $template_id ) {
 			case self::TEMPLATE_THEME:
-				$directory = get_stylesheet_directory() . '/woocommerce-pos/';
+				$directory = get_stylesheet_directory() . '/open-pdv-for-woocommerce/';
 				$path      = $directory . $file_name;
 				break;
 
@@ -689,7 +689,7 @@ class Templates {
 				return null;
 
 			case self::TEMPLATE_PLUGIN_CORE:
-				$directory = \WCPOS\WooCommercePOS\PLUGIN_PATH . 'templates/';
+				$directory = \OpenPDV\PLUGIN_PATH . 'templates/';
 				// Shipped document defaults ARE gallery entries: one file, no copy to drift.
 				$path      = \in_array( $type, array( 'report', 'closure' ), true ) ? $directory . 'gallery/' . $type . '-default.html' : $directory . $file_name;
 				break;
@@ -698,7 +698,7 @@ class Templates {
 				if ( 'receipt' !== $type || ! self::is_wp_overnight_pdf_templates_available() ) {
 					return null;
 				}
-				$directory = \WCPOS\WooCommercePOS\PLUGIN_PATH . 'templates/';
+				$directory = \OpenPDV\PLUGIN_PATH . 'templates/';
 				$path      = $directory . 'wp-overnight-invoice.php';
 				break;
 
@@ -706,7 +706,7 @@ class Templates {
 				if ( 'receipt' !== $type || ! self::is_wp_overnight_pdf_templates_available() ) {
 					return null;
 				}
-				$directory = \WCPOS\WooCommercePOS\PLUGIN_PATH . 'templates/';
+				$directory = \OpenPDV\PLUGIN_PATH . 'templates/';
 				$path      = $directory . 'wp-overnight-packing-slip.php';
 				break;
 
@@ -748,10 +748,10 @@ class Templates {
 		 *
 		 * @since 1.9.2
 		 *
-		 * @hook wcpos_wp_overnight_pdf_templates_enabled
+		 * @hook open_pdv_wp_overnight_pdf_templates_enabled
 		 */
-		$filtered = apply_filters( 'wcpos_wp_overnight_pdf_templates_enabled', $available );
-		return (bool) apply_filters_deprecated( 'woocommerce_pos_wp_overnight_pdf_templates_enabled', array( $filtered ), '2.0.0', 'wcpos_wp_overnight_pdf_templates_enabled' );
+		$filtered = apply_filters( 'open_pdv_wp_overnight_pdf_templates_enabled', $available );
+		return (bool) apply_filters_deprecated( 'open_pdv_wp_overnight_pdf_templates_enabled', array( $filtered ), '2.0.0', 'open_pdv_wp_overnight_pdf_templates_enabled' );
 	}
 
 	/**
@@ -804,7 +804,7 @@ class Templates {
 	 * @return null|int|string Active template ID (int for database, string for virtual), or null.
 	 */
 	public static function get_active_template_id( string $type = 'receipt' ) {
-		$active_id   = get_option( 'wcpos_active_template_' . $type, null );
+		$active_id   = get_option( 'open_pdv_active_template_' . $type, null );
 		$enabled     = self::get_enabled_templates( $type );
 		$enabled_ids = array_map(
 			static function ( $template ) {
@@ -820,7 +820,7 @@ class Templates {
 
 		// Validate that the stored active template is still enabled.
 		if ( ! \in_array( (string) $active_id, $enabled_ids, true ) ) {
-			delete_option( 'wcpos_active_template_' . $type );
+			delete_option( 'open_pdv_active_template_' . $type );
 			return ! empty( $enabled ) ? $enabled[0]['id'] : null;
 		}
 
@@ -859,7 +859,7 @@ class Templates {
 			return false;
 		}
 
-		return update_option( 'wcpos_active_template_' . $type, $template_id );
+		return update_option( 'open_pdv_active_template_' . $type, $template_id );
 	}
 
 	/**
@@ -870,7 +870,7 @@ class Templates {
 	 * @return array Ordered array of template IDs (int for database, string for virtual).
 	 */
 	public static function get_template_order( string $type = 'receipt' ): array {
-		$order = get_option( 'wcpos_template_order_' . $type, array() );
+		$order = get_option( 'open_pdv_template_order_' . $type, array() );
 
 		if ( ! \is_array( $order ) ) {
 			return array();
@@ -901,7 +901,7 @@ class Templates {
 			}
 		}
 
-		return update_option( 'wcpos_template_order_' . $type, $sanitized );
+		return update_option( 'open_pdv_template_order_' . $type, $sanitized );
 	}
 
 	/**
@@ -912,7 +912,7 @@ class Templates {
 	 * @return string[] Array of disabled virtual template IDs.
 	 */
 	public static function get_disabled_virtual_templates( string $type = 'receipt' ): array {
-		$disabled = get_option( 'wcpos_disabled_virtual_templates_' . $type, array() );
+		$disabled = get_option( 'open_pdv_disabled_virtual_templates_' . $type, array() );
 
 		if ( ! \is_array( $disabled ) ) {
 			return array();
@@ -962,7 +962,7 @@ class Templates {
 			);
 		}
 
-		return update_option( 'wcpos_disabled_virtual_templates_' . $type, $current );
+		return update_option( 'open_pdv_disabled_virtual_templates_' . $type, $current );
 	}
 
 	/**
@@ -990,7 +990,7 @@ class Templates {
 	/**
 	 * The template ids a store has chosen for a type, in the store's order.
 	 *
-	 * The raw override lives in `_wcpos_active_<type>_templates` post meta as a JSON
+	 * The raw override lives in `_open_pdv_active_<type>_templates` post meta as a JSON
 	 * list; an absent or malformed value is no override. Ids come back as strings,
 	 * which is how virtual (filesystem) templates are keyed.
 	 *
@@ -1004,7 +1004,7 @@ class Templates {
 			return array();
 		}
 
-		$meta_key = '_wcpos_active_' . sanitize_key( $type ) . '_templates';
+		$meta_key = '_open_pdv_active_' . sanitize_key( $type ) . '_templates';
 		$raw      = get_post_meta( $store_id, $meta_key, true );
 		$decoded  = is_string( $raw ) ? json_decode( $raw, true ) : array();
 
@@ -1099,7 +1099,7 @@ class Templates {
 				),
 				'tax_query'      => array(
 					array(
-						'taxonomy' => 'wcpos_template_type',
+						'taxonomy' => 'open_pdv_template_type',
 						'field'    => 'slug',
 						'terms'    => $type,
 					),
@@ -1138,7 +1138,7 @@ class Templates {
 	 * @return array Array of gallery template data.
 	 */
 	public static function get_gallery_templates( ?string $type = null, ?string $category = null ): array {
-		$gallery_dir = \WCPOS\WooCommercePOS\PLUGIN_PATH . 'templates/gallery/';
+		$gallery_dir = \OpenPDV\PLUGIN_PATH . 'templates/gallery/';
 
 		if ( ! is_dir( $gallery_dir ) ) {
 			return array();
@@ -1190,14 +1190,14 @@ class Templates {
 	 * @return string Absolute path to the content file, or '' when none exists.
 	 */
 	private static function find_gallery_content_file( string $key, array $metadata = array() ): string {
-		// An entry added through `wcpos_gallery_templates` lives in another plugin and
+		// An entry added through `open_pdv_gallery_templates` lives in another plugin and
 		// cannot put its markup in this one's directory, so it may name its own file. Without this
 		// the filter can only ever re-describe templates that already ship here.
 		if ( isset( $metadata['content_file'] ) && \is_string( $metadata['content_file'] ) ) {
 			return file_exists( $metadata['content_file'] ) ? $metadata['content_file'] : '';
 		}
 
-		$gallery_dir = \WCPOS\WooCommercePOS\PLUGIN_PATH . 'templates/gallery/';
+		$gallery_dir = \OpenPDV\PLUGIN_PATH . 'templates/gallery/';
 
 		foreach ( self::GALLERY_CONTENT_EXTENSIONS as $ext ) {
 			$candidate = $gallery_dir . $key . '.' . $ext;
@@ -1305,7 +1305,7 @@ class Templates {
 		$template = self::get_gallery_template_by_key( $gallery_key );
 
 		if ( null === $template ) {
-			return new \WP_Error( 'invalid_gallery_key', __( 'Gallery template not found.', 'woocommerce-pos' ) );
+			return new \WP_Error( 'invalid_gallery_key', __( 'Gallery template not found.', 'open-pdv-for-woocommerce' ) );
 		}
 
 		// Translate interpolated phrases (text mixed with Mustache variables) for the current locale.
@@ -1326,9 +1326,9 @@ class Templates {
 		}
 
 		// Set taxonomies.
-		wp_set_object_terms( $post_id, $template['type'] ?? 'receipt', 'wcpos_template_type' );
+		wp_set_object_terms( $post_id, $template['type'] ?? 'receipt', 'open_pdv_template_type' );
 		if ( ! empty( $template['category'] ) ) {
-			wp_set_object_terms( $post_id, $template['category'], 'wcpos_template_category' );
+			wp_set_object_terms( $post_id, $template['category'], 'open_pdv_template_category' );
 		}
 
 		// Set meta fields — normalize engine once for consistent derived values.
@@ -1356,8 +1356,8 @@ class Templates {
 				wp_delete_post( $post_id, true );
 
 				return new \WP_Error(
-					'wcpos_template_content_save_failed',
-					__( 'Template was created but raw content could not be saved.', 'woocommerce-pos' )
+					'open_pdv_template_content_save_failed',
+					__( 'Template was created but raw content could not be saved.', 'open-pdv-for-woocommerce' )
 				);
 			}
 		}
@@ -1377,39 +1377,39 @@ class Templates {
 	 */
 	private function register_default_template_types(): void {
 		// Check if terms already exist to avoid duplicates.
-		if ( ! term_exists( 'receipt', 'wcpos_template_type' ) ) {
+		if ( ! term_exists( 'receipt', 'open_pdv_template_type' ) ) {
 			wp_insert_term(
 				'Receipt',
-				'wcpos_template_type',
+				'open_pdv_template_type',
 				array(
 					'slug'        => 'receipt',
-					'description' => /* translators: Receipt template post type or template option label. */ __( 'Receipt templates for printing orders', 'woocommerce-pos' ),
+					'description' => /* translators: Receipt template post type or template option label. */ __( 'Receipt templates for printing orders', 'open-pdv-for-woocommerce' ),
 				)
 			);
 		}
 
-		if ( ! term_exists( 'report', 'wcpos_template_type' ) ) {
+		if ( ! term_exists( 'report', 'open_pdv_template_type' ) ) {
 			wp_insert_term(
 				'Report',
-				'wcpos_template_type',
+				'open_pdv_template_type',
 				array(
 					'slug'        => 'report',
-					'description' => __( 'Report templates for analytics', 'woocommerce-pos' ),
+					'description' => __( 'Report templates for analytics', 'open-pdv-for-woocommerce' ),
 				)
 			);
 		}
 
-		if ( ! term_exists( 'closure', 'wcpos_template_type' ) ) {
-			wp_insert_term( 'Closure', 'wcpos_template_type', array( 'slug' => 'closure' ) );
+		if ( ! term_exists( 'closure', 'open_pdv_template_type' ) ) {
+			wp_insert_term( 'Closure', 'open_pdv_template_type', array( 'slug' => 'closure' ) );
 		}
 
-		if ( ! term_exists( 'display', 'wcpos_template_type' ) ) {
+		if ( ! term_exists( 'display', 'open_pdv_template_type' ) ) {
 			wp_insert_term(
 				'Display',
-				'wcpos_template_type',
+				'open_pdv_template_type',
 				array(
 					'slug'        => 'display',
-					'description' => __( 'Customer-facing display templates', 'woocommerce-pos' ),
+					'description' => __( 'Customer-facing display templates', 'open-pdv-for-woocommerce' ),
 				)
 			);
 		}
@@ -1422,16 +1422,16 @@ class Templates {
 	 */
 	private static function default_template_categories(): array {
 		return array(
-			'receipt'        => /* translators: Receipt template post type or template option label. */ __( 'Receipt', 'woocommerce-pos' ),
-			'invoice'        => /* translators: Receipt template post type or template option label. */ __( 'Invoice', 'woocommerce-pos' ),
-			'gift-receipt'   => /* translators: Receipt template post type or template option label. */ __( 'Gift Receipt', 'woocommerce-pos' ),
-			'credit-note'    => /* translators: Receipt template post type or template option label. */ __( 'Credit Note', 'woocommerce-pos' ),
-			'purchase-order' => /* translators: Receipt template post type or template option label. */ __( 'Purchase Order', 'woocommerce-pos' ),
-			'kitchen-ticket' => /* translators: Receipt template post type or template option label. */ __( 'Kitchen Ticket', 'woocommerce-pos' ),
-			'bar-ticket'     => /* translators: Receipt template post type or template option label. */ __( 'Bar Ticket', 'woocommerce-pos' ),
-			'general'        => /* translators: Display template category label. */ __( 'General', 'woocommerce-pos' ),
-			'seasonal'       => /* translators: Display template category label. */ __( 'Seasonal', 'woocommerce-pos' ),
-			'promotion'      => /* translators: Display template category label. */ __( 'Promotion', 'woocommerce-pos' ),
+			'receipt'        => /* translators: Receipt template post type or template option label. */ __( 'Receipt', 'open-pdv-for-woocommerce' ),
+			'invoice'        => /* translators: Receipt template post type or template option label. */ __( 'Invoice', 'open-pdv-for-woocommerce' ),
+			'gift-receipt'   => /* translators: Receipt template post type or template option label. */ __( 'Gift Receipt', 'open-pdv-for-woocommerce' ),
+			'credit-note'    => /* translators: Receipt template post type or template option label. */ __( 'Credit Note', 'open-pdv-for-woocommerce' ),
+			'purchase-order' => /* translators: Receipt template post type or template option label. */ __( 'Purchase Order', 'open-pdv-for-woocommerce' ),
+			'kitchen-ticket' => /* translators: Receipt template post type or template option label. */ __( 'Kitchen Ticket', 'open-pdv-for-woocommerce' ),
+			'bar-ticket'     => /* translators: Receipt template post type or template option label. */ __( 'Bar Ticket', 'open-pdv-for-woocommerce' ),
+			'general'        => /* translators: Display template category label. */ __( 'General', 'open-pdv-for-woocommerce' ),
+			'seasonal'       => /* translators: Display template category label. */ __( 'Seasonal', 'open-pdv-for-woocommerce' ),
+			'promotion'      => /* translators: Display template category label. */ __( 'Promotion', 'open-pdv-for-woocommerce' ),
 		);
 	}
 
@@ -1442,8 +1442,8 @@ class Templates {
 	 */
 	private function register_default_template_categories(): void {
 		foreach ( self::default_template_categories() as $slug => $name ) {
-			if ( ! term_exists( $slug, 'wcpos_template_category' ) ) {
-				wp_insert_term( $name, 'wcpos_template_category', array( 'slug' => $slug ) );
+			if ( ! term_exists( $slug, 'open_pdv_template_category' ) ) {
+				wp_insert_term( $name, 'open_pdv_template_category', array( 'slug' => $slug ) );
 			}
 		}
 	}

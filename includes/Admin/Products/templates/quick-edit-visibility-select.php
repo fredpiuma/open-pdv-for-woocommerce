@@ -2,7 +2,7 @@
 /**
  * Admin View: Quick Edit Product.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="inline-edit-col">
 		<div class="inline-edit-group">
 			<label class="inline-edit-status alignleft">
-				<span class="title"><?php /* translators: Product POS visibility or barcode label in WooCommerce admin. */ esc_html_e( 'POS visibility', 'woocommerce-pos' ); ?></span>
+				<span class="title"><?php /* translators: Product POS visibility or barcode label in WooCommerce admin. */ esc_html_e( 'POS visibility', 'open-pdv-for-woocommerce' ); ?></span>
 				<select name="_pos_visibility">
 					<?php
 					// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template variables.
@@ -57,7 +57,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 					// get the data
 					let val = '';
-					let elem = document.getElementById('woocommerce_pos_inline_' + post_id);
+					let elem = document.getElementById('open_pdv_inline_' + post_id);
 					if (elem) {
 						val = elem.dataset.visibility;
 					}

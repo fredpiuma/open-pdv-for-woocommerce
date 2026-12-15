@@ -18,11 +18,11 @@ export interface NoticeProps {
 }
 
 const statusClasses: Record<NoticeStatus, string> = {
-	info: 'wcpos:bg-blue-50 wcpos:border-blue-200 wcpos:text-blue-800 wcpos:border-l-blue-500',
+	info: 'openpdv:bg-blue-50 openpdv:border-blue-200 openpdv:text-blue-800 openpdv:border-l-blue-500',
 	warning:
-		'wcpos:bg-yellow-50 wcpos:border-yellow-200 wcpos:text-yellow-800 wcpos:border-l-yellow-500',
-	error: 'wcpos:bg-red-50 wcpos:border-red-200 wcpos:text-red-800 wcpos:border-l-red-500',
-	success: 'wcpos:bg-green-50 wcpos:border-green-200 wcpos:text-green-800 wcpos:border-l-green-500',
+		'openpdv:bg-yellow-50 openpdv:border-yellow-200 openpdv:text-yellow-800 openpdv:border-l-yellow-500',
+	error: 'openpdv:bg-red-50 openpdv:border-red-200 openpdv:text-red-800 openpdv:border-l-red-500',
+	success: 'openpdv:bg-green-50 openpdv:border-green-200 openpdv:text-green-800 openpdv:border-l-green-500',
 };
 
 function CloseIcon() {
@@ -31,7 +31,7 @@ function CloseIcon() {
 			xmlns="http://www.w3.org/2000/svg"
 			viewBox="0 0 20 20"
 			fill="currentColor"
-			className="wcpos:h-4 wcpos:w-4"
+			className="openpdv:h-4 openpdv:w-4"
 			aria-hidden="true"
 		>
 			<path
@@ -54,18 +54,18 @@ export function Notice({
 	return (
 		<div
 			className={classNames(
-				'wcpos:flex wcpos:items-start wcpos:gap-2 wcpos:rounded-md wcpos:border wcpos:border-l-4 wcpos:px-3 wcpos:py-2.5 wcpos:text-sm',
+				'openpdv:flex openpdv:items-start openpdv:gap-2 openpdv:rounded-md openpdv:border openpdv:border-l-4 openpdv:px-3 openpdv:py-2.5 openpdv:text-sm',
 				statusClasses[status],
 				className
 			)}
 		>
-			<div className="wcpos:flex-1">{children}</div>
+			<div className="openpdv:flex-1">{children}</div>
 			{isDismissible && onRemove && (
 				<button
 					type="button"
 					aria-label={dismissLabel}
 					onClick={onRemove}
-					className="wcpos:shrink-0 wcpos:bg-transparent wcpos:border-0 wcpos:cursor-pointer wcpos:p-0.5 wcpos:rounded wcpos:hover:bg-black/5"
+					className="openpdv:shrink-0 openpdv:bg-transparent openpdv:border-0 openpdv:cursor-pointer openpdv:p-0.5 openpdv:rounded openpdv:hover:bg-black/5"
 				>
 					<CloseIcon />
 				</button>

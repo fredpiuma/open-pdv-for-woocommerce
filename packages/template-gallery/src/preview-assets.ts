@@ -50,9 +50,9 @@ const previewKeys = new Set([
 function getPreviewBaseUrl(): string | undefined {
 	return (
 		window as Window & {
-			wcpos?: { templateGallery?: { previewBaseUrl?: string } };
+			openpdv?: { templateGallery?: { previewBaseUrl?: string } };
 		}
-	).wcpos?.templateGallery?.previewBaseUrl;
+	).openpdv?.templateGallery?.previewBaseUrl;
 }
 
 export function getGalleryPreviewSrc(templateKey: string): string | undefined {

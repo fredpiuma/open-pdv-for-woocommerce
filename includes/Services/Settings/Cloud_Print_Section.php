@@ -2,15 +2,15 @@
 /**
  * Cloud Print Settings Section.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services\Settings;
+namespace OpenPDV\Services\Settings;
 
-use WCPOS\WooCommercePOS\Services\Cloud_Print_Registry;
-use WCPOS\WooCommercePOS\Services\Cloud_Print_Trigger_Service;
-use WCPOS\WooCommercePOS\Services\Print_Job_Service;
-use WCPOS\WooCommercePOS\Services\Provider;
+use OpenPDV\Services\Cloud_Print_Registry;
+use OpenPDV\Services\Cloud_Print_Trigger_Service;
+use OpenPDV\Services\Print_Job_Service;
+use OpenPDV\Services\Provider;
 use WP_Error;
 
 /**
@@ -23,7 +23,7 @@ use WP_Error;
  *
  * read()/write() are wholesale overrides: Abstract_Section's
  * migrate/compose/redact/sanitize template hooks, the
- * woocommerce_pos_cloud_print_settings filter, and the pre_save/saved hooks
+ * open_pdv_cloud_print_settings filter, and the pre_save/saved hooks
  * do NOT run for this section. Registry replacement is the supported
  * override mechanism.
  */
@@ -37,7 +37,7 @@ class Cloud_Print_Section extends Abstract_Section {
 	 */
 	const SECRET_FIELDS = array( 'poll_token_hash' );
 	/**
-	 * Section id. Option name: woocommerce_pos_settings_cloud_print.
+	 * Section id. Option name: open_pdv_settings_cloud_print.
 	 */
 	public function id(): string {
 		return 'cloud_print';
@@ -160,8 +160,8 @@ class Cloud_Print_Section extends Abstract_Section {
 
 			if ( isset( $seen_ids[ $id ] ) ) {
 				return new WP_Error(
-					'wcpos_cloud_print_duplicate_printer_id',
-					__( 'Duplicate printer id.', 'woocommerce-pos' ),
+					'open_pdv_cloud_print_duplicate_printer_id',
+					__( 'Duplicate printer id.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 400 )
 				);
 			}
@@ -281,12 +281,12 @@ class Cloud_Print_Section extends Abstract_Section {
 		// the stored option as the old default. Only 'star-line' survives as
 		// an explicit choice, for Line Mode-only models (TSP650II et al.).
 		// There is no admin toggle; sites that need a different fallback set
-		// it in code via the wcpos_cloud_printer_default_language filter.
+		// it in code via the open_pdv_cloud_printer_default_language filter.
 		$accepted = array( 'star-prnt', 'star-line' );
 		$language = $printer['language'] ?? '';
 		if ( ! \in_array( $language, $accepted, true ) ) {
-			$language = apply_filters( 'wcpos_cloud_printer_default_language', 'star-prnt', $printer );
-			$language = (string) apply_filters_deprecated( 'woocommerce_pos_cloud_printer_default_language', array( $language, $printer ), '2.0.0', 'wcpos_cloud_printer_default_language' );
+			$language = apply_filters( 'open_pdv_cloud_printer_default_language', 'star-prnt', $printer );
+			$language = (string) apply_filters_deprecated( 'open_pdv_cloud_printer_default_language', array( $language, $printer ), '2.0.0', 'open_pdv_cloud_printer_default_language' );
 			if ( ! \in_array( $language, $accepted, true ) ) {
 				$language = 'star-prnt';
 			}

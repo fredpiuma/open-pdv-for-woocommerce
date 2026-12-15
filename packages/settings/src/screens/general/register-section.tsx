@@ -3,7 +3,7 @@ import * as React from 'react';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import apiFetch from '@wordpress/api-fetch';
 
-import { MoneyInput, TimeInput, Toggle } from '@wcpos/ui';
+import { MoneyInput, TimeInput, Toggle } from '@open-pdv/ui';
 
 import { FormRow, FormSection } from '../../components/form';
 import { FormSkeleton } from '../../components/skeleton';
@@ -12,14 +12,14 @@ import { t, Trans } from '../../translations';
 
 import type { GeneralSettingsProps } from './index';
 
-// Product defaults: wcpos/roadmap#464 board, sections 6 and 7 (2026-10-21).
+// Product defaults: openpdv/roadmap#464 board, sections 6 and 7 (2026-10-21).
 const DEFAULT_VARIANCE_LIMIT = '5.00';
 const DEFAULT_CLOSE_TIME = '17:30';
 const DEFAULT_OPENING_FLOAT = '200.00';
-const sentence = 'wcpos:flex wcpos:flex-wrap wcpos:items-center wcpos:gap-2 wcpos:text-sm';
+const sentence = 'openpdv:flex openpdv:flex-wrap openpdv:items-center openpdv:gap-2 openpdv:text-sm';
 // The register stores the float with four decimals; the control shows the store's price decimals.
 const formatFloat = (value: string) =>
-	Number(value).toFixed(window.wcpos?.settings?.currencyDecimals ?? 2);
+	Number(value).toFixed(window.openpdv?.settings?.currencyDecimals ?? 2);
 
 export interface RegisterSectionProps {
 	data?: Partial<GeneralSettingsProps>;
@@ -57,7 +57,7 @@ function OpeningFloat({
 		<FormRow description={t('settings.opening_float_help')}>
 			<div className={sentence}>
 				<label htmlFor="opening-float">{t('settings.opening_float')}</label>
-				<div className="wcpos:w-32">
+				<div className="openpdv:w-32">
 					<MoneyInput
 						id="opening-float"
 						symbol={symbol}
@@ -86,7 +86,7 @@ function OpeningFloat({
 export function RegisterSection({ data, mutate }: RegisterSectionProps) {
 	const queryClient = useQueryClient();
 	const { setNotice } = useNotices();
-	const symbol = window.wcpos?.settings?.currencySymbol ?? '';
+	const symbol = window.openpdv?.settings?.currencySymbol ?? '';
 	const reportError = (error: Error) =>
 		setNotice({ type: 'error', message: error.message || t('settings.register_save_failed') });
 	const mutation = useMutation({
@@ -183,7 +183,7 @@ export function RegisterSection({ data, mutate }: RegisterSectionProps) {
 											components={{
 												label: <label htmlFor={key} />,
 												[slot]: (
-													<div className="wcpos:w-36">
+													<div className="openpdv:w-36">
 														{key === 'variance_threshold' ? (
 															<MoneyInput key={data[key]} {...input} symbol={symbol} />
 														) : (

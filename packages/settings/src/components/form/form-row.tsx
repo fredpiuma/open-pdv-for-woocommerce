@@ -1,1 +1,1 @@
-export { FormRow, type FormRowProps } from '@wcpos/ui';
+export { FormRow, type FormRowProps } from '@open-pdv/ui';

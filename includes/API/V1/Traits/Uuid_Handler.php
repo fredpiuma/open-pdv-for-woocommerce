@@ -2,15 +2,15 @@
 /**
  * Uuid_Handler.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1\Traits;
+namespace OpenPDV\API\V1\Traits;
 
 use WC_Abstract_Order;
 use WC_Data;
 use WC_Order_Item;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Sync\Pos_Uuid;
 use WP_User;
 
 /**
@@ -28,8 +28,8 @@ trait Uuid_Handler {
 	 */
 	private function maybe_add_post_uuid( WC_Data $object ): void {
 		$collides = $object instanceof WC_Abstract_Order
-			? array( 'WCPOS\\WooCommercePOS\\Sync\\Pos_Uuid', 'uuid_owned_by_other_order' )
-			: array( 'WCPOS\\WooCommercePOS\\Sync\\Pos_Uuid', 'uuid_owned_by_other' );
+			? array( 'OpenPDV\\Sync\\Pos_Uuid', 'uuid_owned_by_other_order' )
+			: array( 'OpenPDV\\Sync\\Pos_Uuid', 'uuid_owned_by_other' );
 
 		Pos_Uuid::ensure_uuid( $object, array( 'collides' => $collides ) );
 	}

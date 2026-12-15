@@ -2,16 +2,16 @@
 /**
  * The money commands an order has answered, for replay by command id.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Sync\Order_Serializer;
-use WCPOS\WooCommercePOS\Sync\Revision;
+use OpenPDV\Sync\Order_Serializer;
+use OpenPDV\Sync\Revision;
 use WP_Error;
 
 /**
@@ -103,7 +103,7 @@ final class Command_Log {
 			if ( 'record' === $command->kind() && null !== $stored['payment_id'] ) {
 				$data['payment'] = Ledger::to_answer( (array) $ledger->find( $order, $stored['payment_id'] ) );
 			}
-			return new WP_Error( 'wcpos_command_conflict', __( 'This command ID was already used with a different request.', 'woocommerce-pos' ), $data );
+			return new WP_Error( 'open_pdv_command_conflict', __( 'This command ID was already used with a different request.', 'open-pdv-for-woocommerce' ), $data );
 		}
 		if ( null !== $stored ) {
 			return self::replay( $order, $command, $stored, $work );
@@ -121,7 +121,7 @@ final class Command_Log {
 		$answer = $work( $command );
 		$fresh  = is_wp_error( $answer ) ? null : wc_get_order( $order->get_id() );
 		if ( $fresh instanceof WC_Order ) {
-			\WCPOS\WooCommercePOS\Services\Order_Meta_Store::reread_meta( $fresh ); // Entries are meta; the write re-reads the order.
+			\OpenPDV\Services\Order_Meta_Store::reread_meta( $fresh ); // Entries are meta; the write re-reads the order.
 			if ( $command->fp() !== ( self::find( $fresh, $ledger->read( $fresh ), $command->id() )['fp'] ?? null ) ) {
 				$data = $answer instanceof \WP_REST_Response ? $answer->get_data() : $answer;
 				$ledger->write( $fresh, static fn() => $data, Ledger::MODE_HOLD, $command );
@@ -159,7 +159,7 @@ final class Command_Log {
 			return;
 		}
 		if ( ! $order && null === $row ) {
-			throw new \LogicException( esc_html( sprintf( 'WCPOS %s command %s answered with no payment row to keep its entry.', $kind, $id ) ) );
+			throw new \LogicException( esc_html( sprintf( 'Open PDV %s command %s answered with no payment row to keep its entry.', $kind, $id ) ) );
 		}
 		$ref   = 'close' === $kind ? ( is_array( $answer ) ? ( $answer['completion']['id'] ?? null ) : null ) : $command->ref();
 		$entry = self::entry( $command->fp(), $kind, $ref ?? ( $held['ref'] ?? null ), 'submit' === $kind && is_array( $answer ) ? ( $answer['outcome'] ?? null ) : null );
@@ -251,7 +251,7 @@ final class Command_Log {
 		$minted   = $ledger->find( $order, $attempt );
 		$recorded = $minted && ( 'paid' !== $fate || 'recorded' === $entry['outcome'] );
 		if ( ! $recorded && in_array( $fate, array( 'cancelled', 'superseded' ), true ) ) {
-			return new WP_Error( 'wcpos_payment_conflict', __( 'This attempt was cancelled or superseded at the till.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+			return new WP_Error( 'wcpos_payment_conflict', __( 'This attempt was cancelled or superseded at the till.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 		}
 		return array(
 			'outcome' => $recorded ? 'recorded' : ( in_array( $fate, array( 'sent', 'settled', 'paid' ), true ) ? $fate : $entry['outcome'] ),
@@ -277,7 +277,7 @@ final class Command_Log {
 		}
 		return new WP_Error(
 			'wcpos_revision_stale',
-			__( 'The order changed since this command was built; read it again.', 'woocommerce-pos' ),
+			__( 'The order changed since this command was built; read it again.', 'open-pdv-for-woocommerce' ),
 			array(
 				'status'          => 409,
 				'currentRevision' => $facts['currentRevision'],

@@ -8,11 +8,11 @@
  * @license http://creativecommons.org/licenses/publicdomain/ Public Domain
  * @package Cpdf
  */
-namespace WCPOS\Vendor\Dompdf;
+namespace OpenPDV\Vendor\Dompdf;
 
-use WCPOS\Vendor\FontLib\Exception\FontNotFoundException;
-use WCPOS\Vendor\FontLib\Font;
-use WCPOS\Vendor\FontLib\BinaryStream;
+use OpenPDV\Vendor\FontLib\Exception\FontNotFoundException;
+use OpenPDV\Vendor\FontLib\Font;
+use OpenPDV\Vendor\FontLib\BinaryStream;
 class Cpdf
 {
     const PDF_VERSION = '1.7';
@@ -4835,7 +4835,7 @@ EOT;
             $error = 0;
             //DEBUG_IMG_TEMP
             //debugpng
-            if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+            if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                 print '[addImagePng ' . $file . ']';
             }
             \ob_start();
@@ -4846,7 +4846,7 @@ EOT;
                 $errormsg = 'trouble writing file from GD';
                 //DEBUG_IMG_TEMP
                 //debugpng
-                if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                     print 'trouble writing file from GD';
                 }
             }
@@ -5119,7 +5119,7 @@ EOT;
      */
     function addSvgFromFile($file, $x, $y, $w = 0, $h = 0)
     {
-        $doc = new \WCPOS\Vendor\Svg\Document();
+        $doc = new \OpenPDV\Vendor\Svg\Document();
         if (\property_exists($doc, 'allowExternalReferences')) {
             $doc->allowExternalReferences = \true;
         }
@@ -5127,7 +5127,7 @@ EOT;
         $dimensions = $doc->getDimensions();
         $this->save();
         $this->transform([$w / $dimensions["width"], 0, 0, $h / $dimensions["height"], $x, $y]);
-        $surface = new \WCPOS\Vendor\Svg\Surface\SurfaceCpdf($doc, $this);
+        $surface = new \OpenPDV\Vendor\Svg\Surface\SurfaceCpdf($doc, $this);
         $doc->render($surface);
         $this->restore();
     }
@@ -5160,7 +5160,7 @@ EOT;
                 $header = \chr(137) . \chr(80) . \chr(78) . \chr(71) . \chr(13) . \chr(10) . \chr(26) . \chr(10);
                 if (\mb_substr($data, 0, 8, '8bit') != $header) {
                     $error = 1;
-                    if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                    if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                         print '[addPngFromFile this file does not have a valid header ' . $file . ']';
                     }
                     $errormsg = 'this file does not have a valid header';
@@ -5192,7 +5192,7 @@ EOT;
                             if ($info['compressionMethod'] != 0) {
                                 $error = 1;
                                 //debugpng
-                                if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                                if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                                     print '[addPngFromFile unsupported compression method ' . $file . ']';
                                 }
                                 $errormsg = 'unsupported compression method';
@@ -5200,7 +5200,7 @@ EOT;
                             if ($info['filterMethod'] != 0) {
                                 $error = 1;
                                 //debugpng
-                                if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                                if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                                     print '[addPngFromFile unsupported filter method ' . $file . ']';
                                 }
                                 $errormsg = 'unsupported filter method';
@@ -5261,7 +5261,7 @@ EOT;
                                     break;
                                 //unsupported transparency type
                                 default:
-                                    if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                                    if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                                         print '[addPngFromFile unsupported transparency type ' . $file . ']';
                                     }
                                     break;
@@ -5276,7 +5276,7 @@ EOT;
                 if (!$haveHeader) {
                     $error = 1;
                     //debugpng
-                    if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                    if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                         print '[addPngFromFile information header is missing ' . $file . ']';
                     }
                     $errormsg = 'information header is missing';
@@ -5284,7 +5284,7 @@ EOT;
                 if (isset($info['interlaceMethod']) && $info['interlaceMethod']) {
                     $error = 1;
                     //debugpng
-                    if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                    if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                         print '[addPngFromFile no support for interlaced images in pdf ' . $file . ']';
                     }
                     $errormsg = 'There appears to be no support for interlaced images in pdf.';
@@ -5293,7 +5293,7 @@ EOT;
             if (!$error && $info['bitDepth'] > 8) {
                 $error = 1;
                 //debugpng
-                if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                     print '[addPngFromFile bit depth of 8 or less is supported ' . $file . ']';
                 }
                 $errormsg = 'only bit depth of 8 or less is supported';
@@ -5315,7 +5315,7 @@ EOT;
                     default:
                         $error = 1;
                         //debugpng
-                        if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                        if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                             print '[addPngFromFile alpha channel not supported: ' . $info['colorType'] . ' ' . $file . ']';
                         }
                         $errormsg = 'transparency alpha channel not supported, transparency only supported for palette images.';

@@ -2,10 +2,10 @@
 /**
  * Plain-data polling protocol boundary.
  *
- * @package WCPOS\WooCommercePOS\Interfaces
+ * @package OpenPDV\Interfaces
  */
 
-namespace WCPOS\WooCommercePOS\Interfaces;
+namespace OpenPDV\Interfaces;
 
 /**
  * Wire protocols describe requests and responses; the lifecycle owns job state.

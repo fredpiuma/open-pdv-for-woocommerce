@@ -6,14 +6,14 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 use WC_Abstract_Order;
-use WCPOS\WooCommercePOS\Services\Settings;
+use OpenPDV\Services\Settings;
 
 /**
  * Template_Router class.
@@ -27,26 +27,26 @@ class Template_Router {
 	/**
 	 * Checkout path slug for POS checkout endpoints.
 	 *
-	 * @note 'wcpos-checkout' slug is used instead of 'checkout' to avoid conflicts
+	 * @note 'open-pdv-checkout' slug is used instead of 'checkout' to avoid conflicts
 	 * with WC checkout, eg: x-frame-options: SAMEORIGIN
 	 */
-	public const CHECKOUT_PATH = 'wcpos-checkout';
+	public const CHECKOUT_PATH = 'open-pdv-checkout';
 
 	/**
-	 * Customer display host page path. Served by WCPOS Pro; Free links to it
+	 * Customer display host page path. Served by Open PDV Pro; Free links to it
 	 * from the templates gallery and editor.
 	 */
 	public const DISPLAY_PATH = 'wcpos-display';
 
 	/**
-	 * Rewrite regex of the retired /wcpos-login/ page.
+	 * Rewrite regex of the retired /open-pdv-login/ page.
 	 *
 	 * Earlier versions registered this rule; sites still carry it in their cached
 	 * rewrite_rules option until WordPress regenerates them, and while it is cached
 	 * the path serves the front page instead of a 404. rewrite_rules() treats a
 	 * cache that still holds it as stale.
 	 */
-	private const RETIRED_LOGIN_REGEX = '^wcpos-login/?';
+	private const RETIRED_LOGIN_REGEX = '^open-pdv-login/?';
 
 	/**
 	 * POS frontend slug.
@@ -93,7 +93,7 @@ class Template_Router {
 	/**
 	 * Get the full URL for the POS authorization endpoint.
 	 *
-	 * Respects the force_ssl setting, like wcpos_url(), so the login URL works
+	 * Respects the force_ssl setting, like open_pdv_url(), so the login URL works
 	 * when the site home URL is http but the POS is served over https. The
 	 * trailing slash follows the site's permalink structure, via
 	 * user_trailingslashit().
@@ -127,7 +127,7 @@ class Template_Router {
 			$order_id = $wp->query_vars['order-pay'] ?? $wp->query_vars['order-received'];
 			if ( ! wc_get_order( absint( $order_id ) ) ) {
 				wp_die(
-					esc_html__( 'Sorry, this order is invalid and cannot be paid for.', 'woocommerce-pos' ),
+					esc_html__( 'Sorry, this order is invalid and cannot be paid for.', 'open-pdv-for-woocommerce' ),
 					'',
 					array( 'response' => 404 )
 				);
@@ -142,7 +142,7 @@ class Template_Router {
 	/**
 	 * Make sure cache contains POS rewrite rules.
 	 *
-	 * A cache that still routes the retired /wcpos-login/ page is also stale.
+	 * A cache that still routes the retired /open-pdv-login/ page is also stale.
 	 *
 	 * @param array|bool $rules Rewrite rules.
 	 *
@@ -200,7 +200,7 @@ class Template_Router {
 		global $wp;
 
 		// check is pos.
-		if ( ! wcpos_request() || ! isset( $wp->query_vars['order-pay'] ) ) {
+		if ( ! open_pdv_request() || ! isset( $wp->query_vars['order-pay'] ) ) {
 			return $order_received_url;
 		}
 
@@ -208,7 +208,7 @@ class Template_Router {
 			array(
 				'key' => $order->get_order_key(),
 			),
-			wcpos_checkout_url( 'order-received/' . $order->get_id() )
+			open_pdv_checkout_url( 'order-received/' . $order->get_id() )
 		);
 
 		return $redirect;
@@ -254,7 +254,7 @@ class Template_Router {
 			}
 		}
 
-		wp_die( /* translators: Error message displayed when a template cannot be found. */ esc_html__( 'Template not found.', 'woocommerce-pos' ) );
+		wp_die( /* translators: Error message displayed when a template cannot be found. */ esc_html__( 'Template not found.', 'open-pdv-for-woocommerce' ) );
 	}
 
 	/**
@@ -272,7 +272,7 @@ class Template_Router {
 			return;
 		}
 
-		wp_die( /* translators: Error message displayed when a template cannot be found. */ esc_html__( 'Template not found.', 'woocommerce-pos' ) );
+		wp_die( /* translators: Error message displayed when a template cannot be found. */ esc_html__( 'Template not found.', 'open-pdv-for-woocommerce' ) );
 	}
 
 	/**
@@ -304,10 +304,10 @@ class Template_Router {
 		 *
 		 * @param string $policy The CSP policy string. Default empty (no CSP set).
 		 *
-		 * @hook wcpos_content_security_policy
+		 * @hook open_pdv_content_security_policy
 		 */
-		$policy = apply_filters( 'wcpos_content_security_policy', '' );
-		$policy = apply_filters_deprecated( 'woocommerce_pos_content_security_policy', array( $policy ), '2.0.0', 'wcpos_content_security_policy' );
+		$policy = apply_filters( 'open_pdv_content_security_policy', '' );
+		$policy = apply_filters_deprecated( 'open_pdv_content_security_policy', array( $policy ), '2.0.0', 'open_pdv_content_security_policy' );
 
 		if ( ! empty( $policy ) ) {
 			header( 'Content-Security-Policy: ' . $policy );

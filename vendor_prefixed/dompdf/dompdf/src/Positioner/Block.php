@@ -5,9 +5,9 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Positioner;
+namespace OpenPDV\Vendor\Dompdf\Positioner;
 
-use WCPOS\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\AbstractFrameDecorator;
 /**
  * Positions block frames
  *

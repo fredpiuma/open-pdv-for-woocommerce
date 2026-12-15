@@ -2,12 +2,12 @@
 /**
  * Provides a PIX Payment Gateway.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Gateways;
+namespace OpenPDV\Gateways;
 
-use WCPOS\WooCommercePOS\Payments\Mapped_Manual_Gateway;
+use OpenPDV\Payments\Mapped_Manual_Gateway;
 
 /**
  * PIX taken at the till, reported under the store's mapped WooCommerce gateway.
@@ -17,6 +17,6 @@ class Pix extends Mapped_Manual_Gateway {
 	 * Constructor for the gateway.
 	 */
 	public function __construct() {
-		$this->setup_pos_gateway( 'pos_pix', /* translators: POS payment gateway label shown during checkout. */ __( 'PIX', 'woocommerce-pos' ) );
+		$this->setup_pos_gateway( 'pos_pix', /* translators: POS payment gateway label shown during checkout. */ __( 'PIX', 'open-pdv-for-woocommerce' ) );
 	}
 }

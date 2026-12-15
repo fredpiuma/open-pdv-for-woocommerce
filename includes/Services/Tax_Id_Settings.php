@@ -4,15 +4,15 @@
  *
  * Centralises the Tax-ID-related settings: per-type write-map overrides plus
  * the capture/display toggles surfaced in the admin SPA. Values come from
- * WCPOS settings (the top-level `tax_ids` section, allowing the existing
+ * Open PDV settings (the top-level `tax_ids` section, allowing the existing
  * settings service to handle persistence) and fall back to sensible defaults.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Services\Settings;
+use OpenPDV\Services\Settings;
 
 /**
  * Tax_Id_Settings class.

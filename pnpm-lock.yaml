@@ -17,15 +17,15 @@ importers:
 
   packages/eslint:
     dependencies:
+      '@open-pdv/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
       '@typescript-eslint/eslint-plugin':
         specifier: ^8.59.2
         version: 8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       '@typescript-eslint/parser':
         specifier: ^8.59.2
         version: 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
-      '@wcpos/tsconfig':
-        specifier: '*'
-        version: 1.7.0
       eslint:
         specifier: ^10.8.1
         version: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -120,18 +120,18 @@ importers:
       '@atlaskit/pragmatic-drag-and-drop-hitbox':
         specifier: ^3.0.0
         version: 3.0.0
+      '@open-pdv/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@open-pdv/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@tanstack/react-query':
         specifier: ^5.100.9
         version: 5.108.7(@types/react@18.3.29)(react@18.3.1)
       '@tanstack/react-router':
         specifier: ^1.169.2
         version: 1.171.0(@types/react@18.3.29)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@wcpos/i18n':
-        specifier: workspace:*
-        version: link:../i18n
-      '@wcpos/ui':
-        specifier: workspace:*
-        version: link:../ui
       '@wordpress/api-fetch':
         specifier: ^8
         version: 8.3.0
@@ -238,13 +238,13 @@ importers:
       '@codemirror/view':
         specifier: ^6.42.0
         version: 6.44.3
-      '@wcpos/i18n':
+      '@open-pdv/i18n':
         specifier: workspace:*
         version: link:../i18n
-      '@wcpos/thermal-utils':
+      '@open-pdv/thermal-utils':
         specifier: workspace:*
         version: link:../thermal-utils
-      '@wcpos/ui':
+      '@open-pdv/ui':
         specifier: workspace:*
         version: link:../ui
       '@wordpress/api-fetch':
@@ -302,6 +302,15 @@ importers:
       '@atlaskit/pragmatic-drag-and-drop-hitbox':
         specifier: ^3.0.0
         version: 3.0.0
+      '@open-pdv/i18n':
+        specifier: workspace:*
+        version: link:../i18n
+      '@open-pdv/thermal-utils':
+        specifier: workspace:*
+        version: link:../thermal-utils
+      '@open-pdv/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@tanstack/history':
         specifier: ^1.162.5
         version: 1.162.5
@@ -311,15 +320,6 @@ importers:
       '@tanstack/react-router':
         specifier: ^1.169.2
         version: 1.171.0(@types/react@18.3.29)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@wcpos/i18n':
-        specifier: workspace:*
-        version: link:../i18n
-      '@wcpos/thermal-utils':
-        specifier: workspace:*
-        version: link:../thermal-utils
-      '@wcpos/ui':
-        specifier: workspace:*
-        version: link:../ui
       '@wordpress/api-fetch':
         specifier: ^8
         version: 8.3.0
@@ -385,6 +385,8 @@ importers:
       vitest:
         specifier: ^5
         version: 5.1.2(@types/node@26.6.12)(jsdom@31.3.0)(vite@8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1))
+
+  packages/tsconfig: {}
 
   packages/ui:
     dependencies:
@@ -2815,9 +2817,6 @@ packages:
 
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
-
-  '@wcpos/tsconfig@1.7.0':
-    resolution: {integrity: sha512-Hecjh+1W0Gizc1TMu2SK+Cwag3/PlkaJXuzPCzJhfJ+pGeqymIIE6K85UVyNkkwud4sAXnxWUr98pJHiuHiVWA==}
 
   '@wolfy1339/lru-cache@11.0.2-patch.1':
     resolution: {integrity: sha512-BgYZfL2ADCXKOw2wJtkM3slhHotawWkgIRRxq4wEybnZQPjvAp71SPX35xepMykTw8gXlzWcWPTY31hlbnRsDA==}
@@ -8832,8 +8831,6 @@ snapshots:
       vite: 8.4.3(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
-
-  '@wcpos/tsconfig@1.7.0': {}
 
   '@wolfy1339/lru-cache@11.0.2-patch.1': {}
 

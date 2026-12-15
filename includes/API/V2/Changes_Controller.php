@@ -1,22 +1,22 @@
 <?php
 /**
- * WCPOS v2 graduated change-signal read surface.
+ * Open PDV v2 graduated change-signal read surface.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Sync\Api;
-use WCPOS\WooCommercePOS\Sync\Sync_Journal;
-use WCPOS\WooCommercePOS\Sync\Collections;
-use WCPOS\WooCommercePOS\Sync\Config_Fingerprint;
-use WCPOS\WooCommercePOS\Sync\Digest_Index;
-use WCPOS\WooCommercePOS\Sync\Endpoint_Permissions;
-use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
-use WCPOS\WooCommercePOS\Sync\Product_Serializer;
-use WCPOS\WooCommercePOS\Sync\Request_Int_Param;
+use OpenPDV\Logger;
+use OpenPDV\Sync\Api;
+use OpenPDV\Sync\Sync_Journal;
+use OpenPDV\Sync\Collections;
+use OpenPDV\Sync\Config_Fingerprint;
+use OpenPDV\Sync\Digest_Index;
+use OpenPDV\Sync\Endpoint_Permissions;
+use OpenPDV\Sync\Pos_Visibility;
+use OpenPDV\Sync\Product_Serializer;
+use OpenPDV\Sync\Request_Int_Param;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
@@ -264,7 +264,7 @@ final class Changes_Controller extends WP_REST_Controller {
 						// WRONG record type with this row's numeric id. Drop the
 						// row (the cursor still advances past it via the echoed
 						// checkpoint) and say so once per request.
-						Logger::log( \sprintf( 'WCPOS sync: dropped journal row with unknown object_type "%s" (sequence %s)', $object_type, $change['sequence'] ) );
+						Logger::log( \sprintf( 'Open PDV sync: dropped journal row with unknown object_type "%s" (sequence %s)', $object_type, $change['sequence'] ) );
 
 						continue;
 					}
@@ -684,8 +684,8 @@ final class Changes_Controller extends WP_REST_Controller {
 	 * phantom changes (measured live: 43/52 false positives per no-op sweep).
 	 */
 	private function canonicalize_for_revision( array $payload ): array {
-		$excluded = apply_filters( 'wcpos_sync_revision_excluded_fields', array( 'related_ids', '_links', 'links' ) );
-		$excluded = apply_filters_deprecated( 'woocommerce_pos_sync_revision_excluded_fields', array( $excluded ), '2.0.0', 'wcpos_sync_revision_excluded_fields' );
+		$excluded = apply_filters( 'open_pdv_sync_revision_excluded_fields', array( 'related_ids', '_links', 'links' ) );
+		$excluded = apply_filters_deprecated( 'open_pdv_sync_revision_excluded_fields', array( $excluded ), '2.0.0', 'open_pdv_sync_revision_excluded_fields' );
 		foreach ( (array) $excluded as $field ) {
 			unset( $payload[ $field ] );
 		}
@@ -757,8 +757,8 @@ final class Changes_Controller extends WP_REST_Controller {
 	 * Fail closed: an unsupported collection used to collapse to `products` here,
 	 * so `/changes/revision-hash?collection=coupons` served PRODUCT rows labelled
 	 * `coupons` — the "default → products" bug class the collection registry exists
-	 * to kill ({@see \WCPOS\WooCommercePOS\Sync\Collections}). The lane family now
-	 * answers 400 `woocommerce_pos_sync_unsupported_collection` before any query
+	 * to kill ({@see \OpenPDV\Sync\Collections}). The lane family now
+	 * answers 400 `open_pdv_sync_unsupported_collection` before any query
 	 * runs, the same shape the integrity lanes use.
 	 *
 	 * @param WP_REST_Request $request   The request.
@@ -776,10 +776,10 @@ final class Changes_Controller extends WP_REST_Controller {
 		}
 
 		return new WP_Error(
-			'woocommerce_pos_sync_unsupported_collection',
+			'open_pdv_sync_unsupported_collection',
 			\sprintf(
 				/* translators: 1: the requested collection, 2: the supported collections. */
-				__( 'Collection "%1$s" is not served by this route. Supported: %2$s.', 'woocommerce-pos' ),
+				__( 'Collection "%1$s" is not served by this route. Supported: %2$s.', 'open-pdv-for-woocommerce' ),
 				$collection,
 				implode( ', ', $supported )
 			),

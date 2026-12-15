@@ -2,10 +2,10 @@
 /**
  * WPSEO.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Integrations;
+namespace OpenPDV\Integrations;
 
 /**
  * Yoast SEO Integration
@@ -30,7 +30,7 @@ class WPSEO {
 	public function remove_wpseo_rest_api_links( $wpseo_options ) {
 		$wpseo_options['remove_rest_api_links'] = false; // needed for WC API discovery.
 
-		if ( wcpos_request() ) {
+		if ( open_pdv_request() ) {
 			$wpseo_options['remove_rest_api_links'] = true;
 			$wpseo_options['enable_headless_rest_endpoints'] = false;
 			return $wpseo_options;

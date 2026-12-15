@@ -4,7 +4,7 @@
  * - update license options.
  *
  * @version   0.4
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
 if ( ! \defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! \defined( 'ABSPATH' ) ) {
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Update script with file-scoped variables.
 // phpcs:disable WordPress.WP.GlobalVariablesOverride.Prohibited -- Using $role as loop variable, not overriding WP global.
 $roles = array( 'administrator', 'shop_manager' );
-$caps  = array( 'manage_woocommerce_pos', 'access_woocommerce_pos' );
+$caps  = array( 'manage_woocommerce_pos', 'access_open_pdv' );
 foreach ( $roles as $slug ) {
 	$role = get_role( $slug );
 	if ( $role ) {

@@ -4,22 +4,22 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WooCommercePOS\Templates
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV\Templates
  */
 
-namespace WCPOS\WooCommercePOS\Templates;
+namespace OpenPDV\Templates;
 
 use Exception;
 use WC_Order;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Orders;
-use WCPOS\WooCommercePOS\Payments\Contract\Attempts;
-use WCPOS\WooCommercePOS\Payments\Contract\Declared_Fields;
-use WCPOS\WooCommercePOS\Payments\Contract\Descriptor_Builder;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger_Draft;
-use WCPOS\WooCommercePOS\Payments\Gateway_Contract;
+use OpenPDV\Logger;
+use OpenPDV\Orders;
+use OpenPDV\Payments\Contract\Attempts;
+use OpenPDV\Payments\Contract\Declared_Fields;
+use OpenPDV\Payments\Contract\Descriptor_Builder;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Payments\Contract\Ledger_Draft;
+use OpenPDV\Payments\Gateway_Contract;
 use WP_REST_Request;
 
 /**
@@ -45,7 +45,7 @@ class Received {
 	}
 
 	/**
-	 * Fetch the order JSON via an internal REST request to the WCPOS endpoint.
+	 * Fetch the order JSON via an internal REST request to the Open PDV endpoint.
 	 *
 	 * @param int $order_id The order ID.
 	 *
@@ -53,9 +53,9 @@ class Received {
 	 */
 	public function get_order_json( int $order_id ) {
 		// Grant POS access for this internal request so it passes both the
-		// WC REST permission check and the POS access_woocommerce_pos gate.
+		// WC REST permission check and the POS access_open_pdv gate.
 		$grant_caps = function ( $allcaps ) {
-			$allcaps['access_woocommerce_pos'] = true;
+			$allcaps['access_open_pdv'] = true;
 			return $allcaps;
 		};
 		add_filter( 'user_has_cap', $grant_caps );
@@ -86,7 +86,7 @@ class Received {
 			$order = \wc_get_order( $this->order_id );
 
 			if ( ! $order ) {
-				wp_die( esc_html__( 'Sorry, this order is invalid.', 'woocommerce-pos' ) );
+				wp_die( esc_html__( 'Sorry, this order is invalid.', 'open-pdv-for-woocommerce' ) );
 			}
 
 			// Verify order key to prevent unauthenticated access.
@@ -94,9 +94,9 @@ class Received {
 			$provided_key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '';
 			if ( ! $provided_key || ! $order->key_is_valid( $provided_key ) ) {
 				wp_die(
-					esc_html__( 'Sorry, this order cannot be viewed. The order key is missing or invalid.', 'woocommerce-pos' ),
-					/* translators: Short WCPOS UI label; keep concise. */
-					esc_html__( 'Error', 'woocommerce-pos' ),
+					esc_html__( 'Sorry, this order cannot be viewed. The order key is missing or invalid.', 'open-pdv-for-woocommerce' ),
+					/* translators: Short Open PDV UI label; keep concise. */
+					esc_html__( 'Error', 'open-pdv-for-woocommerce' ),
 					array( 'response' => 403 )
 				);
 			}
@@ -118,7 +118,7 @@ class Received {
 			// the REST server, which constructs the API and, on the free plugin, installs
 			// the option filter that keeps POS gateways to cash and card. Reading before
 			// it would honour a stored BACS status the free plugin does not allow.
-			$settled_status = wcpos_is_pos_order( $order )
+			$settled_status = open_pdv_is_pos_order( $order )
 				? ( new Gateway_Contract() )->get_settled_order_status( $order->get_payment_method() )
 				: '';
 			$order_settled  = $order->is_paid() || ( '' !== $settled_status && $order->has_status( $settled_status ) );
@@ -131,7 +131,7 @@ class Received {
 			// A send-declaring Legacy gateway leaves the order unpaid and redirects here.
 			// Recheck eligibility under the lock before writing the awaiting-customer stamp
 			// (descriptor spec §3.2 / §4.2); reloads cannot double-stamp. Refresh the JSON even
-			// when another request stamped it, then post wcpos-payment-sent. The cashier is
+			// when another request stamped it, then post open-pdv-payment-sent. The cashier is
 			// the order's _pos_user; older apps ignore the action as before. An earlier attempt
 			// still in flight blocks the stamp, so the sweep keeps reconciling it.
 			$order_sent = false;
@@ -171,7 +171,7 @@ class Received {
 						Ledger::MODE_HOLD
 					);
 					if ( 'in_flight' === $outcome ) {
-						Logger::warning( sprintf( 'WCPOS left order #%d without an invoice-sent stamp: payment attempt %s is still in flight and the sweep reconciles it first.', $order->get_id(), $in_flight_id ) );
+						Logger::warning( sprintf( 'Open PDV left order #%d without an invoice-sent stamp: payment attempt %s is still in flight and the sweep reconciles it first.', $order->get_id(), $in_flight_id ) );
 					}
 					if ( in_array( $outcome, array( 'written', 'awaiting' ), true ) ) {
 						$order_json = $this->get_order_json( $order->get_id() );
@@ -182,7 +182,7 @@ class Received {
 				Logger::warning( sprintf( 'Received order %d could not record the Legacy send: %s', $order->get_id(), $e->getMessage() ) );
 			}
 
-			include wcpos_locate_template( 'received.php' );
+			include open_pdv_locate_template( 'received.php' );
 			exit;
 		} catch ( Exception $e ) {
 			\wc_print_notice( $e->getMessage(), 'error' );
@@ -204,7 +204,7 @@ class Received {
 	 * @param WC_Order $order The order.
 	 */
 	private function is_legacy_send( WC_Order $order ): bool {
-		if ( ! wcpos_is_pos_order( $order ) || ! self::awaits_payment( $order ) ) {
+		if ( ! open_pdv_is_pos_order( $order ) || ! self::awaits_payment( $order ) ) {
 			return false;
 		}
 		$gateway = Descriptor_Builder::instance()->gateway( $order->get_payment_method() );

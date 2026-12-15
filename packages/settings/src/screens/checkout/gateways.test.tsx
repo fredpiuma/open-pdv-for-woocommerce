@@ -42,7 +42,7 @@ describe('Gateways settings line', () => {
 		// Zero intrinsic width: the column keeps the width the name gives it; the note wraps in it.
 		const note = within(row('stripe_terminal')).getByText(/Its settings aren't finished\./);
 		expect(note.className.split(' ')).toEqual(
-			expect.arrayContaining(['wcpos:w-0', 'wcpos:min-w-full', 'wcpos:whitespace-normal'])
+			expect.arrayContaining(['openpdv:w-0', 'openpdv:min-w-full', 'openpdv:whitespace-normal'])
 		);
 	});
 
@@ -65,7 +65,7 @@ describe('Gateway ID cell', () => {
 
 		const cell = within(row(id)).getByText(id);
 		expect(cell).toHaveAttribute('title', id);
-		expect(cell.className).toContain('wcpos:max-w-44');
-		expect(cell.className).toContain('wcpos:truncate');
+		expect(cell.className).toContain('openpdv:max-w-44');
+		expect(cell.className).toContain('openpdv:truncate');
 	});
 });

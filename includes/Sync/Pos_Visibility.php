@@ -1,14 +1,14 @@
 <?php
 /**
- * WCPOS POS visibility authority.
+ * Open PDV POS visibility authority.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Services\Settings;
-use WCPOS\WooCommercePOS\Services\Settings\Abstract_Section;
+use OpenPDV\Services\Settings;
+use OpenPDV\Services\Settings\Abstract_Section;
 
 /**
  * POS visibility contract (ADR 0014 phase 3, WP-M5) — the SOLE authority for "which products and
@@ -19,11 +19,11 @@ use WCPOS\WooCommercePOS\Services\Settings\Abstract_Section;
  *
  * # Storage
  *
- * A SINGLE wp_option `woocommerce_pos_settings_visibility` holding ID LISTS — NOT the per-record
+ * A SINGLE wp_option `open_pdv_settings_visibility` holding ID LISTS — NOT the per-record
  * `_pos_visibility` postmeta that older versions used (that was removed to avoid spamming postmeta).
  * Shape:
  *
- *   woocommerce_pos_settings_visibility = array(
+ *   open_pdv_settings_visibility = array(
  *     'products'   => array( <scope> => array(
  *        'pos_only'    => array( 'ids' => array( 1, 2, 3 ) ),   // hidden from the WEB store
  *        'online_only' => array( 'ids' => array( 4, 5, 6 ) ),   // hidden from the POS  <-- what we filter on
@@ -42,9 +42,9 @@ use WCPOS\WooCommercePOS\Services\Settings\Abstract_Section;
  *
  * The option is NEVER read directly here. `Services\Settings` owns the Visibility section's
  * defaults-merge and migration, and applies the public extension filters
- * (`wcpos_product_visibility_settings`, `wcpos_variations_visibility_settings`,
- * `wcpos_online_only_product_visibility_settings`,
- * `wcpos_online_only_variations_visibility_settings`). Reading the raw option would bypass
+ * (`open_pdv_product_visibility_settings`, `open_pdv_variations_visibility_settings`,
+ * `open_pdv_online_only_product_visibility_settings`,
+ * `open_pdv_online_only_variations_visibility_settings`). Reading the raw option would bypass
  * all of it, so an extension that hides a product would be honoured on some lanes and ignored on
  * others. Routing every lane through this class routes every lane through those filters.
  *
@@ -58,11 +58,11 @@ use WCPOS\WooCommercePOS\Services\Settings\Abstract_Section;
  */
 final class Pos_Visibility {
 	/**
-	 * The single wp_option the POS app writes (db_prefix `woocommerce_pos_settings_` + `visibility`).
+	 * The single wp_option the POS app writes (db_prefix `open_pdv_settings_` + `visibility`).
 	 *
 	 * @var string
 	 */
-	public const OPTION = 'woocommerce_pos_settings_visibility';
+	public const OPTION = 'open_pdv_settings_visibility';
 
 	/**
 	 * Hidden-set type: products only.

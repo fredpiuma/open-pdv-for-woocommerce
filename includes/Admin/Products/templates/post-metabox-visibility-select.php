@@ -2,7 +2,7 @@
 /**
  * Admin View: Product Metabox.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
 if ( ! \defined( 'ABSPATH' ) ) {
@@ -12,7 +12,7 @@ if ( ! \defined( 'ABSPATH' ) ) {
 /**
  * Variables passed from Single_Product::post_submitbox_misc_actions().
  *
- * @var \WCPOS\WooCommercePOS\Admin\Products\Single_Product $this
+ * @var \OpenPDV\Admin\Products\Single_Product $this
  * @var string $selected
  * @var string $prior_catalog_label
  * @var string|null $forced_catalog_label
@@ -20,13 +20,13 @@ if ( ! \defined( 'ABSPATH' ) ) {
 ?>
 
 <div class="misc-pub-section" id="pos-visibility">
-	<?php /* translators: Product POS visibility or barcode label in WooCommerce admin. */ esc_html_e( 'POS visibility', 'woocommerce-pos' ); ?>:
+	<?php /* translators: Product POS visibility or barcode label in WooCommerce admin. */ esc_html_e( 'POS visibility', 'open-pdv-for-woocommerce' ); ?>:
 	<strong id="pos-visibility-display"><?php echo esc_html( $this->options[ $selected ] ); // @phpstan-ignore-line ?></strong>
 	<a href="#pos-visibility" id="pos-visibility-show" class="hide-if-no-js"
 	   style="display: inline;">
 	   <?php
 		// translators: Link text for editing product POS visibility in the WooCommerce product publish box.
-		esc_html_e( 'Edit', 'woocommerce-pos' );
+		esc_html_e( 'Edit', 'open-pdv-for-woocommerce' );
 		?>
   </a>
 
@@ -45,14 +45,14 @@ if ( ! \defined( 'ABSPATH' ) ) {
 			   class="hide-if-no-js button">
 			   <?php
 				// translators: Button text confirming product POS visibility changes in the WooCommerce product publish box.
-				esc_html_e( 'OK', 'woocommerce-pos' );
+				esc_html_e( 'OK', 'open-pdv-for-woocommerce' );
 				?>
 				</a>
 			<a href="#pos-visibility" id="pos-visibility-cancel"
 			   class="hide-if-no-js">
 			   <?php
 				// translators: Link text cancelling product POS visibility changes in the WooCommerce product publish box.
-				esc_html_e( 'Cancel', 'woocommerce-pos' );
+				esc_html_e( 'Cancel', 'open-pdv-for-woocommerce' );
 				?>
 	  </a>
 		</p>
@@ -61,17 +61,17 @@ if ( ! \defined( 'ABSPATH' ) ) {
 	<p id="pos-visibility-catalog-note" class="description" style="display:none" data-forced-label="<?php echo esc_attr( $forced_catalog_label ); ?>">
 		<?php
 		if ( wc_get_product_visibility_options()['hidden'] === $forced_catalog_label ) {
-			esc_html_e( 'POS Only products are never shown in the online catalog or search.', 'woocommerce-pos' );
+			esc_html_e( 'POS Only products are never shown in the online catalog or search.', 'open-pdv-for-woocommerce' );
 		} else {
 			/* translators: %s: a WooCommerce catalog visibility option, e.g. "Search results only". */
-			echo esc_html( sprintf( __( 'Catalog visibility is kept at “%s” while this product is POS Only.', 'woocommerce-pos' ), $forced_catalog_label ) );
+			echo esc_html( sprintf( __( 'Catalog visibility is kept at “%s” while this product is POS Only.', 'open-pdv-for-woocommerce' ), $forced_catalog_label ) );
 		}
 		?>
 	</p>
 	<p id="pos-visibility-catalog-restore-note" class="description" style="display:none" data-prior-label="<?php echo esc_attr( $prior_catalog_label ); ?>">
 		<?php
 		/* translators: %s: a WooCommerce catalog visibility option, e.g. "Shop and search results". */
-		echo esc_html( sprintf( __( 'Catalog visibility goes back to “%s” when you update. Change it afterwards if you want something else.', 'woocommerce-pos' ), $prior_catalog_label ) );
+		echo esc_html( sprintf( __( 'Catalog visibility goes back to “%s” when you update. Change it afterwards if you want something else.', 'open-pdv-for-woocommerce' ), $prior_catalog_label ) );
 		?>
 	</p>
 	<?php } ?>

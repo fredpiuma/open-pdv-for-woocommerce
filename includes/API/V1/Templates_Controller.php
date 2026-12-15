@@ -2,18 +2,18 @@
 /**
  * Templates_Controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 use Ramsey\Uuid\Uuid;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Receipt_Preview_Fixture_Loader;
-use WCPOS\WooCommercePOS\Services\Receipt_Data_Builder;
-use WCPOS\WooCommercePOS\Services\Receipt_Money_Formatter;
-use WCPOS\WooCommercePOS\Templates as TemplatesManager;
-use WCPOS\WooCommercePOS\Templates\Renderers\Logicless_Renderer;
+use OpenPDV\Logger;
+use OpenPDV\Services\Receipt_Preview_Fixture_Loader;
+use OpenPDV\Services\Receipt_Data_Builder;
+use OpenPDV\Services\Receipt_Money_Formatter;
+use OpenPDV\Templates as TemplatesManager;
+use OpenPDV\Templates\Renderers\Logicless_Renderer;
 use WP_Error;
 use WP_Query;
 use WP_REST_Controller;
@@ -21,7 +21,7 @@ use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
 
-use const WCPOS\WooCommercePOS\SHORT_NAME;
+use const OpenPDV\SHORT_NAME;
 
 /**
  * Class Templates REST API Controller.
@@ -53,7 +53,7 @@ class Templates_Controller extends WP_REST_Controller {
 	 *
 	 * @return array<string, string[]> Route classifications.
 	 */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array(
 			'protocol_exempt' => array( "/{$this->namespace}/{$this->rest_base}" ),
 		);
@@ -90,7 +90,7 @@ class Templates_Controller extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'get_item_permissions_check' ),
 				'args'                => array(
 					'type' => array(
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Template type.', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Template type.', 'open-pdv-for-woocommerce' ),
 						'type'        => 'string',
 						'default'     => 'receipt',
 						'enum'        => TemplatesManager::SUPPORTED_TYPES,
@@ -109,13 +109,13 @@ class Templates_Controller extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'get_items_permissions_check' ),
 				'args'                => array(
 					'type'     => array(
-						'description'       => __( 'Filter by template type.', 'woocommerce-pos' ),
+						'description'       => __( 'Filter by template type.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'string',
 						'sanitize_callback' => 'sanitize_text_field',
 						'validate_callback' => 'rest_validate_request_arg',
 					),
 					'category' => array(
-						'description'       => __( 'Filter by template category slug.', 'woocommerce-pos' ),
+						'description'       => __( 'Filter by template category slug.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'string',
 						'sanitize_callback' => 'sanitize_text_field',
 						'validate_callback' => 'rest_validate_request_arg',
@@ -134,7 +134,7 @@ class Templates_Controller extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'update_item_permissions_check' ),
 				'args'                => array(
 					'type'            => array(
-						'description'       => /* translators: REST API schema field label or error message. */ __( 'Template type for ordering.', 'woocommerce-pos' ),
+						'description'       => /* translators: REST API schema field label or error message. */ __( 'Template type for ordering.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'string',
 						'default'           => 'receipt',
 						'enum'              => TemplatesManager::SUPPORTED_TYPES,
@@ -142,13 +142,13 @@ class Templates_Controller extends WP_REST_Controller {
 						'validate_callback' => 'rest_validate_request_arg',
 					),
 					'active'          => array(
-						'description' => __( 'Enabled template ID to activate: a post ID or a virtual template key.', 'woocommerce-pos' ),
+						'description' => __( 'Enabled template ID to activate: a post ID or a virtual template key.', 'open-pdv-for-woocommerce' ),
 						'type'              => array( 'integer', 'string' ),
 						'sanitize_callback' => 'rest_sanitize_request_arg',
 						'validate_callback' => 'rest_validate_request_arg',
 					),
 					'update'          => array(
-						'description' => __( 'Array of templates to update.', 'woocommerce-pos' ),
+						'description' => __( 'Array of templates to update.', 'open-pdv-for-woocommerce' ),
 						'type'        => 'array',
 						'required'    => false,
 						'items'       => array(
@@ -171,19 +171,19 @@ class Templates_Controller extends WP_REST_Controller {
 						),
 					),
 					'order'           => array(
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Ordered array of all template IDs (int for database, string for virtual).', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Ordered array of all template IDs (int for database, string for virtual).', 'open-pdv-for-woocommerce' ),
 						'type'        => 'array',
 						'items'       => array(
 							'type' => array( 'integer', 'string' ),
 						),
 					),
 					'disable_virtual' => array(
-						'description' => __( 'Array of virtual template IDs to disable.', 'woocommerce-pos' ),
+						'description' => __( 'Array of virtual template IDs to disable.', 'open-pdv-for-woocommerce' ),
 						'type'        => 'array',
 						'items'       => array( 'type' => 'string' ),
 					),
 					'enable_virtual'  => array(
-						'description' => __( 'Array of virtual template IDs to enable.', 'woocommerce-pos' ),
+						'description' => __( 'Array of virtual template IDs to enable.', 'open-pdv-for-woocommerce' ),
 						'type'        => 'array',
 						'items'       => array( 'type' => 'string' ),
 					),
@@ -201,7 +201,7 @@ class Templates_Controller extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'update_item_permissions_check' ),
 				'args'                => array(
 					'gallery_key' => array(
-						'description'       => __( 'Gallery template key to install.', 'woocommerce-pos' ),
+						'description'       => __( 'Gallery template key to install.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'string',
 						'required'          => true,
 						'sanitize_callback' => 'sanitize_text_field',
@@ -221,12 +221,12 @@ class Templates_Controller extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'get_item_permissions_check' ),
 				'args'                => array(
 					'id'   => array(
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Unique identifier for the template (numeric for database, string for virtual).', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Unique identifier for the template (numeric for database, string for virtual).', 'open-pdv-for-woocommerce' ),
 						'type'        => 'string',
 						'required'    => true,
 					),
 					'type' => array(
-						'description'       => /* translators: REST API schema field label or error message. */ __( 'Template type.', 'woocommerce-pos' ),
+						'description'       => /* translators: REST API schema field label or error message. */ __( 'Template type.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'string',
 						'default'           => 'receipt',
 						'enum'              => TemplatesManager::SUPPORTED_TYPES,
@@ -273,7 +273,7 @@ class Templates_Controller extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'update_item_permissions_check' ),
 				'args'                => array(
 					'id' => array(
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Template ID to copy.', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Template ID to copy.', 'open-pdv-for-woocommerce' ),
 						'type'        => 'integer',
 						'required'    => true,
 					),
@@ -291,12 +291,12 @@ class Templates_Controller extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'preview_item_permissions_check' ),
 				'args'                => array(
 					'id'       => array(
-						'description' => /* translators: REST API schema field label or error message. */ __( 'Template ID to preview.', 'woocommerce-pos' ),
+						'description' => /* translators: REST API schema field label or error message. */ __( 'Template ID to preview.', 'open-pdv-for-woocommerce' ),
 						'type'        => 'string',
 						'required'    => true,
 					),
 					'type'     => array(
-						'description'       => /* translators: REST API schema field label or error message. */ __( 'Template type.', 'woocommerce-pos' ),
+						'description'       => /* translators: REST API schema field label or error message. */ __( 'Template type.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'string',
 						'default'           => 'receipt',
 						'enum'              => TemplatesManager::SUPPORTED_TYPES,
@@ -309,19 +309,19 @@ class Templates_Controller extends WP_REST_Controller {
 						'sanitize_callback' => 'sanitize_key',
 					),
 					'order_id'  => array(
-						'description' => __( 'Order ID or "latest" for most recent POS order. Omit for sample data.', 'woocommerce-pos' ),
+						'description' => __( 'Order ID or "latest" for most recent POS order. Omit for sample data.', 'open-pdv-for-woocommerce' ),
 						'type'        => array( 'integer', 'string' ),
 						'required'    => false,
 						'default'     => 0,
 					),
 					'store_id'  => array(
-						'description' => __( 'POS store ID for store-specific data.', 'woocommerce-pos' ),
+						'description' => __( 'POS store ID for store-specific data.', 'open-pdv-for-woocommerce' ),
 						'type'        => 'integer',
 						'required'    => false,
 						'default'     => 0,
 					),
 					'include_legacy_html' => array(
-						'description'       => __( 'Include temporary PHP-rendered HTML diagnostics for logicless previews.', 'woocommerce-pos' ),
+						'description'       => __( 'Include temporary PHP-rendered HTML diagnostics for logicless previews.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'boolean',
 						'required'          => false,
 						'default'           => false,
@@ -342,7 +342,7 @@ class Templates_Controller extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'update_item_permissions_check' ),
 				'args'                => array(
 					'id' => array(
-						'description'       => /* translators: REST API schema field label or error message. */ __( 'Template ID to delete.', 'woocommerce-pos' ),
+						'description'       => /* translators: REST API schema field label or error message. */ __( 'Template ID to delete.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'integer',
 						'required'          => true,
 						'validate_callback' => function ( $value ) {
@@ -375,7 +375,7 @@ class Templates_Controller extends WP_REST_Controller {
 		// Step 1: Resolve which template is active. Store-specific requests keep the
 		// POS runtime behavior of returning enabled templates only. The admin list
 		// only includes inactive templates for managers so POS/runtime callers with
-		// access_woocommerce_pos do not receive disabled or draft templates.
+		// access_open_pdv do not receive disabled or draft templates.
 		$is_manager = current_user_can( 'manage_woocommerce_pos' );
 		$enabled    = $store_id ? TemplatesManager::resolve_templates( (int) $store_id, $type ) : array();
 		// A store-scoped receipt list is active at its first enabled entry: the cashier picks
@@ -397,7 +397,7 @@ class Templates_Controller extends WP_REST_Controller {
 		// reorder or Pro activation would move Live without anyone choosing it. Receipts keep the
 		// fallback (the cashier picks among enabled receipts, there is no single live one).
 		if ( ! $store_id && 'display' === $type && $is_manager && null !== $active_template_id
-			&& null === get_option( 'wcpos_active_template_' . $type, null ) ) {
+			&& null === get_option( 'open_pdv_active_template_' . $type, null ) ) {
 			TemplatesManager::set_active_template_id( $active_template_id, $type );
 		}
 
@@ -446,14 +446,14 @@ class Templates_Controller extends WP_REST_Controller {
 			$tax_query = array();
 			if ( $type ) {
 				$tax_query[] = array(
-					'taxonomy' => 'wcpos_template_type',
+					'taxonomy' => 'open_pdv_template_type',
 					'field'    => 'slug',
 					'terms'    => $type,
 				);
 			}
 			if ( $category ) {
 				$tax_query[] = array(
-					'taxonomy' => 'wcpos_template_category',
+					'taxonomy' => 'open_pdv_template_category',
 					'field'    => 'slug',
 					'terms'    => $category,
 				);
@@ -514,9 +514,9 @@ class Templates_Controller extends WP_REST_Controller {
 
 		if ( ! $template ) {
 			return new WP_Error(
-				'wcpos_template_invalid_id',
+				'open_pdv_template_invalid_id',
 				/* translators: REST API schema field label or error message. */
-				__( 'Invalid template ID.', 'woocommerce-pos' ),
+				__( 'Invalid template ID.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -540,8 +540,8 @@ class Templates_Controller extends WP_REST_Controller {
 
 		if ( ! $template ) {
 			return new WP_Error(
-				'wcpos_no_active_template',
-				__( 'No active template found.', 'woocommerce-pos' ),
+				'open_pdv_no_active_template',
+				__( 'No active template found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -564,9 +564,9 @@ class Templates_Controller extends WP_REST_Controller {
 
 		if ( ! $post || 'wcpos_template' !== $post->post_type ) {
 			return new WP_Error(
-				'wcpos_template_invalid_id',
+				'open_pdv_template_invalid_id',
 				/* translators: REST API schema field label or error message. */
-				__( 'Invalid template ID.', 'woocommerce-pos' ),
+				__( 'Invalid template ID.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -604,9 +604,9 @@ class Templates_Controller extends WP_REST_Controller {
 		$template = TemplatesManager::get_template( $id );
 		if ( ! $template ) {
 			return new WP_Error(
-				'wcpos_template_not_found',
+				'open_pdv_template_not_found',
 				/* translators: REST API schema field label or error message. */
-				__( 'Template not found after update.', 'woocommerce-pos' ),
+				__( 'Template not found after update.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -636,8 +636,8 @@ class Templates_Controller extends WP_REST_Controller {
 			$active = $request->get_param( 'active' );
 			if ( ! \in_array( (string) $active, $this->projected_enabled_ids( $request, $type ), true ) ) {
 				return new WP_Error(
-					'wcpos_template_invalid_active',
-					__( 'The active template must be enabled for this template type.', 'woocommerce-pos' ),
+					'open_pdv_template_invalid_active',
+					__( 'The active template must be enabled for this template type.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 400 )
 				);
 			}
@@ -679,9 +679,9 @@ class Templates_Controller extends WP_REST_Controller {
 					$results[] = array(
 						'id'    => \is_array( $item ) ? ( $item['id'] ?? null ) : null,
 						'error' => array(
-							'code'    => 'wcpos_template_missing_id',
+							'code'    => 'open_pdv_template_missing_id',
 							/* translators: %d: batch item index. */
-							'message' => sprintf( __( 'Batch item %d must include a numeric id.', 'woocommerce-pos' ), $index + 1 ),
+							'message' => sprintf( __( 'Batch item %d must include a numeric id.', 'open-pdv-for-woocommerce' ), $index + 1 ),
 						),
 					);
 					continue;
@@ -806,9 +806,9 @@ class Templates_Controller extends WP_REST_Controller {
 
 		if ( ! $template ) {
 			return new WP_Error(
-				'wcpos_template_invalid_id',
+				'open_pdv_template_invalid_id',
 				/* translators: REST API schema field label or error message. */
-				__( 'Invalid template ID.', 'woocommerce-pos' ),
+				__( 'Invalid template ID.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -819,7 +819,7 @@ class Templates_Controller extends WP_REST_Controller {
 		$new_post_id = wp_insert_post(
 			array(
 				/* translators: %s: original template title */
-				'post_title'   => sprintf( __( 'Copy of %s', 'woocommerce-pos' ), $source_post->post_title ),
+				'post_title'   => sprintf( __( 'Copy of %s', 'open-pdv-for-woocommerce' ), $source_post->post_title ),
 				'post_content' => $source_post->post_content,
 				'post_status'  => 'draft',
 				'post_type'    => 'wcpos_template',
@@ -865,8 +865,8 @@ class Templates_Controller extends WP_REST_Controller {
 				wp_delete_post( $new_post_id, true );
 
 				return new WP_Error(
-					'wcpos_template_copy_failed',
-					__( 'Failed to save copied template content.', 'woocommerce-pos' ),
+					'open_pdv_template_copy_failed',
+					__( 'Failed to save copied template content.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 500 )
 				);
 			}
@@ -875,8 +875,8 @@ class Templates_Controller extends WP_REST_Controller {
 		$new_template = TemplatesManager::get_template( $new_post_id );
 		if ( ! $new_template ) {
 			return new WP_Error(
-				'wcpos_template_copy_failed',
-				__( 'Failed to retrieve copied template.', 'woocommerce-pos' ),
+				'open_pdv_template_copy_failed',
+				__( 'Failed to retrieve copied template.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -904,17 +904,17 @@ class Templates_Controller extends WP_REST_Controller {
 
 		if ( ! $template ) {
 			return new WP_Error(
-				'wcpos_template_invalid_id',
+				'open_pdv_template_invalid_id',
 				/* translators: REST API schema field label or error message. */
-				__( 'Invalid template ID.', 'woocommerce-pos' ),
+				__( 'Invalid template ID.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
 
 		if ( ! empty( $template['is_virtual'] ) ) {
 			return new WP_Error(
-				'wcpos_template_cannot_delete',
-				__( 'Built-in templates cannot be deleted.', 'woocommerce-pos' ),
+				'open_pdv_template_cannot_delete',
+				__( 'Built-in templates cannot be deleted.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -923,8 +923,8 @@ class Templates_Controller extends WP_REST_Controller {
 
 		if ( ! $deleted ) {
 			return new WP_Error(
-				'wcpos_template_delete_failed',
-				__( 'Failed to delete template.', 'woocommerce-pos' ),
+				'open_pdv_template_delete_failed',
+				__( 'Failed to delete template.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -957,8 +957,8 @@ class Templates_Controller extends WP_REST_Controller {
 		$template = TemplatesManager::get_template( $result );
 		if ( ! $template ) {
 			return new WP_Error(
-				'wcpos_template_install_failed',
-				__( 'Template was installed but could not be retrieved.', 'woocommerce-pos' ),
+				'open_pdv_template_install_failed',
+				__( 'Template was installed but could not be retrieved.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -989,9 +989,9 @@ class Templates_Controller extends WP_REST_Controller {
 
 		if ( ! $template ) {
 			return new WP_Error(
-				'wcpos_template_invalid_id',
+				'open_pdv_template_invalid_id',
 				/* translators: REST API schema field label or error message. */
-				__( 'Invalid template ID.', 'woocommerce-pos' ),
+				__( 'Invalid template ID.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -1008,7 +1008,7 @@ class Templates_Controller extends WP_REST_Controller {
 					'orderby'     => 'date',
 					'order'       => 'DESC',
 					'status'      => array( 'completed', 'processing', 'on-hold', 'pending' ),
-					'created_via' => 'woocommerce-pos',
+					'created_via' => 'open-pdv-for-woocommerce',
 				)
 			);
 			if ( ! empty( $latest ) ) {
@@ -1018,10 +1018,10 @@ class Templates_Controller extends WP_REST_Controller {
 		} elseif ( (int) $raw_order_id > 0 ) {
 			$order_id = (int) $raw_order_id;
 			$order    = wc_get_order( $order_id );
-			if ( ! $order || ! \wcpos_is_pos_order( $order ) ) {
+			if ( ! $order || ! \open_pdv_is_pos_order( $order ) ) {
 				return new WP_Error(
-					'wcpos_invalid_order',
-					__( 'Order not found or is not a POS order.', 'woocommerce-pos' ),
+					'open_pdv_invalid_order',
+					__( 'Order not found or is not a POS order.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 404 )
 				);
 			}
@@ -1030,12 +1030,12 @@ class Templates_Controller extends WP_REST_Controller {
 		$store_id          = (int) $request->get_param( 'store_id' );
 		$request_pos_store = null;
 		if ( $store_id > 0 ) {
-			$request_pos_store = wcpos_get_store( $store_id );
+			$request_pos_store = open_pdv_get_store( $store_id );
 			if ( ! \is_object( $request_pos_store ) ) {
 				return new WP_Error(
-					'wcpos_invalid_store',
+					'open_pdv_invalid_store',
 					/* translators: REST API schema field label or error message. */
-					__( 'Store not found.', 'woocommerce-pos' ),
+					__( 'Store not found.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 404 )
 				);
 			}
@@ -1046,7 +1046,7 @@ class Templates_Controller extends WP_REST_Controller {
 		} else {
 			$receipt_data = ( new Receipt_Preview_Fixture_Loader() )->for_template(
 				$template,
-				null === $request_pos_store ? wcpos_get_store() : $request_pos_store,
+				null === $request_pos_store ? open_pdv_get_store() : $request_pos_store,
 				$request->get_param( 'report' ) ?? 'sales'
 			);
 		}
@@ -1088,14 +1088,14 @@ class Templates_Controller extends WP_REST_Controller {
 			$order_key      = $order->get_order_key();
 			$preview_params = array(
 				'key'                    => $order_key,
-				'wcpos_preview_template' => $id,
+				'open_pdv_preview_template' => $id,
 			);
 			if ( $store_id > 0 ) {
 				$preview_params['store_id'] = $store_id;
 			}
 			$preview_url = add_query_arg(
 				$preview_params,
-				wcpos_checkout_url( 'wcpos-receipt/' . $order_id )
+				open_pdv_checkout_url( 'wcpos-receipt/' . $order_id )
 			);
 
 			return rest_ensure_response(
@@ -1121,7 +1121,7 @@ class Templates_Controller extends WP_REST_Controller {
 				$response['preview_html'] = $this->render_logicless_preview( $template, $formatted_data );
 			} catch ( \Mustache\Exception\SyntaxException $e ) {
 				$response['preview_html'] = '<div style="padding:40px;text-align:center;font-family:sans-serif;color:#c00;">'
-					. esc_html__( 'Mustache template syntax error. Check your template.', 'woocommerce-pos' )
+					. esc_html__( 'Mustache template syntax error. Check your template.', 'open-pdv-for-woocommerce' )
 					. '</div>';
 			}
 
@@ -1131,7 +1131,7 @@ class Templates_Controller extends WP_REST_Controller {
 		if ( 'closure' === ( $template['type'] ?? '' ) ) {
 			ob_start();
 			try {
-				( new \WCPOS\WooCommercePOS\Templates\Renderers\Legacy_Php_Renderer() )->render( $template, null, $formatted_data );
+				( new \OpenPDV\Templates\Renderers\Legacy_Php_Renderer() )->render( $template, null, $formatted_data );
 				return rest_ensure_response(
 					array(
 						'engine' => 'legacy-php',
@@ -1297,7 +1297,7 @@ class Templates_Controller extends WP_REST_Controller {
 	/**
 	 * Generate a deterministic UUID v5 for a virtual template.
 	 *
-	 * Uses the URL namespace with a wcpos-specific prefix so the same
+	 * Uses the URL namespace with a open-pdv-specific prefix so the same
 	 * template ID + type always produces the same UUID across installations.
 	 * Type is included because the same ID (e.g. 'plugin-core') can exist
 	 * across receipt, report, and display template types.
@@ -1309,7 +1309,7 @@ class Templates_Controller extends WP_REST_Controller {
 	 */
 	private function get_virtual_template_uuid( string $template_id, string $type ): string {
 		try {
-			return Uuid::uuid5( Uuid::NAMESPACE_URL, 'https://wcpos.com/template/' . $type . '/' . $template_id )->toString();
+			return Uuid::uuid5( Uuid::NAMESPACE_URL, 'https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/template/' . $type . '/' . $template_id )->toString();
 		} catch ( \Exception $e ) {
 			Logger::error( 'Virtual template UUID generation failed: ' . $e->getMessage() );
 			return '';
@@ -1363,21 +1363,21 @@ class Templates_Controller extends WP_REST_Controller {
 	public function get_collection_params() {
 		return array(
 			'page'           => array(
-				'description'       => __( 'Current page of the collection.', 'woocommerce-pos' ),
+				'description'       => __( 'Current page of the collection.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'integer',
 				'default'           => 1,
 				'sanitize_callback' => 'absint',
 				'validate_callback' => 'rest_validate_request_arg',
 			),
 			'per_page'       => array(
-				'description'       => __( 'Maximum number of items to be returned in result set.', 'woocommerce-pos' ),
+				'description'       => __( 'Maximum number of items to be returned in result set.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'integer',
 				'default'           => -1,
 				'sanitize_callback' => array( $this, 'sanitize_per_page_param' ),
 				'validate_callback' => array( $this, 'validate_per_page_param' ),
 			),
 			'type'           => array(
-				'description'       => __( 'Filter by template type.', 'woocommerce-pos' ),
+				'description'       => __( 'Filter by template type.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'string',
 				'default'           => 'receipt',
 				'enum'              => TemplatesManager::SUPPORTED_TYPES,
@@ -1385,7 +1385,7 @@ class Templates_Controller extends WP_REST_Controller {
 				'validate_callback' => 'rest_validate_request_arg',
 			),
 			'context'        => array(
-				'description'       => __( 'Scope under which the request is made.', 'woocommerce-pos' ),
+				'description'       => __( 'Scope under which the request is made.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'string',
 				'default'           => 'view',
 				'enum'              => array( 'view', 'edit' ),
@@ -1393,25 +1393,25 @@ class Templates_Controller extends WP_REST_Controller {
 				'validate_callback' => 'rest_validate_request_arg',
 			),
 			'search'         => array(
-				'description'       => __( 'Search templates by title or description.', 'woocommerce-pos' ),
+				'description'       => __( 'Search templates by title or description.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'string',
 				'sanitize_callback' => 'sanitize_text_field',
 				'validate_callback' => 'rest_validate_request_arg',
 			),
 			'category'       => array(
-				'description'       => __( 'Filter by template category slug.', 'woocommerce-pos' ),
+				'description'       => __( 'Filter by template category slug.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'string',
 				'sanitize_callback' => 'sanitize_text_field',
 				'validate_callback' => 'rest_validate_request_arg',
 			),
 			'modified_after' => array(
-				'description'       => __( 'Limit to templates modified after this ISO 8601 date.', 'woocommerce-pos' ),
+				'description'       => __( 'Limit to templates modified after this ISO 8601 date.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'string',
 				'sanitize_callback' => 'sanitize_text_field',
 				'validate_callback' => 'rest_validate_request_arg',
 			),
 			'store_id'       => array(
-				'description'       => __( 'Limit results to templates resolved for a specific store.', 'woocommerce-pos' ),
+				'description'       => __( 'Limit results to templates resolved for a specific store.', 'open-pdv-for-woocommerce' ),
 				'type'              => 'integer',
 				'default'           => 0,
 				'sanitize_callback' => 'absint',
@@ -1446,7 +1446,7 @@ class Templates_Controller extends WP_REST_Controller {
 				),
 				'tax_query'      => array(
 					array(
-						'taxonomy' => 'wcpos_template_type',
+						'taxonomy' => 'open_pdv_template_type',
 						'field'    => 'slug',
 						'terms'    => $type,
 					),
@@ -1580,10 +1580,10 @@ class Templates_Controller extends WP_REST_Controller {
 	 * @return bool|WP_Error True if the request has access, WP_Error object otherwise.
 	 */
 	public function get_items_permissions_check( $request ) {
-		if ( ! current_user_can( 'access_woocommerce_pos' ) ) {
+		if ( ! current_user_can( 'access_open_pdv' ) ) {
 			return new WP_Error(
-				'wcpos_rest_cannot_view',
-				__( 'Sorry, you cannot list templates.', 'woocommerce-pos' ),
+				'open_pdv_rest_cannot_view',
+				__( 'Sorry, you cannot list templates.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}
@@ -1591,8 +1591,8 @@ class Templates_Controller extends WP_REST_Controller {
 		// The 'edit' context exposes full template content (including PHP); require manage capability.
 		if ( 'edit' === $request->get_param( 'context' ) && ! current_user_can( 'manage_woocommerce_pos' ) ) {
 			return new WP_Error(
-				'wcpos_rest_cannot_edit',
-				__( 'Sorry, you are not allowed to edit templates.', 'woocommerce-pos' ),
+				'open_pdv_rest_cannot_edit',
+				__( 'Sorry, you are not allowed to edit templates.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}
@@ -1608,10 +1608,10 @@ class Templates_Controller extends WP_REST_Controller {
 	 * @return bool|WP_Error True if the request has access, WP_Error object otherwise.
 	 */
 	public function get_item_permissions_check( $request ) {
-		if ( ! current_user_can( 'access_woocommerce_pos' ) ) {
+		if ( ! current_user_can( 'access_open_pdv' ) ) {
 			return new WP_Error(
-				'wcpos_rest_cannot_view',
-				__( 'Sorry, you cannot view this template.', 'woocommerce-pos' ),
+				'open_pdv_rest_cannot_view',
+				__( 'Sorry, you cannot view this template.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}
@@ -1619,8 +1619,8 @@ class Templates_Controller extends WP_REST_Controller {
 		// The 'edit' context exposes full template content (including PHP); require manage capability.
 		if ( 'edit' === $request->get_param( 'context' ) && ! current_user_can( 'manage_woocommerce_pos' ) ) {
 			return new WP_Error(
-				'wcpos_rest_cannot_edit',
-				__( 'Sorry, you are not allowed to edit this template.', 'woocommerce-pos' ),
+				'open_pdv_rest_cannot_edit',
+				__( 'Sorry, you are not allowed to edit this template.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}
@@ -1640,8 +1640,8 @@ class Templates_Controller extends WP_REST_Controller {
 	public function preview_item_permissions_check( $_request ) {
 		if ( ! current_user_can( 'manage_woocommerce_pos' ) ) {
 			return new WP_Error(
-				'wcpos_rest_cannot_view',
-				__( 'Sorry, you cannot preview this template.', 'woocommerce-pos' ),
+				'open_pdv_rest_cannot_view',
+				__( 'Sorry, you cannot preview this template.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}
@@ -1659,8 +1659,8 @@ class Templates_Controller extends WP_REST_Controller {
 	public function update_item_permissions_check( $request ) {
 		if ( ! current_user_can( 'manage_woocommerce_pos' ) ) {
 			return new WP_Error(
-				'wcpos_rest_cannot_update',
-				__( 'Sorry, you cannot update templates.', 'woocommerce-pos' ),
+				'open_pdv_rest_cannot_update',
+				__( 'Sorry, you cannot update templates.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}

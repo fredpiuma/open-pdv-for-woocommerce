@@ -1,4 +1,4 @@
-# WCPOS
+# Open PDV
 
 The WordPress plugin that gives a WooCommerce store a point of sale: one catalogue, one set of orders, two front doors (the web shop and the till). These are the terms the money model uses; ADR 0040 records the decisions behind them.
 

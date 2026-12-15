@@ -2,12 +2,12 @@
 /**
  * Legacy PHP receipt renderer.
  *
- * @package WCPOS\WooCommercePOS\Templates\Renderers
+ * @package OpenPDV\Templates\Renderers
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Renderers;
+namespace OpenPDV\Templates\Renderers;
 
-use WCPOS\WooCommercePOS\Interfaces\Receipt_Renderer_Interface;
+use OpenPDV\Interfaces\Receipt_Renderer_Interface;
 use WC_Abstract_Order;
 
 /**
@@ -36,7 +36,7 @@ class Legacy_Php_Renderer implements Receipt_Renderer_Interface {
 
 		$temp_file = $this->create_temp_template_file( $template['content'] );
 		if ( ! $temp_file ) {
-			throw new \RuntimeException( esc_html__( 'Failed to create temporary template file.', 'woocommerce-pos' ) );
+			throw new \RuntimeException( esc_html__( 'Failed to create temporary template file.', 'open-pdv-for-woocommerce' ) );
 		}
 
 		try {
@@ -55,7 +55,7 @@ class Legacy_Php_Renderer implements Receipt_Renderer_Interface {
 	 */
 	private function create_temp_template_file( string $content ) {
 		$upload_dir = wp_upload_dir();
-		$temp_dir   = trailingslashit( $upload_dir['basedir'] ) . 'wcpos-templates';
+		$temp_dir   = trailingslashit( $upload_dir['basedir'] ) . 'open-pdv-templates';
 
 		if ( ! file_exists( $temp_dir ) ) {
 			wp_mkdir_p( $temp_dir );

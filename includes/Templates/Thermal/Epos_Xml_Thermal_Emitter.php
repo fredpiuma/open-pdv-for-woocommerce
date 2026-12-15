@@ -7,7 +7,7 @@
  * namespace and escaping conventions as Epos_Xml_Output_Adapter.
  *
  * This is the template-driven counterpart to
- * `WCPOS\WooCommercePOS\Templates\Adapters\Epos_Xml_Output_Adapter`, which emits a
+ * `OpenPDV\Templates\Adapters\Epos_Xml_Output_Adapter`, which emits a
  * fixed, non-template layout from canonical receipt data.
  *
  * Deliberate deviations / limitations:
@@ -26,13 +26,13 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Thermal;
+namespace OpenPDV\Templates\Thermal;
 
-use WCPOS\WooCommercePOS\Templates\Barcode_Symbology;
+use OpenPDV\Templates\Barcode_Symbology;
 
 /**
  * Epos_Xml_Thermal_Emitter class.
@@ -168,7 +168,7 @@ class Epos_Xml_Thermal_Emitter {
 	 * @param string $connector Drawer connector.
 	 */
 	private function emit_pulse( string $connector ): void {
-		$connector = \WCPOS\WooCommercePOS\Services\Print_Job_Service::normalize_drawer_connector( $connector );
+		$connector = \OpenPDV\Services\Print_Job_Service::normalize_drawer_connector( $connector );
 		$drawer    = 'pin5' === $connector ? 'drawer_2' : 'drawer_1';
 		$this->buffer .= '<pulse drawer="' . $drawer . '" time="pulse_100"/>';
 	}

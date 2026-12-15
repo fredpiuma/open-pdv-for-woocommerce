@@ -11,15 +11,15 @@
  * included). The include-based Legacy_Php_Renderer must never receive thermal
  * content.
  *
- * @package WCPOS\WooCommercePOS\Templates\Renderers
+ * @package OpenPDV\Templates\Renderers
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Renderers;
+namespace OpenPDV\Templates\Renderers;
 
-use WCPOS\WooCommercePOS\Interfaces\Receipt_Renderer_Interface;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Templates\Thermal\Html_Thermal_Emitter;
-use WCPOS\WooCommercePOS\Templates\Thermal\Thermal_Renderer;
+use OpenPDV\Interfaces\Receipt_Renderer_Interface;
+use OpenPDV\Logger;
+use OpenPDV\Templates\Thermal\Html_Thermal_Emitter;
+use OpenPDV\Templates\Thermal\Thermal_Renderer;
 use WC_Abstract_Order;
 
 /**

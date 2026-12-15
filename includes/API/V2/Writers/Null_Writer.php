@@ -2,14 +2,14 @@
 /**
  * Pass-through collection writer.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Writers
+ * @package OpenPDV\API\V2\Writers
  */
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Lifecycle docblocks are intentionally concise.
 
-namespace WCPOS\WooCommercePOS\API\V2\Writers;
+namespace OpenPDV\API\V2\Writers;
 
-use WCPOS\WooCommercePOS\Interfaces\Collection_Writer_Interface;
+use OpenPDV\Interfaces\Collection_Writer_Interface;
 use WP_REST_Request;
 use WP_REST_Response;
 

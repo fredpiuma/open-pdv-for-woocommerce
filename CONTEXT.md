@@ -1,13 +1,13 @@
-# WCPOS Free Plugin
+# Open PDV Free Plugin
 
-Domain language for the `woocommerce-pos` WordPress plugin — the server-side foundation for WCPOS. Terms here are binding for code, docs, and reviews; architecture reviews and grilling sessions update this file as concepts crystallize.
+Domain language for the `open-pdv-for-woocommerce` WordPress plugin — the server-side foundation for Open PDV. Terms here are binding for code, docs, and reviews; architecture reviews and grilling sessions update this file as concepts crystallize.
 
 ## Language
 
 ### Settings
 
 **Settings**:
-User-configurable intent stored in `woocommerce_pos_settings_*` options and read through the Settings module. Distinct from Plugin State.
+User-configurable intent stored in `open_pdv_settings_*` options and read through the Settings module. Distinct from Plugin State.
 _Avoid_: options, config, preferences
 
 **Settings Section**:
@@ -26,7 +26,7 @@ _Avoid_: settings (for these), internal options
 ### Receipts
 
 **Receipt Data**:
-The JSON payload a receipt template renders from: `order`, `store`, `cashier`, `customer`, `lines`, `fees`, `shipping`, `discounts`, `totals`, `tax`, `tax_summary`, `payments`, `refunds`, `fiscal`, `presentation_hints`. Built by a source (a live WooCommerce order, or the sample the template editor and gallery use), filtered through `woocommerce_pos_receipt_data`, then rendered identically on the server and offline in the app. Logic-less by ADR 0039: templates branch on data the payload carries.
+The JSON payload a receipt template renders from: `order`, `store`, `cashier`, `customer`, `lines`, `fees`, `shipping`, `discounts`, `totals`, `tax`, `tax_summary`, `payments`, `refunds`, `fiscal`, `presentation_hints`. Built by a source (a live WooCommerce order, or the sample the template editor and gallery use), filtered through `open_pdv_receipt_data`, then rendered identically on the server and offline in the app. Logic-less by ADR 0039: templates branch on data the payload carries.
 _Avoid_: receipt JSON, receipt context, template data
 
 **Receipt Section**:
@@ -105,11 +105,11 @@ What each tender should hold at the end of a till session: the counted opening f
 _Avoid_: drawer total, balance, takings
 
 **Late**:
-A leg, refund or cash movement of a till session that the session's closure did not count. The closure records what it counted on the row itself: `closure_id` on each ledger leg (written only by `Ledger::stamp_closure()`; an order write can neither remove nor forge it), and `_wcpos_closure` on each refund (a cash refund has no ledger row). A movement is counted when it was written before the closure; the two serialize on the register. A late row never edits the closure. It produces a Correction that holds only the late rows. Late is a fact about the row, never a comparison of clocks.
+A leg, refund or cash movement of a till session that the session's closure did not count. The closure records what it counted on the row itself: `closure_id` on each ledger leg (written only by `Ledger::stamp_closure()`; an order write can neither remove nor forge it), and `_open_pdv_closure` on each refund (a cash refund has no ledger row). A movement is counted when it was written before the closure; the two serialize on the register. A late row never edits the closure. It produces a Correction that holds only the late rows. Late is a fact about the row, never a comparison of clocks.
 _Avoid_: post-close, after the cutoff (for lateness), orphan sale
 
 **Store reach**:
-The stores whose registers, till sessions, closures, fiscal records and reports one caller may read. The Store Reach module resolves it once per request from `woocommerce_pos_closures_list_args` applied to an EMPTY base. No `store_id` key means unrestricted. A well-formed list, even an empty one, restricts. Anything unreadable denies everything. A row with no store (NULL or 0) is outside a restricted reach unless the answer also carries `'unassigned' => true`; under Pro that is administrators only. A named record out of reach answers exactly as an absent one (404, never 403). A collection is narrowed in its SQL. This is not the Store scope, which is the store a till *claims* (`X-WCPOS-Store`), and not the Report Scope Gate, which is the tier boundary (a visible 403).
+The stores whose registers, till sessions, closures, fiscal records and reports one caller may read. The Store Reach module resolves it once per request from `open_pdv_closures_list_args` applied to an EMPTY base. No `store_id` key means unrestricted. A well-formed list, even an empty one, restricts. Anything unreadable denies everything. A row with no store (NULL or 0) is outside a restricted reach unless the answer also carries `'unassigned' => true`; under Pro that is administrators only. A named record out of reach answers exactly as an absent one (404, never 403). A collection is narrowed in its SQL. This is not the Store scope, which is the store a till *claims* (`X-WCPOS-Store`), and not the Report Scope Gate, which is the tier boundary (a visible 403).
 _Avoid_: store scope (for this), authorized-stores filter, store permission
 
 ### Payments

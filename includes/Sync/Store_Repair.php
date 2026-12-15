@@ -2,18 +2,18 @@
 /**
  * Sync store table repair.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Activator;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Activator;
+use OpenPDV\Logger;
 
 /**
  * Re-creates sync store tables that disappeared after the store was latched.
  *
- * Once wcpos_sync_schema_version is current, version_check() never re-runs the sync install,
+ * Once open_pdv_sync_schema_version is current, version_check() never re-runs the sync install,
  * so a table dropped later (a cleanup plugin, a partial restore) left every gated sync request
  * answering 503 for good. Only the missing tables' own installers run: re-creating the journal
  * starts a new epoch (every till resyncs once); the digest and mutations tables do not. The
@@ -21,7 +21,7 @@ use WCPOS\WooCommercePOS\Logger;
  */
 final class Store_Repair {
 	/** Transient marking a repair attempt, so a host whose CREATE keeps failing retries once per interval. */
-	public const ATTEMPT_TRANSIENT = 'wcpos_sync_store_repair_attempt';
+	public const ATTEMPT_TRANSIENT = 'open_pdv_sync_store_repair_attempt';
 
 	/** Seconds between attempts: one per 30 rejected polls per till; at most 96 a day on a failing host. */
 	public const INTERVAL = 900;

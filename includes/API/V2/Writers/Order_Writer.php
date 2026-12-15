@@ -2,36 +2,36 @@
 /**
  * Order collection writer.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Writers
+ * @package OpenPDV\API\V2\Writers
  */
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Lifecycle docblocks are intentionally concise.
 
-namespace WCPOS\WooCommercePOS\API\V2\Writers;
+namespace OpenPDV\API\V2\Writers;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Payments\Contract\Completion_History;
-use WCPOS\WooCommercePOS\Payments\Contract\Completion_Origin;
-use WCPOS\WooCommercePOS\Payments\Contract\Descriptor_Builder;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Payments\Contract\Money;
-use WCPOS\WooCommercePOS\Payments\Contract\Order_Lock;
-use WCPOS\WooCommercePOS\Payments\Contract\Sale_State;
-use WCPOS\WooCommercePOS\Services\Fiscal_Record_Writers;
-use WCPOS\WooCommercePOS\Services\Order_Notes;
-use WCPOS\WooCommercePOS\Services\Order_Write_Intent;
-use WCPOS\WooCommercePOS\Services\Pos_Order_Audit;
-use WCPOS\WooCommercePOS\Services\Quick_Discount;
-use WCPOS\WooCommercePOS\Services\Settings as SettingsService;
-use WCPOS\WooCommercePOS\Services\Stock_Validator;
-use WCPOS\WooCommercePOS\Sync\Meta_Entry;
-use WCPOS\WooCommercePOS\Sync\Meta_Normalizer;
-use WCPOS\WooCommercePOS\Sync\Order_Serializer;
-use WCPOS\WooCommercePOS\Sync\Order_Write_Payload;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Logger;
+use OpenPDV\Payments\Contract\Completion_History;
+use OpenPDV\Payments\Contract\Completion_Origin;
+use OpenPDV\Payments\Contract\Descriptor_Builder;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Payments\Contract\Money;
+use OpenPDV\Payments\Contract\Order_Lock;
+use OpenPDV\Payments\Contract\Sale_State;
+use OpenPDV\Services\Fiscal_Record_Writers;
+use OpenPDV\Services\Order_Notes;
+use OpenPDV\Services\Order_Write_Intent;
+use OpenPDV\Services\Pos_Order_Audit;
+use OpenPDV\Services\Quick_Discount;
+use OpenPDV\Services\Settings as SettingsService;
+use OpenPDV\Services\Stock_Validator;
+use OpenPDV\Sync\Meta_Entry;
+use OpenPDV\Sync\Meta_Normalizer;
+use OpenPDV\Sync\Order_Serializer;
+use OpenPDV\Sync\Order_Write_Payload;
+use OpenPDV\Sync\Pos_Uuid;
 use WP_Error;
 use WP_REST_Response;
-use const WCPOS\WooCommercePOS\VERSION;
+use const OpenPDV\VERSION;
 
 /** Owns order audit, tax, reassignment, hook, note, email, and stock behavior. */
 class Order_Writer extends Null_Writer {
@@ -83,7 +83,7 @@ class Order_Writer extends Null_Writer {
 		$meta_data = isset( $payload['meta_data'] ) && is_array( $payload['meta_data'] ) ? $payload['meta_data'] : array();
 		$till_meta = Pos_Order_Audit::till_meta_from_payload( $meta_data );
 		if ( isset( $till_meta['_wcpos_sale_time'] ) ) {
-			$till_meta['_wcpos_sale_received_gmt'] = gmdate( 'Y-m-d\TH:i:s\Z' );
+			$till_meta['_open_pdv_sale_received_gmt'] = gmdate( 'Y-m-d\TH:i:s\Z' );
 		}
 		$till_meta['_pos_user']         = (string) get_current_user_id();
 		$till_meta['_pos_user_created'] = $till_meta['_pos_user'];
@@ -136,7 +136,7 @@ class Order_Writer extends Null_Writer {
 	private function repairs_existing_order( int $id ): bool {
 		$order = wc_get_order( $id );
 		return $order instanceof \WC_Order
-			&& 'woocommerce-pos' === $order->get_created_via()
+			&& 'open-pdv-for-woocommerce' === $order->get_created_via()
 			&& get_current_user_id() > 0
 			&& (string) $order->get_meta( '_pos_user' ) === (string) get_current_user_id();
 	}
@@ -393,7 +393,7 @@ class Order_Writer extends Null_Writer {
 					foreach ( $context['fill_provenance'] as $key => $value ) {
 						$order->update_meta_data( $key, $value );
 					}
-					$order->update_meta_data( '_wcpos_sale_received_gmt', gmdate( 'Y-m-d\TH:i:s\Z' ) );
+					$order->update_meta_data( '_open_pdv_sale_received_gmt', gmdate( 'Y-m-d\TH:i:s\Z' ) );
 				} elseif ( ! empty( $context['fill_provenance'] ) ) {
 					// Paid since the pre-read: refused here, noted after the forward.
 					$this->late_provenance_refusals = array_keys( $context['fill_provenance'] );
@@ -403,8 +403,8 @@ class Order_Writer extends Null_Writer {
 		};
 		$created_via = static function ( $order ) {
 			$intent = Order_Write_Intent::current();
-			if ( $order instanceof \WC_Order && null !== $intent && $intent->is_subject( $order ) && 'woocommerce-pos' !== $order->get_created_via() ) {
-				$order->set_created_via( 'woocommerce-pos' );
+			if ( $order instanceof \WC_Order && null !== $intent && $intent->is_subject( $order ) && 'open-pdv-for-woocommerce' !== $order->get_created_via() ) {
+				$order->set_created_via( 'open-pdv-for-woocommerce' );
 			}
 		};
 		$qd = new Quick_Discount();
@@ -608,16 +608,16 @@ class Order_Writer extends Null_Writer {
 	 * @param string    $message    The helper's error.
 	 */
 	private static function stock_not_adjusted( \WC_Order $order, string $name, int $product_id, $delta, string $message ): void {
-		Logger::error( sprintf( 'WCPOS: stock not adjusted for %1$s (#%2$d) on order #%3$d: %4$s', $name, $product_id, $order->get_id(), $message ) );
+		Logger::error( sprintf( 'Open PDV: stock not adjusted for %1$s (#%2$d) on order #%3$d: %4$s', $name, $product_id, $order->get_id(), $message ) );
 		/* translators: 1: line name, 2: units. */
-		$order->add_order_note( sprintf( __( 'WCPOS: stock for %1$s could not be adjusted by %2$s; reconcile the product\'s stock manually.', 'woocommerce-pos' ), $name, $delta ), 0, true );
+		$order->add_order_note( sprintf( __( 'Open PDV: stock for %1$s could not be adjusted by %2$s; reconcile the product\'s stock manually.', 'open-pdv-for-woocommerce' ), $name, $delta ), 0, true );
 	}
 
 	/** Name and execute the permanent/trash stock restore/rollback protocol. */
 	private function forward_with_stock_restore_rollback( $request, int $id, bool $force, callable $dispatch, callable $can_delete ) {
 		$setting       = SettingsService::instance()->restore_stock_on_delete_enabled();
-		$restore_stock = apply_filters( 'wcpos_restore_stock_on_delete', $setting, $id );
-		$restore_stock = apply_filters_deprecated( 'woocommerce_pos_restore_stock_on_delete', array( $restore_stock, $id ), '2.0.0', 'wcpos_restore_stock_on_delete' );
+		$restore_stock = apply_filters( 'open_pdv_restore_stock_on_delete', $setting, $id );
+		$restore_stock = apply_filters_deprecated( 'open_pdv_restore_stock_on_delete', array( $restore_stock, $id ), '2.0.0', 'open_pdv_restore_stock_on_delete' );
 		$pre_restored  = false;
 		if ( $restore_stock && $force && $this->order_stock_reduced( $id ) && $can_delete( $id ) ) {
 			wc_maybe_increase_stock_levels( $id );
@@ -667,8 +667,8 @@ class Order_Writer extends Null_Writer {
 		}
 		$authorized = false;
 		if ( isset( $reassignment['_pos_store'] ) && is_scalar( $reassignment['_pos_store'] ) && '' !== (string) $reassignment['_pos_store'] ) {
-			$authorized = apply_filters( 'wcpos_order_store_reassignment_allowed', true, (string) $reassignment['_pos_store'], $id );
-			$authorized = (bool) apply_filters_deprecated( 'woocommerce_pos_order_store_reassignment_allowed', array( $authorized, (string) $reassignment['_pos_store'], $id ), '2.0.0', 'wcpos_order_store_reassignment_allowed' );
+			$authorized = apply_filters( 'open_pdv_order_store_reassignment_allowed', true, (string) $reassignment['_pos_store'], $id );
+			$authorized = (bool) apply_filters_deprecated( 'open_pdv_order_store_reassignment_allowed', array( $authorized, (string) $reassignment['_pos_store'], $id ), '2.0.0', 'open_pdv_order_store_reassignment_allowed' );
 		}
 		// Read from the raw payload: the forward has already dropped an empty billing email.
 		$clear_email = isset( $payload['billing'] ) && is_array( $payload['billing'] )
@@ -779,7 +779,7 @@ class Order_Writer extends Null_Writer {
 	/**
 	 * Refuse a push the order may not take, on the locked read (ADR 0040 rules 3, 4 and 6b).
 	 *
-	 * A currency change is refused once any money exists on the order (`wcpos_currency_locked`,
+	 * A currency change is refused once any money exists on the order (`open_pdv_currency_locked`,
 	 * rule 6b): there is no conversion protocol, and a 100 USD row must not cover a 100 EUR total.
 	 * A reopen (a non-editable order pushed into an editable status) or a cancel is refused
 	 * while money is in motion (`wcpos_money_in_motion`, rule 3); captured, failed and voided
@@ -796,7 +796,7 @@ class Order_Writer extends Null_Writer {
 	private function money_gate( \WC_Order $order, Sale_State $state, array $forward, bool $lines_changed ): ?WP_Error {
 		$currency = isset( $forward['currency'] ) && is_scalar( $forward['currency'] ) ? (string) $forward['currency'] : '';
 		if ( '' !== $currency && $currency !== $order->get_currency( 'edit' ) && $state->has_money() ) {
-			return new WP_Error( 'wcpos_currency_locked', 'The currency cannot change once a payment exists on this order.', array( 'status' => 422 ) );
+			return new WP_Error( 'open_pdv_currency_locked', 'The currency cannot change once a payment exists on this order.', array( 'status' => 422 ) );
 		}
 		$status  = (string) ( $forward['status'] ?? '' );
 		$reopens = $state->reopens( $status );
@@ -922,11 +922,11 @@ class Order_Writer extends Null_Writer {
 		$actor = get_current_user_id();
 		$changed_at = time();
 		if ( ! Fiscal_Record_Writers::instance()->record_sale_day_correction( $order, $actor, $from_gmt, $to_gmt, $reason, gmdate( 'Y-m-d H:i:s', $changed_at ) ) ) {
-			$order->add_order_note( __( 'POS sale day change was not applied because its change record could not be written. Try again.', 'woocommerce-pos' ), 0, true );
+			$order->add_order_note( __( 'POS sale day change was not applied because its change record could not be written. Try again.', 'open-pdv-for-woocommerce' ), 0, true );
 			return;
 		}
 		// A reused record (the retry of a request whose save failed) keeps its own change time; the order follows the record.
-		$record = ( new \WCPOS\WooCommercePOS\Services\Fiscal_Record_Store() )->list(
+		$record = ( new \OpenPDV\Services\Fiscal_Record_Store() )->list(
 			array(
 				'order_id' => $id,
 				'type' => 'sale_day_correction',
@@ -971,7 +971,7 @@ class Order_Writer extends Null_Writer {
 		$cashier_allowed = $new_user === $current_user;
 		if ( null !== $new_user && ! $cashier_allowed && current_user_can( 'reassign_woocommerce_pos_sales' ) ) {
 			$target_user = get_userdata( $new_user );
-			$cashier_allowed = $target_user && $target_user->has_cap( 'access_woocommerce_pos' );
+			$cashier_allowed = $target_user && $target_user->has_cap( 'access_open_pdv' );
 		}
 		$cashier_changed = null !== $new_user && $cashier_allowed && (string) $old_user !== (string) $new_user;
 		$store_changed = $context['store_authorized'] && (string) $old_store !== (string) $change['_pos_store'];
@@ -991,7 +991,7 @@ class Order_Writer extends Null_Writer {
 			}
 			$cashier_changed = false;
 			$store_changed = false;
-			$order->add_order_note( __( 'POS cashier or store change was not applied because its change record could not be written. Try again.', 'woocommerce-pos' ), 0, true );
+			$order->add_order_note( __( 'POS cashier or store change was not applied because its change record could not be written. Try again.', 'open-pdv-for-woocommerce' ), 0, true );
 		}
 		if ( $cashier_changed ) {
 			$order->update_meta_data( '_pos_user', (string) $new_user );
@@ -1033,11 +1033,11 @@ class Order_Writer extends Null_Writer {
 	private function stamp_order_audit( int $id, array $payload, bool $stamp_version ): void {
 		$meta = array( '_pos_user' => (string) get_current_user_id() );
 		if ( $stamp_version ) {
-			$meta['_woocommerce_pos_version'] = VERSION;
+			$meta['_open_pdv_version'] = VERSION;
 			$meta['_pos_user_created']         = $meta['_pos_user'];
 		}
 		$payload_meta = is_array( $payload['meta_data'] ?? null ) ? $payload['meta_data'] : array();
-		$this->store->persist_order_audit_meta( $id, array_merge( $meta, Pos_Order_Audit::till_meta_from_payload( $payload_meta ) ), 'woocommerce-pos' );
+		$this->store->persist_order_audit_meta( $id, array_merge( $meta, Pos_Order_Audit::till_meta_from_payload( $payload_meta ) ), 'open-pdv-for-woocommerce' );
 	}
 
 	/** Persist missing cash-tender metadata after update. */

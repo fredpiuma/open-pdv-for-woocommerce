@@ -10,30 +10,30 @@
  *
  * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
-namespace WCPOS\Vendor\chillerlan\QRCode;
+namespace OpenPDV\Vendor\chillerlan\QRCode;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\EccLevel;
-use WCPOS\Vendor\chillerlan\QRCode\Common\ECICharset;
-use WCPOS\Vendor\chillerlan\QRCode\Common\GDLuminanceSource;
-use WCPOS\Vendor\chillerlan\QRCode\Common\IMagickLuminanceSource;
-use WCPOS\Vendor\chillerlan\QRCode\Common\LuminanceSourceInterface;
-use WCPOS\Vendor\chillerlan\QRCode\Common\MaskPattern;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Mode;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Version;
-use WCPOS\Vendor\chillerlan\QRCode\Data\AlphaNum;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Byte;
-use WCPOS\Vendor\chillerlan\QRCode\Data\ECI;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Hanzi;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Kanji;
-use WCPOS\Vendor\chillerlan\QRCode\Data\Number;
-use WCPOS\Vendor\chillerlan\QRCode\Data\QRData;
-use WCPOS\Vendor\chillerlan\QRCode\Data\QRDataModeInterface;
-use WCPOS\Vendor\chillerlan\QRCode\Data\QRMatrix;
-use WCPOS\Vendor\chillerlan\QRCode\Decoder\Decoder;
-use WCPOS\Vendor\chillerlan\QRCode\Decoder\DecoderResult;
-use WCPOS\Vendor\chillerlan\QRCode\Output\QRCodeOutputException;
-use WCPOS\Vendor\chillerlan\QRCode\Output\QROutputInterface;
-use WCPOS\Vendor\chillerlan\Settings\SettingsContainerInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\EccLevel;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\ECICharset;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\GDLuminanceSource;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\IMagickLuminanceSource;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\LuminanceSourceInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\MaskPattern;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Mode;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Version;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\AlphaNum;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Byte;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\ECI;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Hanzi;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Kanji;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\Number;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\QRData;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\QRDataModeInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\QRMatrix;
+use OpenPDV\Vendor\chillerlan\QRCode\Decoder\Decoder;
+use OpenPDV\Vendor\chillerlan\QRCode\Decoder\DecoderResult;
+use OpenPDV\Vendor\chillerlan\QRCode\Output\QRCodeOutputException;
+use OpenPDV\Vendor\chillerlan\QRCode\Output\QROutputInterface;
+use OpenPDV\Vendor\chillerlan\Settings\SettingsContainerInterface;
 use function class_exists, class_implements, in_array, mb_convert_encoding, mb_internal_encoding;
 /**
  * Turns a text string into a Model 2 QR Code

@@ -51,8 +51,8 @@
         });
     }
 
-    var WCPOSLoader = { boot: boot };
-    if (typeof module !== 'undefined') module.exports = WCPOSLoader;
+    var OpenPDVLoader = { boot: boot };
+    if (typeof module !== 'undefined') module.exports = OpenPDVLoader;
     if (typeof window !== 'undefined' && typeof initialProps !== 'undefined' && typeof cdnBaseUrl !== 'undefined') {
         boot(cdnBaseUrl, initialProps.manifest);
     }

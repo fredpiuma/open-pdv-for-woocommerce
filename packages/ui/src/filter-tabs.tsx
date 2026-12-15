@@ -66,7 +66,7 @@ export function FilterTabs({ items, value, onChange, className, ...props }: Filt
 		<div
 			ref={containerRef}
 			className={classNames(
-				'wcpos:relative wcpos:inline-flex wcpos:items-center wcpos:gap-1 wcpos:rounded-full wcpos:bg-gray-100 wcpos:p-1',
+				'openpdv:relative openpdv:inline-flex openpdv:items-center openpdv:gap-1 openpdv:rounded-full openpdv:bg-gray-100 openpdv:p-1',
 				className
 			)}
 			{...props}
@@ -75,7 +75,7 @@ export function FilterTabs({ items, value, onChange, className, ...props }: Filt
 				<div
 					data-testid="filter-tabs-indicator"
 					aria-hidden="true"
-					className="wcpos:absolute wcpos:top-1 wcpos:bottom-1 wcpos:rounded-full wcpos:bg-wp-admin-theme-color wcpos:transition-all wcpos:duration-200 wcpos:ease-out"
+					className="openpdv:absolute openpdv:top-1 openpdv:bottom-1 openpdv:rounded-full openpdv:bg-wp-admin-theme-color openpdv:transition-all openpdv:duration-200 openpdv:ease-out"
 					// Offset by container's 4px (`p-1`) padding so the indicator aligns
 					// with the active tab's left edge.
 					style={{ transform: `translateX(${indicator.left - 4}px)`, width: indicator.width }}
@@ -92,9 +92,9 @@ export function FilterTabs({ items, value, onChange, className, ...props }: Filt
 						aria-pressed={isActive}
 						onClick={() => onChange(item.key)}
 						className={classNames(
-							'wcpos:relative wcpos:z-10 wcpos:px-3 wcpos:py-1 wcpos:rounded-full wcpos:text-sm wcpos:font-medium wcpos:transition-colors wcpos:bg-transparent wcpos:border-0',
-							item.disabled ? 'wcpos:cursor-not-allowed wcpos:opacity-50' : 'wcpos:cursor-pointer',
-							isActive ? 'wcpos:text-white' : 'wcpos:text-gray-600 wcpos:hover:text-gray-900'
+							'openpdv:relative openpdv:z-10 openpdv:px-3 openpdv:py-1 openpdv:rounded-full openpdv:text-sm openpdv:font-medium openpdv:transition-colors openpdv:bg-transparent openpdv:border-0',
+							item.disabled ? 'openpdv:cursor-not-allowed openpdv:opacity-50' : 'openpdv:cursor-pointer',
+							isActive ? 'openpdv:text-white' : 'openpdv:text-gray-600 openpdv:hover:text-gray-900'
 						)}
 					>
 						{item.label}

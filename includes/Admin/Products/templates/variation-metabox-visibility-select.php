@@ -2,7 +2,7 @@
 /**
  * Admin View: Variation Metabox.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
 if ( ! \defined( 'ABSPATH' ) ) {
@@ -14,7 +14,7 @@ if ( ! \defined( 'ABSPATH' ) ) {
  * Variation metabox visibility select template.
  *
  * @var \WP_Post $variation
- * @var \WCPOS\WooCommercePOS\Admin\Products\Single_Product $this
+ * @var \OpenPDV\Admin\Products\Single_Product $this
  * @var string $selected
  */
 ?>
@@ -22,13 +22,13 @@ if ( ! \defined( 'ABSPATH' ) ) {
 <div>
 	<p class="form-row form-row-full">
 		<label
-			for="variable_pos_visibility[<?php echo esc_attr( (string) $variation->ID ); ?>]"><?php /* translators: Product POS visibility label in WooCommerce admin. */ esc_html_e( 'POS visibility', 'woocommerce-pos' ); ?></label>
+			for="variable_pos_visibility[<?php echo esc_attr( (string) $variation->ID ); ?>]"><?php /* translators: Product POS visibility label in WooCommerce admin. */ esc_html_e( 'POS visibility', 'open-pdv-for-woocommerce' ); ?></label>
 		<select name="variable_pos_visibility[<?php echo esc_attr( (string) $variation->ID ); ?>]">
 			<?php
-			foreach ( $this->options as $wcpos_value => $wcpos_label ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables. @phpstan-ignore-line
-				$wcpos_select = $wcpos_value == $selected ? 'selected="selected"' : ''; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variable.
+			foreach ( $this->options as $open_pdv_value => $open_pdv_label ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variables. @phpstan-ignore-line
+				$open_pdv_select = $open_pdv_value == $selected ? 'selected="selected"' : ''; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template variable.
 				?>
-				<option value="<?php echo esc_attr( $wcpos_value ); ?>" <?php echo esc_attr( $wcpos_select ); ?>> <?php echo esc_html( $wcpos_label ); ?> </option>
+				<option value="<?php echo esc_attr( $open_pdv_value ); ?>" <?php echo esc_attr( $open_pdv_select ); ?>> <?php echo esc_html( $open_pdv_label ); ?> </option>
 			<?php } ?>
 		</select>
 	</p>

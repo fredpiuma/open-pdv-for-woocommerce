@@ -2,25 +2,25 @@
 /**
  * Settings.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
-use WCPOS\WooCommercePOS\Interfaces\Settings_Section_Interface;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Settings as SettingsService;
-use WCPOS\WooCommercePOS\Services\Settings\Payment_Gateways_Section;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Detector;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Settings;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Types;
+use OpenPDV\Interfaces\Settings_Section_Interface;
+use OpenPDV\Logger;
+use OpenPDV\Services\Settings as SettingsService;
+use OpenPDV\Services\Settings\Payment_Gateways_Section;
+use OpenPDV\Services\Tax_Id_Detector;
+use OpenPDV\Services\Tax_Id_Settings;
+use OpenPDV\Services\Tax_Id_Types;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
 
-use const WCPOS\WooCommercePOS\SHORT_NAME;
+use const OpenPDV\SHORT_NAME;
 
 /**
  * Class Settings REST API.
@@ -30,7 +30,7 @@ use const WCPOS\WooCommercePOS\SHORT_NAME;
  * /settings/{slug} whose args come from the section's endpoint_args(), whose
  * reads call read(), and whose writes call write( merge( read(), $patch ) ).
  * Registering a section through the
- * `wcpos_register_settings_sections` action is therefore all an
+ * `open_pdv_register_settings_sections` action is therefore all an
  * extension needs to do to gain an HTTP surface.
  */
 class Settings extends WP_REST_Controller {
@@ -40,7 +40,7 @@ class Settings extends WP_REST_Controller {
 	 *
 	 * Frozen legacy parity, not policy: POS clients need to read server-owned
 	 * Cloud Printer targets configured by a manager, so cloud_print reads only
-	 * require access_woocommerce_pos.
+	 * require access_open_pdv.
 	 *
 	 * @var array<string, string>
 	 */
@@ -104,7 +104,7 @@ class Settings extends WP_REST_Controller {
 	 *
 	 * @return array<string, string[]> Route classifications.
 	 */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array(
 			'protocol_exempt' => array( "/{$this->namespace}/{$this->rest_base}" ),
 		);
@@ -181,11 +181,11 @@ class Settings extends WP_REST_Controller {
 					 * @param array|null|WP_Error $readers     Readers, unavailable, or provider error.
 					 * @param string              $gateway_id Gateway id.
 					 * @param bool                $refresh    Request fresh discovery.
-					 * @hook wcpos_payment_gateway_readers
+					 * @hook open_pdv_payment_gateway_readers
 					 */
-					$readers = apply_filters( 'wcpos_payment_gateway_readers', null, $gateway_id, $refresh );
+					$readers = apply_filters( 'open_pdv_payment_gateway_readers', null, $gateway_id, $refresh );
 					if ( null === $readers ) {
-						return new WP_Error( 'wcpos_readers_unavailable', __( 'This payment method does not list terminals.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+						return new WP_Error( 'open_pdv_readers_unavailable', __( 'This payment method does not list terminals.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 					}
 					return is_wp_error( $readers ) ? $readers : new WP_REST_Response( array( 'readers' => $readers ), 200 );
 				},
@@ -367,7 +367,7 @@ class Settings extends WP_REST_Controller {
 	 * @return bool
 	 */
 	public function cloud_print_read_permission_check(): bool {
-		return current_user_can( 'access_woocommerce_pos' );
+		return current_user_can( 'access_open_pdv' );
 	}
 
 	/**
@@ -432,8 +432,8 @@ class Settings extends WP_REST_Controller {
 	 */
 	private function section_not_registered_error(): WP_Error {
 		return new WP_Error(
-			'woocommerce_pos_settings_error',
-			__( 'Settings section not registered.', 'woocommerce-pos' ),
+			'open_pdv_settings_error',
+			__( 'Settings section not registered.', 'open-pdv-for-woocommerce' ),
 			array( 'status' => 500 )
 		);
 	}

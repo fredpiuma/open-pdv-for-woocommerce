@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Parsing;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Parsing;
 
 /**
  * @internal since 8.7.0

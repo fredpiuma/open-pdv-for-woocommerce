@@ -1,4 +1,4 @@
-import { TextInput } from '@wcpos/ui';
+import { TextInput } from '@open-pdv/ui';
 
 import { t } from '../translations';
 
@@ -15,7 +15,7 @@ function SearchIcon() {
 			viewBox="0 0 14 14"
 			fill="none"
 			aria-hidden="true"
-			className="wcpos:text-gray-400"
+			className="openpdv:text-gray-400"
 		>
 			<circle cx="6" cy="6" r="4" stroke="currentColor" strokeWidth="1.4" />
 			<path d="M9 9 L12.5 12.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
@@ -33,8 +33,8 @@ function ClearIcon() {
 
 export function SearchField({ value, onChange }: SearchFieldProps) {
 	return (
-		<div className="wcpos:relative">
-			<span className="wcpos:absolute wcpos:left-2.5 wcpos:top-1/2 wcpos:-translate-y-1/2 wcpos:pointer-events-none">
+		<div className="openpdv:relative">
+			<span className="openpdv:absolute openpdv:left-2.5 openpdv:top-1/2 openpdv:-translate-y-1/2 openpdv:pointer-events-none">
 				<SearchIcon />
 			</span>
 			<TextInput
@@ -42,14 +42,14 @@ export function SearchField({ value, onChange }: SearchFieldProps) {
 				onChange={(e) => onChange(e.target.value)}
 				placeholder={t('editor.search_fields_placeholder')}
 				aria-label={t('editor.search_fields_label')}
-				className="wcpos:pl-8! wcpos:pr-8!"
+				className="openpdv:pl-8! openpdv:pr-8!"
 			/>
 			{value && (
 				<button
 					type="button"
 					onClick={() => onChange('')}
 					aria-label={t('editor.clear_search')}
-					className="wcpos:absolute wcpos:right-2 wcpos:top-1/2 wcpos:-translate-y-1/2 wcpos:p-0.5 wcpos:rounded wcpos:bg-transparent wcpos:border-0 wcpos:text-gray-400 wcpos:hover:text-gray-700 wcpos:hover:bg-gray-100 wcpos:cursor-pointer wcpos:inline-flex"
+					className="openpdv:absolute openpdv:right-2 openpdv:top-1/2 openpdv:-translate-y-1/2 openpdv:p-0.5 openpdv:rounded openpdv:bg-transparent openpdv:border-0 openpdv:text-gray-400 openpdv:hover:text-gray-700 openpdv:hover:bg-gray-100 openpdv:cursor-pointer openpdv:inline-flex"
 				>
 					<ClearIcon />
 				</button>

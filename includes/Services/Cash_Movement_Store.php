@@ -2,12 +2,12 @@
 /**
  * Cash movement storage.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /**
  * Append-only movements, except for the target's one-time void stamp.
@@ -95,7 +95,7 @@ final class Cash_Movement_Store {
 			}
 			$session = ( new Register_Session_Store() )->get( $fields['session_id'] );
 			if ( ! $session || ! $this->accepts( $session, $fields['created_at_gmt'] ) ) {
-				return new \WP_Error( 'wcpos_session_not_open', __( 'This movement was recorded after counting began.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+				return new \WP_Error( 'open_pdv_session_not_open', __( 'This movement was recorded after counting began.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 			}
 			$entry = self::entry( $fields + array( 'voids' => null ) );
 			if ( 'void' === $entry['type'] ) {
@@ -110,7 +110,7 @@ final class Cash_Movement_Store {
 							'user_id' => $fields['actor'],
 						)
 					);
-					return new \WP_Error( 'wcpos_movement_void_refused', __( 'The movement has already been voided or is unavailable.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+					return new \WP_Error( 'wcpos_movement_void_refused', __( 'The movement has already been voided or is unavailable.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 				}
 				// The stamp and the reversal are one array write, so neither lands without the other.
 				$entries[ $target ]['voided_by'] = $entry['id'];
@@ -220,7 +220,7 @@ final class Cash_Movement_Store {
 				'user_id' => $fields['actor'],
 			)
 		);
-		return new \WP_Error( 'wcpos_movement_id_reused', __( 'This movement id is already used by another session.', 'woocommerce-pos' ), array( 'status' => 409 ) );
+		return new \WP_Error( 'open_pdv_movement_id_reused', __( 'This movement id is already used by another session.', 'open-pdv-for-woocommerce' ), array( 'status' => 409 ) );
 	}
 
 	/** An idempotent replay returned the existing row: the success path, not a fault.

@@ -133,7 +133,7 @@ describe('DisplayPreview', () => {
 
 	it('shows the Pro notice and documentation link without iframe or controls', async () => {
 		await act(async () => root.render(<DisplayPreview {...props} isProActive={false} />));
-		expect(container.textContent).toContain('Display templates need WCPOS Pro to preview.');
+		expect(container.textContent).toContain('Display templates need Open PDV Pro to preview.');
 		expect(container.querySelector('a')).toBeNull();
 		expect(container.querySelector('iframe, select, button')).toBeNull();
 	});

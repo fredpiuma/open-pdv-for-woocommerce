@@ -2,10 +2,10 @@
 /**
  * Receipt money formatter.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Adds a `<key>_display` currency string beside every money field of a Receipt Data payload.

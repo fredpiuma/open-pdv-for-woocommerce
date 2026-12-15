@@ -5,18 +5,18 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf;
+namespace OpenPDV\Vendor\Dompdf;
 
 use DOMDocument;
 use DOMNode;
-use WCPOS\Vendor\Dompdf\Adapter\CPDF;
+use OpenPDV\Vendor\Dompdf\Adapter\CPDF;
 use DOMXPath;
-use WCPOS\Vendor\Dompdf\Frame\Factory;
-use WCPOS\Vendor\Dompdf\Frame\FrameTree;
-use WCPOS\Vendor\Dompdf\Image\Cache;
-use WCPOS\Vendor\Dompdf\Css\Stylesheet;
-use WCPOS\Vendor\Dompdf\Helpers;
-use WCPOS\Vendor\Masterminds\HTML5;
+use OpenPDV\Vendor\Dompdf\Frame\Factory;
+use OpenPDV\Vendor\Dompdf\Frame\FrameTree;
+use OpenPDV\Vendor\Dompdf\Image\Cache;
+use OpenPDV\Vendor\Dompdf\Css\Stylesheet;
+use OpenPDV\Vendor\Dompdf\Helpers;
+use OpenPDV\Vendor\Masterminds\HTML5;
 /**
  * Dompdf - PHP5 HTML to PDF renderer
  *
@@ -648,7 +648,7 @@ class Dompdf
         $canvasWidth = $this->canvas->get_width();
         $canvasHeight = $this->canvas->get_height();
         $size = $this->getPaperSize();
-        if (\WCPOS\Vendor\Dompdf\Helpers::lengthEqual($canvasWidth, $size[2]) === \false || \WCPOS\Vendor\Dompdf\Helpers::lengthEqual($canvasHeight, $size[3]) === \false) {
+        if (\OpenPDV\Vendor\Dompdf\Helpers::lengthEqual($canvasWidth, $size[2]) === \false || \OpenPDV\Vendor\Dompdf\Helpers::lengthEqual($canvasHeight, $size[3]) === \false) {
             $this->canvas = CanvasFactory::get_instance($this, $this->paperSize, $this->paperOrientation);
             $this->fontMetrics->setCanvas($this->canvas);
         }
@@ -865,7 +865,7 @@ class Dompdf
         $this->paperSize = $size;
         $this->paperOrientation = $orientation;
         $new_size = $this->getPaperSize();
-        if (\WCPOS\Vendor\Dompdf\Helpers::lengthEqual($current_size[2], $new_size[2]) === \false || \WCPOS\Vendor\Dompdf\Helpers::lengthEqual($current_size[3], $new_size[3]) === \false) {
+        if (\OpenPDV\Vendor\Dompdf\Helpers::lengthEqual($current_size[2], $new_size[2]) === \false || \OpenPDV\Vendor\Dompdf\Helpers::lengthEqual($current_size[3], $new_size[3]) === \false) {
             $this->canvas = CanvasFactory::get_instance($this, $this->paperSize, $this->paperOrientation);
         }
         return $this;

@@ -2,10 +2,10 @@
 /**
  * Session Context.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Immutable snapshot of the request state a login session is recorded against.

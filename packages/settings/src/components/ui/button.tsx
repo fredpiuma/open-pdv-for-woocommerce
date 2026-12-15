@@ -1,1 +1,1 @@
-export { Button, type ButtonProps, type ButtonVariant } from '@wcpos/ui';
+export { Button, type ButtonProps, type ButtonVariant } from '@open-pdv/ui';

@@ -32,7 +32,7 @@ function csvResponse() {
 		headers: {
 			get: (name: string) =>
 				name.toLowerCase() === 'content-disposition'
-					? 'attachment; filename="wcpos-closures-shop-2026-09-21.csv"'
+					? 'attachment; filename="open-pdv-closures-shop-2026-09-21.csv"'
 					: null,
 		},
 	};
@@ -83,7 +83,7 @@ describe('Export closures', () => {
 				credentials: 'same-origin',
 			});
 			// The server names the file; the client does not invent one.
-			expect(clicked[0].download).toBe('wcpos-closures-shop-2026-09-21.csv');
+			expect(clicked[0].download).toBe('open-pdv-closures-shop-2026-09-21.csv');
 			expect(screen.queryByRole('alert')).toBeNull();
 		}
 	);

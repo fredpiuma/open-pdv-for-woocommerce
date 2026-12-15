@@ -1,21 +1,21 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Sync\Api;
-use WCPOS\WooCommercePOS\Sync\Collections;
-use WCPOS\WooCommercePOS\Sync\Digest_Index;
-use WCPOS\WooCommercePOS\Sync\Digest_Support;
-use WCPOS\WooCommercePOS\Sync\Endpoint_Permissions;
-use WCPOS\WooCommercePOS\Sync\Integrity_Digest;
-use WCPOS\WooCommercePOS\Sync\Request_Int_Param;
-use WCPOS\WooCommercePOS\Sync\Store_Scope;
+use OpenPDV\Logger;
+use OpenPDV\Sync\Api;
+use OpenPDV\Sync\Collections;
+use OpenPDV\Sync\Digest_Index;
+use OpenPDV\Sync\Digest_Support;
+use OpenPDV\Sync\Endpoint_Permissions;
+use OpenPDV\Sync\Integrity_Digest;
+use OpenPDV\Sync\Request_Int_Param;
+use OpenPDV\Sync\Store_Scope;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
@@ -199,7 +199,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 		$supported = array_keys( Collections::with( 'digest' ) );
 		if ( ! \in_array( $collection, $supported, true ) ) {
 			return new WP_Error(
-				'woocommerce_pos_sync_unsupported_bucket_collection',
+				'open_pdv_sync_unsupported_bucket_collection',
 				\sprintf( 'integrity/bucket does not support the "%s" collection', $collection ),
 				array( 'status' => 400 )
 			);
@@ -270,7 +270,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 
 		if ( ! \in_array( $collection, array_keys( Collections::with( 'digest' ) ), true ) ) {
 			return new WP_Error(
-				'woocommerce_pos_sync_unsupported_scan_collection',
+				'open_pdv_sync_unsupported_scan_collection',
 				\sprintf( 'integrity/scan does not support the "%s" collection', $collection ),
 				array( 'status' => 400 )
 			);
@@ -279,7 +279,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 		if ( null !== $bucket_raw && '' !== $bucket_raw ) {
 			if ( null === ( Collections::row( $collection )['repair']['drill_down'] ?? null ) ) {
 				return new WP_Error(
-					'woocommerce_pos_sync_unsupported_scan_drill_down_collection',
+					'open_pdv_sync_unsupported_scan_drill_down_collection',
 					\sprintf( 'integrity/scan drill-down does not support the "%s" collection', $collection ),
 					array( 'status' => 400 )
 				);
@@ -357,15 +357,15 @@ final class Integrity_Controller extends WP_REST_Controller {
 		}
 
 		$filters   = array( 'status' => (string) $request->get_param( 'status' ) );
-		$ttl = apply_filters( 'wcpos_integrity_scan_cache_ttl', 120 );
-		$ttl = (int) apply_filters_deprecated( 'woocommerce_pos_integrity_scan_cache_ttl', array( $ttl ), '2.0.0', 'wcpos_integrity_scan_cache_ttl' );
+		$ttl = apply_filters( 'open_pdv_integrity_scan_cache_ttl', 120 );
+		$ttl = (int) apply_filters_deprecated( 'open_pdv_integrity_scan_cache_ttl', array( $ttl ), '2.0.0', 'open_pdv_integrity_scan_cache_ttl' );
 		$key_parts = array( $collection, $bucket_size, $filters, $window_start, $window_end );
 		// Two product scopes (say, two store languages) must never share a cached aggregate.
 		$scope = 'products' === $collection ? Digest_Index::product_scope_sql( 't.id' ) : '';
 		if ( '' !== $scope ) {
 			$key_parts[] = $scope;
 		}
-		$cache_key = 'wcpos_integrity_scan_' . md5( (string) wp_json_encode( $key_parts ) );
+		$cache_key = 'open_pdv_integrity_scan_' . md5( (string) wp_json_encode( $key_parts ) );
 		$cached    = 0 < $ttl ? get_transient( $cache_key ) : false;
 
 		// Both sides in one call: the stored hook-time aggregate and the current
@@ -434,7 +434,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 				// object_type to this id-space's own types, so this cannot
 				// happen live — but an unknown value must never masquerade as
 				// 'products' and mis-route a pull.
-				Logger::log( \sprintf( 'WCPOS sync: dropped drifted-id row with unknown object_type "%s" (id %d)', (string) ( $row['object_type'] ?? '' ), (int) $row['id'] ) );
+				Logger::log( \sprintf( 'Open PDV sync: dropped drifted-id row with unknown object_type "%s" (id %d)', (string) ( $row['object_type'] ?? '' ), (int) $row['id'] ) );
 
 				continue;
 			}
@@ -530,7 +530,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 		$store      = Store_Scope::resolve( $request );
 		$client     = '' !== $instance ? 'instance:' . $instance : 'user:' . get_current_user_id() . ':store:' . ( $store ?? 'default' );
 		// A client hash prefix makes the per-client cap countable without storing identities.
-		$prefix     = 'wcpos_drift_' . sha1( $client ) . '_';
+		$prefix     = 'open_pdv_drift_' . sha1( $client ) . '_';
 		$streak_key = $prefix . sha1( $client . ':' . $bucket_size . ':' . $bucket );
 
 		if ( 0 === $stale ) {
@@ -546,7 +546,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 		$now    = time();
 		// Reclaim only at capacity; admission checks the caps again inside its INSERT.
 		if ( null === $streak ) {
-			$all   = $wpdb->esc_like( 'wcpos_drift_' ) . '%';
+			$all   = $wpdb->esc_like( 'open_pdv_drift_' ) . '%';
 			$own   = $wpdb->esc_like( $prefix ) . '%';
 			$total = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s", $all ) );
 			$owned = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s", $own ) );
@@ -556,7 +556,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 			if ( (int) $total >= self::DRIFT_STREAK_MAX_BUCKETS || (int) $owned >= self::DRIFT_STREAK_MAX_CLIENT_BUCKETS ) {
 				$scope = (int) $total >= self::DRIFT_STREAK_MAX_BUCKETS ? $all : $own;
 				if ( false === $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s AND CAST(SUBSTRING_INDEX(option_value, '|', -1) AS UNSIGNED) < %d", $scope, $now - self::DRIFT_STREAK_TTL ) ) ) {
-					Logger::error( 'WCPOS sync: failed to reclaim expired integrity drift streaks.' );
+					Logger::error( 'Open PDV sync: failed to reclaim expired integrity drift streaks.' );
 					return;
 				}
 			}
@@ -567,7 +567,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 		}
 
 		if ( false === $result ) {
-			Logger::error( 'WCPOS sync: failed to increment integrity drift streak.' );
+			Logger::error( 'Open PDV sync: failed to increment integrity drift streak.' );
 			return;
 		}
 		if ( 0 === $result ) {
@@ -583,7 +583,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 
 		Logger::log(
 			\sprintf(
-				'WCPOS sync: bucket %d (size %d) reported %d stale stored digest(s) on %d consecutive drill-downs; scheduling an integrity digest rebuild.',
+				'Open PDV sync: bucket %d (size %d) reported %d stale stored digest(s) on %d consecutive drill-downs; scheduling an integrity digest rebuild.',
 				$bucket,
 				$bucket_size,
 				$stale,
@@ -601,8 +601,8 @@ final class Integrity_Controller extends WP_REST_Controller {
 	private function clear_drift_streaks(): void {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Clear the complete counter store in one statement.
-		if ( false === $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'wcpos_drift_' ) . '%' ) ) ) {
-			Logger::error( 'WCPOS sync: failed to clear integrity drift streaks.' );
+		if ( false === $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'open_pdv_drift_' ) . '%' ) ) ) {
+			Logger::error( 'Open PDV sync: failed to clear integrity drift streaks.' );
 		}
 	}
 
@@ -614,7 +614,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 			// Owner-token lease: a rebuild outliving the TTL must not delete a
 			// SUCCESSOR's lock in its finally (the callback captures the token
 			// at start and only releases a matching lease).
-			$token = uniqid( 'wcpos_rebuild_', true );
+			$token = uniqid( 'open_pdv_rebuild_', true );
 			set_transient( Integrity_Digest::REBUILD_LOCK, $token, Integrity_Digest::REBUILD_LOCK_TTL );
 			if ( wp_next_scheduled( Integrity_Digest::REBUILD_HOOK ) ) {
 				// An identical event is already queued (e.g. a concurrent scan
@@ -626,7 +626,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 				if ( get_transient( Integrity_Digest::REBUILD_LOCK ) === $token ) {
 					delete_transient( Integrity_Digest::REBUILD_LOCK );
 				}
-				Logger::error( 'WCPOS sync: failed to schedule integrity digest rebuild.' );
+				Logger::error( 'Open PDV sync: failed to schedule integrity digest rebuild.' );
 			}
 		}
 	}
@@ -645,11 +645,11 @@ final class Integrity_Controller extends WP_REST_Controller {
 	}
 
 	/**
-	 * The 500 for a read whose extension product scope (`wcpos_product_digest_scope_sql`) errored in SQL.
+	 * The 500 for a read whose extension product scope (`open_pdv_product_digest_scope_sql`) errored in SQL.
 	 * An error, never an empty 200, so the till does not prune what it cannot verify.
 	 */
 	private function scope_failed(): WP_Error {
-		return new WP_Error( 'woocommerce_pos_sync_digest_scope_failed', __( 'The product scope query failed.', 'woocommerce-pos' ), array( 'status' => 500 ) );
+		return new WP_Error( 'open_pdv_sync_digest_scope_failed', __( 'The product scope query failed.', 'open-pdv-for-woocommerce' ), array( 'status' => 500 ) );
 	}
 
 	/**
@@ -660,7 +660,7 @@ final class Integrity_Controller extends WP_REST_Controller {
 	 */
 	private function digest_unavailable( string $route, int $status ): WP_Error {
 		return new WP_Error(
-			'woocommerce_pos_sync_integrity_unavailable',
+			'open_pdv_sync_integrity_unavailable',
 			\sprintf( '%s is unavailable: the integrity digest is off on this database engine.', $route ),
 			array( 'status' => $status )
 		);

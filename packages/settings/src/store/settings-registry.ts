@@ -18,7 +18,7 @@ export const settingsRegistry = createStore<SettingsRegistryState>((set, get) =>
 	registerPage: (page: PageRegistration) => {
 		set((state) => {
 			if (state.pages.some((p) => p.id === page.id)) {
-				console.warn(`[wcpos] Page "${page.id}" is already registered.`);
+				console.warn(`[openpdv] Page "${page.id}" is already registered.`);
 				return state;
 			}
 			return { pages: [...state.pages, { priority: 10, ...page }] };
@@ -29,7 +29,7 @@ export const settingsRegistry = createStore<SettingsRegistryState>((set, get) =>
 		set((state) => {
 			const key = `${field.page}:${field.section || ''}:${field.id}`;
 			if (state.fields.some((f) => `${f.page}:${f.section || ''}:${f.id}` === key)) {
-				console.warn(`[wcpos] Field "${key}" is already registered.`);
+				console.warn(`[openpdv] Field "${key}" is already registered.`);
 				return state;
 			}
 			return { fields: [...state.fields, { priority: 10, ...field }] };
@@ -75,9 +75,9 @@ export const settingsRegistry = createStore<SettingsRegistryState>((set, get) =>
 
 // Expose globally for pro plugin
 if (typeof window !== 'undefined') {
-	(window as any).wcpos = (window as any).wcpos || {};
-	(window as any).wcpos.settings = {
-		...(window as any).wcpos.settings,
+	(window as any).openpdv = (window as any).openpdv || {};
+	(window as any).openpdv.settings = {
+		...(window as any).openpdv.settings,
 		registerPage: settingsRegistry.getState().registerPage,
 		registerField: settingsRegistry.getState().registerField,
 		modifyField: settingsRegistry.getState().modifyField,

@@ -5,12 +5,12 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\FrameReflower;
+namespace OpenPDV\Vendor\Dompdf\FrameReflower;
 
-use WCPOS\Vendor\Dompdf\FrameDecorator\Block as BlockFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameDecorator\Table as TableFrameDecorator;
-use WCPOS\Vendor\Dompdf\FrameDecorator\TableRow as TableRowFrameDecorator;
-use WCPOS\Vendor\Dompdf\Exception;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\Block as BlockFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\Table as TableFrameDecorator;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\TableRow as TableRowFrameDecorator;
+use OpenPDV\Vendor\Dompdf\Exception;
 /**
  * Reflows table rows
  *

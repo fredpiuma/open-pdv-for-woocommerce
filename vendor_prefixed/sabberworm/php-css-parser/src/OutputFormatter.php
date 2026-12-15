@@ -1,10 +1,10 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS;
+namespace OpenPDV\Vendor\Sabberworm\CSS;
 
-use WCPOS\Vendor\Sabberworm\CSS\Comment\Commentable;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\OutputException;
+use OpenPDV\Vendor\Sabberworm\CSS\Comment\Commentable;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\OutputException;
 /**
  * @internal since 8.8.0
  */

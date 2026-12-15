@@ -4,7 +4,7 @@ import { RouterProvider } from '@tanstack/react-router';
 import { createRoot } from 'react-dom/client';
 import { ErrorBoundary } from 'react-error-boundary';
 
-import { installAdminSkipLinks, SnackbarProvider } from '@wcpos/ui';
+import { installAdminSkipLinks, SnackbarProvider } from '@open-pdv/ui';
 
 import ErrorFallback from './components/error';
 import { NoticesProvider } from './hooks/use-notices';
@@ -28,7 +28,7 @@ function Root() {
 	);
 }
 
-const el = document.getElementById('woocommerce-pos-settings');
+const el = document.getElementById('open-pdv-for-woocommerce-settings');
 if (el) {
 	installAdminSkipLinks();
 	createRoot(el).render(<Root />);

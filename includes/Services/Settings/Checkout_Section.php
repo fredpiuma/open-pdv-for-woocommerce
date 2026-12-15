@@ -2,10 +2,10 @@
 /**
  * Checkout Settings Section.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services\Settings;
+namespace OpenPDV\Services\Settings;
 
 /**
  * The Checkout Settings Section: receipt mode, email toggles, and POS

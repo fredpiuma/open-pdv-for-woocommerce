@@ -12,12 +12,12 @@
  *
  * @noinspection PhpUnused, PhpComposerExtensionStubsInspection
  */
-namespace WCPOS\Vendor\chillerlan\QRCode;
+namespace OpenPDV\Vendor\chillerlan\QRCode;
 
-use WCPOS\Vendor\chillerlan\QRCode\Output\QROutputInterface;
-use WCPOS\Vendor\chillerlan\QRCode\Common\EccLevel;
-use WCPOS\Vendor\chillerlan\QRCode\Common\MaskPattern;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Version;
+use OpenPDV\Vendor\chillerlan\QRCode\Output\QROutputInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\EccLevel;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\MaskPattern;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Version;
 use function extension_loaded, in_array, max, min, strtolower;
 use const JSON_THROW_ON_ERROR, PHP_EOL;
 /**

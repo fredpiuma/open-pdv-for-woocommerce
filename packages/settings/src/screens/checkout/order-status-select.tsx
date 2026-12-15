@@ -9,7 +9,7 @@ interface OrderStatusSelectProps {
 }
 
 function OrderStatusSelect({ selectedStatus, onChange, disabled }: OrderStatusSelectProps) {
-	const order_statuses = window?.wcpos?.settings?.order_statuses ?? {};
+	const order_statuses = window?.openpdv?.settings?.order_statuses ?? {};
 
 	const options = React.useMemo(() => {
 		return Object.entries(order_statuses).map(([value, label]) => ({ value, label }));
@@ -25,7 +25,7 @@ function OrderStatusSelect({ selectedStatus, onChange, disabled }: OrderStatusSe
 			disabled={disabled}
 			// It lives in the Gateways table: on a phone, never narrower than its longest
 			// status, so the table scrolls instead of squashing this to "Co".
-			className="wcpos:max-md:min-w-max"
+			className="openpdv:max-md:min-w-max"
 		/>
 	);
 }

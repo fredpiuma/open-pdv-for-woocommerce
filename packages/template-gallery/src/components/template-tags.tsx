@@ -1,4 +1,4 @@
-import { Chip } from '@wcpos/ui';
+import { Chip } from '@open-pdv/ui';
 
 import { t } from '../translations';
 
@@ -34,7 +34,7 @@ export function TemplateTags({ template }: TemplateTagsProps) {
 	};
 
 	return (
-		<div className="wcpos:flex wcpos:gap-1 wcpos:flex-wrap wcpos:mt-0.5">
+		<div className="openpdv:flex openpdv:gap-1 openpdv:flex-wrap openpdv:mt-0.5">
 			{template.type === 'display' && (
 				<>
 					{screen && <Chip variant="neutral">{t(screenLabels[screen])}</Chip>}

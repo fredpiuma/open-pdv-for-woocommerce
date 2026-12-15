@@ -1,9 +1,9 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\RuleSet;
+namespace OpenPDV\Vendor\Sabberworm\CSS\RuleSet;
 
-use WCPOS\Vendor\Sabberworm\CSS\Property\Declaration;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\Declaration;
 /**
  * Represents a CSS item that contains `Declaration`s, defining the methods to manipulate them.
  */

@@ -2,21 +2,21 @@
 /**
  * Sync store health checks.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /**
  * Checks whether the sync store tables are installed.
  */
 final class Health {
-	public const SYNC_JOURNAL_TABLE  = 'wcpos_sync_journal';
-	public const STORED_DIGEST_TABLE = 'wcpos_sync_stored_digest';
-	public const MUTATIONS_TABLE     = 'wcpos_sync_mutations';
-	/** Schema-install retry hint exposed to WCPOS clients. */
+	public const SYNC_JOURNAL_TABLE  = 'open_pdv_sync_journal';
+	public const STORED_DIGEST_TABLE = 'open_pdv_sync_stored_digest';
+	public const MUTATIONS_TABLE     = 'open_pdv_sync_mutations';
+	/** Schema-install retry hint exposed to Open PDV clients. */
 	public const RETRY_AFTER_SECONDS = 30;
 
 	/**
@@ -41,7 +41,7 @@ final class Health {
 	 *
 	 * WordPress's dbDelta() reports nothing when a CREATE fails (a denied CREATE privilege, a
 	 * full disk), so without this a site whose sync store never installs only ever answers
-	 * wcpos_sync_unavailable and nothing records why.
+	 * open_pdv_sync_unavailable and nothing records why.
 	 *
 	 * @param string $table    Fully qualified table name.
 	 * @param string $db_error $wpdb->last_error, read straight after dbDelta().
@@ -103,8 +103,8 @@ final class Health {
 	 */
 	public static function unhealthy_error(): \WP_Error {
 		return new \WP_Error(
-			'wcpos_sync_unavailable',
-			__( 'The WCPOS sync store is not installed yet (initialising or a schema install failed). Retry shortly.', 'woocommerce-pos' ),
+			'open_pdv_sync_unavailable',
+			__( 'The Open PDV sync store is not installed yet (initialising or a schema install failed). Retry shortly.', 'open-pdv-for-woocommerce' ),
 			array(
 				'status'              => 503,
 				'retry_after_seconds' => self::RETRY_AFTER_SECONDS,

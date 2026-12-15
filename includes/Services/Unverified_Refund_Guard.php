@@ -2,12 +2,12 @@
 /**
  * Prevent WooCommerce's refund routes from sending hand-recorded payments to a provider.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
+use OpenPDV\Payments\Contract\Ledger;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -55,7 +55,7 @@ final class Unverified_Refund_Guard {
 			if ( true === ( $row['unverified'] ?? null ) && (string) ( $row['method_id'] ?? '' ) === $order->get_payment_method() ) {
 				return new \WP_Error(
 					'wcpos_refund_unverified_payment',
-					__( 'This payment was recorded by hand, so its payment provider never took it and cannot refund it. Refund it to another payment method.', 'woocommerce-pos' ),
+					__( 'This payment was recorded by hand, so its payment provider never took it and cannot refund it. Refund it to another payment method.', 'open-pdv-for-woocommerce' ),
 					array(
 						'status'     => 409,
 						'reason'     => 'unverified',

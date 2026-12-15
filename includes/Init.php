@@ -4,15 +4,15 @@
  *
  * @author    Paul Kilmurray <paul@kilbot.com>
  *
- * @see      http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see      https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
-use WCPOS\WooCommercePOS\Services\Auth as AuthService;
-use WCPOS\WooCommercePOS\Services\Font_Pack_Loader;
-use WCPOS\WooCommercePOS\Services\Service_Groups;
+use OpenPDV\Services\Auth as AuthService;
+use OpenPDV\Services\Font_Pack_Loader;
+use OpenPDV\Services\Service_Groups;
 
 /**
  * Init class.
@@ -31,8 +31,8 @@ class Init {
 	 * Non-hook setup stays here, interleaved at its original registration boundaries.
 	 */
 	public function __construct() {
-		require_once PLUGIN_PATH . 'includes/wcpos-functions.php';
-		require_once PLUGIN_PATH . 'includes/wcpos-store-functions.php';
+		require_once PLUGIN_PATH . 'includes/open-pdv-functions.php';
+		require_once PLUGIN_PATH . 'includes/open-pdv-store-functions.php';
 		wp_cache_add_global_groups( 'wc_pos_user_uuid_locks' );
 
 		$rows = $this->hook_rows( true );
@@ -70,7 +70,7 @@ class Init {
 	public function hook_rows( bool $sync_latched ): array {
 		$rows = array(
 			array(
-				'hook'     => 'wcpos_rest_api_controllers',
+				'hook'     => 'open_pdv_rest_api_controllers',
 				'callback' => array( Sync\Api::class, 'register_controllers' ),
 				'priority' => 10,
 				'args'     => 1,
@@ -102,7 +102,7 @@ class Init {
 				'phase'    => 'sync-latched',
 			),
 			array(
-				'hook'     => 'wcpos_sync_serialized_order',
+				'hook'     => 'open_pdv_sync_serialized_order',
 				'callback' => array( Sync\Pos_Uuid::class, 'stamp_serialized_record' ),
 				'priority' => 10,
 				'args'     => 3,
@@ -223,7 +223,7 @@ class Init {
 				'callback' => array( Rest_Cors::class, 'register_hooks' ),
 				'priority' => 10,
 				'args'     => 0,
-				'reason'   => 'Unconditional for unmarked preflights; serve at 20 after core CORS at 10 so WCPOS is the last writer.',
+				'reason'   => 'Unconditional for unmarked preflights; serve at 20 after core CORS at 10 so Open PDV is the last writer.',
 				'phase'    => 'post-latch',
 			),
 			array(
@@ -311,8 +311,8 @@ class Init {
 	 *
 	 * Note: We don't check for X-WCPOS header here because:
 	 * 1. The header check uses getallheaders() which may not work in all environments
-	 * 2. JWT authentication should work regardless - the token itself is proof of WCPOS usage
-	 * 3. Invalid tokens (non-WCPOS) will fail validation anyway
+	 * 2. JWT authentication should work regardless - the token itself is proof of Open PDV usage
+	 * 3. Invalid tokens (non-OpenPDV) will fail validation anyway
 	 *
 	 * @param false|int $user_id User ID if one has been determined, false otherwise.
 	 *
@@ -346,13 +346,13 @@ class Init {
 	 * Loads the POS API and duck punches the WC REST API.
 	 */
 	public function init_rest_api(): void {
-		$is_wcpos_request = wcpos_request();
+		$is_wcpos_request = open_pdv_request();
 
 		if ( $is_wcpos_request ) {
-			if ( ! wcpos_request( 'header' ) && ! wcpos_request( 'query_var' ) ) {
+			if ( ! open_pdv_request( 'header' ) && ! open_pdv_request( 'query_var' ) ) {
 				// Namespace-detected only: routes still register, but surface
 				// that a proxy/WAF is stripping the X-WCPOS marker.
-				$this->log_unmarked_wcpos_rest_request();
+				$this->log_unmarked_open_pdv_rest_request();
 			}
 			new API();
 		} else {
@@ -361,14 +361,14 @@ class Init {
 	}
 
 	/**
-	 * Log requests for a WCPOS namespace that omitted the request marker.
+	 * Log requests for a Open PDV namespace that omitted the request marker.
 	 *
 	 * Namespace detection registers the routes anyway; this surfaces that a
 	 * proxy/WAF is stripping the X-WCPOS marker so misconfigured hosts stay
 	 * visible in the logs. Warnings are limited by API version to avoid
 	 * allowing repeated unauthenticated requests to flood WooCommerce logs.
 	 */
-	private function log_unmarked_wcpos_rest_request(): void {
+	private function log_unmarked_open_pdv_rest_request(): void {
 		global $wp;
 
 		$route = isset( $wp->query_vars['rest_route'] )
@@ -380,12 +380,12 @@ class Init {
 		}
 
 		// The payment providers' webhooks are expected unmarked traffic (they send no
-		// WCPOS header), not a misconfigured client.
+		// Open PDV header), not a misconfigured client.
 		if ( in_array( $route, array( '/wcpos/v2/payments/webhook' ), true ) ) {
 			return;
 		}
 
-		$transient = 'wcpos_missing_request_marker_v' . $matches[1];
+		$transient = 'open_pdv_missing_request_marker_v' . $matches[1];
 		if ( false !== get_transient( $transient ) ) {
 			return;
 		}
@@ -454,7 +454,7 @@ class Init {
 	 * @return void
 	 */
 	public function remove_x_frame_options( $wp ): void {
-		if ( wcpos_request() ) {
+		if ( open_pdv_request() ) {
 			if ( ! headers_sent() && \function_exists( 'header_remove' ) ) {
 				header_remove( 'X-Frame-Options' );
 			}
@@ -491,7 +491,7 @@ class Init {
 	 * Construct the order-event services exactly once per request.
 	 *
 	 * Idempotent and safe to call after `init`; each service handles its own
-	 * late registration. Fires `wcpos_order_services_ready` once so
+	 * late registration. Fires `open_pdv_order_services_ready` once so
 	 * Pro and extensions can construct their own order-event services at the
 	 * same moment on every lane. Implementation now lives in Service_Groups.
 	 */

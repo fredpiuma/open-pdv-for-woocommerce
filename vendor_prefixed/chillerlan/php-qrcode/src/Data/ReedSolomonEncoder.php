@@ -8,13 +8,13 @@
  * @copyright    2021 smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Data;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Data;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\BitBuffer;
-use WCPOS\Vendor\chillerlan\QRCode\Common\EccLevel;
-use WCPOS\Vendor\chillerlan\QRCode\Common\GenericGFPoly;
-use WCPOS\Vendor\chillerlan\QRCode\Common\GF256;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Version;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\BitBuffer;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\EccLevel;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\GenericGFPoly;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\GF256;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Version;
 use function array_fill, array_merge, count, max;
 /**
  * Reed-Solomon encoding - ISO/IEC 18004:2000 Section 8.5 ff

@@ -1,9 +1,9 @@
 <?php
 
-namespace WCPOS\Vendor\Masterminds\HTML5\Parser;
+namespace OpenPDV\Vendor\Masterminds\HTML5\Parser;
 
-use WCPOS\Vendor\Masterminds\HTML5\Elements;
-use WCPOS\Vendor\Masterminds\HTML5\InstructionProcessor;
+use OpenPDV\Vendor\Masterminds\HTML5\Elements;
+use OpenPDV\Vendor\Masterminds\HTML5\InstructionProcessor;
 /**
  * Create an HTML5 DOM tree from events.
  *

@@ -2,10 +2,10 @@
 /**
  * Request-boundary write coalescing.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 /**
  * Coalesce repeated saves into one write per record between flushes.

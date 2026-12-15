@@ -2,10 +2,10 @@
 /**
  * The POS barcode field.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * THE barcode-field decision.
@@ -47,7 +47,7 @@ namespace WCPOS\WooCommercePOS\Services;
  * Not owned here: how a barcode meta key is NAMED ON THE WIRE for the sync
  * client (`sku` / `global_unique_id` / `meta_data:<key>`, gated on WC 9.2 REST
  * support) — that is a payload-shape concern and stays in
- * {@see \WCPOS\WooCommercePOS\Sync\Config_Fingerprint}, which reads its key from
+ * {@see \OpenPDV\Sync\Config_Fingerprint}, which reads its key from
  * here.
  */
 final class Barcode_Field {

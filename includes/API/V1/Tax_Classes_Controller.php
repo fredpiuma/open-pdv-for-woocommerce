@@ -2,10 +2,10 @@
 /**
  * REST API Tax Classes controller class.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -13,7 +13,7 @@ if ( ! class_exists( 'WC_REST_Tax_Classes_Controller' ) ) {
 	return;
 }
 
-use WCPOS\WooCommercePOS\Services\Permission_Rules;
+use OpenPDV\Services\Permission_Rules;
 use WC_REST_Tax_Classes_Controller;
 
 /**

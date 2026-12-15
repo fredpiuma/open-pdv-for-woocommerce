@@ -7,10 +7,10 @@ import { CloudflareCallout } from './cloudflare-callout';
 
 describe('CloudflareCallout', () => {
 	beforeEach(() => {
-		window.wcpos = { settings: {} };
+		window.openpdv = { settings: {} };
 	});
 	afterEach(() => {
-		delete window.wcpos;
+		delete window.openpdv;
 	});
 
 	it('renders nothing when environment is undefined', () => {
@@ -19,7 +19,7 @@ describe('CloudflareCallout', () => {
 	});
 
 	it('renders nothing when the request is not proxied, even with the plugin active', () => {
-		window.wcpos = {
+		window.openpdv = {
 			settings: { environment: { cloudflare: { proxied: false, plugin_active: true } } },
 		};
 		const { container } = render(<CloudflareCallout />);
@@ -27,7 +27,7 @@ describe('CloudflareCallout', () => {
 	});
 
 	it('shows the title when proxied, without an inactive plugin note', () => {
-		window.wcpos = {
+		window.openpdv = {
 			settings: { environment: { cloudflare: { proxied: true, plugin_active: false } } },
 		};
 		render(<CloudflareCallout />);
@@ -38,7 +38,7 @@ describe('CloudflareCallout', () => {
 	});
 
 	it('shows the plugin note when the official plugin is active', () => {
-		window.wcpos = {
+		window.openpdv = {
 			settings: { environment: { cloudflare: { proxied: true, plugin_active: true } } },
 		};
 		render(<CloudflareCallout />);

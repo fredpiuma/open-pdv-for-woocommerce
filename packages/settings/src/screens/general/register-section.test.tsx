@@ -52,10 +52,10 @@ function swapMessage(key: keyof typeof en, value: string) {
 
 beforeEach(() => {
 	apiFetchMock.mockReset().mockResolvedValue([register]);
-	window.wcpos = { settings: { currencySymbol: '€' } as WcposSettings };
+	window.openpdv = { settings: { currencySymbol: '€' } as Open_PdvSettings };
 });
 afterEach(() => {
-	delete window.wcpos;
+	delete window.openpdv;
 	swapped.forEach((value, key) => i18n.addResource('en', 'wp-admin-settings', key, value));
 	swapped.clear();
 });
@@ -205,7 +205,7 @@ describe('General Register section', () => {
 		const { container } = renderSection();
 		const input = container.querySelector(`input#${id}`)!;
 		const label = container.querySelector(`label[for="${id}"]`)!;
-		expect(input.closest('.wcpos\\:w-36')?.parentElement).toBe(label.parentElement);
+		expect(input.closest('.openpdv\\:w-36')?.parentElement).toBe(label.parentElement);
 		expect(input.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 	});
 

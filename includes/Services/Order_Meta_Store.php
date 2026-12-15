@@ -2,10 +2,10 @@
 /**
  * The active order store's tables, for direct reads.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use Automattic\WooCommerce\Utilities\OrderUtil;
 

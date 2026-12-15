@@ -159,15 +159,15 @@ describe("renderThermalPreview canonical parity", () => {
 		expect(root(tenColumns).style.width).toBe("10ch");
 
 		const oversized = renderThermalPreview(
-			'<receipt><qrcode size="99">WCPOS</qrcode></receipt>',
+			'<receipt><qrcode size="99">Open PDV</qrcode></receipt>',
 			{},
 		);
 		const ceiling = renderThermalPreview(
-			'<receipt><qrcode size="16">WCPOS</qrcode></receipt>',
+			'<receipt><qrcode size="16">Open PDV</qrcode></receipt>',
 			{},
 		);
 		const ordinary = renderThermalPreview(
-			'<receipt><qrcode size="4">WCPOS</qrcode></receipt>',
+			'<receipt><qrcode size="4">Open PDV</qrcode></receipt>',
 			{},
 		);
 

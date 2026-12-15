@@ -4,22 +4,22 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates;
+namespace OpenPDV\Templates;
 
 use Exception;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Fiscal_Record_Store;
-use WCPOS\WooCommercePOS\Services\Closure_Print_Counter;
-use WCPOS\WooCommercePOS\Services\Receipt_Data_Builder;
-use WCPOS\WooCommercePOS\Services\Receipt_Renderer_Factory;
-use WCPOS\WooCommercePOS\Services\Template_Pdf_Service;
-use WCPOS\WooCommercePOS\Templates as TemplatesManager;
-use WCPOS\WooCommercePOS\Templates\Thermal\Html_Thermal_Emitter;
-use WCPOS\WooCommercePOS\Templates\Thermal\Thermal_Renderer;
+use OpenPDV\Logger;
+use OpenPDV\Services\Fiscal_Record_Store;
+use OpenPDV\Services\Closure_Print_Counter;
+use OpenPDV\Services\Receipt_Data_Builder;
+use OpenPDV\Services\Receipt_Renderer_Factory;
+use OpenPDV\Services\Template_Pdf_Service;
+use OpenPDV\Templates as TemplatesManager;
+use OpenPDV\Templates\Thermal\Html_Thermal_Emitter;
+use OpenPDV\Templates\Thermal\Thermal_Renderer;
 
 /**
  * Receipt class.
@@ -48,34 +48,34 @@ class Receipt {
 		$this->order_id = $order_id;
 
 		add_filter( 'show_admin_bar', '__return_false' );
-		add_action( 'wcpos_receipt_head', array( $this, 'receipt_head' ) );
+		add_action( 'open_pdv_receipt_head', array( $this, 'receipt_head' ) );
 		// Saved PHP templates fire the 1.x name themselves; a template is
 		// merchant data, so the bridge lives on the listener side (ADR 0041).
-		add_action( 'woocommerce_pos_receipt_head', array( $this, 'legacy_receipt_head' ) );
+		add_action( 'open_pdv_receipt_head', array( $this, 'legacy_receipt_head' ) );
 	}
 
 	/**
-	 * Re-fire `woocommerce_pos_receipt_head` (1.x) as `wcpos_receipt_head`.
+	 * Re-fire `open_pdv_receipt_head` (1.x) as `open_pdv_receipt_head`.
 	 */
 	public function legacy_receipt_head(): void {
-		_deprecated_hook( 'woocommerce_pos_receipt_head', '2.0.0', 'wcpos_receipt_head' );
-		do_action( 'wcpos_receipt_head' );
+		_deprecated_hook( 'open_pdv_receipt_head', '2.0.0', 'open_pdv_receipt_head' );
+		do_action( 'open_pdv_receipt_head' );
 	}
 
 	/**
 	 * Adds a script to the head of the WordPress template when the
-	 * 'wcpos_receipt_head' action is triggered. The script listens for
-	 * a 'message' event with a specific action ('wcpos-print-receipt') and, upon
+	 * 'open_pdv_receipt_head' action is triggered. The script listens for
+	 * a 'message' event with a specific action ('open-pdv-print-receipt') and, upon
 	 * receiving such an event, triggers the browser's print functionality.
 	 *
-	 * Usage: Call `do_action( 'wcpos_receipt_head' );` at the desired
+	 * Usage: Call `do_action( 'open_pdv_receipt_head' );` at the desired
 	 * location in your template file to include the script.
 	 */
 	public function receipt_head(): void {
 		?>
 		<script>
 			window.addEventListener("message", ({data}) => {
-				if (data.action && data.action === "wcpos-print-receipt") {
+				if (data.action && data.action === "open-pdv-print-receipt") {
 					window.print();
 				}
 			}, false);
@@ -95,8 +95,8 @@ class Receipt {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Document access is capability checked.
 			$document = sanitize_text_field( wp_unslash( $_GET['document'] ?? '' ) );
 			$orderless = (bool) preg_match( '/\A(closure|xreport|handover):/', $document );
-			if ( $orderless && ! current_user_can( 'access_woocommerce_pos' ) ) {
-				wp_die( esc_html__( 'You do not have permission to view this receipt.', 'woocommerce-pos' ), '', array( 'response' => 403 ) );
+			if ( $orderless && ! current_user_can( 'access_open_pdv' ) ) {
+				wp_die( esc_html__( 'You do not have permission to view this receipt.', 'open-pdv-for-woocommerce' ), '', array( 'response' => 403 ) );
 			}
 			$order = $orderless ? new \WC_Order() : wc_get_order( $this->order_id );
 			$receipt_data = $orderless ? $this->resolve_document_payload( $order, 'live' ) : null;
@@ -105,11 +105,11 @@ class Receipt {
 			// message so unauthenticated requests cannot enumerate order IDs.
 			$order_key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '';
 			if ( ! $orderless && ( ! $order || empty( $order_key ) || ! hash_equals( $order->get_order_key(), $order_key ) ) ) {
-				wp_die( esc_html__( 'You do not have permission to view this receipt.', 'woocommerce-pos' ) );
+				wp_die( esc_html__( 'You do not have permission to view this receipt.', 'open-pdv-for-woocommerce' ) );
 			}
 
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$is_preview = isset( $_GET['wcpos_preview_template'] ) && current_user_can( 'manage_woocommerce_pos' );
+			$is_preview = isset( $_GET['open_pdv_preview_template'] ) && current_user_can( 'manage_woocommerce_pos' );
 			$receipt_data = $receipt_data ?? $this->resolve_document_payload( $order, $is_preview ? 'preview' : 'live' );
 
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -126,10 +126,10 @@ class Receipt {
 			 *
 			 * @since 1.8.0
 			 *
-			 * @hook wcpos_before_template_render
+			 * @hook open_pdv_before_template_render
 			 */
-			do_action( 'wcpos_before_template_render', $this->order_id, $order );
-			do_action_deprecated( 'woocommerce_pos_before_template_render', array( $this->order_id, $order ), '2.0.0', 'wcpos_before_template_render' );
+			do_action( 'open_pdv_before_template_render', $this->order_id, $order );
+			do_action_deprecated( 'open_pdv_before_template_render', array( $this->order_id, $order ), '2.0.0', 'open_pdv_before_template_render' );
 
 			/**
 			 * Check for custom template first.
@@ -139,7 +139,7 @@ class Receipt {
 			if ( null === $custom_template && 'closure' === $document_type ) {
 				// The fallback below is the legacy SALE receipt: for a closure it would print an empty sale
 				// and, on a print intent, count the closure as printed. Refuse as the PDF branch does.
-				wp_die( esc_html__( 'No closure template is enabled.', 'woocommerce-pos' ), '', array( 'response' => 404 ) );
+				wp_die( esc_html__( 'No closure template is enabled.', 'open-pdv-for-woocommerce' ), '', array( 'response' => 404 ) );
 			}
 			$receipt_data    = $receipt_data ?? $this->get_receipt_data( $order, $is_preview ? 'preview' : 'live' );
 
@@ -178,10 +178,10 @@ class Receipt {
 			 *
 			 * @since 1.8.0
 			 *
-			 * @hook wcpos_after_template_render
+			 * @hook open_pdv_after_template_render
 			 */
-			do_action( 'wcpos_after_template_render', $this->order_id, $order );
-			do_action_deprecated( 'woocommerce_pos_after_template_render', array( $this->order_id, $order ), '2.0.0', 'wcpos_after_template_render' );
+			do_action( 'open_pdv_after_template_render', $this->order_id, $order );
+			do_action_deprecated( 'open_pdv_after_template_render', array( $this->order_id, $order ), '2.0.0', 'open_pdv_after_template_render' );
 
 			exit;
 		} catch ( Exception $e ) {
@@ -207,7 +207,7 @@ class Receipt {
 		 * Filters the receipt template used for storefront PDF downloads.
 		 *
 		 * Receives the same template array resolved for the HTML receipt surface
-		 * (including the wcpos_active_receipt_template filter and the
+		 * (including the open_pdv_active_receipt_template filter and the
 		 * ?template= query param), so both surfaces stay in sync by default.
 		 *
 		 * @param null|array        $template Resolved template data or null.
@@ -217,13 +217,13 @@ class Receipt {
 		 *
 		 * @since 1.9.11
 		 *
-		 * @hook wcpos_storefront_receipt_template
+		 * @hook open_pdv_storefront_receipt_template
 		 */
-		$template = apply_filters( 'wcpos_storefront_receipt_template', $this->get_custom_template( ! empty( $receipt_data['fiscal']['is_closure_document'] ) ? 'closure' : 'receipt' ), $order );
-		$template = apply_filters_deprecated( 'woocommerce_pos_storefront_receipt_template', array( $template, $order ), '2.0.0', 'wcpos_storefront_receipt_template' );
+		$template = apply_filters( 'open_pdv_storefront_receipt_template', $this->get_custom_template( ! empty( $receipt_data['fiscal']['is_closure_document'] ) ? 'closure' : 'receipt' ), $order );
+		$template = apply_filters_deprecated( 'open_pdv_storefront_receipt_template', array( $template, $order ), '2.0.0', 'open_pdv_storefront_receipt_template' );
 		if ( ! \is_array( $template ) || empty( $template ) ) {
 			wp_die(
-				esc_html__( 'No receipt template is configured.', 'woocommerce-pos' ),
+				esc_html__( 'No receipt template is configured.', 'open-pdv-for-woocommerce' ),
 				'',
 				array( 'response' => 404 )
 			);
@@ -235,10 +235,10 @@ class Receipt {
 		 * @param array|null        $receipt_data Frozen payload, or null to build sale data.
 		 * @param WC_Abstract_Order $order        Order object.
 		 * @returns array|null Prepared receipt data.
-		 * @hook wcpos_receipt_pdf_data
+		 * @hook open_pdv_receipt_pdf_data
 		 */
-		$receipt_data = apply_filters( 'wcpos_receipt_pdf_data', $receipt_data, $order );
-		$receipt_data = apply_filters_deprecated( 'woocommerce_pos_receipt_pdf_data', array( $receipt_data, $order ), '2.0.0', 'wcpos_receipt_pdf_data' );
+		$receipt_data = apply_filters( 'open_pdv_receipt_pdf_data', $receipt_data, $order );
+		$receipt_data = apply_filters_deprecated( 'open_pdv_receipt_pdf_data', array( $receipt_data, $order ), '2.0.0', 'open_pdv_receipt_pdf_data' );
 
 		try {
 			$render = static function ( $data ) use ( $template, $order ): string {
@@ -250,7 +250,7 @@ class Receipt {
 		} catch ( \Throwable $e ) {
 			Logger::log( sprintf( 'Storefront receipt PDF render failed for order %d: %s', $order->get_id(), $e->getMessage() ) );
 			wp_die(
-				esc_html__( 'Could not generate the receipt PDF.', 'woocommerce-pos' ),
+				esc_html__( 'Could not generate the receipt PDF.', 'open-pdv-for-woocommerce' ),
 				'',
 				array( 'response' => 500 )
 			);
@@ -258,7 +258,7 @@ class Receipt {
 		if ( '' === $pdf ) {
 			Logger::log( sprintf( 'Storefront receipt PDF render failed for order %d: renderer returned no data.', $order->get_id() ) );
 			wp_die(
-				esc_html__( 'Could not generate the receipt PDF.', 'woocommerce-pos' ),
+				esc_html__( 'Could not generate the receipt PDF.', 'open-pdv-for-woocommerce' ),
 				'',
 				array( 'response' => 500 )
 			);
@@ -269,7 +269,7 @@ class Receipt {
 		while ( ob_get_level() ) {
 			if ( ! ob_end_clean() ) {
 				wp_die(
-					esc_html__( 'Could not generate the receipt PDF.', 'woocommerce-pos' ),
+					esc_html__( 'Could not generate the receipt PDF.', 'open-pdv-for-woocommerce' ),
 					'',
 					array( 'response' => 500 )
 				);
@@ -327,8 +327,8 @@ class Receipt {
 			return;
 		}
 
-		echo '<style>@media print { .wcpos-receipt-print-root { -webkit-filter: grayscale(1); filter: grayscale(1); } }</style>';
-		echo '<div class="wcpos-receipt-print-root">';
+		echo '<style>@media print { .open-pdv-receipt-print-root { -webkit-filter: grayscale(1); filter: grayscale(1); } }</style>';
+		echo '<div class="open-pdv-receipt-print-root">';
 		$renderer->render( $custom_template, $order, $receipt_data );
 		echo '</div>';
 	}
@@ -389,7 +389,7 @@ class Receipt {
 		<head>
 			<meta charset="<?php bloginfo( 'charset' ); ?>">
 			<meta name="viewport" content="width=device-width, initial-scale=1">
-			<title><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Receipt Error', 'woocommerce-pos' ); ?></title>
+			<title><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Receipt Error', 'open-pdv-for-woocommerce' ); ?></title>
 			<style>
 				* { box-sizing: border-box; margin: 0; padding: 0; }
 				body {
@@ -450,28 +450,28 @@ class Receipt {
 		</head>
 		<body>
 			<div class="error-container">
-				<h1><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Receipt Template Error', 'woocommerce-pos' ); ?></h1>
-				<p><?php esc_html_e( 'There was a problem rendering the receipt template. This is usually caused by a syntax error or undefined variable in the template code.', 'woocommerce-pos' ); ?></p>
+				<h1><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Receipt Template Error', 'open-pdv-for-woocommerce' ); ?></h1>
+				<p><?php esc_html_e( 'There was a problem rendering the receipt template. This is usually caused by a syntax error or undefined variable in the template code.', 'open-pdv-for-woocommerce' ); ?></p>
 
 				<?php if ( $show_details ) { ?>
 					<div class="error-details">
 						<strong><?php echo esc_html( $error_type ); ?>:</strong><br>
 						<?php echo esc_html( $error['message'] ); ?><br><br>
-						<strong><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'File:', 'woocommerce-pos' ); ?></strong> <?php echo esc_html( $error['file'] ); ?><br>
-						<strong><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Line:', 'woocommerce-pos' ); ?></strong> <?php echo esc_html( $error['line'] ); ?>
+						<strong><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'File:', 'open-pdv-for-woocommerce' ); ?></strong> <?php echo esc_html( $error['file'] ); ?><br>
+						<strong><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Line:', 'open-pdv-for-woocommerce' ); ?></strong> <?php echo esc_html( $error['line'] ); ?>
 					</div>
 
 					<div class="suggestions">
-						<h2><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Suggestions:', 'woocommerce-pos' ); ?></h2>
+						<h2><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Suggestions:', 'open-pdv-for-woocommerce' ); ?></h2>
 						<ul>
-							<li><?php /* translators: Help text shown on the receipt template fatal error page. */ esc_html_e( 'Check the template file for syntax errors (missing semicolons, brackets, etc.)', 'woocommerce-pos' ); ?></li>
-							<li><?php /* translators: Help text shown on the receipt template fatal error page. */ esc_html_e( 'Ensure all variables used in the template are defined', 'woocommerce-pos' ); ?></li>
-							<li><?php esc_html_e( 'Verify that any custom functions or classes exist', 'woocommerce-pos' ); ?></li>
-							<li><?php esc_html_e( 'Try resetting to the default receipt template', 'woocommerce-pos' ); ?></li>
+							<li><?php /* translators: Help text shown on the receipt template fatal error page. */ esc_html_e( 'Check the template file for syntax errors (missing semicolons, brackets, etc.)', 'open-pdv-for-woocommerce' ); ?></li>
+							<li><?php /* translators: Help text shown on the receipt template fatal error page. */ esc_html_e( 'Ensure all variables used in the template are defined', 'open-pdv-for-woocommerce' ); ?></li>
+							<li><?php esc_html_e( 'Verify that any custom functions or classes exist', 'open-pdv-for-woocommerce' ); ?></li>
+							<li><?php esc_html_e( 'Try resetting to the default receipt template', 'open-pdv-for-woocommerce' ); ?></li>
 						</ul>
 					</div>
 				<?php } else { ?>
-					<p><?php esc_html_e( 'Please contact the site administrator for assistance.', 'woocommerce-pos' ); ?></p>
+					<p><?php esc_html_e( 'Please contact the site administrator for assistance.', 'open-pdv-for-woocommerce' ); ?></p>
 				<?php } ?>
 			</div>
 		</body>
@@ -514,10 +514,10 @@ class Receipt {
 		 *
 		 * @since 1.0.0
 		 *
-		 * @hook wcpos_print_receipt_path
+		 * @hook open_pdv_print_receipt_path
 		 */
-		$filtered = apply_filters( 'wcpos_print_receipt_path', wcpos_locate_template( $file_name ) );
-		return apply_filters_deprecated( 'woocommerce_pos_print_receipt_path', array( $filtered ), '2.0.0', 'wcpos_print_receipt_path' );
+		$filtered = apply_filters( 'open_pdv_print_receipt_path', open_pdv_locate_template( $file_name ) );
+		return apply_filters_deprecated( 'open_pdv_print_receipt_path', array( $filtered ), '2.0.0', 'open_pdv_print_receipt_path' );
 	}
 
 	/**
@@ -541,7 +541,7 @@ class Receipt {
 			}
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Cash capability protects the audit write.
 			if ( 'closure' === ( $payload['fiscal']['document_type'] ?? '' ) && 'print' === sanitize_text_field( wp_unslash( $_GET['intent'] ?? '' ) ) && ! current_user_can( 'manage_woocommerce_pos_cash' ) ) {
-				wp_die( esc_html__( 'The closure request could not be completed.', 'woocommerce-pos' ), '', array( 'response' => 403 ) );
+				wp_die( esc_html__( 'The closure request could not be completed.', 'open-pdv-for-woocommerce' ), '', array( 'response' => 403 ) );
 			}
 			return $payload;
 		}
@@ -560,7 +560,7 @@ class Receipt {
 		$mode = 'fiscal' === $mode ? 'live' : $mode;
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$store_id  = 'preview' === $mode && isset( $_GET['store_id'] ) ? (int) $_GET['store_id'] : 0;
-		$pos_store = $store_id > 0 ? wcpos_get_store( $store_id ) : null;
+		$pos_store = $store_id > 0 ? open_pdv_get_store( $store_id ) : null;
 		if ( $store_id > 0 && ! \is_object( $pos_store ) ) {
 			$pos_store = null;
 		}
@@ -584,12 +584,12 @@ class Receipt {
 		 *
 		 * @since 1.8.0
 		 *
-		 * @hook wcpos_active_receipt_template
+		 * @hook open_pdv_active_receipt_template
 		 */
 		$template = null;
 		if ( 'receipt' === $type ) {
-			$template = apply_filters( 'wcpos_active_receipt_template', null );
-			$template = apply_filters_deprecated( 'woocommerce_pos_active_receipt_template', array( $template ), '2.0.0', 'wcpos_active_receipt_template' );
+			$template = apply_filters( 'open_pdv_active_receipt_template', null );
+			$template = apply_filters_deprecated( 'open_pdv_active_receipt_template', array( $template ), '2.0.0', 'open_pdv_active_receipt_template' );
 		}
 
 		if ( $template ) {
@@ -598,9 +598,9 @@ class Receipt {
 
 		// Check for preview template parameter (used in admin preview).
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( isset( $_GET['wcpos_preview_template'] ) && current_user_can( 'manage_woocommerce_pos' ) ) {
+		if ( isset( $_GET['open_pdv_preview_template'] ) && current_user_can( 'manage_woocommerce_pos' ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$preview_id = sanitize_text_field( wp_unslash( $_GET['wcpos_preview_template'] ) );
+			$preview_id = sanitize_text_field( wp_unslash( $_GET['open_pdv_preview_template'] ) );
 
 			return TemplatesManager::find_template_or_gallery( $preview_id, $type );
 		}

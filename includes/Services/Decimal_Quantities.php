@@ -2,10 +2,10 @@
 /**
  * POS decimal quantity REST schema relaxation.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Relaxes integer-typed wc/v3 quantity schemas for POS requests when decimal
@@ -45,7 +45,7 @@ class Decimal_Quantities {
 	 * @return array The (possibly relaxed) endpoints.
 	 */
 	public function relax_quantity_schemas( array $endpoints ): array {
-		if ( ! \wcpos_request() || ! Settings::instance()->decimal_qty_enabled() ) {
+		if ( ! \open_pdv_request() || ! Settings::instance()->decimal_qty_enabled() ) {
 			return $endpoints;
 		}
 

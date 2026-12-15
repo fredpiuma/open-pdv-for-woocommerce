@@ -1,12 +1,12 @@
 <?php
 
-namespace WCPOS\Vendor\Masterminds;
+namespace OpenPDV\Vendor\Masterminds;
 
-use WCPOS\Vendor\Masterminds\HTML5\Parser\DOMTreeBuilder;
-use WCPOS\Vendor\Masterminds\HTML5\Parser\Scanner;
-use WCPOS\Vendor\Masterminds\HTML5\Parser\Tokenizer;
-use WCPOS\Vendor\Masterminds\HTML5\Serializer\OutputRules;
-use WCPOS\Vendor\Masterminds\HTML5\Serializer\Traverser;
+use OpenPDV\Vendor\Masterminds\HTML5\Parser\DOMTreeBuilder;
+use OpenPDV\Vendor\Masterminds\HTML5\Parser\Scanner;
+use OpenPDV\Vendor\Masterminds\HTML5\Parser\Tokenizer;
+use OpenPDV\Vendor\Masterminds\HTML5\Serializer\OutputRules;
+use OpenPDV\Vendor\Masterminds\HTML5\Serializer\Traverser;
 /**
  * This class offers convenience methods for parsing and serializing HTML5.
  * It is roughly designed to mirror the \DOMDocument native class.

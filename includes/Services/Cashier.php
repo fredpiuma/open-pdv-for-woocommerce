@@ -2,14 +2,14 @@
 /**
  * Cashier.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Abstracts\Store;
-use WCPOS\WooCommercePOS\Services\Settings\Access_Section;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Abstracts\Store;
+use OpenPDV\Services\Settings\Access_Section;
+use OpenPDV\Sync\Pos_Uuid;
 use WP_User;
 
 /**
@@ -71,7 +71,7 @@ class Cashier {
 	 */
 	public function get_cashier_data( WP_User $user, bool $include_stores = true ): array {
 		$uuid        = $this->get_cashier_uuid( $user );
-		$last_access = get_user_meta( $user->ID, '_woocommerce_pos_last_access', true );
+		$last_access = get_user_meta( $user->ID, '_open_pdv_last_access', true );
 
 		$data = array(
 			'uuid'         => $uuid,
@@ -105,8 +105,8 @@ class Cashier {
 		 * @param WP_User $user User object.
 		 * @param bool    $include_stores Whether stores were included.
 		 */
-		$filtered = apply_filters( 'wcpos_cashier_data', $data, $user, $include_stores );
-		return apply_filters_deprecated( 'woocommerce_pos_cashier_data', array( $filtered, $user, $include_stores ), '2.0.0', 'wcpos_cashier_data' );
+		$filtered = apply_filters( 'open_pdv_cashier_data', $data, $user, $include_stores );
+		return apply_filters_deprecated( 'open_pdv_cashier_data', array( $filtered, $user, $include_stores ), '2.0.0', 'open_pdv_cashier_data' );
 	}
 
 	/**
@@ -121,7 +121,7 @@ class Cashier {
 	 * @return array Array of Store objects.
 	 */
 	public function get_accessible_stores( WP_User $user ): array {
-		$stores = wcpos_get_stores();
+		$stores = open_pdv_get_stores();
 
 		/*
 		 * Filter stores accessible by cashier.
@@ -129,8 +129,8 @@ class Cashier {
 		 * @param array   $stores Array of Store objects.
 		 * @param WP_User $user   User object.
 		 */
-		$filtered = apply_filters( 'wcpos_cashier_accessible_stores', $stores, $user );
-		return apply_filters_deprecated( 'woocommerce_pos_cashier_accessible_stores', array( $filtered, $user ), '2.0.0', 'wcpos_cashier_accessible_stores' );
+		$filtered = apply_filters( 'open_pdv_cashier_accessible_stores', $stores, $user );
+		return apply_filters_deprecated( 'open_pdv_cashier_accessible_stores', array( $filtered, $user ), '2.0.0', 'open_pdv_cashier_accessible_stores' );
 	}
 
 	/**
@@ -186,7 +186,7 @@ class Cashier {
 			$timestamp = current_time( 'mysql' );
 		}
 
-		return update_user_meta( $user->ID, '_woocommerce_pos_last_access', $timestamp );
+		return update_user_meta( $user->ID, '_open_pdv_last_access', $timestamp );
 	}
 
 	/**
@@ -212,7 +212,7 @@ class Cashier {
 	 * @return string[] Missing capability names.
 	 */
 	public function missing_pos_capabilities( WP_User $user ): array {
-		$baseline = array( 'access_woocommerce_pos', 'publish_shop_orders', 'read_private_products', 'read_private_shop_orders', 'list_users' );
+		$baseline = array( 'access_open_pdv', 'publish_shop_orders', 'read_private_products', 'read_private_shop_orders', 'list_users' );
 
 		return array_values( array_filter( $baseline, fn( $cap ) => ! user_can( $user, $cap ) ) );
 	}
@@ -220,7 +220,7 @@ class Cashier {
 	/**
 	 * Whether the user clears the two gates the server already enforces.
 	 *
-	 * Only access_woocommerce_pos (the REST gate) and publish_shop_orders (the
+	 * Only access_open_pdv (the REST gate) and publish_shop_orders (the
 	 * cashier gate) block entry; a user missing only a read capability can still
 	 * work partially, and the corrected capability payload tells the client what
 	 * is missing.
@@ -229,7 +229,7 @@ class Cashier {
 	 * @return bool True when both entry capabilities are granted.
 	 */
 	public function can_open_pos( WP_User $user ): bool {
-		$blocking = array_intersect( array( 'access_woocommerce_pos', 'publish_shop_orders' ), $this->missing_pos_capabilities( $user ) );
+		$blocking = array_intersect( array( 'access_open_pdv', 'publish_shop_orders' ), $this->missing_pos_capabilities( $user ) );
 
 		return empty( $blocking );
 	}
@@ -246,7 +246,7 @@ class Cashier {
 		}
 		$missing = $this->missing_pos_capabilities( $user );
 		/* translators: %s: Comma-separated missing capability names. */
-		$message = sprintf( __( 'This account cannot use the POS. Missing capabilities: %s.', 'woocommerce-pos' ), implode( ', ', $missing ) );
+		$message = sprintf( __( 'This account cannot use the POS. Missing capabilities: %s.', 'open-pdv-for-woocommerce' ), implode( ', ', $missing ) );
 		if ( count( $user->roles ) >= 2 ) {
 			$role_names = array_map(
 				function ( $slug ) {
@@ -257,11 +257,11 @@ class Cashier {
 				$user->roles
 			);
 			/* translators: %s: Comma-separated role names. */
-			return $message . ' ' . sprintf( __( 'It has the roles %s. A capability denied on one role can override a grant from another, and role-editor plugins such as Members apply that deny first. Remove the extra role or clear the deny in the role editor.', 'woocommerce-pos' ), implode( ', ', $role_names ) );
+			return $message . ' ' . sprintf( __( 'It has the roles %s. A capability denied on one role can override a grant from another, and role-editor plugins such as Members apply that deny first. Remove the extra role or clear the deny in the role editor.', 'open-pdv-for-woocommerce' ), implode( ', ', $role_names ) );
 		}
 
 		/* translators: Guidance for granting missing POS capabilities. */
-		return $message . ' ' . __( 'Grant them under WCPOS Settings, Access, or assign a role that has them.', 'woocommerce-pos' );
+		return $message . ' ' . __( 'Grant them under Open PDV Settings, Access, or assign a role that has them.', 'open-pdv-for-woocommerce' );
 	}
 
 	/**

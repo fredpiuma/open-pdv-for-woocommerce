@@ -2,13 +2,13 @@
 /**
  * The body a v2 order push may forward to wc/v3.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Writers
+ * @package OpenPDV\API\V2\Writers
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Writers;
+namespace OpenPDV\API\V2\Writers;
 
-use WCPOS\WooCommercePOS\Services\Pos_Order_Audit;
-use WCPOS\WooCommercePOS\Sync\Order_Write_Payload;
+use OpenPDV\Services\Pos_Order_Audit;
+use OpenPDV\Sync\Order_Write_Payload;
 use WP_Error;
 
 /**
@@ -70,7 +70,7 @@ final class Pushable_Document {
 		}
 		unset( $forward['tax_ids'], $forward['created_via'] );
 		if ( 0 === $id ) {
-			$forward['created_via'] = 'woocommerce-pos';
+			$forward['created_via'] = 'open-pdv-for-woocommerce';
 		}
 		if ( isset( $forward['meta_data'] ) && is_array( $forward['meta_data'] ) ) {
 			$forward['meta_data'] = Pos_Order_Audit::strip_audit_meta( $forward['meta_data'], Pos_Order_Audit::audit_meta_ids( $order ) );

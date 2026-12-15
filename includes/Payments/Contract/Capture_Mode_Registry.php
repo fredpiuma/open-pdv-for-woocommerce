@@ -2,14 +2,14 @@
 /**
  * Payment capture-mode registry.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /**
  * Registers and lazily instantiates capture-mode handlers.
@@ -65,12 +65,12 @@ class Capture_Mode_Registry {
 	 */
 	public function register( string $mode, string $class ): void {
 		if ( ! class_exists( $class ) || ! is_subclass_of( $class, Capture_Mode_Handler_Interface::class ) ) {
-			Logger::log( sprintf( 'Ignored invalid WCPOS capture-mode handler "%s" for mode "%s".', $class, $mode ) );
+			Logger::log( sprintf( 'Ignored invalid Open PDV capture-mode handler "%s" for mode "%s".', $class, $mode ) );
 			return;
 		}
 
 		if ( isset( $this->handlers[ $mode ] ) ) {
-			Logger::log( sprintf( 'Replaced WCPOS capture-mode handler for mode "%s".', $mode ) );
+			Logger::log( sprintf( 'Replaced Open PDV capture-mode handler for mode "%s".', $mode ) );
 		}
 
 		$this->handlers[ $mode ] = $class;
@@ -100,7 +100,7 @@ class Capture_Mode_Registry {
 			try {
 				$this->instances[ $mode ] = new $class();
 			} catch ( \Throwable $throwable ) {
-				Logger::log( sprintf( 'Could not instantiate WCPOS capture-mode handler for mode "%s".', $mode ) );
+				Logger::log( sprintf( 'Could not instantiate Open PDV capture-mode handler for mode "%s".', $mode ) );
 				return null;
 			}
 		}

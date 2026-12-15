@@ -2,15 +2,15 @@
 /**
  * Read-only fiscal history REST resource.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
 use DateTimeImmutable;
-use WCPOS\WooCommercePOS\Services\Store_Reach;
-use WCPOS\WooCommercePOS\Services\Fiscal_Record_Store;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
+use OpenPDV\Services\Store_Reach;
+use OpenPDV\Services\Fiscal_Record_Store;
+use OpenPDV\Sync\Pos_Uuid;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
@@ -53,7 +53,7 @@ class Records_Controller extends WP_REST_Controller {
 	}
 
 	/** Like registers, history reads carry no client protocol claim. */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		// Read only through the app (protocol headers present); no wp-admin screen reads it yet.
 		return array();
 	}
@@ -64,7 +64,7 @@ class Records_Controller extends WP_REST_Controller {
 	 * @return bool|WP_Error
 	 */
 	public function records_permissions_check() {
-		return current_user_can( 'access_woocommerce_pos' ) ? true : new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot access fiscal records.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+		return current_user_can( 'access_open_pdv' ) ? true : new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot access fiscal records.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -120,8 +120,8 @@ class Records_Controller extends WP_REST_Controller {
 			$args[ $key ] = $value;
 		}
 		/** Extension filter for the record list; not an authorization seam. Store_Reach narrows the result below. */
-		$args = apply_filters( 'wcpos_records_list_args', $args, $request );
-		$args = apply_filters_deprecated( 'woocommerce_pos_records_list_args', array( $args, $request ), '2.0.0', 'wcpos_records_list_args' );
+		$args = apply_filters( 'open_pdv_records_list_args', $args, $request );
+		$args = apply_filters_deprecated( 'open_pdv_records_list_args', array( $args, $request ), '2.0.0', 'open_pdv_records_list_args' );
 		$args = Store_Reach::for_request( $request )->narrow( $args );
 		$store = new Fiscal_Record_Store();
 		$response = new WP_REST_Response( $store->list( $args ) );
@@ -184,11 +184,11 @@ class Records_Controller extends WP_REST_Controller {
 	 */
 	private function invalid( string $field ): WP_Error {
 		/* translators: %s: fiscal record query field. */
-		return new WP_Error( 'rest_invalid_param', sprintf( __( 'Invalid fiscal record field: %s.', 'woocommerce-pos' ), $field ), array( 'status' => 400 ) );
+		return new WP_Error( 'rest_invalid_param', sprintf( __( 'Invalid fiscal record field: %s.', 'open-pdv-for-woocommerce' ), $field ), array( 'status' => 400 ) );
 	}
 
 	/** Missing record response. */
 	private function not_found(): WP_Error {
-		return new WP_Error( 'wcpos_record_not_found', __( 'Fiscal record not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+		return new WP_Error( 'open_pdv_record_not_found', __( 'Fiscal record not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 	}
 }

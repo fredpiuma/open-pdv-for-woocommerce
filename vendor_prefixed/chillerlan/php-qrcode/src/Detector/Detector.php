@@ -9,12 +9,12 @@
  * @copyright    2021 Smiley
  * @license      Apache-2.0
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Detector;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Detector;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\LuminanceSourceInterface;
-use WCPOS\Vendor\chillerlan\QRCode\Common\Version;
-use WCPOS\Vendor\chillerlan\QRCode\Decoder\Binarizer;
-use WCPOS\Vendor\chillerlan\QRCode\Decoder\BitMatrix;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\LuminanceSourceInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\Version;
+use OpenPDV\Vendor\chillerlan\QRCode\Decoder\Binarizer;
+use OpenPDV\Vendor\chillerlan\QRCode\Decoder\BitMatrix;
 use function abs, intdiv, is_nan, max, min, round;
 use const NAN;
 /**

@@ -98,7 +98,7 @@ describe('api-fetch _method shim', () => {
 		expect(received.headers ?? {}).not.toHaveProperty('X-HTTP-Method-Override');
 	});
 
-	it('leaves non-WCPOS routes alone so core middlewares still see the real verb', async () => {
+	it('leaves non-OpenPDV routes alone so core middlewares still see the real verb', async () => {
 		const received = await sendThroughChain({ path: '/wp/v2/media/9', method: 'DELETE' });
 
 		// Untouched by the shim: core's httpV1 middleware still applies its own override.

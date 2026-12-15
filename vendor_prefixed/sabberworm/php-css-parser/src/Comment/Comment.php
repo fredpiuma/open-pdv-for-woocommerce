@@ -1,13 +1,13 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Comment;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Comment;
 
-use WCPOS\Vendor\Sabberworm\CSS\OutputFormat;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Position;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Positionable;
-use WCPOS\Vendor\Sabberworm\CSS\Renderable;
-use WCPOS\Vendor\Sabberworm\CSS\ShortClassNameProvider;
+use OpenPDV\Vendor\Sabberworm\CSS\OutputFormat;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Position;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Positionable;
+use OpenPDV\Vendor\Sabberworm\CSS\Renderable;
+use OpenPDV\Vendor\Sabberworm\CSS\ShortClassNameProvider;
 class Comment implements Positionable, Renderable
 {
     use Position;

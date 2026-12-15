@@ -2,23 +2,23 @@
 /**
  * Bounded reconciliation of stale provider payment legs.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Fiscal_Record_Writers;
+use OpenPDV\Logger;
+use OpenPDV\Services\Fiscal_Record_Writers;
 
 /**
  * Free owns scheduling; registered handlers own provider status, expiry and capture operations.
  * It also asks each live leg's handler to cancel when its order is permanently deleted.
  */
 final class Payments_Sweeper {
-	const HOOK = 'wcpos_payments_sweep';
+	const HOOK = 'open_pdv_payments_sweep';
 	/** Each look is one fetch with a 30 s timeout: ten fit inside the ten-minute interval even during an outage. */
 	const LATE_CHECKS_PER_RUN = 10;
 	/** Failed calls before marking a row unanswered: one error must not hide a late charge during a provider outage. */
@@ -38,7 +38,7 @@ final class Payments_Sweeper {
 		add_action( 'woocommerce_before_delete_order', array( $this, 'void_live_legs_on_delete' ), 10, 1 );
 		add_action( 'before_delete_post', array( $this, 'void_live_legs_on_post_delete' ), 10, 1 );
 		if ( ! wp_next_scheduled( self::HOOK ) ) {
-			wp_schedule_event( time() + 10 * MINUTE_IN_SECONDS, 'wcpos_ten_minutes', self::HOOK );
+			wp_schedule_event( time() + 10 * MINUTE_IN_SECONDS, 'open_pdv_ten_minutes', self::HOOK );
 		}
 	}
 
@@ -79,8 +79,8 @@ final class Payments_Sweeper {
 			}
 			Logger::log(
 				null === $error
-					? sprintf( 'WCPOS payment %s: cancel requested before order #%d was deleted', $row['id'], $order_id )
-					: sprintf( 'WCPOS payment %s: cancel before order #%d was deleted failed: %s', $row['id'], $order_id, $error )
+					? sprintf( 'Open PDV payment %s: cancel requested before order #%d was deleted', $row['id'], $order_id )
+					: sprintf( 'Open PDV payment %s: cancel before order #%d was deleted failed: %s', $row['id'], $order_id, $error )
 			);
 		}
 	}
@@ -107,9 +107,9 @@ final class Payments_Sweeper {
 	 * @param array $schedules Existing cron schedules.
 	 */
 	public function schedules( array $schedules ): array {
-		$schedules['wcpos_ten_minutes'] = array(
+		$schedules['open_pdv_ten_minutes'] = array(
 			'interval' => 10 * MINUTE_IN_SECONDS,
-			'display' => __( 'Every ten minutes', 'woocommerce-pos' ),
+			'display' => __( 'Every ten minutes', 'open-pdv-for-woocommerce' ),
 		);
 		return $schedules;
 	}
@@ -140,11 +140,11 @@ final class Payments_Sweeper {
 
 	/** Poll oldest-modified in-progress orders within this run's batch budget. */
 	public function run(): void {
-		$threshold = max( 0, (int) apply_filters( 'wcpos_payments_sweep_threshold', 5 * MINUTE_IN_SECONDS ) );
+		$threshold = max( 0, (int) apply_filters( 'open_pdv_payments_sweep_threshold', 5 * MINUTE_IN_SECONDS ) );
 		// Selected by the live-leg index, not by order status: a live leg can stand on an order
 		// whose status moved on (completed by captured tenders, or by an older rule under which
 		// an authorization counted), and it still has to be captured or voided.
-		$batch     = max( 1, (int) apply_filters( 'wcpos_payments_sweep_batch_size', 50 ) );
+		$batch     = max( 1, (int) apply_filters( 'open_pdv_payments_sweep_batch_size', 50 ) );
 		$order_ids = Payment_Index::order_ids_with_live_legs( $batch );
 		$late_checks = $this->late_checks( $order_ids, $threshold );
 		foreach ( $order_ids as $order_id ) {
@@ -169,16 +169,16 @@ final class Payments_Sweeper {
 							try {
 								$patch = $handler ? $handler->status( $row ) : array();
 							} catch ( \Throwable $error ) {
-								$patch = new \WP_Error( 'wcpos_late_check_threw', $error->getMessage() );
+								$patch = new \WP_Error( 'open_pdv_late_check_threw', $error->getMessage() );
 							}
 							if ( ! is_array( $patch ) && ! is_wp_error( $patch ) ) {
-								$patch = new \WP_Error( 'wcpos_late_check_bad_answer', 'the handler answered neither a row patch nor an error' );
+								$patch = new \WP_Error( 'open_pdv_late_check_bad_answer', 'the handler answered neither a row patch nor an error' );
 							} elseif ( is_array( $patch ) && 'pending' === ( $patch['status'] ?? '' ) ) {
 								// No final answer yet: a charge may still land, so the look is retried like an error, up to the same cap.
-								$patch = new \WP_Error( 'wcpos_late_check_pending', 'the provider has no final answer yet' );
+								$patch = new \WP_Error( 'open_pdv_late_check_pending', 'the provider has no final answer yet' );
 							}
 							if ( is_wp_error( $patch ) ) {
-								Logger::log( sprintf( 'WCPOS payment sweep %s: late check: %s', $row['id'], $patch->get_error_message() ) );
+								Logger::log( sprintf( 'Open PDV payment sweep %s: late check: %s', $row['id'], $patch->get_error_message() ) );
 								$tries = (int) ( $row['provider_refs']['late_attempts'] ?? 0 ) + 1;
 								$refs  = array(
 									'late_attempts' => $tries,
@@ -194,19 +194,19 @@ final class Payments_Sweeper {
 							try {
 								$result = $ledger->apply_result( $order, $row['id'], $patch, false );
 								if ( is_wp_error( $result ) ) {
-									Logger::log( sprintf( 'WCPOS payment sweep %s: late check: %s', $row['id'], $result->get_error_message() ) );
+									Logger::log( sprintf( 'Open PDV payment sweep %s: late check: %s', $row['id'], $result->get_error_message() ) );
 									$result = $ledger->apply_result( $order, $row['id'], array( 'provider_refs' => $patch['provider_refs'] ), false );
 									if ( ! is_wp_error( $result ) && 'captured' === ( $patch['status'] ?? '' ) ) {
 										/* translators: 1: payment row uuid, 2: charged amount with currency. */
-										$order->add_order_note( sprintf( __( 'WCPOS payment %1$s: the payment provider reports %2$s was captured after this payment was voided. It is not counted on this order: refund it at the provider, or record it on the order — needs attention.', 'woocommerce-pos' ), $row['id'], ( $patch['amount'] ?? $row['amount'] ) . ' ' . ( $patch['currency'] ?? $row['currency'] ) ) );
+										$order->add_order_note( sprintf( __( 'Open PDV payment %1$s: the payment provider reports %2$s was captured after this payment was voided. It is not counted on this order: refund it at the provider, or record it on the order — needs attention.', 'open-pdv-for-woocommerce' ), $row['id'], ( $patch['amount'] ?? $row['amount'] ) . ' ' . ( $patch['currency'] ?? $row['currency'] ) ) );
 									}
 								}
 								if ( ! is_wp_error( $result ) && 'unanswered' === ( $patch['provider_refs']['late_checked'] ?? null ) ) {
 									/* translators: 1: payment row uuid, 2: payment amount with currency. */
-									$order->add_order_note( sprintf( __( 'WCPOS payment %1$s: the late check on this voided card payment for %2$s could not be completed. Check the payment provider dashboard for a charge after the void — needs attention.', 'woocommerce-pos' ), $row['id'], $row['amount'] . ' ' . $row['currency'] ) );
+									$order->add_order_note( sprintf( __( 'Open PDV payment %1$s: the late check on this voided card payment for %2$s could not be completed. Check the payment provider dashboard for a charge after the void — needs attention.', 'open-pdv-for-woocommerce' ), $row['id'], $row['amount'] . ' ' . $row['currency'] ) );
 								}
 							} catch ( Ledger_Persistence_Exception $error ) {
-								Logger::log( sprintf( 'WCPOS payment sweep %s: late check: %s', $row['id'], $error->getMessage() ) );
+								Logger::log( sprintf( 'Open PDV payment sweep %s: late check: %s', $row['id'], $error->getMessage() ) );
 							}
 							continue;
 						}
@@ -231,7 +231,7 @@ final class Payments_Sweeper {
 						if ( $dispatch && ! in_array( $order->get_status(), Ledger::IN_PROGRESS_STATUSES, true ) ) {
 							$closed = $handler->void( $row, 'order_closed' );
 							if ( is_wp_error( $closed ) ) {
-								Logger::log( sprintf( 'WCPOS payment sweep %s: void on closed order failed: %s', $row['id'], $closed->get_error_message() ) );
+								Logger::log( sprintf( 'Open PDV payment sweep %s: void on closed order failed: %s', $row['id'], $closed->get_error_message() ) );
 							} else {
 								$ledger->apply_result( $order, $row['id'], $closed, false );
 							}
@@ -248,7 +248,7 @@ final class Payments_Sweeper {
 							: $handler->status( $row );
 						if ( ! is_array( $result ) && ! is_wp_error( $result ) ) {
 							// Indeterminate: a malformed answer to a dispatch says nothing about the create, so the row is not failed.
-							$result = new \WP_Error( 'wcpos_sweep_bad_answer', 'the handler answered neither a row patch nor an error', array( 'indeterminate' => true ) );
+							$result = new \WP_Error( 'open_pdv_sweep_bad_answer', 'the handler answered neither a row patch nor an error', array( 'indeterminate' => true ) );
 						}
 						if ( is_wp_error( $result ) ) {
 							if ( $dispatch && true !== ( $result->get_error_data()['indeterminate'] ?? false ) ) {
@@ -262,7 +262,7 @@ final class Payments_Sweeper {
 									false
 								);
 							}
-							Logger::log( sprintf( 'WCPOS payment sweep %s: %s', $row['id'], $result->get_error_message() ) );
+							Logger::log( sprintf( 'Open PDV payment sweep %s: %s', $row['id'], $result->get_error_message() ) );
 							continue;
 						}
 						// Decide expiry before an authorization can complete the order.
@@ -280,7 +280,7 @@ final class Payments_Sweeper {
 							// captured. That is a needs-attention fact, recorded where staff look.
 							if ( ! is_wp_error( $result ) && ! in_array( $order->get_status(), Ledger::IN_PROGRESS_STATUSES, true ) ) {
 								/* translators: 1: payment row uuid, 2: leg amount with currency. */
-								$order->add_order_note( sprintf( __( 'WCPOS payment %1$s: the authorization for %2$s expired after the order was marked paid and was never captured — needs attention.', 'woocommerce-pos' ), $row['id'], $row['amount'] . ' ' . $row['currency'] ) );
+								$order->add_order_note( sprintf( __( 'Open PDV payment %1$s: the authorization for %2$s expired after the order was marked paid and was never captured — needs attention.', 'open-pdv-for-woocommerce' ), $row['id'], $row['amount'] . ' ' . $row['currency'] ) );
 							}
 						} elseif ( ! is_wp_error( $result ) && 'authorized' === $result['status'] && empty( $result['void_requested_at'] ) && $order->is_paid() && $ledger->signed_balance( $order, $ledger->read( $order ) ) >= Money::minor( $result['amount'] ) && null === Ledger::capture_veto( $result ) ) {
 							// Only captured money pays a sale (ADR 0040 rule 1), so an authorization on a
@@ -303,14 +303,14 @@ final class Payments_Sweeper {
 								// settled state (ledger.md, captured_at_gmt) and there is nothing to do.
 								// Any other refusal leaves the authorization standing for the next run.
 								if ( 'wcpos_capture_mode_unsupported' !== $captured->get_error_code() ) {
-									Logger::log( sprintf( 'WCPOS payment sweep %s: capture refused: %s', $row['id'], $captured->get_error_message() ) );
+									Logger::log( sprintf( 'Open PDV payment sweep %s: capture refused: %s', $row['id'], $captured->get_error_message() ) );
 								}
 							} else {
 								$result = $ledger->apply_result( $order, $row['id'], $captured, false );
 							}
 						}
 						if ( is_wp_error( $result ) ) {
-							Logger::log( sprintf( 'WCPOS payment sweep %s: %s', $row['id'], $result->get_error_message() ) );
+							Logger::log( sprintf( 'Open PDV payment sweep %s: %s', $row['id'], $result->get_error_message() ) );
 						}
 					}
 					// Project the reconciled legs and complete what completion_due() says is due, once every confirmation
@@ -329,7 +329,7 @@ final class Payments_Sweeper {
 						}
 						$ledger->write( $order_id );
 					} catch ( Ledger_Persistence_Exception $error ) {
-						Logger::log( sprintf( 'WCPOS payment sweep on order #%d: %s', $order_id, $error->getMessage() ) );
+						Logger::log( sprintf( 'Open PDV payment sweep on order #%d: %s', $order_id, $error->getMessage() ) );
 					}
 				}
 			);
@@ -339,7 +339,7 @@ final class Payments_Sweeper {
 
 	/**
 	 * Write the sale records standing completions are still owed (#2378): a parked document, or one a crash
-	 * between the completion entry's save and `wcpos_sale_completed` never wrote. Same batch cap; a
+	 * between the completion entry's save and `open_pdv_sale_completed` never wrote. Same batch cap; a
 	 * completion younger than the threshold is left to its own request.
 	 *
 	 * @param int $batch     Batch cap.
@@ -349,7 +349,7 @@ final class Payments_Sweeper {
 		try {
 			$order_ids = Fiscal_Record_Writers::orders_owed_a_sale( $batch, $threshold );
 		} catch ( \Throwable $error ) {
-			Logger::log( 'WCPOS fiscal record sweep could not read its candidates: ' . $error->getMessage() );
+			Logger::log( 'Open PDV fiscal record sweep could not read its candidates: ' . $error->getMessage() );
 			return;
 		}
 		foreach ( $order_ids as $order_id ) {
@@ -363,7 +363,7 @@ final class Payments_Sweeper {
 							Fiscal_Record_Writers::instance()->retry( $order );
 						}
 					} catch ( \Throwable $error ) {
-						Logger::log( sprintf( 'WCPOS fiscal record sweep on order #%d: %s', $order_id, $error->getMessage() ) );
+						Logger::log( sprintf( 'Open PDV fiscal record sweep on order #%d: %s', $order_id, $error->getMessage() ) );
 					}
 				}
 			);

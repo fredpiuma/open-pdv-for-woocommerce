@@ -23,10 +23,10 @@ export const NavItem = React.forwardRef<HTMLAnchorElement, NavItemProps>(functio
 			ref={ref}
 			aria-current={active ? 'page' : undefined}
 			className={classNames(
-				'wcpos:flex wcpos:items-center wcpos:justify-between wcpos:px-4 wcpos:py-2 wcpos:text-sm wcpos:no-underline wcpos:border-l-3 wcpos:transition-colors wcpos:hover:bg-gray-100 wcpos:focus-visible:outline-none wcpos:focus-visible:bg-gray-100',
+				'openpdv:flex openpdv:items-center openpdv:justify-between openpdv:px-4 openpdv:py-2 openpdv:text-sm openpdv:no-underline openpdv:border-l-3 openpdv:transition-colors openpdv:hover:bg-gray-100 openpdv:focus-visible:outline-none openpdv:focus-visible:bg-gray-100',
 				active
-					? 'wcpos:border-wp-admin-theme-color wcpos:bg-wp-admin-theme-color-lightest wcpos:text-gray-900 wcpos:font-semibold'
-					: 'wcpos:border-transparent wcpos:text-gray-600 wcpos:hover:text-gray-900 wcpos:hover:bg-gray-50',
+					? 'openpdv:border-wp-admin-theme-color openpdv:bg-wp-admin-theme-color-lightest openpdv:text-gray-900 openpdv:font-semibold'
+					: 'openpdv:border-transparent openpdv:text-gray-600 openpdv:hover:text-gray-900 openpdv:hover:bg-gray-50',
 				rest.className
 			)}
 		>

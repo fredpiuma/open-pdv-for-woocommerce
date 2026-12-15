@@ -1,11 +1,11 @@
 <?php
 /**
- * Cloudflare detection for WCPOS settings.
+ * Cloudflare detection for Open PDV settings.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Detects Cloudflare proxy and official plugin status.

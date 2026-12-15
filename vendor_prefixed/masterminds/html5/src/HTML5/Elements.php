@@ -3,7 +3,7 @@
 /**
  * Provide general element functions.
  */
-namespace WCPOS\Vendor\Masterminds\HTML5;
+namespace OpenPDV\Vendor\Masterminds\HTML5;
 
 /**
  * This class provides general information about HTML5 elements,

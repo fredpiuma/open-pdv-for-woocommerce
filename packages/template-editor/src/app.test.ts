@@ -51,7 +51,7 @@ describe('display editor', () => {
 		expect(
 			Array.from(
 				container.querySelectorAll('section'),
-				(section) => section.dataset.wcposState
+				(section) => section.dataset.openPdvState
 			)
 		).toEqual([
 			'idle',
@@ -92,7 +92,7 @@ describe('display editor', () => {
 			expect(container.textContent).not.toContain('Sample Data');
 			expect(container.textContent).not.toContain('Receipt Printer template');
 			const editorContent = container.querySelector('.cm-content')?.textContent;
-			expect(editorContent).toContain('data-wcpos-state');
+			expect(editorContent).toContain('data-open-pdv-state');
 			await act(async () => {
 				window.dispatchEvent(
 					new CustomEvent('wcposEngineChange', {
@@ -177,7 +177,7 @@ describe('starter shells', () => {
 		expect(shell).toContain("$i18n['total']");
 		expect(shell).toContain("$i18n['thank_you_purchase']");
 		// Includes the print hook so the receipt actually prints.
-		expect(shell).toContain("do_action( 'wcpos_receipt_head' )");
+		expect(shell).toContain("do_action( 'open_pdv_receipt_head' )");
 		// Does not call WC_Order methods directly.
 		expect(shell).not.toContain('$order->');
 	});

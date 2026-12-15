@@ -2,13 +2,13 @@
 /**
  * Public ping REST API controller and bootstrap fast path.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
 use WP_REST_Response;
-use const WCPOS\WooCommercePOS\VERSION;
+use const OpenPDV\VERSION;
 /**
  * Serves the lightweight public status response.
  *
@@ -149,7 +149,7 @@ final class Ping {
 	}
 
 	/** @return array<string, string[]> */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort -- compact typed classification.
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array( 'public' => array( self::ROUTE ) );
 	}
 

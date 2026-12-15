@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Ported lab documentation is preserved verbatim.
 // phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- The uuid-stop fail-closed message carries only a numeric order id, not rendered output.
@@ -24,7 +24,7 @@ final class Order_Document {
 	/**
 	 * Read the order's stable uuid from a payload's meta, failing closed.
 	 * The IDENTITY payload must be the full serialized payload (the serializer
-	 * stamped it via the wcpos_sync_serialized_order filter).
+	 * stamped it via the open_pdv_sync_serialized_order filter).
 	 *
 	 * @param array $identity_payload The FULL serialized payload (uuid source of truth).
 	 * @param int   $order_id         The numeric Woo order id (for the error message).

@@ -2,24 +2,24 @@
 /**
  * POS checkout controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Payment_Gateway;
 use WC_Order;
 use WC_REST_Controller;
-use WCPOS\WooCommercePOS\Gateways;
-use WCPOS\WooCommercePOS\Payments\Checkout_State_Repository;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Payments\Contract\Order_Lock;
-use WCPOS\WooCommercePOS\Payments\Gateway_Contract;
-use WCPOS\WooCommercePOS\Payments\Idempotency_Repository;
-use WCPOS\WooCommercePOS\Services\Permission_Rules;
-use WCPOS\WooCommercePOS\Services\Stock_Validator;
+use OpenPDV\Gateways;
+use OpenPDV\Payments\Checkout_State_Repository;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Payments\Contract\Order_Lock;
+use OpenPDV\Payments\Gateway_Contract;
+use OpenPDV\Payments\Idempotency_Repository;
+use OpenPDV\Services\Permission_Rules;
+use OpenPDV\Services\Stock_Validator;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -103,7 +103,7 @@ class Checkout_Controller extends WC_REST_Controller {
 	public function get_item_permissions_check( $_request ) {
 		return current_user_can( 'publish_shop_orders' )
 			? true
-			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot view checkout state.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot view checkout state.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -114,7 +114,7 @@ class Checkout_Controller extends WC_REST_Controller {
 	public function create_item_permissions_check( $_request ) {
 		return current_user_can( 'publish_shop_orders' )
 			? true
-			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot process checkout.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot process checkout.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -140,9 +140,9 @@ class Checkout_Controller extends WC_REST_Controller {
 		$idempotency_key = (string) $request->get_header( 'X-WCPOS-Idempotency-Key' );
 		if ( empty( $idempotency_key ) ) {
 			return new WP_Error(
-				'wcpos_missing_idempotency_key',
+				'open_pdv_missing_idempotency_key',
 				/* translators: REST API schema field label or error message. */
-				__( 'Missing X-WCPOS-Idempotency-Key header.', 'woocommerce-pos' ),
+				__( 'Missing X-WCPOS-Idempotency-Key header.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -153,7 +153,7 @@ class Checkout_Controller extends WC_REST_Controller {
 			return new WP_Error(
 				'wcpos_payment_gateway_not_found',
 				/* translators: REST API schema field label or error message. */
-				__( 'Payment gateway not found.', 'woocommerce-pos' ),
+				__( 'Payment gateway not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -161,7 +161,7 @@ class Checkout_Controller extends WC_REST_Controller {
 		if ( ! $this->gateway_contract->is_pos_enabled( $gateway ) || ! $this->gateway_contract->supports_checkout( $gateway, $request ) ) {
 			return new WP_Error(
 				'wcpos_payment_gateway_not_available',
-				__( 'Payment gateway is not available for POS checkout.', 'woocommerce-pos' ),
+				__( 'Payment gateway is not available for POS checkout.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -309,9 +309,9 @@ class Checkout_Controller extends WC_REST_Controller {
 
 		if ( ! $order ) {
 			return new WP_Error(
-				'wcpos_order_not_found',
+				'open_pdv_order_not_found',
 				/* translators: REST API schema field label or error message. */
-				__( 'Order not found.', 'woocommerce-pos' ),
+				__( 'Order not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -320,8 +320,8 @@ class Checkout_Controller extends WC_REST_Controller {
 		$lane = 'wcpos/v2' === $this->namespace ? 'v2' : 'v1';
 		if ( true !== Permission_Rules::verdict( 'orders', 'edit', $order_id, 0, $lane ) ) {
 			return new WP_Error(
-				'wcpos_rest_cannot_edit_order',
-				__( 'Sorry, you are not allowed to edit this order.', 'woocommerce-pos' ),
+				'open_pdv_rest_cannot_edit_order',
+				__( 'Sorry, you are not allowed to edit this order.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}

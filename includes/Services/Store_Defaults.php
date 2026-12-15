@@ -2,10 +2,10 @@
 /**
  * Store Defaults resolver.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -16,9 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * user can override under WP Admin > POS > Settings > General.
  *
  * Resolution cascade (per field):
- *   1. WCPOS general setting (what the user typed in our settings screen)
+ *   1. Open PDV general setting (what the user typed in our settings screen)
  *   2. The matching WooCommerce core "Point of Sale" option, if present
- *      (woocommerce_pos_store_name etc., shipped with WC 10.5)
+ *      (open_pdv_store_name etc., shipped with WC 10.5)
  *   3. A WordPress / WooCommerce fallback (get_bloginfo, admin_email, ...)
  *
  * Pro overrides Store::set_pro_property_defaults() and reads from the per-store
@@ -66,7 +66,7 @@ class Store_Defaults {
 	 * @return array<int,array<string,string>>
 	 */
 	public static function tax_ids(): array {
-		$general = wcpos_get_settings( 'general' );
+		$general = open_pdv_get_settings( 'general' );
 		if ( ! \is_array( $general ) || ! isset( $general['store_tax_ids'] ) ) {
 			return array();
 		}
@@ -75,7 +75,7 @@ class Store_Defaults {
 
 	/**
 	 * Resolved fallback values used as placeholders in the React settings UI
-	 * when the corresponding WCPOS setting is empty.
+	 * when the corresponding Open PDV setting is empty.
 	 *
 	 * @return array<string,string>
 	 */
@@ -92,7 +92,7 @@ class Store_Defaults {
 	 * Fallback for the store name, ignoring the user's own setting.
 	 */
 	public static function name_fallback(): string {
-		$wc = self::wc_pos_option( 'woocommerce_pos_store_name' );
+		$wc = self::wc_pos_option( 'open_pdv_store_name' );
 		return '' !== $wc ? $wc : (string) \get_bloginfo( 'name' );
 	}
 
@@ -100,14 +100,14 @@ class Store_Defaults {
 	 * Fallback for the store phone, ignoring the user's own setting.
 	 */
 	public static function phone_fallback(): string {
-		return self::wc_pos_option( 'woocommerce_pos_store_phone' );
+		return self::wc_pos_option( 'open_pdv_store_phone' );
 	}
 
 	/**
 	 * Fallback for the store email, ignoring the user's own setting.
 	 */
 	public static function email_fallback(): string {
-		$wc = self::wc_pos_option( 'woocommerce_pos_store_email' );
+		$wc = self::wc_pos_option( 'open_pdv_store_email' );
 		if ( '' !== $wc ) {
 			return $wc;
 		}
@@ -122,16 +122,16 @@ class Store_Defaults {
 	 * Fallback for the refund & returns policy, ignoring the user's own setting.
 	 */
 	public static function policies_and_conditions_fallback(): string {
-		return self::wc_pos_option( 'woocommerce_pos_refund_returns_policy' );
+		return self::wc_pos_option( 'open_pdv_refund_returns_policy' );
 	}
 
 	/**
-	 * Read a string value from the WCPOS general settings.
+	 * Read a string value from the Open PDV general settings.
 	 *
 	 * @param string $key Setting key.
 	 */
 	private static function pos_setting( string $key ): string {
-		$general = wcpos_get_settings( 'general' );
+		$general = open_pdv_get_settings( 'general' );
 		if ( ! \is_array( $general ) || ! isset( $general[ $key ] ) || ! \is_string( $general[ $key ] ) ) {
 			return '';
 		}

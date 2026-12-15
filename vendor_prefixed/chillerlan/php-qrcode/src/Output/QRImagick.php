@@ -10,10 +10,10 @@
  *
  * @noinspection PhpComposerExtensionStubsInspection
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Output;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Output;
 
-use WCPOS\Vendor\chillerlan\QRCode\Data\QRMatrix;
-use WCPOS\Vendor\chillerlan\Settings\SettingsContainerInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\QRMatrix;
+use OpenPDV\Vendor\chillerlan\Settings\SettingsContainerInterface;
 use finfo, Imagick, ImagickDraw, ImagickPixel;
 use function extension_loaded, in_array, is_string, max, min, preg_match, strlen;
 use const FILEINFO_MIME_TYPE;

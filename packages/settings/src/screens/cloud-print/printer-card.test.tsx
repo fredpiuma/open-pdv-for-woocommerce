@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { SnackbarProvider } from '@wcpos/ui';
+import { SnackbarProvider } from '@open-pdv/ui';
 
 import { PrinterCard } from './printer-card';
 
@@ -176,7 +176,7 @@ describe('PrinterCard', () => {
 
 	it('shows the server error message on a 502 test-print failure', async () => {
 		apiFetchMock.mockRejectedValue({
-			code: 'wcpos_print_job_submit_failed',
+			code: 'open_pdv_print_job_submit_failed',
 			message: 'The printer rejected the job.',
 			data: { status: 502 },
 		});
@@ -188,7 +188,7 @@ describe('PrinterCard', () => {
 
 	it('shows an error snackbar with the message on other failures', async () => {
 		apiFetchMock.mockRejectedValue({
-			code: 'wcpos_print_job_create_failed',
+			code: 'open_pdv_print_job_create_failed',
 			message: 'Could not create job',
 			data: { status: 500 },
 		});

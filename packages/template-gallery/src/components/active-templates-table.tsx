@@ -12,7 +12,7 @@ import {
 import { reorderWithEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/util/reorder-with-edge';
 import classnames from 'classnames';
 
-import { Toggle } from '@wcpos/ui';
+import { Toggle } from '@open-pdv/ui';
 
 import { t } from '../translations';
 
@@ -118,7 +118,7 @@ function DraggableRow({
 	const [closestEdge, setClosestEdge] = React.useState<Edge | null>(null);
 
 	const adminUrl =
-		(window as any).wcpos?.templateGallery?.adminUrl ?? `${window.location.origin}/wp-admin`;
+		(window as any).openpdv?.templateGallery?.adminUrl ?? `${window.location.origin}/wp-admin`;
 	const isVirtual = template.is_virtual;
 	const editUrl = !isVirtual ? `${adminUrl}/post.php?post=${template.id}&action=edit` : null;
 	const canDelete = !isVirtual;
@@ -162,29 +162,29 @@ function DraggableRow({
 		<tr
 			ref={rowRef}
 			className={classnames(
-				'wcpos:relative wcpos:border-b wcpos:border-gray-100',
-				isDragging && 'wcpos:opacity-50',
-				!enabled && 'wcpos:opacity-60'
+				'openpdv:relative openpdv:border-b openpdv:border-gray-100',
+				isDragging && 'openpdv:opacity-50',
+				!enabled && 'openpdv:opacity-60'
 			)}
 		>
 			<td
 				ref={handleRef}
-				className="wcpos:px-3 wcpos:py-2 wcpos:text-gray-400 wcpos:text-center wcpos:w-8 wcpos:relative wcpos:overflow-visible wcpos:cursor-grab"
+				className="openpdv:px-3 openpdv:py-2 openpdv:text-gray-400 openpdv:text-center openpdv:w-8 openpdv:relative openpdv:overflow-visible openpdv:cursor-grab"
 			>
 				{closestEdge && (
 					<div
 						className={classnames(
-							'wcpos:pointer-events-none wcpos:absolute wcpos:left-0 wcpos:h-0.5 wcpos:bg-wp-admin-theme-color wcpos:z-10',
-							closestEdge === 'top' ? 'wcpos:-top-px' : 'wcpos:-bottom-px'
+							'openpdv:pointer-events-none openpdv:absolute openpdv:left-0 openpdv:h-0.5 openpdv:bg-wp-admin-theme-color openpdv:z-10',
+							closestEdge === 'top' ? 'openpdv:-top-px' : 'openpdv:-bottom-px'
 						)}
 						style={{ width: 'calc(var(--table-width, 100%) + 1px)' }}
 					/>
 				)}
 				&#8801;
 			</td>
-			<td className="wcpos:px-3 wcpos:py-2">
-				<div className="wcpos:flex wcpos:items-center wcpos:gap-2">
-					<span className="wcpos:text-sm wcpos:font-medium wcpos:text-gray-900">
+			<td className="openpdv:px-3 openpdv:py-2">
+				<div className="openpdv:flex openpdv:items-center openpdv:gap-2">
+					<span className="openpdv:text-sm openpdv:font-medium openpdv:text-gray-900">
 						{template.title}
 					</span>
 					{update && (
@@ -194,21 +194,21 @@ function DraggableRow({
 								latest: String(update.latest_version),
 								name: template.title,
 							})}
-							className="wcpos:text-xs wcpos:text-amber-800 wcpos:bg-amber-100 wcpos:rounded wcpos:px-1.5 wcpos:py-0.5 wcpos:whitespace-nowrap"
+							className="openpdv:text-xs openpdv:text-amber-800 openpdv:bg-amber-100 openpdv:rounded openpdv:px-1.5 openpdv:py-0.5 openpdv:whitespace-nowrap"
 						>
 							{t('table.update_available')}
 						</span>
 					)}
 				</div>
 			</td>
-			<td className="wcpos:px-3 wcpos:py-2 wcpos:text-sm wcpos:text-gray-600">
+			<td className="openpdv:px-3 openpdv:py-2 openpdv:text-sm openpdv:text-gray-600">
 				{formatCategory(template.category)}
 			</td>
 			{type === 'display' ? (
-				<td className="wcpos:px-3 wcpos:py-2 wcpos:text-center">
+				<td className="openpdv:px-3 openpdv:py-2 openpdv:text-center">
 					<input
 						type="radio"
-						name="wcpos-live-display"
+						name="open-pdv-live-display"
 						checked={template.is_active}
 						disabled={!enabled || settingActiveId != null}
 						aria-label={t('table.set_live')}
@@ -217,28 +217,28 @@ function DraggableRow({
 				</td>
 			) : (
 				<>
-					<td className="wcpos:px-3 wcpos:py-2 wcpos:text-sm wcpos:text-gray-600">
+					<td className="openpdv:px-3 openpdv:py-2 openpdv:text-sm openpdv:text-gray-600">
 						{getPrintMethod(template)}
 					</td>
-					<td className="wcpos:px-3 wcpos:py-2 wcpos:text-sm wcpos:text-gray-600">
+					<td className="openpdv:px-3 openpdv:py-2 openpdv:text-sm openpdv:text-gray-600">
 						{getPaperSize(template)}
 					</td>
-					<td className="wcpos:px-3 wcpos:py-2 wcpos:text-sm wcpos:text-gray-600">
+					<td className="openpdv:px-3 openpdv:py-2 openpdv:text-sm openpdv:text-gray-600">
 						{getAvailability(template)}
 					</td>
 				</>
 			)}
-			<td className="wcpos:px-3 wcpos:py-2 wcpos:text-center">
+			<td className="openpdv:px-3 openpdv:py-2 openpdv:text-center">
 				<Toggle
 					checked={enabled}
 					onChange={() => onToggle(template.id)}
 					disabled={isToggling}
 					aria-label={enabled ? t('table.deactivate_template') : t('table.activate_template')}
-					className="wcpos:justify-center"
+					className="openpdv:justify-center"
 				/>
 			</td>
-			<td className="wcpos:px-3 wcpos:py-2">
-				<div className="wcpos:flex wcpos:gap-3 wcpos:items-center">
+			<td className="openpdv:px-3 openpdv:py-2">
+				<div className="openpdv:flex openpdv:gap-3 openpdv:items-center">
 					<button
 						type="button"
 						data-move="up"
@@ -246,7 +246,7 @@ function DraggableRow({
 						onClick={() => onMove(-1)}
 						disabled={isFirst}
 						aria-label={t('table.move_up', { title: template.title })}
-						className="wcpos:text-xs wcpos:text-wp-admin-theme-color wcpos:bg-transparent wcpos:border-0 wcpos:p-0 wcpos:cursor-pointer wcpos:disabled:opacity-50 wcpos:disabled:cursor-not-allowed"
+						className="openpdv:text-xs openpdv:text-wp-admin-theme-color openpdv:bg-transparent openpdv:border-0 openpdv:p-0 openpdv:cursor-pointer openpdv:disabled:opacity-50 openpdv:disabled:cursor-not-allowed"
 					>
 						<span aria-hidden="true">&#8593;</span>
 					</button>
@@ -257,21 +257,21 @@ function DraggableRow({
 						onClick={() => onMove(1)}
 						disabled={isLast}
 						aria-label={t('table.move_down', { title: template.title })}
-						className="wcpos:text-xs wcpos:text-wp-admin-theme-color wcpos:bg-transparent wcpos:border-0 wcpos:p-0 wcpos:cursor-pointer wcpos:disabled:opacity-50 wcpos:disabled:cursor-not-allowed"
+						className="openpdv:text-xs openpdv:text-wp-admin-theme-color openpdv:bg-transparent openpdv:border-0 openpdv:p-0 openpdv:cursor-pointer openpdv:disabled:opacity-50 openpdv:disabled:cursor-not-allowed"
 					>
 						<span aria-hidden="true">&#8595;</span>
 					</button>
 					<button
 						type="button"
 						onClick={() => onPreview(template.id)}
-						className="wcpos:text-xs wcpos:text-wp-admin-theme-color wcpos:hover:underline wcpos:bg-transparent wcpos:border-0 wcpos:p-0 wcpos:cursor-pointer"
+						className="openpdv:text-xs openpdv:text-wp-admin-theme-color openpdv:hover:underline openpdv:bg-transparent openpdv:border-0 openpdv:p-0 openpdv:cursor-pointer"
 					>
 						{t('common.preview')}
 					</button>
 					{editUrl && (
 						<a
 							href={editUrl}
-							className="wcpos:text-xs wcpos:text-wp-admin-theme-color wcpos:hover:underline wcpos:no-underline"
+							className="openpdv:text-xs openpdv:text-wp-admin-theme-color openpdv:hover:underline openpdv:no-underline"
 						>
 							{t('common.edit')}
 						</a>
@@ -281,7 +281,7 @@ function DraggableRow({
 							type="button"
 							onClick={() => onInstallNewVersion((template as Template).gallery_key as string)}
 							disabled={isInstallingNewVersion}
-							className="wcpos:text-xs wcpos:text-wp-admin-theme-color wcpos:hover:underline wcpos:bg-transparent wcpos:border-0 wcpos:p-0 wcpos:cursor-pointer wcpos:disabled:opacity-50 wcpos:disabled:cursor-not-allowed"
+							className="openpdv:text-xs openpdv:text-wp-admin-theme-color openpdv:hover:underline openpdv:bg-transparent openpdv:border-0 openpdv:p-0 openpdv:cursor-pointer openpdv:disabled:opacity-50 openpdv:disabled:cursor-not-allowed"
 						>
 							{t('table.install_new_version')}
 						</button>
@@ -295,7 +295,7 @@ function DraggableRow({
 								}
 							}}
 							disabled={isDeleting}
-							className="wcpos:text-xs wcpos:text-red-600 wcpos:hover:underline wcpos:bg-transparent wcpos:border-0 wcpos:p-0 wcpos:cursor-pointer wcpos:disabled:opacity-50 wcpos:disabled:cursor-not-allowed"
+							className="openpdv:text-xs openpdv:text-red-600 openpdv:hover:underline openpdv:bg-transparent openpdv:border-0 openpdv:p-0 openpdv:cursor-pointer openpdv:disabled:opacity-50 openpdv:disabled:cursor-not-allowed"
 						>
 							{t('common.delete')}
 						</button>
@@ -425,22 +425,22 @@ export function TemplatesTable({
 
 	if (templates.length === 0) {
 		return (
-			<div className="wcpos:bg-white wcpos:border wcpos:border-gray-200 wcpos:rounded-lg wcpos:p-8 wcpos:text-center">
-				<p className="wcpos:text-sm wcpos:text-gray-500 wcpos:m-0">{t('table.no_templates')}</p>
+			<div className="openpdv:bg-white openpdv:border openpdv:border-gray-200 openpdv:rounded-lg openpdv:p-8 openpdv:text-center">
+				<p className="openpdv:text-sm openpdv:text-gray-500 openpdv:m-0">{t('table.no_templates')}</p>
 			</div>
 		);
 	}
 
 	return (
-		<div className="wcpos:bg-white wcpos:border wcpos:border-gray-200 wcpos:rounded-lg wcpos:overflow-hidden">
-			<table ref={tableRef} className="wcpos:w-full wcpos:border-collapse">
+		<div className="openpdv:bg-white openpdv:border openpdv:border-gray-200 openpdv:rounded-lg openpdv:overflow-hidden">
+			<table ref={tableRef} className="openpdv:w-full openpdv:border-collapse">
 				<thead>
-					<tr className="wcpos:border-b wcpos:border-gray-200 wcpos:bg-gray-50">
-						<th className="wcpos:px-3 wcpos:py-2 wcpos:w-8" />
-						<th className="wcpos:px-3 wcpos:py-2 wcpos:text-left wcpos:text-xs wcpos:font-medium wcpos:text-gray-500 wcpos:uppercase wcpos:tracking-wider">
+					<tr className="openpdv:border-b openpdv:border-gray-200 openpdv:bg-gray-50">
+						<th className="openpdv:px-3 openpdv:py-2 openpdv:w-8" />
+						<th className="openpdv:px-3 openpdv:py-2 openpdv:text-left openpdv:text-xs openpdv:font-medium openpdv:text-gray-500 openpdv:uppercase openpdv:tracking-wider">
 							{t('common.title')}
 						</th>
-						<th className="wcpos:px-3 wcpos:py-2 wcpos:text-left wcpos:text-xs wcpos:font-medium wcpos:text-gray-500 wcpos:uppercase wcpos:tracking-wider">
+						<th className="openpdv:px-3 openpdv:py-2 openpdv:text-left openpdv:text-xs openpdv:font-medium openpdv:text-gray-500 openpdv:uppercase openpdv:tracking-wider">
 							{t('common.category')}
 						</th>
 						{(type === 'display'
@@ -450,15 +450,15 @@ export function TemplatesTable({
 							<th
 								key={key}
 								// The Live radio is centred in its cell; its heading sits over it.
-								className={`wcpos:px-3 wcpos:py-2 ${key === 'table.header_live' ? 'wcpos:text-center' : 'wcpos:text-left'} wcpos:text-xs wcpos:font-medium wcpos:text-gray-500 wcpos:uppercase wcpos:tracking-wider`}
+								className={`openpdv:px-3 openpdv:py-2 ${key === 'table.header_live' ? 'openpdv:text-center' : 'openpdv:text-left'} openpdv:text-xs openpdv:font-medium openpdv:text-gray-500 openpdv:uppercase openpdv:tracking-wider`}
 							>
 								{t(key)}
 							</th>
 						))}
-						<th className="wcpos:px-3 wcpos:py-2 wcpos:text-center wcpos:text-xs wcpos:font-medium wcpos:text-gray-500 wcpos:uppercase wcpos:tracking-wider">
+						<th className="openpdv:px-3 openpdv:py-2 openpdv:text-center openpdv:text-xs openpdv:font-medium openpdv:text-gray-500 openpdv:uppercase openpdv:tracking-wider">
 							{t(type === 'display' ? 'table.header_enabled' : 'table.header_active')}
 						</th>
-						<th className="wcpos:px-3 wcpos:py-2 wcpos:text-left wcpos:text-xs wcpos:font-medium wcpos:text-gray-500 wcpos:uppercase wcpos:tracking-wider">
+						<th className="openpdv:px-3 openpdv:py-2 openpdv:text-left openpdv:text-xs openpdv:font-medium openpdv:text-gray-500 openpdv:uppercase openpdv:tracking-wider">
 							{t('table.header_actions')}
 						</th>
 					</tr>

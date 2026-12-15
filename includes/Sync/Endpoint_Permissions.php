@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 use WP_Error;
 use WP_REST_Request;
@@ -16,7 +16,7 @@ use WP_REST_Request;
  * The two-tier permission model shared by the sync REST controllers (D2):
  *
  * - `permissions_check` is the client tier. It requires
- *   `access_woocommerce_pos`, then applies the F13 install-health gate. Every
+ *   `access_open_pdv`, then applies the F13 install-health gate. Every
  *   sync read and push route uses this tier; /status opts out of the health gate
  *   so it can report an unhealthy install.
  * - `admin_permissions_check` is the out-of-band operations tier. It requires
@@ -49,7 +49,7 @@ trait Endpoint_Permissions {
 	 * @return bool|WP_Error
 	 */
 	public function permissions_check( WP_REST_Request $request ) {
-		if ( ! current_user_can( 'access_woocommerce_pos' ) ) {
+		if ( ! current_user_can( 'access_open_pdv' ) ) {
 			return false;
 		}
 		// F13: refuse to serve/persist against a broken or still-installing store — 503,

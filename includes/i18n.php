@@ -5,12 +5,12 @@
  * Translations ship inside the plugin (the `languages` folder). Nothing is
  * downloaded: the plugin never contacts a translation server.
  *
- * Original work by Paul Kilmurray (WCPOS), GPL-3.0-or-later.
+ * Original work by Paul Kilmurray (Open PDV), GPL-3.0-or-later.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 /**
  * I18n class.
@@ -22,7 +22,7 @@ class i18n { // phpcs:ignore PEAR.NamingConventions.ValidClassName.StartWithCapi
 	 *
 	 * @var string
 	 */
-	protected string $text_domain = 'woocommerce-pos';
+	protected string $text_domain = 'open-pdv-for-woocommerce';
 
 	/**
 	 * Path to the plugin's languages folder.
@@ -39,7 +39,7 @@ class i18n { // phpcs:ignore PEAR.NamingConventions.ValidClassName.StartWithCapi
 	 * @param string|null $languages_path Optional languages path override.
 	 */
 	public function __construct( ?string $text_domain = null, ?string $version = null, ?string $languages_path = null ) {
-		$this->text_domain    = $text_domain ?? 'woocommerce-pos';
+		$this->text_domain    = $text_domain ?? 'open-pdv-for-woocommerce';
 		$this->languages_path = $languages_path ?? trailingslashit( \dirname( __DIR__ ) ) . 'languages/';
 
 		$this->load_translation();

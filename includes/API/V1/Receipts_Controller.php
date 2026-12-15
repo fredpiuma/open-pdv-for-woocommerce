@@ -2,27 +2,27 @@
 /**
  * Receipts REST controller.
  *
- * @package WCPOS\WooCommercePOS\API\V1
+ * @package OpenPDV\API\V1
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Closure_Print_Counter;
-use WCPOS\WooCommercePOS\Templates;
-use WCPOS\WooCommercePOS\Services\Print_Job_Service;
-use WCPOS\WooCommercePOS\Services\Receipt_Data_Builder;
-use WCPOS\WooCommercePOS\Services\Receipt_Print_Counter;
-use WCPOS\WooCommercePOS\Services\Print_Counter_Busy_Exception;
-use WCPOS\WooCommercePOS\Services\Receipt_Mode;
-use WCPOS\WooCommercePOS\Services\Fiscal_Record_Store;
-use WCPOS\WooCommercePOS\Services\Template_Pdf_Service;
+use OpenPDV\Logger;
+use OpenPDV\Services\Closure_Print_Counter;
+use OpenPDV\Templates;
+use OpenPDV\Services\Print_Job_Service;
+use OpenPDV\Services\Receipt_Data_Builder;
+use OpenPDV\Services\Receipt_Print_Counter;
+use OpenPDV\Services\Print_Counter_Busy_Exception;
+use OpenPDV\Services\Receipt_Mode;
+use OpenPDV\Services\Fiscal_Record_Store;
+use OpenPDV\Services\Template_Pdf_Service;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Server;
 
-use const WCPOS\WooCommercePOS\SHORT_NAME;
+use const OpenPDV\SHORT_NAME;
 
 /**
  * Receipts_Controller class.
@@ -47,7 +47,7 @@ class Receipts_Controller extends WP_REST_Controller {
 	 *
 	 * @return array<string, string[]> Route classifications.
 	 */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array(
 			'permission_error_passthrough' => array( "/{$this->namespace}/{$this->rest_base}/" ),
 		);
@@ -182,7 +182,7 @@ class Receipts_Controller extends WP_REST_Controller {
 					'data' => $document,
 				);
 			} catch ( \RuntimeException $error ) {
-				return new WP_Error( 'wcpos_closure_print_failed', __( 'The closure print could not be recorded.', 'woocommerce-pos' ), array( 'status' => 500 ) );
+				return new WP_Error( 'open_pdv_closure_print_failed', __( 'The closure print could not be recorded.', 'open-pdv-for-woocommerce' ), array( 'status' => 500 ) );
 			}
 		}
 		$order_id = (int) $request->get_param( 'order_id' );
@@ -190,9 +190,9 @@ class Receipts_Controller extends WP_REST_Controller {
 
 		if ( ! $order ) {
 			return new WP_Error(
-				'wcpos_receipt_invalid_order',
+				'open_pdv_receipt_invalid_order',
 				/* translators: REST API schema field label or error message. */
-				__( 'Invalid order.', 'woocommerce-pos' ),
+				__( 'Invalid order.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -202,9 +202,9 @@ class Receipts_Controller extends WP_REST_Controller {
 		$requested_mode = null !== $document ? 'fiscal' : $request->get_param( 'mode' );
 		if ( null !== $requested_mode && ! \in_array( $requested_mode, array( 'fiscal', 'live' ), true ) ) {
 			return new WP_Error(
-				'wcpos_receipt_invalid_mode',
+				'open_pdv_receipt_invalid_mode',
 				/* translators: REST API schema field label or error message. */
-				__( 'Invalid receipt mode.', 'woocommerce-pos' ),
+				__( 'Invalid receipt mode.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -216,8 +216,8 @@ class Receipts_Controller extends WP_REST_Controller {
 			$payload = null !== $document ? $document : ( $sale ? $store->document( $sale ) : null );
 			if ( ! $payload ) {
 				return new WP_Error(
-					'wcpos_receipt_snapshot_missing',
-					__( 'No fiscal snapshot found for this order.', 'woocommerce-pos' ),
+					'open_pdv_receipt_snapshot_missing',
+					__( 'No fiscal snapshot found for this order.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 404 )
 				);
 			}
@@ -251,7 +251,7 @@ class Receipts_Controller extends WP_REST_Controller {
 	public function print_item( $request ) {
 		$order = wc_get_order( (int) $request['order_id'] );
 		if ( ! $order ) {
-			return new WP_Error( 'wcpos_receipt_invalid_order', __( 'Invalid order.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new WP_Error( 'open_pdv_receipt_invalid_order', __( 'Invalid order.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		$counter = new Receipt_Print_Counter();
 		try {
@@ -279,8 +279,8 @@ class Receipts_Controller extends WP_REST_Controller {
 		$order = $is_closure ? new \WC_Order() : wc_get_order( (int) $request['order_id'] );
 		if ( ! $order ) {
 			return new WP_Error(
-				'wcpos_receipt_order_not_found',
-				__( 'Order not found.', 'woocommerce-pos' ),
+				'open_pdv_receipt_order_not_found',
+				__( 'Order not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -288,20 +288,20 @@ class Receipts_Controller extends WP_REST_Controller {
 		$template_id = trim( (string) $request->get_param( 'template_id' ) );
 		if ( '' === $template_id ) {
 			return new WP_Error(
-				'wcpos_receipt_missing_template',
-				__( 'A template_id is required.', 'woocommerce-pos' ),
+				'open_pdv_receipt_missing_template',
+				__( 'A template_id is required.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
 
 		$template = Print_Job_Service::load_template( $template_id, $is_closure ? 'closure' : 'receipt' );
 		if ( $is_closure && $template && 'closure' !== ( $template['type'] ?? '' ) ) {
-			return new WP_Error( 'wcpos_template_type_mismatch', __( 'A closure template is required.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+			return new WP_Error( 'open_pdv_template_type_mismatch', __( 'A closure template is required.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 		}
 		if ( null === $template ) {
 			return new WP_Error(
-				'wcpos_receipt_template_not_found',
-				__( 'Template not found.', 'woocommerce-pos' ),
+				'open_pdv_receipt_template_not_found',
+				__( 'Template not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -356,16 +356,16 @@ class Receipts_Controller extends WP_REST_Controller {
 			);
 
 			return new WP_Error(
-				'wcpos_receipt_pdf_failed',
-				__( 'Could not generate the receipt PDF.', 'woocommerce-pos' ),
+				'open_pdv_receipt_pdf_failed',
+				__( 'Could not generate the receipt PDF.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
 
 		if ( '' === $pdf ) {
 			return new WP_Error(
-				'wcpos_receipt_pdf_empty',
-				__( 'Could not generate the receipt PDF.', 'woocommerce-pos' ),
+				'open_pdv_receipt_pdf_empty',
+				__( 'Could not generate the receipt PDF.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -382,7 +382,7 @@ class Receipts_Controller extends WP_REST_Controller {
 
 	/** Another print of this order holds the counter; the caller retries. */
 	private function counter_busy(): WP_Error {
-		return new WP_Error( 'wcpos_receipt_print_busy', __( 'Another print of this order is in progress; try again.', 'woocommerce-pos' ), array( 'status' => 503 ) );
+		return new WP_Error( 'open_pdv_receipt_print_busy', __( 'Another print of this order is in progress; try again.', 'open-pdv-for-woocommerce' ), array( 'status' => 503 ) );
 	}
 
 	/**
@@ -400,11 +400,11 @@ class Receipts_Controller extends WP_REST_Controller {
 		try {
 			$payload = ( new Fiscal_Record_Store() )->resolve_document( (int) $request['order_id'], is_string( $document ) ? $document : '', $request );
 			if ( ! is_wp_error( $payload ) && 'closure' === ( $payload['fiscal']['document_type'] ?? '' ) && 'print' === $request['intent'] && ! current_user_can( 'manage_woocommerce_pos_cash' ) ) {
-				return new WP_Error( 'rest_forbidden', __( 'The closure request could not be completed.', 'woocommerce-pos' ), array( 'status' => 403 ) );
+				return new WP_Error( 'rest_forbidden', __( 'The closure request could not be completed.', 'open-pdv-for-woocommerce' ), array( 'status' => 403 ) );
 			}
 			return $payload;
 		} catch ( \RuntimeException $error ) {
-			return new WP_Error( 'wcpos_receipt_document_failed', __( 'Receipt document could not be read.', 'woocommerce-pos' ), array( 'status' => 500 ) );
+			return new WP_Error( 'open_pdv_receipt_document_failed', __( 'Receipt document could not be read.', 'open-pdv-for-woocommerce' ), array( 'status' => 500 ) );
 		}
 	}
 
@@ -416,10 +416,10 @@ class Receipts_Controller extends WP_REST_Controller {
 	 * @return bool|WP_Error
 	 */
 	public function get_item_permissions_check( $request ) {
-		if ( ! current_user_can( 'access_woocommerce_pos' ) ) {
+		if ( ! current_user_can( 'access_open_pdv' ) ) {
 			return new WP_Error(
-				'wcpos_rest_insufficient_permissions',
-				__( 'Sorry, you cannot view receipts.', 'woocommerce-pos' ),
+				'open_pdv_rest_insufficient_permissions',
+				__( 'Sorry, you cannot view receipts.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 403 )
 			);
 		}

@@ -10,7 +10,7 @@
  *
  * @noinspection PhpComposerExtensionStubsInspection
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Output;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Output;
 
 use function imagebmp;
 /**

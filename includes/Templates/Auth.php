@@ -12,15 +12,15 @@
  * - State parameter validation
  * - Redirect URI scheme and origin validation
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates;
+namespace OpenPDV\Templates;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Auth as AuthService;
-use WCPOS\WooCommercePOS\Services\Cashier;
-use WCPOS\WooCommercePOS\Services\Credential_Lockout;
+use OpenPDV\Logger;
+use OpenPDV\Services\Auth as AuthService;
+use OpenPDV\Services\Cashier;
+use OpenPDV\Services\Credential_Lockout;
 use WP_Error;
 use WP_User;
 
@@ -52,7 +52,7 @@ class Auth {
 	 * store build, `wcpos-dev` for the development client, `wcpos-adhoc` for
 	 * ad-hoc test builds (monorepo `apps/main/app.config.ts`). Matching is an
 	 * exact `<scheme>://` prefix, so listing `wcpos-dev` does not admit
-	 * `wcpos-devious`.
+	 * `open-pdv-devious`.
 	 *
 	 * @var array
 	 */
@@ -101,13 +101,13 @@ class Auth {
 
 		// Validate required parameters.
 		if ( empty( $this->redirect_uri ) ) {
-			$this->error = __( 'Missing or invalid redirect_uri parameter.', 'woocommerce-pos' );
+			$this->error = __( 'Missing or invalid redirect_uri parameter.', 'open-pdv-for-woocommerce' );
 
 			return;
 		}
 
 		if ( empty( $this->state ) ) {
-			$this->error = /* translators: Short WCPOS UI label; keep concise. */ __( 'Missing state parameter.', 'woocommerce-pos' );
+			$this->error = /* translators: Short Open PDV UI label; keep concise. */ __( 'Missing state parameter.', 'open-pdv-for-woocommerce' );
 
 			return;
 		}
@@ -166,24 +166,24 @@ class Auth {
 		// interference from security plugins (2FA, captcha, etc.).
 
 		/*
-		 * Fires before the WCPOS auth template is rendered.
+		 * Fires before the Open PDV auth template is rendered.
 		 *
 		 * @since 1.0.0
 		 *
-		 * @hook wcpos_auth_template_redirect
+		 * @hook open_pdv_auth_template_redirect
 		 */
-		do_action( 'wcpos_auth_template_redirect' );
-		do_action_deprecated( 'woocommerce_pos_auth_template_redirect', array(), '2.0.0', 'wcpos_auth_template_redirect' );
+		do_action( 'open_pdv_auth_template_redirect' );
+		do_action_deprecated( 'open_pdv_auth_template_redirect', array(), '2.0.0', 'open_pdv_auth_template_redirect' );
 
 		// Make this instance available to the template.
-		global $wcpos_auth_instance; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-		$wcpos_auth_instance = $this; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+		global $open_pdv_auth_instance; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+		$open_pdv_auth_instance = $this; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 		if ( ! headers_sent() ) {
 			nocache_headers();
 		}
 
-		include wcpos_locate_template( 'auth.php' );
+		include open_pdv_locate_template( 'auth.php' );
 		exit;
 	}
 
@@ -274,10 +274,10 @@ class Auth {
 		 *
 		 * @since 1.11.1
 		 *
-		 * @hook wcpos_auth_redirect_origin_allowed
+		 * @hook open_pdv_auth_redirect_origin_allowed
 		 */
-		$filtered = apply_filters( 'wcpos_auth_redirect_origin_allowed', $allowed, $origin, $url );
-		return (bool) apply_filters_deprecated( 'woocommerce_pos_auth_redirect_origin_allowed', array( $filtered, $origin, $url ), '2.0.0', 'wcpos_auth_redirect_origin_allowed' );
+		$filtered = apply_filters( 'open_pdv_auth_redirect_origin_allowed', $allowed, $origin, $url );
+		return (bool) apply_filters_deprecated( 'open_pdv_auth_redirect_origin_allowed', array( $filtered, $origin, $url ), '2.0.0', 'open_pdv_auth_redirect_origin_allowed' );
 	}
 
 	/**
@@ -301,7 +301,7 @@ class Auth {
 	 * @return bool
 	 */
 	private function validate_or_create_auth_session(): bool {
-		$session_key = 'wcpos_auth_session_' . md5( $this->state . $this->redirect_uri );
+		$session_key = 'open_pdv_auth_session_' . md5( $this->state . $this->redirect_uri );
 
 		if ( empty( $this->auth_session ) ) {
 			$stored = get_transient( $session_key );
@@ -322,13 +322,13 @@ class Auth {
 		$stored_session = get_transient( $session_key );
 
 		if ( ! $stored_session ) {
-			$this->error = __( 'Auth session expired. Please try logging in again from the app.', 'woocommerce-pos' );
+			$this->error = __( 'Auth session expired. Please try logging in again from the app.', 'open-pdv-for-woocommerce' );
 
 			return false;
 		}
 
 		if ( ! hash_equals( $stored_session, $this->auth_session ) ) {
-			$this->error = __( 'Invalid auth session. Please try logging in again from the app.', 'woocommerce-pos' );
+			$this->error = __( 'Invalid auth session. Please try logging in again from the app.', 'open-pdv-for-woocommerce' );
 
 			return false;
 		}
@@ -347,18 +347,18 @@ class Auth {
 		}
 
 		// Verify nonce for security.
-		if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( $_POST['_wpnonce'], 'wcpos_auth' ) ) {
-			$this->error = __( 'Security check failed. Please try again.', 'woocommerce-pos' );
+		if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( $_POST['_wpnonce'], 'open_pdv_auth' ) ) {
+			$this->error = __( 'Security check failed. Please try again.', 'open-pdv-for-woocommerce' );
 
 			return;
 		}
 
 		// Check honeypot field (should be empty).
-		if ( ! empty( $_POST['wcpos_website'] ?? '' ) ) {
+		if ( ! empty( $_POST['open_pdv_website'] ?? '' ) ) {
 			// Bot detected - silently fail with generic error.
 			$this->log_auth_attempt( '', 'honeypot_triggered' );
 			sleep( 2 ); // Slow down bots.
-			$this->error = /* translators: Short WCPOS UI label; keep concise. */ __( 'Authentication failed.', 'woocommerce-pos' );
+			$this->error = /* translators: Short Open PDV UI label; keep concise. */ __( 'Authentication failed.', 'open-pdv-for-woocommerce' );
 
 			return;
 		}
@@ -379,7 +379,7 @@ class Auth {
 		$account_attempt = Credential_Lockout::reserve_attempt( $username );
 		if ( null === $account_attempt ) {
 			Credential_Lockout::release_bucket_attempt( $this->ip_bucket(), $peer_attempt );
-			$this->error = __( 'This account is temporarily locked due to too many failed login attempts. Please try again later.', 'woocommerce-pos' );
+			$this->error = __( 'This account is temporarily locked due to too many failed login attempts. Please try again later.', 'open-pdv-for-woocommerce' );
 			$this->log_auth_attempt( $username, 'locked_out' );
 
 			return;
@@ -413,7 +413,7 @@ class Auth {
 		Credential_Lockout::clear( $username );
 
 		// Clean up auth session.
-		$session_key = 'wcpos_auth_session_' . md5( $this->state . $this->redirect_uri );
+		$session_key = 'open_pdv_auth_session_' . md5( $this->state . $this->redirect_uri );
 		delete_transient( $session_key );
 
 		// Log successful auth.
@@ -424,7 +424,7 @@ class Auth {
 		$redirect_data = $auth_service->get_redirect_data( $user );
 
 		if ( empty( $redirect_data ) ) {
-			$this->error = __( 'Failed to generate authentication tokens.', 'woocommerce-pos' );
+			$this->error = __( 'Failed to generate authentication tokens.', 'open-pdv-for-woocommerce' );
 
 			return;
 		}
@@ -474,7 +474,7 @@ class Auth {
 		if ( empty( $username ) || empty( $password ) ) {
 			return new WP_Error(
 				'empty_credentials',
-				__( 'Please enter both username and password.', 'woocommerce-pos' )
+				__( 'Please enter both username and password.', 'open-pdv-for-woocommerce' )
 			);
 		}
 
@@ -488,7 +488,7 @@ class Auth {
 			// Use generic message to prevent username enumeration.
 			return new WP_Error(
 				'invalid_credentials',
-				__( 'Invalid username or password.', 'woocommerce-pos' )
+				__( 'Invalid username or password.', 'open-pdv-for-woocommerce' )
 			);
 		}
 
@@ -497,14 +497,14 @@ class Auth {
 			// Use same generic message.
 			return new WP_Error(
 				'invalid_credentials',
-				__( 'Invalid username or password.', 'woocommerce-pos' )
+				__( 'Invalid username or password.', 'open-pdv-for-woocommerce' )
 			);
 		}
 
 		/*
 		 * Allow plugins to block authentication if absolutely necessary.
 		 *
-		 * This is a WCPOS-specific filter that runs AFTER password validation.
+		 * This is a OpenPDV-specific filter that runs AFTER password validation.
 		 * Use this sparingly - the purpose of this auth flow is to bypass
 		 * interactive security measures.
 		 *
@@ -515,10 +515,10 @@ class Auth {
 		 *
 		 * @since 1.8.0
 		 *
-		 * @hook wcpos_authenticate_user
+		 * @hook open_pdv_authenticate_user
 		 */
-		$filtered = apply_filters( 'wcpos_authenticate_user', $user, $username );
-		return apply_filters_deprecated( 'woocommerce_pos_authenticate_user', array( $filtered, $username ), '2.0.0', 'wcpos_authenticate_user' );
+		$filtered = apply_filters( 'open_pdv_authenticate_user', $user, $username );
+		return apply_filters_deprecated( 'open_pdv_authenticate_user', array( $filtered, $username ), '2.0.0', 'open_pdv_authenticate_user' );
 	}
 
 	/**
@@ -536,7 +536,7 @@ class Auth {
 	 * @return void
 	 */
 	private function refuse_rate_limited(): void {
-		$this->error = __( 'Too many requests. Please try again later.', 'woocommerce-pos' );
+		$this->error = __( 'Too many requests. Please try again later.', 'open-pdv-for-woocommerce' );
 		$this->log_auth_attempt( '', 'rate_limited' );
 	}
 
@@ -551,7 +551,7 @@ class Auth {
 	 */
 	private function log_auth_attempt( string $username, string $status, string $error_code = '' ): void {
 		$log_entry = \sprintf(
-			'WCPOS Auth: %s - username: %s, IP: %s, state: %s',
+			'Open PDV Auth: %s - username: %s, IP: %s, state: %s',
 			$status,
 			$username ? $username : 'unknown',
 			Credential_Lockout::client_ip(),

@@ -2,10 +2,10 @@
 /**
  * Cloud-print provider adapter interface.
  *
- * @package WCPOS\WooCommercePOS\Interfaces
+ * @package OpenPDV\Interfaces
  */
 
-namespace WCPOS\WooCommercePOS\Interfaces;
+namespace OpenPDV\Interfaces;
 
 /**
  * Provider_Adapter_Interface interface.

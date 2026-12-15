@@ -2,10 +2,10 @@
 /**
  * Default catalog proxy behavior.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Proxy
+ * @package OpenPDV\API\V2\Proxy
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Proxy;
+namespace OpenPDV\API\V2\Proxy;
 
 /**
  * Pass-through behavior for resources with no adaptations.

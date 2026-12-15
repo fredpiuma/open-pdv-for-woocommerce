@@ -2,14 +2,14 @@
 /**
  * POS customer response parity (v1 → v2).
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use Exception;
 use WC_Customer;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 use WP_REST_Response;
 use WP_User;
 
@@ -20,12 +20,12 @@ use WP_User;
  * Stock wc/v3 withholds the entire `meta_data` key from non-administrators
  * (`wc_current_user_has_role( 'administrator' )` in
  * WC_REST_Customers_V2_Controller::get_formatted_item_data_core), and never
- * serves a top-level `tax_ids` field. V1\Customers_Controller::wcpos_customer_response()
+ * serves a top-level `tax_ids` field. V1\Customers_Controller::open_pdv_customer_response()
  * re-added non-protected meta for cashiers and built `tax_ids` via
  * Tax_Id_Reader; the v2 catalog proxy and push echo forward wc/v3's
  * serialization untouched, so both fields silently vanished for POS clients.
  *
- * Hooking `woocommerce_rest_prepare_customer` gated on wcpos_request() covers
+ * Hooking `woocommerce_rest_prepare_customer` gated on open_pdv_request() covers
  * every v2 surface at once — proxy list/targeted pulls AND the /push/customers
  * write echo — while leaving non-POS wc/v3 traffic exactly stock. Priority 20
  * runs after v1's own response filter on v1 dispatches; both compute the same
@@ -54,7 +54,7 @@ class Customer_Meta_Parity {
 	 * @return WP_REST_Response
 	 */
 	public function add_pos_customer_fields( $response, $user_data, $request ) {
-		if ( ! \wcpos_request() || ! $response instanceof WP_REST_Response || ! $user_data instanceof WP_User ) {
+		if ( ! \open_pdv_request() || ! $response instanceof WP_REST_Response || ! $user_data instanceof WP_User ) {
 			return $response;
 		}
 

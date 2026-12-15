@@ -1,13 +1,13 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Parsing;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Parsing;
 
-use WCPOS\Vendor\Sabberworm\CSS\Comment\Comment;
-use WCPOS\Vendor\Sabberworm\CSS\Settings;
-use function WCPOS\Vendor\Safe\iconv;
-use function WCPOS\Vendor\Safe\preg_match;
-use function WCPOS\Vendor\Safe\preg_split;
+use OpenPDV\Vendor\Sabberworm\CSS\Comment\Comment;
+use OpenPDV\Vendor\Sabberworm\CSS\Settings;
+use function OpenPDV\Vendor\Safe\iconv;
+use function OpenPDV\Vendor\Safe\preg_match;
+use function OpenPDV\Vendor\Safe\preg_split;
 /**
  * @internal since 8.7.0
  */
@@ -132,7 +132,7 @@ class ParserState
             if ($this->strlen($hexCodePoint) < 6) {
                 // Consume whitespace after incomplete unicode escape
                 if (preg_match('/\\s/isSu', $this->peek()) !== 0) {
-                    if ($this->comes('WCPOS\\Vendor\\r\\n')) {
+                    if ($this->comes('OpenPDV\\Vendor\\r\\n')) {
                         $this->consume(2);
                     } else {
                         $this->consume(1);

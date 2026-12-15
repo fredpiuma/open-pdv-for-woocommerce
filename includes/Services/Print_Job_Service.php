@@ -1,51 +1,51 @@
 <?php
 /**
- * Print job store (wcpos_print_job CPT).
+ * Print job store (open_pdv_print_job CPT).
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Print_Job_Service class.
  */
 class Print_Job_Service {
-	const POST_TYPE       = 'wcpos_print_job';
-	const META_PRINTER    = '_wcpos_pj_printer_id';
-	const META_STATUS     = '_wcpos_pj_status';
-	const META_CTYPE      = '_wcpos_pj_content_type';
-	const META_ORDER_ID   = '_wcpos_pj_order_id';
-	const META_FORMAT     = '_wcpos_pj_format';
-	const META_TEMPLATE   = '_wcpos_pj_template_id';
-	const META_ERROR      = '_wcpos_pj_error';
-	const META_PRINT_COUNT = '_wcpos_pj_print_count';
-	const META_UNCONFIRMED = '_wcpos_pj_unconfirmed';
-	const META_RETRIED_TO = '_wcpos_pj_retried_to';
-	const META_CLAIMED_AT   = '_wcpos_pj_claimed_at';
-	const META_PN_KIND           = '_wcpos_pj_pn_kind';
-	const META_EXTERNAL_PROVIDER = '_wcpos_pj_external_provider';
-	const META_EXTERNAL_JOB_ID   = '_wcpos_pj_external_job_id';
-	const META_EXTERNAL_STATE    = '_wcpos_pj_external_state';
-	const META_SUBMIT_ATTEMPTS   = '_wcpos_pj_submit_attempts';
-	const META_AUTO_OPEN_DRAWER = '_wcpos_pj_auto_open_drawer';
-	const META_DRAWER_CONNECTOR = '_wcpos_pj_drawer_connector';
-	const META_DRAWER_ERROR     = '_wcpos_pj_drawer_error';
+	const POST_TYPE       = 'open_pdv_print_job';
+	const META_PRINTER    = '_open_pdv_pj_printer_id';
+	const META_STATUS     = '_open_pdv_pj_status';
+	const META_CTYPE      = '_open_pdv_pj_content_type';
+	const META_ORDER_ID   = '_open_pdv_pj_order_id';
+	const META_FORMAT     = '_open_pdv_pj_format';
+	const META_TEMPLATE   = '_open_pdv_pj_template_id';
+	const META_ERROR      = '_open_pdv_pj_error';
+	const META_PRINT_COUNT = '_open_pdv_pj_print_count';
+	const META_UNCONFIRMED = '_open_pdv_pj_unconfirmed';
+	const META_RETRIED_TO = '_open_pdv_pj_retried_to';
+	const META_CLAIMED_AT   = '_open_pdv_pj_claimed_at';
+	const META_PN_KIND           = '_open_pdv_pj_pn_kind';
+	const META_EXTERNAL_PROVIDER = '_open_pdv_pj_external_provider';
+	const META_EXTERNAL_JOB_ID   = '_open_pdv_pj_external_job_id';
+	const META_EXTERNAL_STATE    = '_open_pdv_pj_external_state';
+	const META_SUBMIT_ATTEMPTS   = '_open_pdv_pj_submit_attempts';
+	const META_AUTO_OPEN_DRAWER = '_open_pdv_pj_auto_open_drawer';
+	const META_DRAWER_CONNECTOR = '_open_pdv_pj_drawer_connector';
+	const META_DRAWER_ERROR     = '_open_pdv_pj_drawer_error';
 
 	/**
 	 * The auto-print rule trigger (created|paid) that produced this job.
 	 * Absent on manual prints and on jobs created before triggers existed.
 	 */
-	const META_TRIGGER = '_wcpos_pj_trigger';
-	const CLAIM_LOCK_PREFIX     = 'wcpos_pj_claim_lock_';
-	const LIFECYCLE_LOCK_PREFIX = 'wcpos_pn_submit_lock_';
+	const META_TRIGGER = '_open_pdv_pj_trigger';
+	const CLAIM_LOCK_PREFIX     = 'open_pdv_pj_claim_lock_';
+	const LIFECYCLE_LOCK_PREFIX = 'open_pdv_pn_submit_lock_';
 	const LIFECYCLE_LOCK_TTL    = 120;
 
 	/** Daily cron hook that prunes expired terminal jobs. */
-	const PURGE_HOOK = 'wcpos_print_job_purge';
+	const PURGE_HOOK = 'open_pdv_print_job_purge';
 
 	/** Unix time a job reached a terminal status — the retention clock. */
-	const META_TERMINAL_AT = '_wcpos_pj_terminal_at';
+	const META_TERMINAL_AT = '_open_pdv_pj_terminal_at';
 
 	/**
 	 * Seconds a claimed job stays in-flight before it is treated as stale. A stale
@@ -99,7 +99,7 @@ class Print_Job_Service {
 		register_post_type(
 			self::POST_TYPE,
 			array(
-				'label'               => 'WCPOS Print Jobs',
+				'label'               => 'Open PDV Print Jobs',
 				'public'              => false,
 				'show_ui'             => false,
 				'show_in_rest'        => false,
@@ -159,8 +159,8 @@ class Print_Job_Service {
 		if ( ! empty( $args['drawer_connector'] ) ) {
 			update_post_meta( $id, self::META_DRAWER_CONNECTOR, self::normalize_drawer_connector( (string) $args['drawer_connector'] ) );
 		}
-		do_action( 'wcpos_print_job_created', (int) $id, (string) $args['printer_id'] );
-		do_action_deprecated( 'woocommerce_pos_print_job_created', array( (int) $id, (string) $args['printer_id'] ), '2.0.0', 'wcpos_print_job_created' );
+		do_action( 'open_pdv_print_job_created', (int) $id, (string) $args['printer_id'] );
+		do_action_deprecated( 'open_pdv_print_job_created', array( (int) $id, (string) $args['printer_id'] ), '2.0.0', 'open_pdv_print_job_created' );
 
 		return (int) $id;
 	}
@@ -245,7 +245,7 @@ class Print_Job_Service {
 	 * @return array|null Template array, or null when not found.
 	 */
 	public static function load_template( string $template_id, string $type = 'receipt' ): ?array {
-		return \WCPOS\WooCommercePOS\Templates::find_template( $template_id, $type );
+		return \OpenPDV\Templates::find_template( $template_id, $type );
 	}
 
 	/**
@@ -307,7 +307,7 @@ class Print_Job_Service {
 						)
 					);
 				} catch ( \Throwable $e ) {
-					\WCPOS\WooCommercePOS\Logger::log(
+					\OpenPDV\Logger::log(
 						sprintf( 'Cloud print: PDF render failed for job %d: %s', (int) $job['id'], $e->getMessage() )
 					);
 
@@ -322,11 +322,11 @@ class Print_Job_Service {
 						$job,
 						$order,
 						static function ( array $data ) use ( $template, $order, $drawer ): array {
-							return ( new \WCPOS\WooCommercePOS\Templates\Thermal\Thermal_Renderer() )->render_with_control( $template, $order, 'escpos', $drawer, $data );
+							return ( new \OpenPDV\Templates\Thermal\Thermal_Renderer() )->render_with_control( $template, $order, 'escpos', $drawer, $data );
 						}
 					);
 				} catch ( \Throwable $e ) {
-					\WCPOS\WooCommercePOS\Logger::log(
+					\OpenPDV\Logger::log(
 						sprintf( 'Cloud print: ESC/POS render failed for job %d: %s', (int) $job['id'], $e->getMessage() )
 					);
 
@@ -366,14 +366,14 @@ class Print_Job_Service {
 					$job,
 					$order,
 					static function ( array $data ) use ( $template, $order, $wire, $drawer ): array {
-						return ( new \WCPOS\WooCommercePOS\Templates\Thermal\Thermal_Renderer() )->render_with_control( $template, $order, $wire, $drawer, $data );
+						return ( new \OpenPDV\Templates\Thermal\Thermal_Renderer() )->render_with_control( $template, $order, $wire, $drawer, $data );
 					}
 				);
 			} catch ( \Throwable $e ) {
 				// Defense in depth: never let a malformed template/payload bubble up
 				// as a 500 and leave the poll's claimed job stuck. Returning empty
 				// lets the caller treat the job as having nothing to print.
-				\WCPOS\WooCommercePOS\Logger::log(
+				\OpenPDV\Logger::log(
 					sprintf( 'Cloud print: thermal render failed for job %d: %s', (int) $job['id'], $e->getMessage() )
 				);
 
@@ -404,7 +404,7 @@ class Print_Job_Service {
 				// (e.g. the removed fixed-layout starprnt placeholder). Fail closed
 				// like the thermal branch above: log and print nothing rather than
 				// letting the poll 500 with a claimed job stuck.
-				\WCPOS\WooCommercePOS\Logger::log(
+				\OpenPDV\Logger::log(
 					sprintf( 'Cloud print: fixed-layout render failed for job %d: %s', (int) $job['id'], $e->getMessage() )
 				);
 
@@ -462,7 +462,7 @@ class Print_Job_Service {
 			}
 			return $result;
 		} catch ( Print_Counter_Busy_Exception $e ) {
-			\WCPOS\WooCommercePOS\Logger::log(
+			\OpenPDV\Logger::log(
 				sprintf( 'Cloud print: print counter busy for order %d (job %d); printed unmarked and uncounted.', $order->get_id(), (int) $job['id'] )
 			);
 			return $render( $data );
@@ -989,18 +989,18 @@ class Print_Job_Service {
 	 * Delete terminal jobs past their retention window.
 	 *
 	 * Runs daily via PURGE_HOOK. Printed/cancelled jobs are kept for
-	 * `wcpos_print_job_retention_days` (default 7 — long enough
+	 * `open_pdv_print_job_retention_days` (default 7 — long enough
 	 * for the duplicate-trigger guard and "did it print?" questions);
-	 * failed jobs for `wcpos_print_job_failed_retention_days`
+	 * failed jobs for `open_pdv_print_job_failed_retention_days`
 	 * (default 30 — they represent unresolved problems). A filter
 	 * returning 0 or less keeps that class of job forever. Waiting jobs
 	 * (pending/claimed) are never purged.
 	 */
 	public function purge_expired(): void {
-		$retention_days = apply_filters( 'wcpos_print_job_retention_days', 7 );
-		$retention_days = apply_filters_deprecated( 'woocommerce_pos_print_job_retention_days', array( $retention_days ), '2.0.0', 'wcpos_print_job_retention_days' );
-		$failed_retention_days = apply_filters( 'wcpos_print_job_failed_retention_days', 30 );
-		$failed_retention_days = apply_filters_deprecated( 'woocommerce_pos_print_job_failed_retention_days', array( $failed_retention_days ), '2.0.0', 'wcpos_print_job_failed_retention_days' );
+		$retention_days = apply_filters( 'open_pdv_print_job_retention_days', 7 );
+		$retention_days = apply_filters_deprecated( 'open_pdv_print_job_retention_days', array( $retention_days ), '2.0.0', 'open_pdv_print_job_retention_days' );
+		$failed_retention_days = apply_filters( 'open_pdv_print_job_failed_retention_days', 30 );
+		$failed_retention_days = apply_filters_deprecated( 'open_pdv_print_job_failed_retention_days', array( $failed_retention_days ), '2.0.0', 'open_pdv_print_job_failed_retention_days' );
 		$windows = array(
 			array(
 				'statuses' => array( self::STATUS_PRINTED, self::STATUS_CANCELLED ),
@@ -1247,7 +1247,7 @@ class Print_Job_Service {
 					// Flag last: it is what makes the row visible to find_unconfirmed(),
 					// so nothing above can race a late result that lands once it is set.
 					update_post_meta( $job['id'], self::META_UNCONFIRMED, '1' );
-					\WCPOS\WooCommercePOS\Logger::warning( sprintf( 'Printer "%s" did not report a result for print job %d before the claim timeout.', $printer_id, (int) $job['id'] ) );
+					\OpenPDV\Logger::warning( sprintf( 'Printer "%s" did not report a result for print job %d before the claim timeout.', $printer_id, (int) $job['id'] ) );
 				}
 			}
 		}

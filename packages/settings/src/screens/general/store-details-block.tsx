@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { isString } from 'lodash';
 
-import { TaxIdsField, type TaxId } from '@wcpos/ui';
+import { TaxIdsField, type TaxId } from '@open-pdv/ui';
 
 import { FormRow, FormSection } from '../../components/form';
 import { TextInput, TextArea } from '../../components/ui';
@@ -66,11 +66,11 @@ export function StoreDetailsBlock({ data, mutate, storeDefaults }: StoreDetailsB
 					onChange={(event) => mutate({ policies_and_conditions: event.target.value })}
 				/>
 			</FormRow>
-			<div className="wcpos:mt-4">
-				<h4 className="wcpos:text-sm wcpos:font-semibold wcpos:text-gray-900 wcpos:m-0 wcpos:mb-1">
+			<div className="openpdv:mt-4">
+				<h4 className="openpdv:text-sm openpdv:font-semibold openpdv:text-gray-900 openpdv:m-0 openpdv:mb-1">
 					{t('settings.store_tax_ids_section_title')}
 				</h4>
-				<p className="wcpos:text-sm wcpos:text-gray-500 wcpos:mb-3">
+				<p className="openpdv:text-sm openpdv:text-gray-500 openpdv:mb-3">
 					{t('settings.store_tax_ids_section_description')}
 				</p>
 				<TaxIdsField

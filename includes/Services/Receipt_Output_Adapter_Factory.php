@@ -2,19 +2,19 @@
 /**
  * Receipt output adapter factory.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use InvalidArgumentException;
-use WCPOS\WooCommercePOS\Interfaces\Receipt_Output_Adapter_Interface;
-use WCPOS\WooCommercePOS\Templates\Adapters\Cpcl_Output_Adapter;
-use WCPOS\WooCommercePOS\Templates\Adapters\Epos_Xml_Output_Adapter;
-use WCPOS\WooCommercePOS\Templates\Adapters\Escpos_Output_Adapter;
-use WCPOS\WooCommercePOS\Templates\Adapters\Html_Output_Adapter;
-use WCPOS\WooCommercePOS\Templates\Adapters\Tspl_Output_Adapter;
-use WCPOS\WooCommercePOS\Templates\Adapters\Zpl_Output_Adapter;
+use OpenPDV\Interfaces\Receipt_Output_Adapter_Interface;
+use OpenPDV\Templates\Adapters\Cpcl_Output_Adapter;
+use OpenPDV\Templates\Adapters\Epos_Xml_Output_Adapter;
+use OpenPDV\Templates\Adapters\Escpos_Output_Adapter;
+use OpenPDV\Templates\Adapters\Html_Output_Adapter;
+use OpenPDV\Templates\Adapters\Tspl_Output_Adapter;
+use OpenPDV\Templates\Adapters\Zpl_Output_Adapter;
 
 /**
  * Receipt_Output_Adapter_Factory class.

@@ -3,7 +3,7 @@ import * as React from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import apiFetch from '@wordpress/api-fetch';
 
-import { Button, Chip, FilterTabs, TextArea, type ChipVariant } from '@wcpos/ui';
+import { Button, Chip, FilterTabs, TextArea, type ChipVariant } from '@open-pdv/ui';
 
 import { formatCopyPayload, formatLocalTimestamp } from './format-copy-payload';
 import { groupByDay } from './group-by-day';
@@ -42,36 +42,36 @@ interface LogsResponse {
 
 /** Stripe and message-tint colours per level. */
 const LEVEL_STRIPE: Record<string, string> = {
-	emergency: 'wcpos:bg-red-600',
-	alert: 'wcpos:bg-red-600',
-	critical: 'wcpos:bg-red-500',
-	error: 'wcpos:bg-red-400',
-	warning: 'wcpos:bg-amber-400',
-	notice: 'wcpos:bg-blue-400',
-	info: 'wcpos:bg-blue-400',
-	debug: 'wcpos:bg-gray-400',
+	emergency: 'openpdv:bg-red-600',
+	alert: 'openpdv:bg-red-600',
+	critical: 'openpdv:bg-red-500',
+	error: 'openpdv:bg-red-400',
+	warning: 'openpdv:bg-amber-400',
+	notice: 'openpdv:bg-blue-400',
+	info: 'openpdv:bg-blue-400',
+	debug: 'openpdv:bg-gray-400',
 };
 
 const LEVEL_TEXT: Record<string, string> = {
-	emergency: 'wcpos:text-red-800',
-	alert: 'wcpos:text-red-800',
-	critical: 'wcpos:text-red-700',
-	error: 'wcpos:text-red-700',
-	warning: 'wcpos:text-amber-700',
-	notice: 'wcpos:text-blue-700',
-	info: 'wcpos:text-blue-700',
-	debug: 'wcpos:text-gray-700',
+	emergency: 'openpdv:text-red-800',
+	alert: 'openpdv:text-red-800',
+	critical: 'openpdv:text-red-700',
+	error: 'openpdv:text-red-700',
+	warning: 'openpdv:text-amber-700',
+	notice: 'openpdv:text-blue-700',
+	info: 'openpdv:text-blue-700',
+	debug: 'openpdv:text-gray-700',
 };
 
 const LEVEL_HOVER: Record<string, string> = {
-	emergency: 'wcpos:hover:bg-red-50',
-	alert: 'wcpos:hover:bg-red-50',
-	critical: 'wcpos:hover:bg-red-50',
-	error: 'wcpos:hover:bg-red-50',
-	warning: 'wcpos:hover:bg-amber-50',
-	notice: 'wcpos:hover:bg-blue-50',
-	info: 'wcpos:hover:bg-blue-50',
-	debug: 'wcpos:hover:bg-gray-50',
+	emergency: 'openpdv:hover:bg-red-50',
+	alert: 'openpdv:hover:bg-red-50',
+	critical: 'openpdv:hover:bg-red-50',
+	error: 'openpdv:hover:bg-red-50',
+	warning: 'openpdv:hover:bg-amber-50',
+	notice: 'openpdv:hover:bg-blue-50',
+	info: 'openpdv:hover:bg-blue-50',
+	debug: 'openpdv:hover:bg-gray-50',
 };
 
 const LEVEL_CHIP: Record<string, ChipVariant> = {
@@ -187,34 +187,34 @@ function LogRow({
 	const payload = React.useMemo(() => formatCopyPayload(entry), [entry]);
 
 	return (
-		<div className="wcpos:border-b wcpos:border-gray-100 wcpos:last:border-b-0">
+		<div className="openpdv:border-b openpdv:border-gray-100 openpdv:last:border-b-0">
 			<button
 				type="button"
 				aria-expanded={isExpanded}
 				onClick={onToggle}
-				className={`wcpos:grid wcpos:grid-cols-[78px_1fr_14px] wcpos:items-center wcpos:gap-3 wcpos:w-full wcpos:text-left wcpos:bg-transparent wcpos:border-0 wcpos:py-2 wcpos:pr-2 wcpos:pl-4 wcpos:cursor-pointer wcpos:relative ${LEVEL_HOVER[key]}`}
+				className={`openpdv:grid openpdv:grid-cols-[78px_1fr_14px] openpdv:items-center openpdv:gap-3 openpdv:w-full openpdv:text-left openpdv:bg-transparent openpdv:border-0 openpdv:py-2 openpdv:pr-2 openpdv:pl-4 openpdv:cursor-pointer openpdv:relative ${LEVEL_HOVER[key]}`}
 			>
 				<span
 					aria-hidden="true"
-					className={`wcpos:absolute wcpos:left-0 wcpos:top-0 wcpos:bottom-0 wcpos:w-1 ${LEVEL_STRIPE[key]}`}
+					className={`openpdv:absolute openpdv:left-0 openpdv:top-0 openpdv:bottom-0 openpdv:w-1 ${LEVEL_STRIPE[key]}`}
 				/>
-				<span className="wcpos:text-xs wcpos:font-mono wcpos:text-gray-500">
+				<span className="openpdv:text-xs openpdv:font-mono openpdv:text-gray-500">
 					{formatRowTime(entry.timestamp)}
 				</span>
-				<span className={`wcpos:text-sm wcpos:break-words ${LEVEL_TEXT[key]}`}>
+				<span className={`openpdv:text-sm openpdv:break-words ${LEVEL_TEXT[key]}`}>
 					{entry.message}
 				</span>
 				<span
 					aria-hidden="true"
-					className={`wcpos:text-gray-400 wcpos:transition-transform ${isExpanded ? 'wcpos:rotate-90' : ''}`}
+					className={`openpdv:text-gray-400 openpdv:transition-transform ${isExpanded ? 'openpdv:rotate-90' : ''}`}
 				>
 					›
 				</span>
 			</button>
 			{isExpanded && (
-				<div className="wcpos:px-4 wcpos:pb-3">
-					<div className="wcpos:flex wcpos:items-center wcpos:justify-between wcpos:bg-gray-50 wcpos:rounded-t-md wcpos:px-3 wcpos:py-2 wcpos:gap-2">
-						<div className="wcpos:flex wcpos:items-center wcpos:gap-2 wcpos:flex-wrap">
+				<div className="openpdv:px-4 openpdv:pb-3">
+					<div className="openpdv:flex openpdv:items-center openpdv:justify-between openpdv:bg-gray-50 openpdv:rounded-t-md openpdv:px-3 openpdv:py-2 openpdv:gap-2">
+						<div className="openpdv:flex openpdv:items-center openpdv:gap-2 openpdv:flex-wrap">
 							<Chip variant={LEVEL_CHIP[key]}>{entry.level.toUpperCase()}</Chip>
 							<Chip variant="neutral">{sourceName}</Chip>
 							<Chip variant="neutral">{formatLocalTimestamp(entry.timestamp)}</Chip>
@@ -225,7 +225,7 @@ function LogRow({
 						readOnly
 						value={payload}
 						onFocus={(e) => e.currentTarget.select()}
-						className="wcpos:bg-gray-900 wcpos:text-gray-100 wcpos:font-mono wcpos:text-xs wcpos:rounded-b-md wcpos:rounded-t-none wcpos:border-gray-900 wcpos:min-h-[160px]"
+						className="openpdv:bg-gray-900 openpdv:text-gray-100 openpdv:font-mono openpdv:text-xs openpdv:rounded-b-md openpdv:rounded-t-none openpdv:border-gray-900 openpdv:min-h-[160px]"
 					/>
 				</div>
 			)}
@@ -284,7 +284,7 @@ function Logs() {
 	return (
 		<div>
 			{data?.has_fatal_errors && (
-				<Notice status="warning" isDismissible={false} className="wcpos:mb-4">
+				<Notice status="warning" isDismissible={false} className="openpdv:mb-4">
 					{t('logs.fatal_errors_detected', 'Fatal errors detected')}
 					{' — '}
 					<a href={data.fatal_errors_url} target="_blank" rel="noopener noreferrer">
@@ -293,7 +293,7 @@ function Logs() {
 				</Notice>
 			)}
 
-			<div className="wcpos:mb-4 wcpos:flex wcpos:flex-wrap wcpos:items-center wcpos:gap-3">
+			<div className="openpdv:mb-4 openpdv:flex openpdv:flex-wrap openpdv:items-center openpdv:gap-3">
 				<FilterTabs
 					items={filters}
 					value={filter}
@@ -304,12 +304,12 @@ function Logs() {
 					}}
 				/>
 				{availableSources.length > 1 && (
-					<div className="wcpos:flex wcpos:items-center wcpos:gap-2">
-						<label htmlFor="wcpos-log-source-select" className="wcpos:text-sm wcpos:text-gray-600">
+					<div className="openpdv:flex openpdv:items-center openpdv:gap-2">
+						<label htmlFor="open-pdv-log-source-select" className="openpdv:text-sm openpdv:text-gray-600">
 							{t('logs.source', 'Source')}
 						</label>
 						<Select
-							id="wcpos-log-source-select"
+							id="open-pdv-log-source-select"
 							value={source}
 							onChange={(option) => {
 								setSource(String(option.value));
@@ -329,18 +329,18 @@ function Logs() {
 			</div>
 
 			{entries.length === 0 ? (
-				<p className="wcpos:text-sm wcpos:text-gray-500">
+				<p className="openpdv:text-sm openpdv:text-gray-500">
 					{t('logs.no_entries', 'No log entries found.')}
 				</p>
 			) : (
-				<div className="wcpos:space-y-4">
+				<div className="openpdv:space-y-4">
 					{groups.map((group) => (
 						<div
 							key={group.label}
-							className="wcpos:border wcpos:border-gray-200 wcpos:rounded-md wcpos:overflow-hidden"
+							className="openpdv:border openpdv:border-gray-200 openpdv:rounded-md openpdv:overflow-hidden"
 						>
-							<div className="wcpos:flex wcpos:items-center wcpos:justify-between wcpos:bg-gray-50 wcpos:px-4 wcpos:py-2 wcpos:border-b wcpos:border-gray-200">
-								<span className="wcpos:text-sm wcpos:font-semibold wcpos:text-gray-700">
+							<div className="openpdv:flex openpdv:items-center openpdv:justify-between openpdv:bg-gray-50 openpdv:px-4 openpdv:py-2 openpdv:border-b openpdv:border-gray-200">
+								<span className="openpdv:text-sm openpdv:font-semibold openpdv:text-gray-700">
 									{dayHeaderLabel(group.label)}
 								</span>
 								<Chip variant="neutral" size="xs">
@@ -350,8 +350,8 @@ function Logs() {
 							<div>
 								{group.entries.map((entry, idx) => {
 									const key = `${group.label}-${entry.timestamp}-${idx}`;
-									const sourceSlug = entry.source || 'woocommerce-pos';
-									const sourceName = sourceLookup.get(sourceSlug)?.name ?? 'WCPOS';
+									const sourceSlug = entry.source || 'open-pdv-for-woocommerce';
+									const sourceName = sourceLookup.get(sourceSlug)?.name ?? 'Open PDV';
 									return (
 										<LogRow
 											key={key}
@@ -369,18 +369,18 @@ function Logs() {
 			)}
 
 			{totalPages > 1 && (
-				<div className="wcpos:flex wcpos:items-center wcpos:justify-center wcpos:gap-2 wcpos:mt-4">
+				<div className="openpdv:flex openpdv:items-center openpdv:justify-center openpdv:gap-2 openpdv:mt-4">
 					<button
 						onClick={() => {
 							setPage((p) => Math.max(1, p - 1));
 							setExpandedKey(null);
 						}}
 						disabled={page <= 1}
-						className="wcpos:px-3 wcpos:py-1 wcpos:rounded wcpos:text-sm wcpos:border wcpos:border-gray-300 wcpos:disabled:opacity-50"
+						className="openpdv:px-3 openpdv:py-1 openpdv:rounded openpdv:text-sm openpdv:border openpdv:border-gray-300 openpdv:disabled:opacity-50"
 					>
 						{t('common.previous', 'Previous')}
 					</button>
-					<span className="wcpos:text-sm wcpos:text-gray-600">
+					<span className="openpdv:text-sm openpdv:text-gray-600">
 						{page} / {totalPages}
 					</span>
 					<button
@@ -389,7 +389,7 @@ function Logs() {
 							setExpandedKey(null);
 						}}
 						disabled={page >= totalPages}
-						className="wcpos:px-3 wcpos:py-1 wcpos:rounded wcpos:text-sm wcpos:border wcpos:border-gray-300 wcpos:disabled:opacity-50"
+						className="openpdv:px-3 openpdv:py-1 openpdv:rounded openpdv:text-sm openpdv:border openpdv:border-gray-300 openpdv:disabled:opacity-50"
 					>
 						{t('common.next', 'Next')}
 					</button>

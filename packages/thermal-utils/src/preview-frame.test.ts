@@ -43,7 +43,7 @@ describe('buildPreviewFrameHtml', () => {
 		const html = buildPreviewFrameHtml({ bodyHtml: '<div>Receipt</div>', paperWidth: '58mm' });
 
 		expect(html).not.toContain('padding:24px');
-		expect(html).not.toContain('wcpos-preview-viewport');
+		expect(html).not.toContain('open-pdv-preview-viewport');
 		expect(html).toContain('html,body{margin:0;padding:0');
 	});
 

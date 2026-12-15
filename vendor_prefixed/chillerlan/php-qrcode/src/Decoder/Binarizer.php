@@ -9,10 +9,10 @@
  * @copyright    2021 Smiley
  * @license      Apache-2.0
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Decoder;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Decoder;
 
-use WCPOS\Vendor\chillerlan\QRCode\Common\LuminanceSourceInterface;
-use WCPOS\Vendor\chillerlan\QRCode\Data\QRMatrix;
+use OpenPDV\Vendor\chillerlan\QRCode\Common\LuminanceSourceInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Data\QRMatrix;
 use function array_fill, count, intdiv, max;
 /**
  * This class implements a local thresholding algorithm, which while slower than the

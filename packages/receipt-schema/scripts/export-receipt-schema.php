@@ -2,10 +2,10 @@
 /**
  * Export receipt data JSON Schema without bootstrapping WordPress.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /**
  * Minimal translation fallback for schema labels outside WordPress.
@@ -37,6 +37,6 @@ function _x( $text, $context, $domain = 'default' ) {
 require_once dirname( __DIR__, 3 ) . '/includes/Services/Receipt_I18n_Labels.php';
 require_once dirname( __DIR__, 3 ) . '/includes/Services/Receipt_Data_Schema.php';
 
-$woocommerce_pos_receipt_schema = Receipt_Data_Schema::get_json_schema();
+$open_pdv_receipt_schema = Receipt_Data_Schema::get_json_schema();
 
-echo json_encode( $woocommerce_pos_receipt_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . PHP_EOL;
+echo json_encode( $open_pdv_receipt_schema, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . PHP_EOL;

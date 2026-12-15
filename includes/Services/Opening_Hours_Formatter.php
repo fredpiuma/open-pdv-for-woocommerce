@@ -10,14 +10,14 @@
  * uses a single convention source: the opening hours and the order timestamps
  * share the same clock convention, day-period style, and locale.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use WCPOS\WooCommercePOS\i18n;
+use OpenPDV\i18n;
 
 /**
  * Opening_Hours_Formatter class.
@@ -197,7 +197,7 @@ class Opening_Hours_Formatter {
 			}
 		}
 
-		return /* translators: Short WCPOS UI label; keep concise. */ __( 'Closed', 'woocommerce-pos' );
+		return /* translators: Short Open PDV UI label; keep concise. */ __( 'Closed', 'open-pdv-for-woocommerce' );
 	}
 
 	/**

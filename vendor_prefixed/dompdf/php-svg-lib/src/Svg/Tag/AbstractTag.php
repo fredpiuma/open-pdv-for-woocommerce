@@ -5,11 +5,11 @@
  * @link    http://github.com/dompdf/php-svg-lib
  * @license GNU LGPLv3+ http://www.gnu.org/copyleft/lesser.html
  */
-namespace WCPOS\Vendor\Svg\Tag;
+namespace OpenPDV\Vendor\Svg\Tag;
 
-use WCPOS\Vendor\Svg\CssLength;
-use WCPOS\Vendor\Svg\Document;
-use WCPOS\Vendor\Svg\Style;
+use OpenPDV\Vendor\Svg\CssLength;
+use OpenPDV\Vendor\Svg\Document;
+use OpenPDV\Vendor\Svg\Style;
 abstract class AbstractTag
 {
     /** @var Document */

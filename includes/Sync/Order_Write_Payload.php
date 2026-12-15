@@ -1,18 +1,18 @@
 <?php
 /**
- * WCPOS order write payload shaping.
+ * Open PDV order write payload shaping.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 use WC_Order_Item_Product;
-use WCPOS\WooCommercePOS\Payments\Contract\Ledger;
-use WCPOS\WooCommercePOS\Services\Pos_Order_Audit;
-use WCPOS\WooCommercePOS\Services\Quick_Discount;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Reader;
-use WCPOS\WooCommercePOS\Services\Tax_Id_Writer;
+use OpenPDV\Payments\Contract\Ledger;
+use OpenPDV\Services\Pos_Order_Audit;
+use OpenPDV\Services\Quick_Discount;
+use OpenPDV\Services\Tax_Id_Reader;
+use OpenPDV\Services\Tax_Id_Writer;
 use WP_Error;
 
 /**
@@ -434,13 +434,13 @@ final class Order_Write_Payload {
 			return $this->invalid_created_gmt();
 		}
 		return $timestamp > time() + DAY_IN_SECONDS
-			? new WP_Error( 'woocommerce_pos_rest_future_date_created_gmt', __( 'date_created_gmt cannot be more than 24 hours in the future.', 'woocommerce-pos' ), array( 'status' => 400 ) )
+			? new WP_Error( 'open_pdv_rest_future_date_created_gmt', __( 'date_created_gmt cannot be more than 24 hours in the future.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) )
 			: $timestamp;
 	}
 
 	/** Build the stable invalid create timestamp error. */
 	private function invalid_created_gmt(): WP_Error {
-		return new WP_Error( 'woocommerce_pos_rest_invalid_date_created_gmt', __( 'date_created_gmt must be a valid ISO 8601 UTC date.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+		return new WP_Error( 'open_pdv_rest_invalid_date_created_gmt', __( 'date_created_gmt must be a valid ISO 8601 UTC date.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 	}
 
 	/**
@@ -608,7 +608,7 @@ final class Order_Write_Payload {
 	 * no trace on the stored order. WooCommerce 11.4 rejects any posted sku that
 	 * resolves to no product, so there the misc line is forwarded with no sku.
 	 */
-	private const MISC_LINE_SKU_SENTINEL = 'wcpos-misc-item-no-sku-lookup';
+	private const MISC_LINE_SKU_SENTINEL = 'open-pdv-misc-item-no-sku-lookup';
 
 	/** WooCommerce 11.4 added this trait to the wc/v3 orders controller, which then accepts a line with no product reference as a custom line item. */
 	private const CUSTOM_LINE_ITEM_TRAIT = 'Automattic\WooCommerce\Internal\RestApi\OrderLineItemValidationTrait';
@@ -851,7 +851,7 @@ final class Order_Write_Payload {
 				continue;
 			}
 			// wc/v3's remove-this-line marker is `product_id: null` (item_is_null). The
-			// WCPOS client posts it on the FULL settled line, acked variation_id and all, so a
+			// Open PDV client posts it on the FULL settled line, acked variation_id and all, so a
 			// removed variation line looks exactly like an unchanged binding from here.
 			// `isset()` is false for null, so the check below would let it through and
 			// unset the very key wc/v3 removes on — the line survived every save.

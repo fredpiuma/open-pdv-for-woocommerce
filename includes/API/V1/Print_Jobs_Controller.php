@@ -2,24 +2,24 @@
 /**
  * Print Jobs REST controller.
  *
- * @package WCPOS\WooCommercePOS\API\V1
+ * @package OpenPDV\API\V1
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Print_Job_Lifecycle;
-use WCPOS\WooCommercePOS\Services\Cloud_Print_Registry;
-use WCPOS\WooCommercePOS\Services\Cloud_Print_Trigger_Service;
-use WCPOS\WooCommercePOS\Services\Print_Job_Service;
-use WCPOS\WooCommercePOS\Services\Provider;
+use OpenPDV\Logger;
+use OpenPDV\Services\Print_Job_Lifecycle;
+use OpenPDV\Services\Cloud_Print_Registry;
+use OpenPDV\Services\Cloud_Print_Trigger_Service;
+use OpenPDV\Services\Print_Job_Service;
+use OpenPDV\Services\Provider;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
 
-use const WCPOS\WooCommercePOS\SHORT_NAME;
+use const OpenPDV\SHORT_NAME;
 
 /**
  * Print_Jobs_Controller class.
@@ -66,7 +66,7 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 	 *
 	 * @return array<string, string[]> Route classifications.
 	 */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array(
 			'printer_token'   => array(
 				"/{$this->namespace}/{$this->rest_base}/cloudprnt",
@@ -284,8 +284,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		$job = $this->jobs->get( (int) $request->get_param( 'id' ) );
 		if ( null === $job ) {
 			return new WP_Error(
-				'wcpos_print_job_not_found',
-				__( 'Print job not found.', 'woocommerce-pos' ),
+				'open_pdv_print_job_not_found',
+				__( 'Print job not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -305,8 +305,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		$job = $this->jobs->get( $id );
 		if ( null === $job ) {
 			return new WP_Error(
-				'wcpos_print_job_not_found',
-				__( 'Print job not found.', 'woocommerce-pos' ),
+				'open_pdv_print_job_not_found',
+				__( 'Print job not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -318,8 +318,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		if ( rest_sanitize_boolean( $request->get_param( 'force' ) ) ) {
 			if ( ! $this->jobs->delete( $id ) ) {
 				return new WP_Error(
-					'wcpos_print_job_not_deleted',
-					__( 'The print job could not be deleted.', 'woocommerce-pos' ),
+					'open_pdv_print_job_not_deleted',
+					__( 'The print job could not be deleted.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 500 )
 				);
 			}
@@ -334,8 +334,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 
 		if ( ! $this->jobs->cancel_if_waiting( $id ) ) {
 			return new WP_Error(
-				'wcpos_print_job_not_cancellable',
-				__( 'Only pending or claimed print jobs can be cancelled.', 'woocommerce-pos' ),
+				'open_pdv_print_job_not_cancellable',
+				__( 'Only pending or claimed print jobs can be cancelled.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 409 )
 			);
 		}
@@ -508,16 +508,16 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		$ids = $request->get_param( 'ids' );
 		if ( ! \is_array( $ids ) || empty( $ids ) ) {
 			return new WP_Error(
-				'wcpos_print_job_no_ids',
-				__( 'No print jobs were selected.', 'woocommerce-pos' ),
+				'open_pdv_print_job_no_ids',
+				__( 'No print jobs were selected.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
 		foreach ( $ids as $id ) {
 			if ( ( ! \is_int( $id ) && ! \is_string( $id ) ) || ! ctype_digit( (string) $id ) || (int) $id < 1 ) {
 				return new WP_Error(
-					'wcpos_print_job_invalid_ids',
-					__( 'One or more selected print jobs are invalid.', 'woocommerce-pos' ),
+					'open_pdv_print_job_invalid_ids',
+					__( 'One or more selected print jobs are invalid.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 400 )
 				);
 			}
@@ -544,15 +544,15 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		$source = $this->jobs->get( (int) $request->get_param( 'id' ) );
 		if ( null === $source ) {
 			return new WP_Error(
-				'wcpos_print_job_not_found',
-				__( 'Print job not found.', 'woocommerce-pos' ),
+				'open_pdv_print_job_not_found',
+				__( 'Print job not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
 		if ( $source['retried_to'] > 0 ) {
 			return new WP_Error(
-				'wcpos_print_job_already_retried',
-				__( 'This print job has already been retried.', 'woocommerce-pos' ),
+				'open_pdv_print_job_already_retried',
+				__( 'This print job has already been retried.', 'open-pdv-for-woocommerce' ),
 				array(
 					'status'     => 409,
 					'retried_to' => $source['retried_to'],
@@ -563,8 +563,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 			// A stripped raw job has nothing left to print — refuse loudly
 			// rather than queue a blank receipt.
 			return new WP_Error(
-				'wcpos_print_job_source_expired',
-				__( 'This job\'s stored receipt has been cleaned up and it has no template to re-render from.', 'woocommerce-pos' ),
+				'open_pdv_print_job_source_expired',
+				__( 'This job\'s stored receipt has been cleaned up and it has no template to re-render from.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 410 )
 			);
 		}
@@ -580,8 +580,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 				// so refuse for the same reason the stripped-payload guard
 				// above does.
 				return new WP_Error(
-					'wcpos_print_job_source_expired',
-					__( 'This job\'s template no longer exists, so it cannot be re-rendered.', 'woocommerce-pos' ),
+					'open_pdv_print_job_source_expired',
+					__( 'This job\'s template no longer exists, so it cannot be re-rendered.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 410 )
 				);
 			}
@@ -625,8 +625,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		);
 		if ( $new_id <= 0 ) {
 			return new WP_Error(
-				'wcpos_print_job_create_failed',
-				__( 'Print job could not be created.', 'woocommerce-pos' ),
+				'open_pdv_print_job_create_failed',
+				__( 'Print job could not be created.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -634,8 +634,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 			wp_delete_post( $new_id, true );
 
 			return new WP_Error(
-				'wcpos_print_job_retry_failed',
-				__( 'Print job retry could not be recorded.', 'woocommerce-pos' ),
+				'open_pdv_print_job_retry_failed',
+				__( 'Print job retry could not be recorded.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -679,8 +679,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 			);
 
 			return new WP_Error(
-				'wcpos_print_job_invalid_token',
-				__( 'Invalid printer token.', 'woocommerce-pos' ),
+				'open_pdv_print_job_invalid_token',
+				__( 'Invalid printer token.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 401 )
 			);
 		}
@@ -702,7 +702,7 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		$printer_id = sanitize_text_field( (string) $request->get_param( 'printer_id' ) );
 		$printer = $this->registry->get_printer( $printer_id );
 		if ( null === $printer ) {
-			return new WP_Error( 'wcpos_print_job_invalid_token', __( 'Invalid printer token.', 'woocommerce-pos' ), array( 'status' => 401 ) );
+			return new WP_Error( 'open_pdv_print_job_invalid_token', __( 'Invalid printer token.', 'open-pdv-for-woocommerce' ), array( 'status' => 401 ) );
 		}
 		$poll = Provider::poll_adapter( $provider_key )->parse(
 			array(
@@ -758,8 +758,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		$printer_id = sanitize_text_field( (string) $request->get_param( 'printer_id' ) );
 		if ( '' === $printer_id ) {
 			return new WP_Error(
-				'wcpos_print_job_missing_printer',
-				__( 'A printer_id is required.', 'woocommerce-pos' ),
+				'open_pdv_print_job_missing_printer',
+				__( 'A printer_id is required.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -788,8 +788,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 				// the job could never be polled/submitted — fail loudly rather
 				// than enqueue a job that silently never prints.
 				return new WP_Error(
-					'wcpos_print_job_unknown_printer',
-					__( 'Unknown printer.', 'woocommerce-pos' ),
+					'open_pdv_print_job_unknown_printer',
+					__( 'Unknown printer.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 404 )
 				);
 			}
@@ -808,8 +808,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		);
 		if ( $id <= 0 ) {
 			return new WP_Error(
-				'wcpos_print_job_create_failed',
-				__( 'Print job could not be created.', 'woocommerce-pos' ),
+				'open_pdv_print_job_create_failed',
+				__( 'Print job could not be created.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -837,8 +837,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 			// Surface the bad order up front rather than enqueue a job that
 			// render_payload() can only ever resolve to an empty (never-printing) payload.
 			return new WP_Error(
-				'wcpos_print_job_unknown_order',
-				__( 'Unknown order.', 'woocommerce-pos' ),
+				'open_pdv_print_job_unknown_order',
+				__( 'Unknown order.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -846,8 +846,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		$template = Print_Job_Service::load_template( $template_id );
 		if ( null === $template ) {
 			return new WP_Error(
-				'wcpos_print_job_unknown_template',
-				__( 'Unknown template.', 'woocommerce-pos' ),
+				'open_pdv_print_job_unknown_template',
+				__( 'Unknown template.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -863,8 +863,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		);
 		if ( $id <= 0 ) {
 			return new WP_Error(
-				'wcpos_print_job_template_not_printable',
-				__( 'The selected template cannot be printed on this printer.', 'woocommerce-pos' ),
+				'open_pdv_print_job_template_not_printable',
+				__( 'The selected template cannot be printed on this printer.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -887,8 +887,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		$printer    = $this->registry->get_printer( $printer_id );
 		if ( null === $printer ) {
 			return new WP_Error(
-				'wcpos_print_job_unknown_printer',
-				__( 'Unknown printer.', 'woocommerce-pos' ),
+				'open_pdv_print_job_unknown_printer',
+				__( 'Unknown printer.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -909,8 +909,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		);
 		if ( $id <= 0 ) {
 			return new WP_Error(
-				'wcpos_print_job_create_failed',
-				__( 'Print job could not be created.', 'woocommerce-pos' ),
+				'open_pdv_print_job_create_failed',
+				__( 'Print job could not be created.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -966,15 +966,15 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		if ( 'epos-xml' === Provider::wire_format( $provider, 'thermal' ) ) {
 			if ( '' !== $payload ) {
 				return new WP_Error(
-					'wcpos_print_job_incompatible',
-					__( 'Epson Server Direct Print accepts order-based ePOS-Print jobs only, not raw payloads.', 'woocommerce-pos' ),
+					'open_pdv_print_job_incompatible',
+					__( 'Epson Server Direct Print accepts order-based ePOS-Print jobs only, not raw payloads.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 400 )
 				);
 			}
 			if ( '' !== $format && 'epos-xml' !== $format ) {
 				return new WP_Error(
-					'wcpos_print_job_incompatible',
-					__( 'Epson Server Direct Print requires the epos-xml format.', 'woocommerce-pos' ),
+					'open_pdv_print_job_incompatible',
+					__( 'Epson Server Direct Print requires the epos-xml format.', 'open-pdv-for-woocommerce' ),
 					array( 'status' => 400 )
 				);
 			}
@@ -984,8 +984,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 
 		if ( 'epos-xml' === $format ) {
 			return new WP_Error(
-				'wcpos_print_job_incompatible',
-				__( 'Star CloudPRNT does not accept the epos-xml format.', 'woocommerce-pos' ),
+				'open_pdv_print_job_incompatible',
+				__( 'Star CloudPRNT does not accept the epos-xml format.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -996,8 +996,8 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		// loudly instead of queueing bytes the printer will reject.
 		if ( ! $is_template_job && 'star-cloudprnt' === $provider && in_array( $format, array( 'escpos', 'starprnt' ), true ) ) {
 			return new WP_Error(
-				'wcpos_print_job_incompatible',
-				__( 'Star CloudPRNT printers require order-based template jobs or a raw payload.', 'woocommerce-pos' ),
+				'open_pdv_print_job_incompatible',
+				__( 'Star CloudPRNT printers require order-based template jobs or a raw payload.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -1013,10 +1013,10 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 	 * @return bool|WP_Error
 	 */
 	public function manage_permissions_check( $request ) {
-		if ( ! current_user_can( 'access_woocommerce_pos' ) ) {
+		if ( ! current_user_can( 'access_open_pdv' ) ) {
 			return new WP_Error(
-				'wcpos_rest_insufficient_permissions',
-				__( 'Sorry, you cannot manage print jobs.', 'woocommerce-pos' ),
+				'open_pdv_rest_insufficient_permissions',
+				__( 'Sorry, you cannot manage print jobs.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}

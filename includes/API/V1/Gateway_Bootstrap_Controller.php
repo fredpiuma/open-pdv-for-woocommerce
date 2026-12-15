@@ -2,17 +2,17 @@
 /**
  * POS gateway bootstrap controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Payment_Gateway;
 use WC_REST_Controller;
-use WCPOS\WooCommercePOS\Gateways;
-use WCPOS\WooCommercePOS\Payments\Gateway_Contract;
+use OpenPDV\Gateways;
+use OpenPDV\Payments\Gateway_Contract;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Server;
@@ -80,7 +80,7 @@ class Gateway_Bootstrap_Controller extends WC_REST_Controller {
 	public function create_item_permissions_check( $request ) {
 		return current_user_can( 'publish_shop_orders' )
 			? true
-			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot bootstrap payment gateways.', 'woocommerce-pos' ), array( 'status' => rest_authorization_required_code() ) );
+			: new WP_Error( 'rest_forbidden', __( 'Sorry, you cannot bootstrap payment gateways.', 'open-pdv-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -96,7 +96,7 @@ class Gateway_Bootstrap_Controller extends WC_REST_Controller {
 			return new WP_Error(
 				'wcpos_payment_gateway_not_found',
 				/* translators: REST API schema field label or error message. */
-				__( 'Payment gateway not found.', 'woocommerce-pos' ),
+				__( 'Payment gateway not found.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -104,7 +104,7 @@ class Gateway_Bootstrap_Controller extends WC_REST_Controller {
 		if ( ! $this->gateway_contract->is_pos_enabled( $gateway ) ) {
 			return new WP_Error(
 				'wcpos_payment_gateway_not_available',
-				__( 'Payment gateway is not available for POS checkout.', 'woocommerce-pos' ),
+				__( 'Payment gateway is not available for POS checkout.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}

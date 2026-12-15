@@ -1,7 +1,7 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\Property;
+namespace OpenPDV\Vendor\Sabberworm\CSS\Property;
 
 class KeyframeSelector extends Selector
 {

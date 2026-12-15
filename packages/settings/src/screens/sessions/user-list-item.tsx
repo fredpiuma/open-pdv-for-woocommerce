@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import classNames from 'classnames';
 
-import { Avatar, Chip } from '@wcpos/ui';
+import { Avatar, Chip } from '@open-pdv/ui';
 
 import { t } from '../../translations';
 
@@ -31,10 +31,10 @@ function UserListItem({ user, isSelected, isYou, isActiveNow, onSelect }: UserLi
 			onClick={onSelect}
 			aria-pressed={isSelected}
 			className={classNames(
-				'wcpos:flex wcpos:w-full wcpos:items-center wcpos:gap-3 wcpos:rounded-md wcpos:border wcpos:px-3 wcpos:py-2 wcpos:text-left wcpos:transition-colors',
+				'openpdv:flex openpdv:w-full openpdv:items-center openpdv:gap-3 openpdv:rounded-md openpdv:border openpdv:px-3 openpdv:py-2 openpdv:text-left openpdv:transition-colors',
 				isSelected
-					? 'wcpos:border-wp-admin-theme-color wcpos:bg-wp-admin-theme-color-lightest'
-					: 'wcpos:border-transparent wcpos:bg-white wcpos:hover:border-gray-200 wcpos:hover:bg-gray-50'
+					? 'openpdv:border-wp-admin-theme-color openpdv:bg-wp-admin-theme-color-lightest'
+					: 'openpdv:border-transparent openpdv:bg-white openpdv:hover:border-gray-200 openpdv:hover:bg-gray-50'
 			)}
 		>
 			<Avatar
@@ -44,9 +44,9 @@ function UserListItem({ user, isSelected, isYou, isActiveNow, onSelect }: UserLi
 				status={isActiveNow ? 'active' : 'none'}
 				statusLabel={t('sessions.active_now')}
 			/>
-			<div className="wcpos:min-w-0 wcpos:flex-1">
-				<div className="wcpos:flex wcpos:items-center wcpos:gap-1.5">
-					<span className="wcpos:truncate wcpos:text-sm wcpos:font-medium wcpos:text-gray-900">
+			<div className="openpdv:min-w-0 openpdv:flex-1">
+				<div className="openpdv:flex openpdv:items-center openpdv:gap-1.5">
+					<span className="openpdv:truncate openpdv:text-sm openpdv:font-medium openpdv:text-gray-900">
 						{user.display_name}
 					</span>
 					{isYou && (
@@ -55,8 +55,8 @@ function UserListItem({ user, isSelected, isYou, isActiveNow, onSelect }: UserLi
 						</Chip>
 					)}
 				</div>
-				<div className="wcpos:flex wcpos:items-center wcpos:gap-1 wcpos:text-xs wcpos:text-gray-600">
-					<span className="wcpos:truncate">@{user.username}</span>
+				<div className="openpdv:flex openpdv:items-center openpdv:gap-1 openpdv:text-xs openpdv:text-gray-600">
+					<span className="openpdv:truncate">@{user.username}</span>
 				</div>
 			</div>
 			<Chip variant="neutral" size="xs" shape="round">

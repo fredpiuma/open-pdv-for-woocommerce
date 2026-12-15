@@ -2,12 +2,12 @@
 /**
  * Request-scoped quick discount coupons.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Sync\Meta_Entry;
+use OpenPDV\Sync\Meta_Entry;
 
 /**
  * Makes cashier intent available to WooCommerce only during a POS order write.
@@ -18,7 +18,7 @@ use WCPOS\WooCommercePOS\Sync\Meta_Entry;
  * Negative fees remain accepted, unchanged.
  *
  * @see https://github.com/wcpos/roadmap/issues/91
- * @see https://github.com/wcpos/woocommerce-pos/issues/1504
+ * @see https://github.com/wcpos/open-pdv-for-woocommerce/issues/1504
  */
 final class Quick_Discount {
 	/** Coupon-line metadata carrying cashier intent. */
@@ -51,7 +51,7 @@ final class Quick_Discount {
 				|| ! is_string( $amount ) || ! preg_match( '/^(?:[0-9]+\.?[0-9]*|\.[0-9]+)$/D', $amount )
 				|| ! is_finite( (float) $amount ) || (float) $amount <= 0
 				|| ( 'percent' === $type && (float) $amount > 100 ) ) {
-				return new \WP_Error( 'woocommerce_pos_rest_invalid_quick_discount', __( 'Quick discount requires a positive decimal amount and type percent (up to 100) or fixed_cart.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+				return new \WP_Error( 'open_pdv_rest_invalid_quick_discount', __( 'Quick discount requires a positive decimal amount and type percent (up to 100) or fixed_cart.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 			}
 			// Canonicalize without rounding away percent precision or using locale.
 			$amount = ltrim( $amount, '0' );
@@ -116,10 +116,10 @@ final class Quick_Discount {
 			$code = self::normalize_code( $line['code'] );
 			if ( wc_get_coupon_id_by_code( $code ) ) {
 				return new \WP_Error(
-					'woocommerce_pos_rest_quick_discount_code_taken',
+					'open_pdv_rest_quick_discount_code_taken',
 					sprintf(
 						/* translators: %s: Coupon code. */
-						__( 'Quick discount code "%s" belongs to a store coupon. Use another code.', 'woocommerce-pos' ),
+						__( 'Quick discount code "%s" belongs to a store coupon. Use another code.', 'open-pdv-for-woocommerce' ),
 						$code
 					),
 					array( 'status' => 400 )
@@ -175,7 +175,7 @@ final class Quick_Discount {
 	 * @return \WC_Coupon|false
 	 */
 	public static function recalculate_coupon_object( $coupon, $code, $item, $order ) {
-		if ( ! $item instanceof \WC_Order_Item_Coupon || ! \wcpos_is_pos_order( $order ) ) {
+		if ( ! $item instanceof \WC_Order_Item_Coupon || ! \open_pdv_is_pos_order( $order ) ) {
 			return $coupon;
 		}
 		$intent = self::intent_from_item( $item );

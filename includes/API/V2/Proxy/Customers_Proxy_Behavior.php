@@ -2,13 +2,13 @@
 /**
  * Customer catalog proxy behavior.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Proxy
+ * @package OpenPDV\API\V2\Proxy
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Proxy;
+namespace OpenPDV\API\V2\Proxy;
 
-use WCPOS\WooCommercePOS\Sync\Customer_Search;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
+use OpenPDV\Sync\Customer_Search;
+use OpenPDV\Sync\Collection_Rules;
 use WP_REST_Request;
 use WP_User_Query;
 
@@ -49,7 +49,7 @@ final class Customers_Proxy_Behavior extends Scoped_Proxy_Behavior {
 		}
 
 		/*
-		 * `roles` (plural) is WCPOS's multi-role filter, and `modified_after` is how the
+		 * `roles` (plural) is Open PDV's multi-role filter, and `modified_after` is how the
 		 * client asks for the customers touched since its last pull. Neither exists in
 		 * wc/v3, which drops an unregistered param in silence — so before this claim the
 		 * proxy lane answered a narrowed request with the UNNARROWED list, and a
@@ -120,7 +120,7 @@ final class Customers_Proxy_Behavior extends Scoped_Proxy_Behavior {
 				$args['orderby'] = 'user_email';
 				break;
 			case 'role':
-				$args['_wcpos_orderby_role'] = true;
+				$args['_open_pdv_orderby_role'] = true;
 				break;
 			case 'username':
 				$args['orderby'] = 'user_login';
@@ -128,7 +128,7 @@ final class Customers_Proxy_Behavior extends Scoped_Proxy_Behavior {
 		}
 		if ( isset( $this->delegated['search'] ) ) {
 			unset( $args['search'] );
-			$args['_wcpos_search'] = $this->delegated['search'];
+			$args['_open_pdv_search'] = $this->delegated['search'];
 		}
 		if ( isset( $this->delegated['modified_after'] ) ) {
 			$timestamp = strtotime( $this->delegated['modified_after'] );
@@ -180,14 +180,14 @@ final class Customers_Proxy_Behavior extends Scoped_Proxy_Behavior {
 	 * @param WP_User_Query $query User query.
 	 */
 	public function search_user_table( WP_User_Query $query ): void {
-		if ( empty( $query->query_vars['_wcpos_search'] ) ) {
+		if ( empty( $query->query_vars['_open_pdv_search'] ) ) {
 			return;
 		}
-		$query->query_where .= ' AND ' . Customer_Search::where( (string) $query->query_vars['_wcpos_search'] );
+		$query->query_where .= ' AND ' . Customer_Search::where( (string) $query->query_vars['_open_pdv_search'] );
 	}
 
 	/**
-	 * Sort customer queries by the existing WCPOS role hierarchy.
+	 * Sort customer queries by the existing Open PDV role hierarchy.
 	 *
 	 * @param WP_User_Query $query User query.
 	 */
@@ -195,15 +195,15 @@ final class Customers_Proxy_Behavior extends Scoped_Proxy_Behavior {
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table names come from $wpdb; $when_sql is built from %s placeholders whose values are passed to prepare() as arguments.
 		global $wpdb;
 
-		if ( empty( $query->query_vars['_wcpos_orderby_role'] ) ) {
+		if ( empty( $query->query_vars['_open_pdv_orderby_role'] ) ) {
 			return;
 		}
 		$order     = isset( $query->query_vars['order'] ) && 'DESC' === strtoupper( (string) $query->query_vars['order'] ) ? 'DESC' : 'ASC';
 		$hierarchy = array( 'administrator', 'shop_manager', 'cashier', 'editor', 'author', 'contributor', 'customer', 'subscriber' );
 		$cap_key   = $wpdb->get_blog_prefix() . 'capabilities';
-		if ( false === strpos( $query->query_from, 'wcpos_role_meta' ) ) {
+		if ( false === strpos( $query->query_from, 'open_pdv_role_meta' ) ) {
 			$query->query_from .= $wpdb->prepare(
-				" LEFT JOIN {$wpdb->usermeta} AS wcpos_role_meta ON ( {$wpdb->users}.ID = wcpos_role_meta.user_id AND wcpos_role_meta.meta_key = %s )",
+				" LEFT JOIN {$wpdb->usermeta} AS open_pdv_role_meta ON ( {$wpdb->users}.ID = open_pdv_role_meta.user_id AND open_pdv_role_meta.meta_key = %s )",
 				$cap_key
 			);
 		}
@@ -212,7 +212,7 @@ final class Customers_Proxy_Behavior extends Scoped_Proxy_Behavior {
 		$when_args = array();
 		$rank      = 1;
 		foreach ( $hierarchy as $role ) {
-			$when_sql  .= ' WHEN wcpos_role_meta.meta_value LIKE %s THEN ' . $rank;
+			$when_sql  .= ' WHEN open_pdv_role_meta.meta_value LIKE %s THEN ' . $rank;
 			$when_args[] = '%' . $wpdb->esc_like( '"' . $role . '"' ) . '%';
 			++$rank;
 		}

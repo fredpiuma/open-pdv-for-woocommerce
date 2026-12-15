@@ -6,7 +6,7 @@ import { Button } from '../../components/ui';
 import useNotices from '../../hooks/use-notices';
 import { t } from '../../translations';
 
-const FALLBACK_FILENAME = 'wcpos-closures.csv';
+const FALLBACK_FILENAME = 'open-pdv-closures.csv';
 
 /** One message per recovery: sign in, ask for access, or wait and check the logs. */
 function failureMessage(status: number): string {
@@ -24,7 +24,7 @@ function failureMessage(status: number): string {
 	}
 	return t(
 		'export_closures.server_error',
-		'The export could not be created because of a problem on the server. Try again, and check the WCPOS logs if it keeps happening.'
+		'The export could not be created because of a problem on the server. Try again, and check the Open PDV logs if it keeps happening.'
 	);
 }
 
@@ -98,8 +98,8 @@ export default function ExportClosures() {
 	};
 
 	return (
-		<div className="wcpos:p-4 wcpos:max-w-2xl">
-			<p className="wcpos:mb-4">
+		<div className="openpdv:p-4 openpdv:max-w-2xl">
+			<p className="openpdv:mb-4">
 				{t(
 					'export_closures.description',
 					'Download every closure this store has recorded as a CSV file — one row per closure, with its number, register, business day, float, counted and expected totals, variance, tender and tax breakdowns, and running totals. Figures are exported exactly as they were recorded at the time of closing.'

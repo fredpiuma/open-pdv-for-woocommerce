@@ -1,5 +1,5 @@
 {
-  "name": "@wcpos/template-gallery",
+  "name": "@open-pdv/template-gallery",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -15,9 +15,9 @@
     "@tanstack/history": "^1.162.5",
     "@tanstack/react-query": "^5.100.9",
     "@tanstack/react-router": "^1.169.2",
-    "@wcpos/i18n": "workspace:*",
-    "@wcpos/thermal-utils": "workspace:*",
-    "@wcpos/ui": "workspace:*",
+    "@open-pdv/i18n": "workspace:*",
+    "@open-pdv/thermal-utils": "workspace:*",
+    "@open-pdv/ui": "workspace:*",
     "@wordpress/api-fetch": "^8",
     "@wordpress/url": "^5",
     "classnames": "^2.5.1",

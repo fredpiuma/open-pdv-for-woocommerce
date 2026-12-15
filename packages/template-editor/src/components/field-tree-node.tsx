@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Chip, Tooltip } from '@wcpos/ui';
+import { Chip, Tooltip } from '@open-pdv/ui';
 
 import { t } from '../translations';
 
@@ -36,7 +36,7 @@ function Chevron({ open }: { open: boolean }) {
 			height="10"
 			viewBox="0 0 10 10"
 			aria-hidden="true"
-			className="wcpos:text-gray-400 wcpos:shrink-0"
+			className="openpdv:text-gray-400 openpdv:shrink-0"
 			style={{ transform: open ? 'rotate(90deg)' : 'none', transition: 'transform 120ms' }}
 		>
 			<path d="M3 2 L7 5 L3 8 Z" fill="currentColor" />
@@ -110,18 +110,18 @@ export function FieldTreeNode({
 	};
 
 	return (
-		<div className="wcpos:mb-0.5" style={{ marginLeft: depth > 0 ? 10 : 0 }}>
-			<div className="wcpos:flex wcpos:items-center wcpos:gap-1">
+		<div className="openpdv:mb-0.5" style={{ marginLeft: depth > 0 ? 10 : 0 }}>
+			<div className="openpdv:flex openpdv:items-center openpdv:gap-1">
 				<button
 					type="button"
 					onClick={() => setExpanded(!expanded)}
 					aria-expanded={isExpanded}
-					className="wcpos:flex wcpos:items-center wcpos:gap-1.5 wcpos:flex-1 wcpos:min-w-0 wcpos:px-1.5 wcpos:py-1 wcpos:text-left wcpos:text-sm wcpos:font-semibold wcpos:text-gray-700 wcpos:hover:bg-gray-100 wcpos:rounded wcpos:border-0 wcpos:bg-transparent wcpos:cursor-pointer"
+					className="openpdv:flex openpdv:items-center openpdv:gap-1.5 openpdv:flex-1 openpdv:min-w-0 openpdv:px-1.5 openpdv:py-1 openpdv:text-left openpdv:text-sm openpdv:font-semibold openpdv:text-gray-700 openpdv:hover:bg-gray-100 openpdv:rounded openpdv:border-0 openpdv:bg-transparent openpdv:cursor-pointer"
 				>
 					<Chevron open={isExpanded} />
-					<span className="wcpos:truncate">{section.label}</span>
+					<span className="openpdv:truncate">{section.label}</span>
 					{!section.is_array && fieldCount > 0 && (
-						<span className="wcpos:ml-auto wcpos:text-xs wcpos:font-normal wcpos:text-gray-400 wcpos:tabular-nums">
+						<span className="openpdv:ml-auto openpdv:text-xs openpdv:font-normal openpdv:text-gray-400 openpdv:tabular-nums">
 							{fieldCount}
 						</span>
 					)}
@@ -132,7 +132,7 @@ export function FieldTreeNode({
 							type="button"
 							onClick={handleSectionClick}
 							aria-label={t('editor.insert_loop_block')}
-							className="wcpos:flex wcpos:items-center wcpos:cursor-pointer wcpos:border-0 wcpos:bg-transparent wcpos:p-0 wcpos:rounded-full wcpos:hover:opacity-80"
+							className="openpdv:flex openpdv:items-center openpdv:cursor-pointer openpdv:border-0 openpdv:bg-transparent openpdv:p-0 openpdv:rounded-full openpdv:hover:opacity-80"
 						>
 							<Chip variant="warning" size="xs">
 								{t('editor.loop')}
@@ -143,7 +143,7 @@ export function FieldTreeNode({
 			</div>
 
 			{isExpanded && (
-				<div className="wcpos:ml-4 wcpos:mt-0.5">
+				<div className="openpdv:ml-4 openpdv:mt-0.5">
 					{filteredFields.map(([fieldKey, field]) => {
 						const chip = getTypeChip(field.type);
 						const insertedTag = section.is_array
@@ -155,11 +155,11 @@ export function FieldTreeNode({
 								type="button"
 								onClick={() => handleFieldClick(fieldKey)}
 								title={`${t('editor.insert')} ${insertedTag}`}
-								className="wcpos:flex wcpos:items-center wcpos:gap-2 wcpos:w-full wcpos:min-w-0 wcpos:px-1.5 wcpos:py-1 wcpos:text-left wcpos:text-sm wcpos:text-gray-600 wcpos:hover:bg-blue-50 wcpos:hover:text-blue-700 wcpos:rounded wcpos:border-0 wcpos:bg-transparent wcpos:cursor-pointer"
+								className="openpdv:flex openpdv:items-center openpdv:gap-2 openpdv:w-full openpdv:min-w-0 openpdv:px-1.5 openpdv:py-1 openpdv:text-left openpdv:text-sm openpdv:text-gray-600 openpdv:hover:bg-blue-50 openpdv:hover:text-blue-700 openpdv:rounded openpdv:border-0 openpdv:bg-transparent openpdv:cursor-pointer"
 							>
-								<span className="wcpos:truncate wcpos:flex-1">{field.label}</span>
+								<span className="openpdv:truncate openpdv:flex-1">{field.label}</span>
 								{chip && (
-									<Chip variant={chip.variant} size="xs" className="wcpos:shrink-0">
+									<Chip variant={chip.variant} size="xs" className="openpdv:shrink-0">
 										{chip.label}
 									</Chip>
 								)}

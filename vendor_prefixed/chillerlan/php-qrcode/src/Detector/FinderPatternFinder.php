@@ -11,9 +11,9 @@
  *
  * @phan-file-suppress PhanTypePossiblyInvalidDimOffset
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Detector;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Detector;
 
-use WCPOS\Vendor\chillerlan\QRCode\Decoder\BitMatrix;
+use OpenPDV\Vendor\chillerlan\QRCode\Decoder\BitMatrix;
 use function abs, count, intdiv, usort;
 use const PHP_FLOAT_MAX;
 /**

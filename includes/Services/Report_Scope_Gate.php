@@ -2,10 +2,10 @@
 /**
  * Edition and history reach boundary for server reports.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use DateTimeImmutable;
 use DateTimeZone;
@@ -25,10 +25,10 @@ final class Report_Scope_Gate {
 		$day = $today->format( 'Y-m-d' );
 		if ( 'range' === $scope['mode'] ) {
 			if ( $scope['to'] < $scope['from'] ) {
-				return new WP_Error( 'rest_invalid_param', __( 'The end day must not precede the start day.', 'woocommerce-pos' ), array( 'status' => 400 ) );
+				return new WP_Error( 'rest_invalid_param', __( 'The end day must not precede the start day.', 'open-pdv-for-woocommerce' ), array( 'status' => 400 ) );
 			}
 			if ( $scope['from'] < $today->modify( '-' . Reports_Registry::HISTORY_DAYS . ' days' )->format( 'Y-m-d' ) ) {
-				return self::locked( __( 'This range is beyond the report history limit.', 'woocommerce-pos' ) );
+				return self::locked( __( 'This range is beyond the report history limit.', 'open-pdv-for-woocommerce' ) );
 			}
 		}
 		return true;
@@ -40,6 +40,6 @@ final class Report_Scope_Gate {
 	 * @param string $message Locked scope explanation.
 	 */
 	private static function locked( string $message ): WP_Error {
-		return new WP_Error( 'wcpos_report_scope_locked', $message, array( 'status' => 403 ) );
+		return new WP_Error( 'open_pdv_report_scope_locked', $message, array( 'status' => 403 ) );
 	}
 }

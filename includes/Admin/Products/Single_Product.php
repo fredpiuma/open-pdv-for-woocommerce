@@ -6,14 +6,14 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com.au>
  *
- * @see     http://www.wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin\Products;
+namespace OpenPDV\Admin\Products;
 
-use WCPOS\WooCommercePOS\Catalog_Visibility;
-use WCPOS\WooCommercePOS\Services\Settings;
+use OpenPDV\Catalog_Visibility;
+use OpenPDV\Services\Settings;
 use WP_Post;
 
 /**
@@ -42,9 +42,9 @@ class Single_Product {
 
 		// visibility options.
 		$this->options = array(
-			''            => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS & Online', 'woocommerce-pos' ),
-			'pos_only'    => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Only', 'woocommerce-pos' ),
-			'online_only' => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'Online Only', 'woocommerce-pos' ),
+			''            => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS & Online', 'open-pdv-for-woocommerce' ),
+			'pos_only'    => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Only', 'open-pdv-for-woocommerce' ),
+			'online_only' => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'Online Only', 'open-pdv-for-woocommerce' ),
 		);
 
 		if ( $this->barcode_field && ! \in_array( $this->barcode_field, self::get_excluded_barcode_fields(), true ) ) {
@@ -70,9 +70,9 @@ class Single_Product {
 		woocommerce_wp_text_input(
 			array(
 				'id'          => $this->barcode_field,
-				'label'       => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Barcode', 'woocommerce-pos' ),
+				'label'       => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Barcode', 'open-pdv-for-woocommerce' ),
 				'desc_tip'    => 'true',
-				'description' => __( 'Product barcode used at the point of sale', 'woocommerce-pos' ),
+				'description' => __( 'Product barcode used at the point of sale', 'open-pdv-for-woocommerce' ),
 			)
 		);
 	}
@@ -175,8 +175,8 @@ class Single_Product {
 		if ( ! $selected ) {
 			$selected = '';
 			if ( 'add' == get_current_screen()->action ) {
-				$selected = apply_filters( 'wcpos_default_product_visibility', '', $post );
-				$selected = apply_filters_deprecated( 'woocommerce_pos_default_product_visibility', array( $selected, $post ), '2.0.0', 'wcpos_default_product_visibility' );
+				$selected = apply_filters( 'open_pdv_default_product_visibility', '', $post );
+				$selected = apply_filters_deprecated( 'open_pdv_default_product_visibility', array( $selected, $post ), '2.0.0', 'open_pdv_default_product_visibility' );
 			}
 		}
 
@@ -254,7 +254,7 @@ class Single_Product {
 		 *
 		 * @param array $excluded_fields Array of field keys to exclude from custom barcode input.
 		 */
-		$filtered = apply_filters( 'wcpos_excluded_custom_barcode_fields', $excluded_fields );
-		return apply_filters_deprecated( 'woocommerce_pos_excluded_custom_barcode_fields', array( $filtered ), '2.0.0', 'wcpos_excluded_custom_barcode_fields' );
+		$filtered = apply_filters( 'open_pdv_excluded_custom_barcode_fields', $excluded_fields );
+		return apply_filters_deprecated( 'open_pdv_excluded_custom_barcode_fields', array( $filtered ), '2.0.0', 'open_pdv_excluded_custom_barcode_fields' );
 	}
 }

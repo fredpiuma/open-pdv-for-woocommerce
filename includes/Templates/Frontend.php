@@ -4,22 +4,22 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates;
+namespace OpenPDV\Templates;
 
-use WCPOS\WooCommercePOS\Services\Auth;
-use WCPOS\WooCommercePOS\Services\Cashier;
-use WCPOS\WooCommercePOS\Services\Settings;
-use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
-use WCPOS\WooCommercePOS\Template_Router;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
-use const WCPOS\WooCommercePOS\PLUGIN_PATH;
-use const WCPOS\WooCommercePOS\PLUGIN_URL;
-use const WCPOS\WooCommercePOS\SHORT_NAME;
-use const WCPOS\WooCommercePOS\VERSION;
+use OpenPDV\Services\Auth;
+use OpenPDV\Services\Cashier;
+use OpenPDV\Services\Settings;
+use OpenPDV\Sync\Pos_Uuid;
+use OpenPDV\Template_Router;
+use OpenPDV\Sync\Collection_Rules;
+use const OpenPDV\PLUGIN_PATH;
+use const OpenPDV\PLUGIN_URL;
+use const OpenPDV\SHORT_NAME;
+use const OpenPDV\VERSION;
 
 /**
  * Frontend class.
@@ -44,7 +44,7 @@ class Frontend {
 	public function get_template(): void {
 		// force ssl.
 		if ( ! is_ssl() && Settings::instance()->force_ssl_enabled() ) {
-			wp_safe_redirect( wcpos_url() );
+			wp_safe_redirect( open_pdv_url() );
 			exit;
 		}
 
@@ -64,16 +64,16 @@ class Frontend {
 		$this->no_cache();
 
 		// last chance before frontend template is rendered.
-		do_action( 'wcpos_frontend_template_redirect' );
-		do_action_deprecated( 'woocommerce_pos_frontend_template_redirect', array(), '2.0.0', 'wcpos_frontend_template_redirect' );
+		do_action( 'open_pdv_frontend_template_redirect' );
+		do_action_deprecated( 'open_pdv_frontend_template_redirect', array(), '2.0.0', 'open_pdv_frontend_template_redirect' );
 
 		// add head & footer actions.
-		add_action( 'wcpos_head', array( $this, 'head' ) );
-		add_action( 'wcpos_footer', array( $this, 'footer' ) );
+		add_action( 'open_pdv_head', array( $this, 'head' ) );
+		add_action( 'open_pdv_footer', array( $this, 'footer' ) );
 		// A theme's pos.php override fires the 1.x names itself; the bridge
 		// lives on the listener side (ADR 0041).
-		add_action( 'woocommerce_pos_head', array( $this, 'legacy_head' ) );
-		add_action( 'woocommerce_pos_footer', array( $this, 'legacy_footer' ) );
+		add_action( 'open_pdv_head', array( $this, 'legacy_head' ) );
+		add_action( 'open_pdv_footer', array( $this, 'legacy_footer' ) );
 
 		// Generate user credentials BEFORE including template to ensure cookies can be set.
 		// The set_web_session_cookie() call in Auth::get_user_data() requires headers not yet sent.
@@ -81,7 +81,7 @@ class Frontend {
 		$auth_service         = Auth::instance();
 		$this->wp_credentials = $auth_service->get_user_data( $user, true );
 
-		include wcpos_locate_template( 'pos.php' );
+		include open_pdv_locate_template( 'pos.php' );
 		exit;
 	}
 
@@ -97,19 +97,19 @@ class Frontend {
 	}
 
 	/**
-	 * Re-fire `woocommerce_pos_head` (1.x) as `wcpos_head`.
+	 * Re-fire `open_pdv_head` (1.x) as `open_pdv_head`.
 	 */
 	public function legacy_head(): void {
-		_deprecated_hook( 'woocommerce_pos_head', '2.0.0', 'wcpos_head' );
-		do_action( 'wcpos_head' );
+		_deprecated_hook( 'open_pdv_head', '2.0.0', 'open_pdv_head' );
+		do_action( 'open_pdv_head' );
 	}
 
 	/**
-	 * Re-fire `woocommerce_pos_footer` (1.x) as `wcpos_footer`.
+	 * Re-fire `open_pdv_footer` (1.x) as `open_pdv_footer`.
 	 */
 	public function legacy_footer(): void {
-		_deprecated_hook( 'woocommerce_pos_footer', '2.0.0', 'wcpos_footer' );
-		do_action( 'wcpos_footer' );
+		_deprecated_hook( 'open_pdv_footer', '2.0.0', 'open_pdv_footer' );
+		do_action( 'open_pdv_footer' );
 	}
 
 	/**
@@ -131,16 +131,16 @@ class Frontend {
 		 * @since 1.8.0
 		 *
 		 * @param bool $development Whether development mode is enabled.
-		 *                          Defaults to checking WCPOS_DEVELOPMENT constant,
+		 *                          Defaults to checking OPEN_PDV_DEVELOPMENT constant,
 		 *                          then $_ENV['DEVELOPMENT'].
 		 *
-		 * @hook wcpos_development_mode
+		 * @hook open_pdv_development_mode
 		 */
 		$filtered = apply_filters(
-			'wcpos_development_mode',
-			( \defined( 'WCPOS_DEVELOPMENT' ) && WCPOS_DEVELOPMENT ) || ( isset( $_ENV['DEVELOPMENT'] ) && wp_validate_boolean( sanitize_text_field( wp_unslash( $_ENV['DEVELOPMENT'] ) ) ) )
+			'open_pdv_development_mode',
+			( \defined( 'OPEN_PDV_DEVELOPMENT' ) && OPEN_PDV_DEVELOPMENT ) || ( isset( $_ENV['DEVELOPMENT'] ) && wp_validate_boolean( sanitize_text_field( wp_unslash( $_ENV['DEVELOPMENT'] ) ) ) )
 		);
-		return (bool) apply_filters_deprecated( 'woocommerce_pos_development_mode', array( $filtered ), '2.0.0', 'wcpos_development_mode' );
+		return (bool) apply_filters_deprecated( 'open_pdv_development_mode', array( $filtered ), '2.0.0', 'open_pdv_development_mode' );
 	}
 
 	/**
@@ -155,20 +155,20 @@ class Frontend {
 		 * The app ships inside the plugin; nothing is loaded from a remote host.
 		 * Only a site that builds the app itself should change this.
 		 *
-		 * @hook wcpos_web_app_base_url
+		 * @hook open_pdv_web_app_base_url
 		 */
-		$app_base_url = (string) apply_filters( 'wcpos_web_app_base_url', untrailingslashit( PLUGIN_URL . 'assets/app' ) );
+		$app_base_url = (string) apply_filters( 'open_pdv_web_app_base_url', untrailingslashit( PLUGIN_URL . 'assets/app' ) );
 		$app_base_url = rtrim( $app_base_url, '/' );
 
-		$wcpos_base_path = rtrim( wp_parse_url( wcpos_url(), PHP_URL_PATH ), '/' );
+		$open_pdv_base_path = rtrim( wp_parse_url( open_pdv_url(), PHP_URL_PATH ), '/' );
 		$stores          = array_map(
 			function ( $store ) {
 				return $store->get_data();
 			},
-			wcpos_get_stores()
+			open_pdv_get_stores()
 		);
 
-		$site_uuid = wcpos_get_site_uuid();
+		$site_uuid = open_pdv_get_site_uuid();
 
 		// Pos_Uuid is the sole authority for `_woocommerce_pos_uuid`: the value here
 		// must match what /cashier and /customers serve, or the client forks identities.
@@ -179,7 +179,7 @@ class Frontend {
 		$vars = array(
 			'version'        => VERSION,
 			'manifest'       => $app_base_url . '/metadata.json?v=' . $app_version,
-			'homepage'       => wcpos_url(),
+			'homepage'       => open_pdv_url(),
 			'logout_url'     => $this->pos_logout_url(),
 			'site'           => array(
 				'uuid'               => $site_uuid,
@@ -213,10 +213,10 @@ class Frontend {
 		 *
 		 * @since 1.0.0
 		 *
-		 * @hook wcpos_inline_vars
+		 * @hook open_pdv_inline_vars
 		 */
-		$vars = apply_filters( 'wcpos_inline_vars', $vars );
-		$vars = apply_filters_deprecated( 'woocommerce_pos_inline_vars', array( $vars ), '2.0.0', 'wcpos_inline_vars' );
+		$vars = apply_filters( 'open_pdv_inline_vars', $vars );
+		$vars = apply_filters_deprecated( 'open_pdv_inline_vars', array( $vars ), '2.0.0', 'open_pdv_inline_vars' );
 		$initial_props = wp_json_encode( $vars );
 		$cdn_base_url  = wp_json_encode( $app_base_url );
 
@@ -231,7 +231,7 @@ class Frontend {
     var idbWorker = '{$idb_worker}';
     var initialProps = {$initial_props};
     var cdnBaseUrl = {$cdn_base_url};
-	var baseUrl = '{$wcpos_base_path}';
+	var baseUrl = '{$open_pdv_base_path}';
     </script>" . "\n";
 
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted, bundled loader printed inline.
@@ -250,7 +250,7 @@ class Frontend {
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook
 		$login_url = apply_filters( 'login_url', site_url( '/wp-login.php' ), 'logout', false );
 
-		$redirect_to  = urlencode( wcpos_url() );
+		$redirect_to  = urlencode( open_pdv_url() );
 		$reauth       = 1;
 		$wcpos        = 1;
 		$logout_nonce = wp_create_nonce( 'log-out' );

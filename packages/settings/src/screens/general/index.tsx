@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { isNumber, isString } from 'lodash';
 
-import { Callout, type TaxId } from '@wcpos/ui';
+import { Callout, type TaxId } from '@open-pdv/ui';
 
 import BarcodeSelect from './barcode-select';
 import { CloudflareCallout } from './cloudflare-callout';
@@ -68,7 +68,7 @@ function validateBoolean(value: unknown): boolean {
  * (e.g. swap in a stores list when one or more stores have been created).
  */
 function getStoreDetailsBlockOverride(): React.ComponentType<StoreDetailsBlockProps> | null {
-	const component = (window as any)?.wcpos?.settings?.getComponent?.('general.store_details_block');
+	const component = (window as any)?.openpdv?.settings?.getComponent?.('general.store_details_block');
 	// Accept any non-null value: plain function components, React.memo()
 	// and React.forwardRef() wrappers (both runtime objects with $$typeof),
 	// and React.lazy() wrappers.
@@ -93,7 +93,7 @@ function General() {
 	};
 
 	// The pro override can't be resolved at module scope (it registers on
-	// `window.wcpos` after this module loads), so look it up once and memoize —
+	// `window.openpdv` after this module loads), so look it up once and memoize —
 	// the identity is stable, no component is created per render.
 	const ResolvedStoreDetailsBlock = React.useMemo(
 		() => getStoreDetailsBlockOverride() ?? StoreDetailsBlock,
@@ -102,7 +102,7 @@ function General() {
 
 	const ResolvedRegisterSection = React.useMemo(
 		() =>
-			(window.wcpos?.settings?.getComponent?.('general.register_section') ??
+			(window.openpdv?.settings?.getComponent?.('general.register_section') ??
 				RegisterSection) as React.ComponentType<RegisterSectionProps>,
 		[]
 	);
@@ -149,7 +149,7 @@ function General() {
 				<FormRow label={t('settings.barcode_field')}>
 					<Label tip={t('settings.barcode_field_tip')}>
 						<React.Suspense
-							fallback={<Skeleton className="wcpos:h-9 wcpos:w-full wcpos:rounded-md" />}
+							fallback={<Skeleton className="openpdv:h-9 openpdv:w-full openpdv:rounded-md" />}
 						>
 							<BarcodeSelect
 								selected={isString(data?.barcode_field) ? data?.barcode_field || '' : ''}
@@ -174,7 +174,7 @@ function General() {
 				<FormRow label={t('settings.default_customer')}>
 					<Label tip={t('settings.default_customer_tip')}>
 						<React.Suspense
-							fallback={<Skeleton className="wcpos:h-9 wcpos:w-full wcpos:rounded-md" />}
+							fallback={<Skeleton className="openpdv:h-9 openpdv:w-full openpdv:rounded-md" />}
 						>
 							<UserSelect
 								disabled={!!data?.default_customer_is_cashier}
@@ -185,7 +185,7 @@ function General() {
 							/>
 						</React.Suspense>
 					</Label>
-					<div className="wcpos:mt-2">
+					<div className="openpdv:mt-2">
 						<Checkbox
 							label={t('settings.use_cashier_account')}
 							checked={!!data?.default_customer_is_cashier}
@@ -205,7 +205,7 @@ function General() {
 					}}
 				/>
 				<React.Suspense
-					fallback={<Skeleton className="wcpos:h-32 wcpos:w-full wcpos:rounded-md wcpos:mt-4" />}
+					fallback={<Skeleton className="openpdv:h-32 openpdv:w-full openpdv:rounded-md openpdv:mt-4" />}
 				>
 					<TaxIdsSection />
 				</React.Suspense>

@@ -4,18 +4,18 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
-use WCPOS\WooCommercePOS\Services\Auth as AuthService;
+use OpenPDV\Services\Auth as AuthService;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use const WCPOS\WooCommercePOS\SHORT_NAME;
+use const OpenPDV\SHORT_NAME;
 
 /**
  * Auth class.
@@ -46,7 +46,7 @@ class Auth extends WP_REST_Controller {
 	 *
 	 * @return array<string, string[]> Route classifications.
 	 */
-	public function wcpos_route_classifications(): array {
+	public function open_pdv_route_classifications(): array {
 		return array(
 			'public'          => array(
 				"/{$this->namespace}/{$this->rest_base}/test",
@@ -81,7 +81,7 @@ class Auth extends WP_REST_Controller {
 				'permission_callback' => '__return_true', // Public endpoint - validates refresh token internally.
 				'args'                => array(
 					'refresh_token' => array(
-						'description' => __( 'The refresh token to use for generating a new access token.', 'woocommerce-pos' ),
+						'description' => __( 'The refresh token to use for generating a new access token.', 'open-pdv-for-woocommerce' ),
 						'type'        => 'string',
 						'required'    => true,
 					),
@@ -99,7 +99,7 @@ class Auth extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'check_session_permissions' ),
 				'args'                => array(
 					'user_id' => array(
-						'description'       => __( 'The user ID to get sessions for. Defaults to current user.', 'woocommerce-pos' ),
+						'description'       => __( 'The user ID to get sessions for. Defaults to current user.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'integer',
 						'required'          => false,
 						'validate_callback' => function ( $param ) {
@@ -120,7 +120,7 @@ class Auth extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'check_session_permissions' ),
 				'args'                => array(
 					'user_id'        => array(
-						'description'       => __( 'The user ID to delete sessions for.', 'woocommerce-pos' ),
+						'description'       => __( 'The user ID to delete sessions for.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'integer',
 						'required'          => true,
 						'validate_callback' => function ( $param ) {
@@ -128,7 +128,7 @@ class Auth extends WP_REST_Controller {
 						},
 					),
 					'except_current' => array(
-						'description' => __( 'Whether to keep the current session.', 'woocommerce-pos' ),
+						'description' => __( 'Whether to keep the current session.', 'open-pdv-for-woocommerce' ),
 						'type'        => 'boolean',
 						'required'    => false,
 						'default'     => false,
@@ -147,7 +147,7 @@ class Auth extends WP_REST_Controller {
 				'permission_callback' => array( $this, 'check_session_permissions' ),
 				'args'                => array(
 					'jti'     => array(
-						'description'       => __( 'The session JTI to delete.', 'woocommerce-pos' ),
+						'description'       => __( 'The session JTI to delete.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'string',
 						'required'          => true,
 						'validate_callback' => function ( $param ) {
@@ -156,7 +156,7 @@ class Auth extends WP_REST_Controller {
 						},
 					),
 					'user_id' => array(
-						'description'       => __( 'The user ID that owns the session.', 'woocommerce-pos' ),
+						'description'       => __( 'The user ID that owns the session.', 'open-pdv-for-woocommerce' ),
 						'type'              => 'integer',
 						'required'          => true,
 						'validate_callback' => function ( $param ) {
@@ -341,7 +341,7 @@ class Auth extends WP_REST_Controller {
 			return new WP_REST_Response(
 				array(
 					'success' => false,
-					'message' => /* translators: REST API schema field label or error message. */ __( 'Missing required parameters.', 'woocommerce-pos' ),
+					'message' => /* translators: REST API schema field label or error message. */ __( 'Missing required parameters.', 'open-pdv-for-woocommerce' ),
 				),
 				400
 			);
@@ -356,7 +356,7 @@ class Auth extends WP_REST_Controller {
 			return rest_ensure_response(
 				array(
 					'success' => true,
-					'message' => /* translators: REST API schema field label or error message. */ __( 'Session revoked successfully.', 'woocommerce-pos' ),
+					'message' => /* translators: REST API schema field label or error message. */ __( 'Session revoked successfully.', 'open-pdv-for-woocommerce' ),
 				)
 			);
 		}
@@ -364,7 +364,7 @@ class Auth extends WP_REST_Controller {
 		return new WP_REST_Response(
 			array(
 				'success' => false,
-				'message' => __( 'Failed to revoke session.', 'woocommerce-pos' ),
+				'message' => __( 'Failed to revoke session.', 'open-pdv-for-woocommerce' ),
 			),
 			404
 		);
@@ -385,7 +385,7 @@ class Auth extends WP_REST_Controller {
 			return new WP_REST_Response(
 				array(
 					'success' => false,
-					'message' => /* translators: REST API schema field label or error message. */ __( 'Missing user_id parameter.', 'woocommerce-pos' ),
+					'message' => /* translators: REST API schema field label or error message. */ __( 'Missing user_id parameter.', 'open-pdv-for-woocommerce' ),
 				),
 				400
 			);
@@ -401,7 +401,7 @@ class Auth extends WP_REST_Controller {
 				return new WP_REST_Response(
 					array(
 						'success' => false,
-						'message' => __( 'Could not determine current session.', 'woocommerce-pos' ),
+						'message' => __( 'Could not determine current session.', 'open-pdv-for-woocommerce' ),
 					),
 					400
 				);
@@ -416,7 +416,7 @@ class Auth extends WP_REST_Controller {
 			return rest_ensure_response(
 				array(
 					'success' => true,
-					'message' => /* translators: REST API schema field label or error message. */ __( 'Sessions revoked successfully.', 'woocommerce-pos' ),
+					'message' => /* translators: REST API schema field label or error message. */ __( 'Sessions revoked successfully.', 'open-pdv-for-woocommerce' ),
 				)
 			);
 		}
@@ -424,7 +424,7 @@ class Auth extends WP_REST_Controller {
 		return new WP_REST_Response(
 			array(
 				'success' => false,
-				'message' => __( 'Failed to revoke sessions.', 'woocommerce-pos' ),
+				'message' => __( 'Failed to revoke sessions.', 'open-pdv-for-woocommerce' ),
 			),
 			500
 		);

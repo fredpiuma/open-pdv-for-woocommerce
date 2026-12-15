@@ -1,0 +1,7 @@
+{
+  "name": "@open-pdv/tsconfig",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Base TypeScript configuration for the Open PDV admin packages (adapted from @wcpos/tsconfig, MIT, kilbot).",
+  "license": "MIT"
+}

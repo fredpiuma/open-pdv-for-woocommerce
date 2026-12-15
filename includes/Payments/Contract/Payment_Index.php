@@ -2,12 +2,12 @@
 /**
  * Order lookups through the ledger's index meta.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
+use OpenPDV\Services\Order_Meta_Store;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -15,7 +15,7 @@ use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
  * Order lookups through the ledger's index meta, read from the order meta table by
  * {@see Order_Meta_Store}.
  *
- * `meta_key` compares under the table's `_ci` PAD SPACE collation, where `_WCPOS_PAYMENT_ID` and
+ * `meta_key` compares under the table's `_ci` PAD SPACE collation, where `_OPEN_PDV_PAYMENT_ID` and
  * `_wcpos_payment_id ` match the index key; the holder lookup asks for the exact key too. The
  * live-leg scan is a candidate list: the sweeper re-reads each order's ledger by its exact key.
  */

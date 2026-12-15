@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { Button, Chip, Modal, Notice, TextInput } from '@wcpos/ui';
+import { Button, Chip, Modal, Notice, TextInput } from '@open-pdv/ui';
 
 import { PROVIDERS } from './providers';
 import { t } from '../../translations';
@@ -136,15 +136,15 @@ function CopyRow({
 	}, [copyValue]);
 
 	return (
-		<div className="wcpos:flex wcpos:flex-col wcpos:gap-1">
-			<div className="wcpos:flex wcpos:items-baseline wcpos:gap-1">
-				<span className="wcpos:text-sm wcpos:font-medium wcpos:text-gray-900">{label}</span>
-				{help && <span className="wcpos:text-xs wcpos:text-gray-500">— {help}</span>}
+		<div className="openpdv:flex openpdv:flex-col openpdv:gap-1">
+			<div className="openpdv:flex openpdv:items-baseline openpdv:gap-1">
+				<span className="openpdv:text-sm openpdv:font-medium openpdv:text-gray-900">{label}</span>
+				{help && <span className="openpdv:text-xs openpdv:text-gray-500">— {help}</span>}
 			</div>
-			<div className="wcpos:flex wcpos:items-center wcpos:gap-2">
+			<div className="openpdv:flex openpdv:items-center openpdv:gap-2">
 				<code
 					data-testid={valueTestId}
-					className="wcpos:min-w-0 wcpos:flex-1 wcpos:overflow-x-auto wcpos:whitespace-nowrap wcpos:rounded wcpos:bg-gray-100 wcpos:px-2 wcpos:py-1 wcpos:text-xs wcpos:text-gray-900"
+					className="openpdv:min-w-0 openpdv:flex-1 openpdv:overflow-x-auto openpdv:whitespace-nowrap openpdv:rounded openpdv:bg-gray-100 openpdv:px-2 openpdv:py-1 openpdv:text-xs openpdv:text-gray-900"
 				>
 					{value}
 				</code>
@@ -243,8 +243,8 @@ export function AddPrinterWizard({
 	const finalProvider = mode === 'setup' && setupPrinter ? setupPrinter.provider : provider;
 
 	return (
-		<Modal open={open} onClose={() => onClose()} title={title} className="wcpos:max-w-xl">
-			<div className="wcpos:flex wcpos:flex-col wcpos:gap-4">
+		<Modal open={open} onClose={() => onClose()} title={title} className="openpdv:max-w-xl">
+			<div className="openpdv:flex openpdv:flex-col openpdv:gap-4">
 				{error && (
 					<Notice status="error" isDismissible={false}>
 						<span data-testid="wizard-error">{error}</span>
@@ -253,8 +253,8 @@ export function AddPrinterWizard({
 
 				{/* Step 0: provider choice. */}
 				{step === 0 && (
-					<div className="wcpos:flex wcpos:flex-col wcpos:gap-2">
-						<p className="wcpos:text-sm wcpos:text-gray-700">
+					<div className="openpdv:flex openpdv:flex-col openpdv:gap-2">
+						<p className="openpdv:text-sm openpdv:text-gray-700">
 							{t('cloud_print.step_provider_q', 'What kind of printer are you connecting?')}
 						</p>
 						{PROVIDER_ORDER.map((id) => {
@@ -268,29 +268,29 @@ export function AddPrinterWizard({
 									aria-pressed={selected}
 									onClick={() => setProvider(id)}
 									className={
-										'wcpos:flex wcpos:items-start wcpos:gap-3 wcpos:rounded-md wcpos:border wcpos:p-3 wcpos:text-left wcpos:transition-colors ' +
+										'openpdv:flex openpdv:items-start openpdv:gap-3 openpdv:rounded-md openpdv:border openpdv:p-3 openpdv:text-left openpdv:transition-colors ' +
 										(selected
-											? 'wcpos:border-wp-admin-theme-color wcpos:bg-wp-admin-theme-color-lightest'
-											: 'wcpos:border-gray-300 wcpos:hover:bg-gray-50')
+											? 'openpdv:border-wp-admin-theme-color openpdv:bg-wp-admin-theme-color-lightest'
+											: 'openpdv:border-gray-300 openpdv:hover:bg-gray-50')
 									}
 								>
 									<span
 										className={
 											meta.badge.className +
-											' wcpos:flex wcpos:size-8 wcpos:shrink-0 wcpos:items-center wcpos:justify-center wcpos:rounded wcpos:text-sm wcpos:font-semibold'
+											' openpdv:flex openpdv:size-8 openpdv:shrink-0 openpdv:items-center openpdv:justify-center openpdv:rounded openpdv:text-sm openpdv:font-semibold'
 										}
 										aria-hidden="true"
 									>
 										{meta.badge.mark}
 									</span>
-									<span className="wcpos:min-w-0">
-										<span className="wcpos:block wcpos:text-sm wcpos:font-semibold wcpos:text-gray-900">
+									<span className="openpdv:min-w-0">
+										<span className="openpdv:block openpdv:text-sm openpdv:font-semibold openpdv:text-gray-900">
 											{meta.label}
 										</span>
-										<span className="wcpos:block wcpos:text-xs wcpos:text-gray-500">
+										<span className="openpdv:block openpdv:text-xs openpdv:text-gray-500">
 											{providerDescription(id)}
 										</span>
-										<span className="wcpos:mt-1 wcpos:block wcpos:text-xs wcpos:text-gray-600">
+										<span className="openpdv:mt-1 openpdv:block openpdv:text-xs openpdv:text-gray-600">
 											{providerBestIf(id)}
 										</span>
 									</span>
@@ -302,9 +302,9 @@ export function AddPrinterWizard({
 
 				{/* Step 1: name. */}
 				{step === 1 && (
-					<div className="wcpos:flex wcpos:flex-col wcpos:gap-3">
-						<label className="wcpos:flex wcpos:flex-col wcpos:gap-1">
-							<span className="wcpos:text-sm wcpos:font-medium wcpos:text-gray-900">
+					<div className="openpdv:flex openpdv:flex-col openpdv:gap-3">
+						<label className="openpdv:flex openpdv:flex-col openpdv:gap-1">
+							<span className="openpdv:text-sm openpdv:font-medium openpdv:text-gray-900">
 								{t('cloud_print.printer_name', 'Printer name')}
 							</span>
 							<TextInput
@@ -313,7 +313,7 @@ export function AddPrinterWizard({
 								placeholder={t('cloud_print.printer_name_ph', 'e.g. Kitchen printer')}
 								onChange={(event) => setName(event.target.value)}
 							/>
-							<span className="wcpos:text-xs wcpos:text-gray-500">
+							<span className="openpdv:text-xs openpdv:text-gray-500">
 								{t(
 									'cloud_print.printer_name_help',
 									'A friendly name so you can recognise it later. The technical ID is created for you.'
@@ -325,7 +325,7 @@ export function AddPrinterWizard({
 
 				{/* Step 2: final / setup. */}
 				{step === 2 && finalProvider && (
-					<div className="wcpos:flex wcpos:flex-col wcpos:gap-3">
+					<div className="openpdv:flex openpdv:flex-col openpdv:gap-3">
 						<div>
 							<Chip variant="success" icon="✓">
 								{t('cloud_print.created', 'Printer created')}
@@ -339,7 +339,7 @@ export function AddPrinterWizard({
 								)}
 							</Notice>
 						) : (
-							<p className="wcpos:text-sm wcpos:text-gray-700">
+							<p className="openpdv:text-sm openpdv:text-gray-700">
 								{t(
 									'cloud_print.poll_url_once_intro',
 									"Copy this address into your printer's setup screen. It contains a secret token and is shown in full only once."
@@ -391,7 +391,7 @@ export function AddPrinterWizard({
 				)}
 
 				{/* Footer. */}
-				<div className="wcpos:flex wcpos:justify-end wcpos:gap-2 wcpos:pt-2">
+				<div className="openpdv:flex openpdv:justify-end openpdv:gap-2 openpdv:pt-2">
 					{step === 1 && (
 						<Button variant="secondary" data-testid="wizard-back" onClick={() => setStep(0)}>
 							{t('common.back', 'Back')}

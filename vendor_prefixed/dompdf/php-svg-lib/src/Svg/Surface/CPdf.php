@@ -8,7 +8,7 @@
  * @license Public Domain http://creativecommons.org/licenses/publicdomain/
  * @package Cpdf
  */
-namespace WCPOS\Vendor\Svg\Surface;
+namespace OpenPDV\Vendor\Svg\Surface;
 
 class CPdf
 {
@@ -4472,7 +4472,7 @@ EOT;
             $error = 0;
             //DEBUG_IMG_TEMP
             //debugpng
-            if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+            if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                 print '[addImagePng ' . $file . ']';
             }
             \ob_start();
@@ -4483,7 +4483,7 @@ EOT;
                 $errormsg = 'trouble writing file from GD';
                 //DEBUG_IMG_TEMP
                 //debugpng
-                if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                     print 'trouble writing file from GD';
                 }
             }
@@ -4765,7 +4765,7 @@ EOT;
                 $header = \chr(137) . \chr(80) . \chr(78) . \chr(71) . \chr(13) . \chr(10) . \chr(26) . \chr(10);
                 if (\mb_substr($data, 0, 8, '8bit') != $header) {
                     $error = 1;
-                    if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                    if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                         print '[addPngFromFile this file does not have a valid header ' . $file . ']';
                     }
                     $errormsg = 'this file does not have a valid header';
@@ -4798,7 +4798,7 @@ EOT;
                             if ($info['compressionMethod'] != 0) {
                                 $error = 1;
                                 //debugpng
-                                if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                                if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                                     print '[addPngFromFile unsupported compression method ' . $file . ']';
                                 }
                                 $errormsg = 'unsupported compression method';
@@ -4806,7 +4806,7 @@ EOT;
                             if ($info['filterMethod'] != 0) {
                                 $error = 1;
                                 //debugpng
-                                if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                                if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                                     print '[addPngFromFile unsupported filter method ' . $file . ']';
                                 }
                                 $errormsg = 'unsupported filter method';
@@ -4867,7 +4867,7 @@ EOT;
                                     break;
                                 //unsupported transparency type
                                 default:
-                                    if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                                    if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                                         print '[addPngFromFile unsupported transparency type ' . $file . ']';
                                     }
                                     break;
@@ -4882,7 +4882,7 @@ EOT;
                 if (!$haveHeader) {
                     $error = 1;
                     //debugpng
-                    if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                    if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                         print '[addPngFromFile information header is missing ' . $file . ']';
                     }
                     $errormsg = 'information header is missing';
@@ -4890,7 +4890,7 @@ EOT;
                 if (isset($info['interlaceMethod']) && $info['interlaceMethod']) {
                     $error = 1;
                     //debugpng
-                    if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                    if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                         print '[addPngFromFile no support for interlaced images in pdf ' . $file . ']';
                     }
                     $errormsg = 'There appears to be no support for interlaced images in pdf.';
@@ -4899,7 +4899,7 @@ EOT;
             if (!$error && $info['bitDepth'] > 8) {
                 $error = 1;
                 //debugpng
-                if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                     print '[addPngFromFile bit depth of 8 or less is supported ' . $file . ']';
                 }
                 $errormsg = 'only bit depth of 8 or less is supported';
@@ -4921,7 +4921,7 @@ EOT;
                     default:
                         $error = 1;
                         //debugpng
-                        if (\defined("WCPOS\\Vendor\\DEBUGPNG") && DEBUGPNG) {
+                        if (\defined("OpenPDV\\Vendor\\DEBUGPNG") && DEBUGPNG) {
                             print '[addPngFromFile alpha channel not supported: ' . $info['colorType'] . ' ' . $file . ']';
                         }
                         $errormsg = 'transparency alpha channel not supported, transparency only supported for palette images.';

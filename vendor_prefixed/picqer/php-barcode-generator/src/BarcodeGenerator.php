@@ -25,42 +25,42 @@
 // <http://www.tecnick.com/pagefiles/tcpdf/LICENSE.TXT>.
 //
 // See LICENSE.TXT file for more information.
-namespace WCPOS\Vendor\Picqer\Barcode;
+namespace OpenPDV\Vendor\Picqer\Barcode;
 
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\UnknownTypeException;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCodabar;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode11;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode128;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode128A;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode128B;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode128C;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode32;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode39;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode39Checksum;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode39Extended;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode39ExtendedChecksum;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeCode93;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeEan13;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeEan8;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeIntelligentMailBarcode;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeInterleaved25;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeInterleaved25Checksum;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeITF14;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeKix;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeMsi;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeMsiChecksum;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypePharmacode;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypePharmacodeTwoCode;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypePlanet;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypePostnet;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeRms4cc;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeStandard2of5;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeStandard2of5Checksum;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeTelepen;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeUpcA;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeUpcE;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeUpcExtension2;
-use WCPOS\Vendor\Picqer\Barcode\Types\TypeUpcExtension5;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\UnknownTypeException;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCodabar;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode11;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode128;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode128A;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode128B;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode128C;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode32;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode39;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode39Checksum;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode39Extended;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode39ExtendedChecksum;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeCode93;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeEan13;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeEan8;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeIntelligentMailBarcode;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeInterleaved25;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeInterleaved25Checksum;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeITF14;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeKix;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeMsi;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeMsiChecksum;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypePharmacode;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypePharmacodeTwoCode;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypePlanet;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypePostnet;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeRms4cc;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeStandard2of5;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeStandard2of5Checksum;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeTelepen;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeUpcA;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeUpcE;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeUpcExtension2;
+use OpenPDV\Vendor\Picqer\Barcode\Types\TypeUpcExtension5;
 abstract class BarcodeGenerator
 {
     const TYPE_CODE_32 = 'C32';

@@ -107,16 +107,16 @@ function removeComments(root: Document): void {
 }
 
 beforeEach(() => {
-	(window as Window & { wcpos?: { templateGallery?: { previewBaseUrl?: string } } }).wcpos = {
+	(window as Window & { openpdv?: { templateGallery?: { previewBaseUrl?: string } } }).openpdv = {
 		templateGallery: {
 			previewBaseUrl:
-				'https://example.test/wp-content/plugins/woocommerce-pos/assets/img/template-gallery/previews',
+				'https://example.test/wp-content/plugins/open-pdv-for-woocommerce/assets/img/template-gallery/previews',
 		},
 	};
 });
 
 afterEach(() => {
-	delete (window as Window & { wcpos?: unknown }).wcpos;
+	delete (window as Window & { openpdv?: unknown }).openpdv;
 });
 
 describe('gallery template assets', () => {
@@ -239,7 +239,7 @@ describe('gallery template assets', () => {
 		for (const key of PREVIEWED_KEYS) {
 			expect(fs.existsSync(path.join(previewDir, `${key}.webp`)), key).toBe(true);
 			expect(getGalleryPreviewSrc(key), key).toBe(
-				`https://example.test/wp-content/plugins/woocommerce-pos/assets/img/template-gallery/previews/${key}.webp`
+				`https://example.test/wp-content/plugins/open-pdv-for-woocommerce/assets/img/template-gallery/previews/${key}.webp`
 			);
 		}
 	});

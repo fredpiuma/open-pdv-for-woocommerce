@@ -1,6 +1,6 @@
 <?php return array(
     'root' => array(
-        'name' => 'wcpos/woocommerce-pos',
+        'name' => 'fredpiuma/open-pdv-for-woocommerce',
         'pretty_version' => 'v2.0.11',
         'version' => '2.0.11.0',
         'reference' => 'ce3c4063f8fdd64513003b12760d836574bde02c',
@@ -88,7 +88,7 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
-        'wcpos/woocommerce-pos' => array(
+        'fredpiuma/open-pdv-for-woocommerce' => array(
             'pretty_version' => 'v2.0.11',
             'version' => '2.0.11.0',
             'reference' => 'ce3c4063f8fdd64513003b12760d836574bde02c',

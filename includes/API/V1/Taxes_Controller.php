@@ -2,10 +2,10 @@
 /**
  * Taxes_Controller.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -13,10 +13,10 @@ if ( ! class_exists( 'WC_REST_Taxes_Controller' ) ) {
 	return;
 }
 
-use WCPOS\WooCommercePOS\Services\Permission_Rules;
+use OpenPDV\Services\Permission_Rules;
 use Exception;
 use WC_REST_Taxes_Controller;
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -24,10 +24,10 @@ use WP_REST_Response;
 /**
  * Product Tgas controller class.
  *
- * @NOTE: methods not prefixed with wcpos_ will override WC_REST_Taxes_Controller methods
+ * @NOTE: methods not prefixed with open_pdv_ will override WC_REST_Taxes_Controller methods
  */
 class Taxes_Controller extends WC_REST_Taxes_Controller {
-	use Traits\WCPOS_REST_API;
+	use Traits\OPEN_PDV_REST_API;
 
 	/**
 	 * Endpoint namespace.
@@ -41,7 +41,7 @@ class Taxes_Controller extends WC_REST_Taxes_Controller {
 	 *
 	 * @var WP_REST_Request
 	 */
-	protected $wcpos_request;
+	protected $open_pdv_request;
 
 	/**
 	 * Dispatch request to parent controller, or override if needed.
@@ -52,17 +52,17 @@ class Taxes_Controller extends WC_REST_Taxes_Controller {
 	 * @param array           $handler         Route handler used for the request.
 	 */
 	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
-		$this->wcpos_request = $request;
+		$this->open_pdv_request = $request;
 
-		add_filter( 'woocommerce_rest_tax_query', array( $this, 'wcpos_tax_query' ), 10, 2 );
-		add_filter( 'woocommerce_rest_prepare_tax', array( $this, 'wcpos_prepare_tax_response' ), 10, 3 );
+		add_filter( 'woocommerce_rest_tax_query', array( $this, 'open_pdv_tax_query' ), 10, 2 );
+		add_filter( 'woocommerce_rest_prepare_tax', array( $this, 'open_pdv_prepare_tax_response' ), 10, 3 );
 
 		/**
 		 * Check if the request is for all tax rates and if the 'posts_per_page' is set to -1.
 		 * Optimised query for getting all rate IDs.
 		 */
 		if ( Bulk_ID_Fast_Path::supports_request( $request ) ) {
-			return $this->wcpos_get_all_posts( $request );
+			return $this->open_pdv_get_all_posts( $request );
 		}
 
 		return $dispatch_result;
@@ -91,7 +91,7 @@ class Taxes_Controller extends WC_REST_Taxes_Controller {
 	 * @param \stdClass        $tax      Tax object used to create response.
 	 * @param WP_REST_Request  $request  Request object.
 	 */
-	public function wcpos_prepare_tax_response( $response, $tax, $request ) {
+	public function open_pdv_prepare_tax_response( $response, $tax, $request ) {
 		$data = $response->get_data();
 
 		/**
@@ -119,11 +119,11 @@ class Taxes_Controller extends WC_REST_Taxes_Controller {
 	 *
 	 * @return array
 	 */
-	public function wcpos_tax_query( array $prepared_args, WP_REST_Request $request ) {
-		// Check for wcpos_include/wcpos_exclude parameter.
-		if ( isset( $request['wcpos_include'] ) || isset( $request['wcpos_exclude'] ) ) {
+	public function open_pdv_tax_query( array $prepared_args, WP_REST_Request $request ) {
+		// Check for open_pdv_include/open_pdv_exclude parameter.
+		if ( isset( $request['open_pdv_include'] ) || isset( $request['open_pdv_exclude'] ) ) {
 			// Add a custom WHERE clause to the query.
-			add_filter( 'query', array( $this, 'wcpos_tax_add_include_exclude_to_sql' ), 10, 1 );
+			add_filter( 'query', array( $this, 'open_pdv_tax_add_include_exclude_to_sql' ), 10, 1 );
 		}
 
 		return $prepared_args;
@@ -140,29 +140,29 @@ class Taxes_Controller extends WC_REST_Taxes_Controller {
 	 *
 	 * @param string $query Database query.
 	 */
-	public function wcpos_tax_add_include_exclude_to_sql( $query ) {
+	public function open_pdv_tax_add_include_exclude_to_sql( $query ) {
 		global $wpdb;
 
 		if ( strpos( $query, "{$wpdb->prefix}woocommerce_tax_rates" ) !== false ) {
 			// remove the filter so it doesn't run again.
-			remove_filter( 'query', array( $this, 'wcpos_tax_add_include_exclude_to_sql' ), 10 );
+			remove_filter( 'query', array( $this, 'open_pdv_tax_add_include_exclude_to_sql' ), 10 );
 
 			// Handle include IDs.
-			if ( ! empty( $this->wcpos_request['wcpos_include'] ) ) {
-				$include_ids = array_map( 'intval', (array) $this->wcpos_request['wcpos_include'] );
+			if ( ! empty( $this->open_pdv_request['open_pdv_include'] ) ) {
+				$include_ids = array_map( 'intval', (array) $this->open_pdv_request['open_pdv_include'] );
 				$ids_format = implode( ',', $include_ids );
 				$where_in = "{$wpdb->prefix}woocommerce_tax_rates.tax_rate_id IN ($ids_format)";
 
-				$query = $this->wcpos_insert_tax_where_clause( $query, $where_in );
+				$query = $this->open_pdv_insert_tax_where_clause( $query, $where_in );
 			}
 
 			// Handle exclude IDs.
-			if ( ! empty( $this->wcpos_request['wcpos_exclude'] ) ) {
-				$exclude_ids = array_map( 'intval', (array) $this->wcpos_request['wcpos_exclude'] );
+			if ( ! empty( $this->open_pdv_request['open_pdv_exclude'] ) ) {
+				$exclude_ids = array_map( 'intval', (array) $this->open_pdv_request['open_pdv_exclude'] );
 				$ids_format = implode( ',', $exclude_ids );
 				$where_not_in = "{$wpdb->prefix}woocommerce_tax_rates.tax_rate_id NOT IN ($ids_format)";
 
-				$query = $this->wcpos_insert_tax_where_clause( $query, $where_not_in );
+				$query = $this->open_pdv_insert_tax_where_clause( $query, $where_not_in );
 			}
 		}
 
@@ -177,7 +177,7 @@ class Taxes_Controller extends WC_REST_Taxes_Controller {
 	 *
 	 * @return string
 	 */
-	private function wcpos_insert_tax_where_clause( $query, $condition ) {
+	private function open_pdv_insert_tax_where_clause( $query, $condition ) {
 		global $wpdb;
 
 		if ( strpos( $query, 'WHERE' ) !== false ) {
@@ -203,7 +203,7 @@ class Taxes_Controller extends WC_REST_Taxes_Controller {
 	 *
 	 * @return WP_REST_Response|WP_Error
 	 */
-	public function wcpos_get_all_posts( $request ) {
+	public function open_pdv_get_all_posts( $request ) {
 		global $wpdb;
 
 		$start_time     = microtime( true );

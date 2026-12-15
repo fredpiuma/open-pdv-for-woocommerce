@@ -2,12 +2,12 @@
 /**
  * Tax IDs Settings Section.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services\Settings;
+namespace OpenPDV\Services\Settings;
 
-use WCPOS\WooCommercePOS\Services\Tax_Id_Types;
+use OpenPDV\Services\Tax_Id_Types;
 
 /**
  * The Tax IDs Settings Section: per-type meta-key write overrides. Empty by

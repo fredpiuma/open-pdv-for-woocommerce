@@ -2,19 +2,19 @@
 /**
  * Renders HTML to PDF bytes via the prefixed Dompdf library.
  *
- * Thin wrapper around WCPOS\Vendor\Dompdf\Dompdf. Remote/PHP/JS are disabled for
+ * Thin wrapper around OpenPDV\Vendor\Dompdf\Dompdf. Remote/PHP/JS are disabled for
  * safety; local WordPress/plugin images are embedded as data URIs before Dompdf
  * sees the HTML. Dompdf's writable font cache and temp dir are pointed at a
  * WCPOS-owned subdirectory of the system temp so nothing is written into the
  * read-only, committed vendor_prefixed/ tree.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\Vendor\Dompdf\Dompdf;
-use WCPOS\Vendor\Dompdf\Options;
+use OpenPDV\Vendor\Dompdf\Dompdf;
+use OpenPDV\Vendor\Dompdf\Options;
 
 /**
  * Pdf_Renderer class.
@@ -205,7 +205,7 @@ class Pdf_Renderer {
 		$options->set( 'isJavascriptEnabled', false );
 		$options->set( 'imageByteSizeLimit', self::IMAGE_BYTE_SIZE_LIMIT );
 		$options->set( 'defaultFont', isset( $opts['default_font'] ) ? (string) $opts['default_font'] : 'dejavu sans' );
-		// Font packs live in uploads; writable caches stay in the WCPOS temp dir.
+		// Font packs live in uploads; writable caches stay in the Open PDV temp dir.
 		$options->set( 'fontDir', $loader->dir() );
 		$options->set( 'fontCache', $temp_dir );
 		$options->set( 'tempDir', $temp_dir );
@@ -307,7 +307,7 @@ class Pdf_Renderer {
 	 * @return string Absolute path to a writable WCPOS-owned temp directory.
 	 */
 	private function writable_dir(): string {
-		$dir = rtrim( get_temp_dir(), '/\\' ) . '/wcpos-dompdf';
+		$dir = rtrim( get_temp_dir(), '/\\' ) . '/open-pdv-dompdf';
 		if ( ! is_dir( $dir ) ) {
 			wp_mkdir_p( $dir );
 			// Restrict the freshly created cache dir to the owner; it holds

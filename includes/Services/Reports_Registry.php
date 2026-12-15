@@ -2,12 +2,12 @@
 /**
  * Declarative POS report registry.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /** Device declarations and third-party server producers share one catalogue. */
 final class Reports_Registry {
@@ -32,7 +32,7 @@ final class Reports_Registry {
 			return self::$reports;
 		}
 		if ( self::$building ) {
-			// Re-entered from a wcpos_reports callback — for instance one that reads
+			// Re-entered from a open_pdv_reports callback — for instance one that reads
 			// the report field tree to shape its extras, since that tree consults this registry.
 			// Answer with the empty set rather than recursing until the stack is exhausted.
 			return array();
@@ -111,10 +111,10 @@ final class Reports_Registry {
 		 *
 		 * @param array $reports Registrations keyed by report key.
 		 * @since 2.0.0
-		 * @hook wcpos_reports
+		 * @hook open_pdv_reports
 		 */
-		$reports = apply_filters( 'wcpos_reports', $reports );
-		$reports = apply_filters_deprecated( 'woocommerce_pos_reports', array( $reports ), '2.0.0', 'wcpos_reports' );
+		$reports = apply_filters( 'open_pdv_reports', $reports );
+		$reports = apply_filters_deprecated( 'open_pdv_reports', array( $reports ), '2.0.0', 'open_pdv_reports' );
 		return (array) $reports;
 	}
 
@@ -184,12 +184,12 @@ final class Reports_Registry {
 	/** Built-ins describe device producers; none has a server callable. */
 	private static function builtins(): array {
 		$groups = array(
-			'payment_method' => __( 'Payment method', 'woocommerce-pos' ),
-			'cashier' => __( 'Cashier', 'woocommerce-pos' ),
-			'register' => __( 'Register', 'woocommerce-pos' ),
-			'tax_rate' => __( 'Tax rate', 'woocommerce-pos' ),
-			'item' => __( 'Item', 'woocommerce-pos' ),
-			'category' => __( 'Category', 'woocommerce-pos' ),
+			'payment_method' => __( 'Payment method', 'open-pdv-for-woocommerce' ),
+			'cashier' => __( 'Cashier', 'open-pdv-for-woocommerce' ),
+			'register' => __( 'Register', 'open-pdv-for-woocommerce' ),
+			'tax_rate' => __( 'Tax rate', 'open-pdv-for-woocommerce' ),
+			'item' => __( 'Item', 'open-pdv-for-woocommerce' ),
+			'category' => __( 'Category', 'open-pdv-for-woocommerce' ),
 		);
 		$options = array();
 		foreach ( $groups as $key => $label ) {
@@ -200,7 +200,7 @@ final class Reports_Registry {
 		}
 		return array(
 			'sales' => array(
-				'title' => __( 'Sales', 'woocommerce-pos' ),
+				'title' => __( 'Sales', 'open-pdv-for-woocommerce' ),
 				'scopes' => array( 'range' ),
 				'group_by' => $options,
 				'columns' => self::columns( array( 'sales', 'gross', 'refunds', 'net', 'tax' ) ),
@@ -214,17 +214,17 @@ final class Reports_Registry {
 				),
 				'tile' => array(
 					'number' => 'net',
-					'line' => __( 'Net sales', 'woocommerce-pos' ),
+					'line' => __( 'Net sales', 'open-pdv-for-woocommerce' ),
 				),
 			),
 			'cash_movements' => array(
-				'title' => __( 'Cash movements', 'woocommerce-pos' ),
+				'title' => __( 'Cash movements', 'open-pdv-for-woocommerce' ),
 				'scopes' => array( 'session', 'range' ),
 				'columns' => self::columns( array( 'time', 'type', 'reason', 'actor', 'amount' ) ),
 				'totals' => array( 'in', 'out', 'net' ),
 				'tile' => array(
 					'number' => 'net',
-					'line' => __( 'Net cash movements', 'woocommerce-pos' ),
+					'line' => __( 'Net cash movements', 'open-pdv-for-woocommerce' ),
 				),
 			),
 		);
@@ -236,28 +236,28 @@ final class Reports_Registry {
 	 */
 	private static function columns( array $keys ): array {
 		$labels = array(
-			'sales' => __( 'Sales', 'woocommerce-pos' ),
-			'gross' => __( 'Gross', 'woocommerce-pos' ),
-			'refunds' => __( 'Refunds', 'woocommerce-pos' ),
-			'net' => __( 'Net', 'woocommerce-pos' ),
-			'tax' => __( 'Tax', 'woocommerce-pos' ),
-			'method' => __( 'Method', 'woocommerce-pos' ),
-			'payments' => __( 'Payments', 'woocommerce-pos' ),
-			'taken' => __( 'Taken', 'woocommerce-pos' ),
-			'refunded' => __( 'Refunded', 'woocommerce-pos' ),
-			'name' => __( 'Name', 'woocommerce-pos' ),
-			'rate' => __( 'Rate', 'woocommerce-pos' ),
-			'taxable_base' => __( 'Taxable base', 'woocommerce-pos' ),
-			'item' => __( 'Item', 'woocommerce-pos' ),
-			'qty_sold' => __( 'Qty sold', 'woocommerce-pos' ),
-			'qty_refunded' => __( 'Qty refunded', 'woocommerce-pos' ),
-			'category' => __( 'Category', 'woocommerce-pos' ),
-			'qty' => __( 'Qty', 'woocommerce-pos' ),
-			'time' => __( 'Time', 'woocommerce-pos' ),
-			'type' => __( 'Type', 'woocommerce-pos' ),
-			'reason' => __( 'Reason', 'woocommerce-pos' ),
-			'actor' => __( 'Actor', 'woocommerce-pos' ),
-			'amount' => __( 'Amount', 'woocommerce-pos' ),
+			'sales' => __( 'Sales', 'open-pdv-for-woocommerce' ),
+			'gross' => __( 'Gross', 'open-pdv-for-woocommerce' ),
+			'refunds' => __( 'Refunds', 'open-pdv-for-woocommerce' ),
+			'net' => __( 'Net', 'open-pdv-for-woocommerce' ),
+			'tax' => __( 'Tax', 'open-pdv-for-woocommerce' ),
+			'method' => __( 'Method', 'open-pdv-for-woocommerce' ),
+			'payments' => __( 'Payments', 'open-pdv-for-woocommerce' ),
+			'taken' => __( 'Taken', 'open-pdv-for-woocommerce' ),
+			'refunded' => __( 'Refunded', 'open-pdv-for-woocommerce' ),
+			'name' => __( 'Name', 'open-pdv-for-woocommerce' ),
+			'rate' => __( 'Rate', 'open-pdv-for-woocommerce' ),
+			'taxable_base' => __( 'Taxable base', 'open-pdv-for-woocommerce' ),
+			'item' => __( 'Item', 'open-pdv-for-woocommerce' ),
+			'qty_sold' => __( 'Qty sold', 'open-pdv-for-woocommerce' ),
+			'qty_refunded' => __( 'Qty refunded', 'open-pdv-for-woocommerce' ),
+			'category' => __( 'Category', 'open-pdv-for-woocommerce' ),
+			'qty' => __( 'Qty', 'open-pdv-for-woocommerce' ),
+			'time' => __( 'Time', 'open-pdv-for-woocommerce' ),
+			'type' => __( 'Type', 'open-pdv-for-woocommerce' ),
+			'reason' => __( 'Reason', 'open-pdv-for-woocommerce' ),
+			'actor' => __( 'Actor', 'open-pdv-for-woocommerce' ),
+			'amount' => __( 'Amount', 'open-pdv-for-woocommerce' ),
 		);
 		$columns = array();
 		foreach ( $keys as $key ) {

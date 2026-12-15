@@ -2,10 +2,10 @@
 /**
  * Raw REST response helper.
  *
- * @package WCPOS\WooCommercePOS\API\V1
+ * @package OpenPDV\API\V1
  */
 
-namespace WCPOS\WooCommercePOS\API\V1;
+namespace OpenPDV\API\V1;
 
 use WP_REST_Response;
 
@@ -66,7 +66,7 @@ class Raw_Response extends WP_REST_Response {
 
 				return true;
 			},
-			// AFTER the wire contract at 20 ({@see \WCPOS\WooCommercePOS\Rest_Cors}):
+			// AFTER the wire contract at 20 ({@see \OpenPDV\Rest_Cors}):
 			// echoing the body sends the headers, and CORS headers written after
 			// that are dropped — a receipt PDF the browser then refuses to read.
 			30,

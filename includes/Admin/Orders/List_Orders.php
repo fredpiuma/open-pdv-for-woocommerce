@@ -2,14 +2,14 @@
 /**
  * List_Orders.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Admin\Orders;
+namespace OpenPDV\Admin\Orders;
 
 use WC_Abstract_Order;
 use WP_Query;
-use const WCPOS\WooCommercePOS\PLUGIN_URL;
+use const OpenPDV\PLUGIN_URL;
 
 /**
  * List_Orders class.
@@ -39,8 +39,8 @@ class List_Orders {
 		$selected = isset( $_GET['pos_order'] ) ? sanitize_text_field( wp_unslash( $_GET['pos_order'] ) ) : '';
 
 		$options = array(
-			'yes' => /* translators: Order channel filter value shown in WooCommerce admin for POS orders. */ __( 'POS', 'woocommerce-pos' ),
-			'no'  => /* translators: Order channel filter value shown in WooCommerce admin for online orders. */ __( 'Online', 'woocommerce-pos' ),
+			'yes' => /* translators: Order channel filter value shown in WooCommerce admin for POS orders. */ __( 'POS', 'open-pdv-for-woocommerce' ),
+			'no'  => /* translators: Order channel filter value shown in WooCommerce admin for online orders. */ __( 'Online', 'open-pdv-for-woocommerce' ),
 		);
 
 		echo '<select name="pos_order" id="pos_order">';
@@ -74,7 +74,7 @@ class List_Orders {
 					),
 					array(
 						'key'       => '_created_via',
-						'value'     => 'woocommerce-pos',
+						'value'     => 'open-pdv-for-woocommerce',
 						'compare'   => '=',
 					),
 				);
@@ -99,7 +99,7 @@ class List_Orders {
 					),
 					array(
 						'key'       => '_created_via',
-						'value'     => 'woocommerce-pos',
+						'value'     => 'open-pdv-for-woocommerce',
 						'compare'   => '!=',
 					),
 				);
@@ -149,8 +149,8 @@ class List_Orders {
 	 * @return void
 	 */
 	public function pos_orders_list_column_content( string $column_name, int $post_id ): void {
-		if ( 'wcpos' === $column_name && wcpos_is_pos_order( $post_id ) ) {
-			echo '<span class="wcpos-icon" title="POS Order"></span>';
+		if ( 'wcpos' === $column_name && open_pdv_is_pos_order( $post_id ) ) {
+			echo '<span class="open-pdv-icon" title="POS Order"></span>';
 		}
 	}
 
@@ -165,8 +165,8 @@ class List_Orders {
 		$icon_url = PLUGIN_URL . '/assets/img/wp-menu-icon.svg';
 
 		$css = '
-            body.post-type-shop_order .wp-list-table .column-wcpos { width: 16px !important; padding: 0 !important; }
-            .wcpos-icon { display: inline-block; width: 16px; height: 16px; background: url(' . $icon_url . ') no-repeat center center; margin-top: 10px; }
+            body.post-type-shop_order .wp-list-table .column-open-pdv { width: 16px !important; padding: 0 !important; }
+            .open-pdv-icon { display: inline-block; width: 16px; height: 16px; background: url(' . $icon_url . ') no-repeat center center; margin-top: 10px; }
         ';
 
 		wp_add_inline_style( 'woocommerce_admin_styles', $css );

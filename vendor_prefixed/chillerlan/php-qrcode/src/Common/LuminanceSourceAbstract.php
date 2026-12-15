@@ -10,11 +10,11 @@
  * @copyright    2021 Smiley
  * @license      Apache-2.0
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Common;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Common;
 
-use WCPOS\Vendor\chillerlan\QRCode\Decoder\QRCodeDecoderException;
-use WCPOS\Vendor\chillerlan\QRCode\QROptions;
-use WCPOS\Vendor\chillerlan\Settings\SettingsContainerInterface;
+use OpenPDV\Vendor\chillerlan\QRCode\Decoder\QRCodeDecoderException;
+use OpenPDV\Vendor\chillerlan\QRCode\QROptions;
+use OpenPDV\Vendor\chillerlan\Settings\SettingsContainerInterface;
 use function array_slice, array_splice, file_exists, is_file, is_readable, realpath;
 /**
  * The purpose of this class hierarchy is to abstract different bitmap implementations across

@@ -2,12 +2,12 @@
 /**
  * Form Handler.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
-use WCPOS\WooCommercePOS\Services\Auth as AuthService;
+use OpenPDV\Services\Auth as AuthService;
 
 /**
  * Form_Handler class.
@@ -48,7 +48,7 @@ class Form_Handler {
 		global $wp;
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by WooCommerce in the pay form handler.
-		if ( wcpos_request() && isset( $_POST['woocommerce_pay'], $_GET['key'] ) ) {
+		if ( open_pdv_request() && isset( $_POST['woocommerce_pay'], $_GET['key'] ) ) {
 			$order_id  = absint( $wp->query_vars['order-pay'] );
 			$order     = wc_get_order( $order_id );
 
@@ -56,9 +56,9 @@ class Form_Handler {
 			if ( ! $order ) {
 				wp_die(
 					/* translators: Checkout/payment form error message shown when the order cannot be found. */
-					esc_html__( 'Order does not exist.', 'woocommerce-pos' ),
+					esc_html__( 'Order does not exist.', 'open-pdv-for-woocommerce' ),
 					/* translators: Checkout/payment form error message title. */
-					esc_html__( 'Error', 'woocommerce-pos' ),
+					esc_html__( 'Error', 'open-pdv-for-woocommerce' ),
 					array( 'response' => 403 )
 				);
 			}
@@ -68,9 +68,9 @@ class Form_Handler {
 			if ( $provided_key !== $order->get_order_key() ) {
 				wp_die(
 					/* translators: Checkout/payment form error message shown when the order key does not match. */
-					esc_html__( 'Order key mismatch.', 'woocommerce-pos' ),
+					esc_html__( 'Order key mismatch.', 'open-pdv-for-woocommerce' ),
 					/* translators: Checkout/payment form error message title. */
-					esc_html__( 'Error', 'woocommerce-pos' ),
+					esc_html__( 'Error', 'open-pdv-for-woocommerce' ),
 					array( 'response' => 403 )
 				);
 			}
@@ -99,7 +99,7 @@ class Form_Handler {
 			/*
 			 * WooCommerce 11.3.1 refuses an order-pay POST for a guest order with a
 			 * billing email once the 10-minute grace period has passed, unless the
-			 * shopper verified the email. The WCPOS pay page has no email challenge,
+			 * shopper verified the email. The Open PDV pay page has no email challenge,
 			 * and this request is already authenticated by the order key and the
 			 * cashier token, so lift the requirement for this order in the
 			 * 'order-pay' context only.
@@ -107,7 +107,7 @@ class Form_Handler {
 			add_filter( 'woocommerce_order_email_verification_required', array( $this, 'lift_order_pay_email_verification' ), 10, 3 );
 
 			/*
-			 * A WCPOS guest has no email and the pay page collects no billing
+			 * A Open PDV guest has no email and the pay page collects no billing
 			 * details, so WooCommerce Stripe would refuse to create its customer
 			 * ("Missing required customer field: email"). Stripe accepts a customer
 			 * with no email, so lift the requirement for a request that has none.
@@ -131,9 +131,9 @@ class Form_Handler {
 		if ( 'missing' === $status ) {
 			wp_die(
 				/* translators: Checkout/payment form error message shown when no cashier token is provided. */
-				esc_html__( 'Token not provided.', 'woocommerce-pos' ),
+				esc_html__( 'Token not provided.', 'open-pdv-for-woocommerce' ),
 				/* translators: Checkout/payment form error message title. */
-				esc_html__( 'Error', 'woocommerce-pos' ),
+				esc_html__( 'Error', 'open-pdv-for-woocommerce' ),
 				array( 'response' => 403 )
 			);
 		}
@@ -141,9 +141,9 @@ class Form_Handler {
 		if ( '' !== $status ) {
 			wp_die(
 				/* translators: Checkout/payment form error message shown when the cashier token does not match. */
-				esc_html__( 'Cashier token mismatch.', 'woocommerce-pos' ),
+				esc_html__( 'Cashier token mismatch.', 'open-pdv-for-woocommerce' ),
 				/* translators: Checkout/payment form error message title. */
-				esc_html__( 'Error', 'woocommerce-pos' ),
+				esc_html__( 'Error', 'open-pdv-for-woocommerce' ),
 				array( 'response' => 403 )
 			);
 		}
@@ -159,9 +159,9 @@ class Form_Handler {
 	 * @return string '' when the token's user may edit the order, else 'missing', 'invalid' or 'mismatch'.
 	 */
 	public static function cashier_token_status( \WC_Order $order ): string {
-		// Check for 'wcpos_jwt' and fall back to 'token' if not present.
-		// remove 'token' when wcpos_jwt is fully implemented.
-		$token_key = isset( $_GET['wcpos_jwt'] ) ? 'wcpos_jwt' : ( isset( $_GET['token'] ) ? 'token' : null );
+		// Check for 'open_pdv_jwt' and fall back to 'token' if not present.
+		// remove 'token' when open_pdv_jwt is fully implemented.
+		$token_key = isset( $_GET['open_pdv_jwt'] ) ? 'open_pdv_jwt' : ( isset( $_GET['token'] ) ? 'token' : null );
 
 		if ( null === $token_key || ! isset( $_GET[ $token_key ] ) ) {
 			return 'missing';
@@ -192,7 +192,7 @@ class Form_Handler {
 	 * Lift Stripe's required customer fields for a request with no email.
 	 *
 	 * Returns no required fields rather than dropping only 'email': with no
-	 * Stripe context, 'name' and 'address' are required too, and a WCPOS guest
+	 * Stripe context, 'name' and 'address' are required too, and a Open PDV guest
 	 * has neither.
 	 *
 	 * @param array $required_fields         The fields Stripe requires.
@@ -287,7 +287,7 @@ class Form_Handler {
 		global $wp;
 
 		$is_coupon_request = isset( $_POST['pos_apply_coupon'] ) || isset( $_POST['pos_remove_coupon'] );
-		if ( ! wcpos_request() || ! $is_coupon_request ) {
+		if ( ! open_pdv_request() || ! $is_coupon_request ) {
 			return;
 		}
 

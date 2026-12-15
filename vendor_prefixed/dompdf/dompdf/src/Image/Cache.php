@@ -5,11 +5,11 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Image;
+namespace OpenPDV\Vendor\Dompdf\Image;
 
-use WCPOS\Vendor\Dompdf\Options;
-use WCPOS\Vendor\Dompdf\Helpers;
-use WCPOS\Vendor\Dompdf\Exception\ImageException;
+use OpenPDV\Vendor\Dompdf\Options;
+use OpenPDV\Vendor\Dompdf\Helpers;
+use OpenPDV\Vendor\Dompdf\Exception\ImageException;
 /**
  * Static class that resolves image urls and downloads and caches
  * remote images if required.

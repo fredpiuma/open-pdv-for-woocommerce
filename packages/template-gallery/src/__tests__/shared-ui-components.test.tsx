@@ -78,14 +78,14 @@ describe('template gallery shared UI integration', () => {
 		const switchTag = switchMatch![0];
 
 		// Vertical centering of the knob inside the track.
-		expect(switchTag).toContain('wcpos:items-center');
+		expect(switchTag).toContain('openpdv:items-center');
 		// Neutralize browser/WP-admin button padding + margin.
-		expect(switchTag).toContain('wcpos:p-0');
-		expect(switchTag).toContain('wcpos:m-0');
+		expect(switchTag).toContain('openpdv:p-0');
+		expect(switchTag).toContain('openpdv:m-0');
 		// Defensive against inline baseline shifts.
-		expect(switchTag).toContain('wcpos:align-middle');
+		expect(switchTag).toContain('openpdv:align-middle');
 		// Prevent line-height from affecting knob height/alignment.
-		expect(switchTag).toContain('wcpos:block');
+		expect(switchTag).toContain('openpdv:block');
 	});
 
 	it('includes shared UI source files in Tailwind generation', () => {

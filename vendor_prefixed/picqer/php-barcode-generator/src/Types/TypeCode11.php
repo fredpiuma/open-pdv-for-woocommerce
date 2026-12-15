@@ -1,10 +1,10 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\BarcodeBar;
-use WCPOS\Vendor\Picqer\Barcode\Exceptions\InvalidCharacterException;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\BarcodeBar;
+use OpenPDV\Vendor\Picqer\Barcode\Exceptions\InvalidCharacterException;
 /*
  * CODE11 barcodes.
  * Used primarily for labeling telecommunications equipment

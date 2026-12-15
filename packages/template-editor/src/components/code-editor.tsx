@@ -40,11 +40,11 @@ export function CodeEditor({ initialDoc, engine, onChange, onInsertRef }: CodeEd
 	const toggleWrap = useCallback(() => setWrap((current) => !current), []);
 
 	return (
-		<div className="wcpos:flex-1 wcpos:min-w-0 wcpos:flex wcpos:flex-col wcpos:border wcpos:border-gray-200 wcpos:rounded-lg wcpos:overflow-hidden wcpos:bg-white">
+		<div className="openpdv:flex-1 openpdv:min-w-0 openpdv:flex openpdv:flex-col openpdv:border openpdv:border-gray-200 openpdv:rounded-lg openpdv:overflow-hidden openpdv:bg-white">
 			<EditorToolbar viewRef={viewRef} wrap={wrap} onToggleWrap={toggleWrap} />
 			<div
 				ref={containerRef}
-				className="wcpos:flex-1 wcpos:min-w-0 wcpos:overflow-auto"
+				className="openpdv:flex-1 openpdv:min-w-0 openpdv:overflow-auto"
 				style={{ minHeight: 360, maxHeight: 'calc(100vh - 380px)' }}
 			/>
 			<EditorStatusLine

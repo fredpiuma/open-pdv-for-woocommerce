@@ -2,17 +2,17 @@
 /**
  * Product catalog proxy behavior.
  *
- * @package WCPOS\WooCommercePOS\API\V2\Proxy
+ * @package OpenPDV\API\V2\Proxy
  */
 
-namespace WCPOS\WooCommercePOS\API\V2\Proxy;
+namespace OpenPDV\API\V2\Proxy;
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules_Plan;
-use WCPOS\WooCommercePOS\Sync\Digest_Index;
-use WCPOS\WooCommercePOS\Sync\Pos_Visibility;
-use WCPOS\WooCommercePOS\Sync\Store_Scope;
+use OpenPDV\Logger;
+use OpenPDV\Sync\Collection_Rules;
+use OpenPDV\Sync\Collection_Rules_Plan;
+use OpenPDV\Sync\Digest_Index;
+use OpenPDV\Sync\Pos_Visibility;
+use OpenPDV\Sync\Store_Scope;
 use WP_Date_Query;
 use WP_Error;
 use WP_REST_Request;
@@ -33,8 +33,8 @@ final class Products_Proxy_Behavior extends Scoped_Proxy_Behavior implements Fas
 	 * `include`, `exclude`, `modified_after` and `dates_are_gmt` are reproduced in SQL.
 	 * The rest are transport markers that never change which rows or values wc/v3
 	 * serves: `wcpos` (the POS marker query var, the header-stripping fallback for
-	 * `X-WCPOS` read by `wcpos_request()`), `_wcpos_envelope` (the opt-in
-	 * {@see \WCPOS\WooCommercePOS\Sync\Response_Envelope}) and `rest_route` (the route
+	 * `X-WCPOS` read by `open_pdv_request()`), `_wcpos_envelope` (the opt-in
+	 * {@see \OpenPDV\Sync\Response_Envelope}) and `rest_route` (the route
 	 * itself on a plain-permalink site). {@see Store_Scope::PARAM} is deliberately NOT
 	 * here: a Pro store can change stock per store, so a scoped read is hydrated.
 	 */
@@ -135,7 +135,7 @@ final class Products_Proxy_Behavior extends Scoped_Proxy_Behavior implements Fas
 	 * other listing filters the hydrated forward applies) are not honoured by the fast path,
 	 * so a plugin that narrows the product REST listing through them does not narrow this
 	 * one; only the permission check is reproduced. The fast path does honour
-	 * `wcpos_product_digest_scope_sql`, so a product outside the digest scope is not served.
+	 * `open_pdv_product_digest_scope_sql`, so a product outside the digest scope is not served.
 	 *
 	 * @param WP_REST_Request $request Original proxy request.
 	 *
@@ -193,7 +193,7 @@ final class Products_Proxy_Behavior extends Scoped_Proxy_Behavior implements Fas
 			Logger::error( 'Products fast path query failed: ' . $wpdb->last_error );
 
 			return rest_convert_error_to_response(
-				new WP_Error( 'woocommerce_pos_rest_cannot_fetch', __( 'Could not fetch products.', 'woocommerce-pos' ), array( 'status' => 500 ) )
+				new WP_Error( 'open_pdv_rest_cannot_fetch', __( 'Could not fetch products.', 'open-pdv-for-woocommerce' ), array( 'status' => 500 ) )
 			);
 		}
 

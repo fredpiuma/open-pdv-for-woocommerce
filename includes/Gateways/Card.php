@@ -4,15 +4,15 @@
  *
  * @author      Paul Kilmurray <paul@kilbot.com>
  *
- * @see        https://wcpos.com
+ * @see        https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Gateways;
+namespace OpenPDV\Gateways;
 
 use WC_Order;
-use WCPOS\WooCommercePOS\Payments\Abstract_POS_Gateway;
+use OpenPDV\Payments\Abstract_POS_Gateway;
 use WP_REST_Request;
 
 /**
@@ -24,10 +24,10 @@ class Card extends Abstract_POS_Gateway {
 	 */
 	public function __construct() {
 		$this->id          = 'pos_card';
-		$this->title       = /* translators: POS payment gateway label shown during checkout. */ __( 'Card', 'woocommerce-pos' );
+		$this->title       = /* translators: POS payment gateway label shown during checkout. */ __( 'Card', 'open-pdv-for-woocommerce' );
 		$this->description = '';
-		$this->icon = apply_filters( 'wcpos_card_icon', '' );
-		$this->icon = apply_filters_deprecated( 'woocommerce_pos_card_icon', array( $this->icon ), '2.0.0', 'wcpos_card_icon' );
+		$this->icon = apply_filters( 'open_pdv_card_icon', '' );
+		$this->icon = apply_filters_deprecated( 'open_pdv_card_icon', array( $this->icon ), '2.0.0', 'open_pdv_card_icon' );
 		$this->has_fields  = true;
 		$this->enabled     = 'no';
 		$this->supports    = array( 'products', 'refunds' );
@@ -64,10 +64,10 @@ class Card extends Abstract_POS_Gateway {
 
 		echo '
       <div class="form-row " id="pos-cashback_field">
-        <label for="pos-cashback" class="">' . /* translators: POS payment gateway label shown during checkout. */ esc_html__( 'Cashback', 'woocommerce-pos' ) . '</label>
+        <label for="pos-cashback" class="">' . /* translators: POS payment gateway label shown during checkout. */ esc_html__( 'Cashback', 'open-pdv-for-woocommerce' ) . '</label>
         <div class="input-group">
         ' . wp_kses_post( $left_addon ) . '
-          <input type="text" class="form-control" name="pos-cashback" id="pos-cashback" placeholder="" maxlength="20" data-value="0" data-numpad="cash" data-label="' . /* translators: POS payment gateway label shown during checkout. */ esc_attr__( 'Cashback', 'woocommerce-pos' ) . '">
+          <input type="text" class="form-control" name="pos-cashback" id="pos-cashback" placeholder="" maxlength="20" data-value="0" data-numpad="cash" data-label="' . /* translators: POS payment gateway label shown during checkout. */ esc_attr__( 'Cashback', 'open-pdv-for-woocommerce' ) . '">
         ' . wp_kses_post( $right_addon ) . '
         </div>';
 		wp_nonce_field( 'pos_card_payment_nonce', 'pos_card_payment_nonce_field' );
@@ -86,7 +86,7 @@ class Card extends Abstract_POS_Gateway {
 	public function process_payment( $order_id ) {
 		// Check nonce.
 		if ( ! isset( $_POST['pos_card_payment_nonce_field'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['pos_card_payment_nonce_field'] ) ), 'pos_card_payment_nonce' ) ) {
-			wp_die( /* translators: Checkout error shown when card nonce validation fails. */ esc_html__( 'Nonce verification failed', 'woocommerce-pos' ) );
+			wp_die( /* translators: Checkout error shown when card nonce validation fails. */ esc_html__( 'Nonce verification failed', 'open-pdv-for-woocommerce' ) );
 		}
 
 		// get order object.
@@ -115,7 +115,7 @@ class Card extends Abstract_POS_Gateway {
 	}
 
 	/**
-	 * Record the refund and, outside WCPOS, note that no money was sent.
+	 * Record the refund and, outside Open PDV, note that no money was sent.
 	 *
 	 * @param int        $order_id Order ID.
 	 * @param float|null $amount   Refund amount.
@@ -144,7 +144,7 @@ class Card extends Abstract_POS_Gateway {
 
 		// construct message.
 		if ( $cashback ) {
-			$message = /* translators: POS payment gateway label shown during checkout. */ __( 'Cashback', 'woocommerce-pos' ) . ': ';
+			$message = /* translators: POS payment gateway label shown during checkout. */ __( 'Cashback', 'open-pdv-for-woocommerce' ) . ': ';
 			$message .= wc_price( $cashback, array( 'currency' => $order->get_currency() ) );
 		}
 
@@ -211,8 +211,8 @@ class Card extends Abstract_POS_Gateway {
 
 		if ( (float) $cashback < 0 ) {
 			return new \WP_Error(
-				'wcpos_invalid_cashback_amount',
-				__( 'Cashback amount must be zero or greater.', 'woocommerce-pos' ),
+				'open_pdv_invalid_cashback_amount',
+				__( 'Cashback amount must be zero or greater.', 'open-pdv-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -226,7 +226,7 @@ class Card extends Abstract_POS_Gateway {
 			$item_id = wc_add_order_item(
 				$order->get_id(),
 				array(
-					'order_item_name' => /* translators: Fee line-item name for cashback charged on card payment. */ __( 'Cashback', 'woocommerce-pos' ),
+					'order_item_name' => /* translators: Fee line-item name for cashback charged on card payment. */ __( 'Cashback', 'open-pdv-for-woocommerce' ),
 					'order_item_type' => 'fee',
 				)
 			);

@@ -1,25 +1,25 @@
 <?php
 /**
- * WCPOS sync store component.
+ * Open PDV sync store component.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 // phpcs:disable Squiz.Commenting, Generic.Commenting -- Ported lab documentation is preserved verbatim.
 // phpcs:disable WordPress.DB.PreparedSQL.NotPrepared -- Queries use internal table names and generated SQL fragments.
 // phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Database failures are passed to exceptions, not rendered.
 
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
+use OpenPDV\Logger;
+use OpenPDV\Services\Order_Meta_Store;
 
 final class Sync_Journal {
 	/** Persisted order backfill cursor. */
-	public const BACKFILL_OPTION = 'woocommerce_pos_sync_index_backfill';
+	public const BACKFILL_OPTION = 'open_pdv_sync_index_backfill';
 
 	/** Generation marker for the journal sequence space. */
-	public const EPOCH_OPTION = 'woocommerce_pos_sync_journal_epoch';
+	public const EPOCH_OPTION = 'open_pdv_sync_journal_epoch';
 
 	/** Wall-clock ms spent inside record() during the CURRENT request. */
 	public static float $request_write_ms = 0.0;
@@ -57,7 +57,7 @@ final class Sync_Journal {
 	 * symmetrically for the order lane. A stream's horizon may only move for
 	 * rows that stream can serve.
 	 */
-	const PRUNE_WATERMARK_OPTION_PREFIX = 'wcpos_change_log_prune_watermark_';
+	const PRUNE_WATERMARK_OPTION_PREFIX = 'open_pdv_change_log_prune_watermark_';
 
 	public function table_name(): string {
 		global $wpdb;
@@ -170,7 +170,7 @@ final class Sync_Journal {
 	}
 
 	private function mint_epoch(): string {
-		return function_exists( 'wp_generate_uuid4' ) ? wp_generate_uuid4() : md5( uniqid( 'wcpos-epoch', true ) );
+		return function_exists( 'wp_generate_uuid4' ) ? wp_generate_uuid4() : md5( uniqid( 'open-pdv-epoch', true ) );
 	}
 
 	/** Append a schema-upgrade customer row for every live user. */
@@ -290,27 +290,27 @@ final class Sync_Journal {
 		add_action( 'woocommerce_before_trash_order', array( $this, 'record_order_deleted' ), 10, 1 );
 		add_action( 'woocommerce_before_delete_order', array( $this, 'record_order_deleted' ), 10, 1 );
 		add_action( 'woocommerce_untrash_order', array( $this, 'record_cot_order_untrashed' ), 10, 1 );
-		add_action( 'wcpos_invalidate', array( $this, 'record_invalidation' ), 10, 2 );
+		add_action( 'open_pdv_invalidate', array( $this, 'record_invalidation' ), 10, 2 );
 		// Extensions fire this one, so the bridge lives on the listener side
 		// (ADR 0041): the 1.x name re-fires the 2.0 name until 2.2.
-		add_action( 'woocommerce_pos_invalidate', array( $this, 'record_legacy_invalidation' ), 10, 2 );
+		add_action( 'open_pdv_invalidate', array( $this, 'record_legacy_invalidation' ), 10, 2 );
 	}
 
 	/**
-	 * Re-fire `woocommerce_pos_invalidate` (1.x) as `wcpos_invalidate`.
+	 * Re-fire `open_pdv_invalidate` (1.x) as `open_pdv_invalidate`.
 	 *
 	 * @param string $object_type Canonical (singular) journal object type.
 	 * @param int    $object_id   Changed object ID.
 	 */
 	public function record_legacy_invalidation( $object_type = '', $object_id = 0 ): void {
-		_deprecated_hook( 'woocommerce_pos_invalidate', '2.0.0', 'wcpos_invalidate' );
-		do_action( 'wcpos_invalidate', $object_type, $object_id );
+		_deprecated_hook( 'open_pdv_invalidate', '2.0.0', 'open_pdv_invalidate' );
+		do_action( 'open_pdv_invalidate', $object_type, $object_id );
 	}
 
 	/**
 	 * Record an out-of-band change announced by an extension.
 	 *
-	 * Plugins fire `wcpos_invalidate` when they change a record's
+	 * Plugins fire `open_pdv_invalidate` when they change a record's
 	 * SERVED representation in a way no save hook announces — a filter-only
 	 * output change (a pricing filter, an added payload field). The journal
 	 * appends a pointer row; clients hydrate pointer rows by sequence, so the
@@ -336,7 +336,7 @@ final class Sync_Journal {
 		$object_id   = is_scalar( $object_id ) ? (int) $object_id : 0;
 		$collection  = Collections::by_object_type( $object_type );
 		if ( $object_id <= 0 || null === $collection || ! isset( $collection['journal'] ) ) {
-			Logger::log( sprintf( 'WCPOS sync: ignored invalidation for object_type "%s" (id %d)', $object_type, $object_id ) );
+			Logger::log( sprintf( 'Open PDV sync: ignored invalidation for object_type "%s" (id %d)', $object_type, $object_id ) );
 			return;
 		}
 
@@ -366,7 +366,7 @@ final class Sync_Journal {
 			try {
 				$customer = class_exists( '\\WC_Customer' ) ? new \WC_Customer( $object_id ) : null;
 			} catch ( \Exception $e ) {
-				Logger::log( sprintf( 'WCPOS sync: ignored invalidation for missing customer %d', $object_id ) );
+				Logger::log( sprintf( 'Open PDV sync: ignored invalidation for missing customer %d', $object_id ) );
 				return;
 			}
 			$this->record( 'customer', $object_id, false, self::object_revision( $customer ), 'invalidate', true, 'invalidate' );

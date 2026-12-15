@@ -7,10 +7,10 @@
  * in sibling files (templates/gallery/<key>.html|xml|php) located by
  * Templates::get_gallery_templates().
  *
- * @package WCPOS\WooCommercePOS\Templates
+ * @package OpenPDV\Templates
  */
 
-namespace WCPOS\WooCommercePOS\Templates;
+namespace OpenPDV\Templates;
 
 /**
  * Gallery_Registry class.
@@ -34,8 +34,8 @@ class Gallery_Registry {
 		 *
 		 * @param array<string,array<string,mixed>> $catalogue Gallery templates keyed by template key.
 		 */
-		$filtered = apply_filters( 'wcpos_gallery_templates', self::catalogue() );
-		return (array) apply_filters_deprecated( 'woocommerce_pos_gallery_templates', array( $filtered ), '2.0.0', 'wcpos_gallery_templates' );
+		$filtered = apply_filters( 'open_pdv_gallery_templates', self::catalogue() );
+		return (array) apply_filters_deprecated( 'open_pdv_gallery_templates', array( $filtered ), '2.0.0', 'open_pdv_gallery_templates' );
 	}
 
 	/**
@@ -49,12 +49,12 @@ class Gallery_Registry {
 				/* translators: Gallery template name shown in the admin Template Gallery. */
 				'title'         => __(
 					'Pocket',
-					'woocommerce-pos'
+					'open-pdv-for-woocommerce'
 				),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
 				'description'   => __(
 					'Customer display for small screens: a docked running total, the newest item on top, full-screen payment states. For a phone on a stand.',
-					'woocommerce-pos'
+					'open-pdv-for-woocommerce'
 				),
 				'type'          => 'display',
 				'screen'        => 'small-screen',
@@ -70,12 +70,12 @@ class Gallery_Registry {
 				/* translators: Gallery template name shown in the admin Template Gallery. */
 				'title'         => __(
 					'Marquee',
-					'woocommerce-pos'
+					'open-pdv-for-woocommerce'
 				),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
 				'description'   => __(
 					'Customer display for large screens: brand column with greeting and promo space, the just-added item as a hero, big totals. For a monitor or wide tablet.',
-					'woocommerce-pos'
+					'open-pdv-for-woocommerce'
 				),
 				'type'          => 'display',
 				'screen'        => 'large-screen',
@@ -89,9 +89,9 @@ class Gallery_Registry {
 			),
 			'display-ledger' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Ledger', 'woocommerce-pos' ),
+				'title'         => __( 'Ledger', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'The responsive default: itemised list with a totals panel on wide screens, a docked total on narrow ones. Install it to customise.', 'woocommerce-pos' ),
+				'description'   => __( 'The responsive default: itemised list with a totals panel on wide screens, a docked total on narrow ones. Install it to customise.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 10,
@@ -104,9 +104,9 @@ class Gallery_Registry {
 			),
 			'display-carousel' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Carousel', 'woocommerce-pos' ),
+				'title'         => __( 'Carousel', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Rotate your own pictures between sales. Swap the three image links for yours and edit the captions; a small version keeps cycling under the totals.', 'woocommerce-pos' ),
+				'description'   => __( 'Rotate your own pictures between sales. Swap the three image links for yours and edit the captions; a small version keeps cycling under the totals.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 40,
@@ -120,9 +120,9 @@ class Gallery_Registry {
 			),
 			'display-specials' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Specials board', 'woocommerce-pos' ),
+				'title'         => __( 'Specials board', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'A short list of featured items and prices for the idle screen, with an "ask about today\'s specials" line on the order screens. Edit the four lines.', 'woocommerce-pos' ),
+				'description'   => __( 'A short list of featured items and prices for the idle screen, with an "ask about today\'s specials" line on the order screens. Edit the four lines.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 41,
@@ -136,9 +136,9 @@ class Gallery_Registry {
 			),
 			'display-follow' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Follow & review', 'woocommerce-pos' ),
+				'title'         => __( 'Follow & review', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Your social handle and a QR code between sales; paste in your own QR image. Adds your handle to the order screens.', 'woocommerce-pos' ),
+				'description'   => __( 'Your social handle and a QR code between sales; paste in your own QR image. Adds your handle to the order screens.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 42,
@@ -152,9 +152,9 @@ class Gallery_Registry {
 			),
 			'display-seasons-greetings' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Season\'s Greetings', 'woocommerce-pos' ),
+				'title'         => __( 'Season\'s Greetings', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'The Ledger with a festive idle screen for the December–January window; the theme carries a soft accent and a greeting line into the order screens. Edit the greeting to make it yours.', 'woocommerce-pos' ),
+				'description'   => __( 'The Ledger with a festive idle screen for the December–January window; the theme carries a soft accent and a greeting line into the order screens. Edit the greeting to make it yours.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 50,
@@ -168,9 +168,9 @@ class Gallery_Registry {
 			),
 			'display-lunar-new-year' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Lunar New Year', 'woocommerce-pos' ),
+				'title'         => __( 'Lunar New Year', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'The Ledger with a red-and-gold idle screen wishing customers good fortune; the theme carries a soft accent and a greeting line into the order screens. Edit the greeting to make it yours.', 'woocommerce-pos' ),
+				'description'   => __( 'The Ledger with a red-and-gold idle screen wishing customers good fortune; the theme carries a soft accent and a greeting line into the order screens. Edit the greeting to make it yours.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 51,
@@ -184,9 +184,9 @@ class Gallery_Registry {
 			),
 			'display-eid' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Eid Mubarak', 'woocommerce-pos' ),
+				'title'         => __( 'Eid Mubarak', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'The Ledger with a night-blue-and-gold idle screen for Ramadan and Eid al-Fitr; the theme carries a soft accent and a greeting line into the order screens. Edit the greeting to make it yours.', 'woocommerce-pos' ),
+				'description'   => __( 'The Ledger with a night-blue-and-gold idle screen for Ramadan and Eid al-Fitr; the theme carries a soft accent and a greeting line into the order screens. Edit the greeting to make it yours.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 52,
@@ -200,9 +200,9 @@ class Gallery_Registry {
 			),
 			'display-diwali' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Diwali', 'woocommerce-pos' ),
+				'title'         => __( 'Diwali', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'The Ledger with a warm idle screen of lights; the theme carries a soft accent and a greeting line into the order screens. Edit the greeting to make it yours.', 'woocommerce-pos' ),
+				'description'   => __( 'The Ledger with a warm idle screen of lights; the theme carries a soft accent and a greeting line into the order screens. Edit the greeting to make it yours.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 53,
@@ -216,9 +216,9 @@ class Gallery_Registry {
 			),
 			'display-valentines' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Valentine\'s Day', 'woocommerce-pos' ),
+				'title'         => __( 'Valentine\'s Day', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'A love letter with a wax seal on a blush ground; the theme carries a soft accent and a greeting line into the order screens. Edit the greeting.', 'woocommerce-pos' ),
+				'description'   => __( 'A love letter with a wax seal on a blush ground; the theme carries a soft accent and a greeting line into the order screens. Edit the greeting.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 54,
@@ -232,9 +232,9 @@ class Gallery_Registry {
 			),
 			'display-mothers-day' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Mother\'s Day', 'woocommerce-pos' ),
+				'title'         => __( 'Mother\'s Day', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'A ring of petals around the greeting, with a soft accent on the order screens. Edit the greeting.', 'woocommerce-pos' ),
+				'description'   => __( 'A ring of petals around the greeting, with a soft accent on the order screens. Edit the greeting.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 55,
@@ -248,9 +248,9 @@ class Gallery_Registry {
 			),
 			'display-fathers-day' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Father\'s Day', 'woocommerce-pos' ),
+				'title'         => __( 'Father\'s Day', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'A workshop card between plaid bands. Edit the greeting.', 'woocommerce-pos' ),
+				'description'   => __( 'A workshop card between plaid bands. Edit the greeting.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 56,
@@ -264,9 +264,9 @@ class Gallery_Registry {
 			),
 			'display-easter' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Easter', 'woocommerce-pos' ),
+				'title'         => __( 'Easter', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'A row of patterned eggs on a spring gradient. Edit the greeting.', 'woocommerce-pos' ),
+				'description'   => __( 'A row of patterned eggs on a spring gradient. Edit the greeting.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 57,
@@ -280,9 +280,9 @@ class Gallery_Registry {
 			),
 			'display-halloween' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Halloween', 'woocommerce-pos' ),
+				'title'         => __( 'Halloween', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'An orange moon, bats and jagged grass. Edit the greeting.', 'woocommerce-pos' ),
+				'description'   => __( 'An orange moon, bats and jagged grass. Edit the greeting.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 58,
@@ -296,9 +296,9 @@ class Gallery_Registry {
 			),
 			'display-thanksgiving' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Thanksgiving', 'woocommerce-pos' ),
+				'title'         => __( 'Thanksgiving', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'A harvest wreath of leaves. Edit the greeting.', 'woocommerce-pos' ),
+				'description'   => __( 'A harvest wreath of leaves. Edit the greeting.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 59,
@@ -312,9 +312,9 @@ class Gallery_Registry {
 			),
 			'display-hanukkah' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Hanukkah', 'woocommerce-pos' ),
+				'title'         => __( 'Hanukkah', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'A menorah of nine candles. Edit the greeting.', 'woocommerce-pos' ),
+				'description'   => __( 'A menorah of nine candles. Edit the greeting.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 60,
@@ -328,9 +328,9 @@ class Gallery_Registry {
 			),
 			'display-new-year' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'New Year', 'woocommerce-pos' ),
+				'title'         => __( 'New Year', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Confetti and a gold burst. Edit the greeting.', 'woocommerce-pos' ),
+				'description'   => __( 'Confetti and a gold burst. Edit the greeting.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 61,
@@ -344,9 +344,9 @@ class Gallery_Registry {
 			),
 			'display-nowruz' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Nowruz', 'woocommerce-pos' ),
+				'title'         => __( 'Nowruz', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Tulips for the spring equinox. Edit the greeting.', 'woocommerce-pos' ),
+				'description'   => __( 'Tulips for the spring equinox. Edit the greeting.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 62,
@@ -360,9 +360,9 @@ class Gallery_Registry {
 			),
 			'display-sale' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Sale', 'woocommerce-pos' ),
+				'title'         => __( 'Sale', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'The Ledger with a promotional idle screen: a headline and an offer line you edit for each promotion.', 'woocommerce-pos' ),
+				'description'   => __( 'The Ledger with a promotional idle screen: a headline and an offer line you edit for each promotion.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 70,
@@ -376,9 +376,9 @@ class Gallery_Registry {
 			),
 			'display-black-friday' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Black Friday', 'woocommerce-pos' ),
+				'title'         => __( 'Black Friday', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Blackout with a deals ticker, and the offer line repeated on the order screens. Edit the offer.', 'woocommerce-pos' ),
+				'description'   => __( 'Blackout with a deals ticker, and the offer line repeated on the order screens. Edit the offer.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'display',
 				'screen'        => 'responsive',
 				'order'         => 71,
@@ -392,9 +392,9 @@ class Gallery_Registry {
 			),
 			'detailed-receipt' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Detailed Receipt', 'woocommerce-pos' ),
+				'title'         => __( 'Detailed Receipt', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Extended info with SKU, unit price, full tax breakdown, customer address, and cashier details.', 'woocommerce-pos' ),
+				'description'   => __( 'Extended info with SKU, unit price, full tax breakdown, customer address, and cashier details.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'engine'        => 'logicless',
@@ -405,9 +405,9 @@ class Gallery_Registry {
 			),
 			'gift-receipt' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Gift Receipt', 'woocommerce-pos' ),
+				'title'         => __( 'Gift Receipt', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Items listed without prices. Includes gift message from customer note and return reference.', 'woocommerce-pos' ),
+				'description'   => __( 'Items listed without prices. Includes gift message from customer note and return reference.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'gift-receipt',
 				'engine'        => 'logicless',
@@ -418,9 +418,9 @@ class Gallery_Registry {
 			),
 			'invoice' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Invoice', 'woocommerce-pos' ),
+				'title'         => __( 'Invoice', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Full-page A4/Letter invoice with bill-to/ship-to addresses, an itemised products table, and an optional "How to pay" panel (bank transfer + QR-encoded order-pay URL) shown when the order still needs payment.', 'woocommerce-pos' ),
+				'description'   => __( 'Full-page A4/Letter invoice with bill-to/ship-to addresses, an itemised products table, and an optional "How to pay" panel (bank transfer + QR-encoded order-pay URL) shown when the order still needs payment.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'invoice',
 				'engine'        => 'logicless',
@@ -431,9 +431,9 @@ class Gallery_Registry {
 			),
 			'minimal-receipt' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Minimal / Modern', 'woocommerce-pos' ),
+				'title'         => __( 'Minimal / Modern', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Compact receipt with a centered store header, bold double-border order band and dense item rows. Same essentials as Standard, less vertical space.', 'woocommerce-pos' ),
+				'description'   => __( 'Compact receipt with a centered store header, bold double-border order band and dense item rows. Same essentials as Standard, less vertical space.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'engine'        => 'logicless',
@@ -444,9 +444,9 @@ class Gallery_Registry {
 			),
 			'narrow-receipt' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Narrow Receipt', 'woocommerce-pos' ),
+				'title'         => __( 'Narrow Receipt', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Compact monospace receipt sized for narrow paper or HTML-capable thermal printers. Prints cleanly in black and white.', 'woocommerce-pos' ),
+				'description'   => __( 'Compact monospace receipt sized for narrow paper or HTML-capable thermal printers. Prints cleanly in black and white.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'engine'        => 'logicless',
@@ -456,9 +456,9 @@ class Gallery_Registry {
 			),
 			'packing-slip' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Packing Slip', 'woocommerce-pos' ),
+				'title'         => __( 'Packing Slip', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Fulfillment companion with items and quantities only. No pricing. Shipping address prominent.', 'woocommerce-pos' ),
+				'description'   => __( 'Fulfillment companion with items and quantities only. No pricing. Shipping address prominent.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'engine'        => 'logicless',
@@ -469,9 +469,9 @@ class Gallery_Registry {
 			),
 			'quote' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Quote / Estimate', 'woocommerce-pos' ),
+				'title'         => __( 'Quote / Estimate', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Pre-sale document with items and pricing. No payment section. Includes validity notice and terms.', 'woocommerce-pos' ),
+				'description'   => __( 'Pre-sale document with items and pricing. No payment section. Includes validity notice and terms.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'purchase-order',
 				'engine'        => 'logicless',
@@ -482,9 +482,9 @@ class Gallery_Registry {
 			),
 			'standard-receipt' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Standard Receipt', 'woocommerce-pos' ),
+				'title'         => __( 'Standard Receipt', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Streamlined receipt with logo, store info, itemized lines, totals and payment — covers what most stores need without the kitchen sink.', 'woocommerce-pos' ),
+				'description'   => __( 'Streamlined receipt with logo, store info, itemized lines, totals and payment — covers what most stores need without the kitchen sink.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'engine'        => 'logicless',
@@ -495,9 +495,9 @@ class Gallery_Registry {
 			),
 			'standard-receipt-rtl' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. The (RTL) suffix marks right-to-left layout. */
-				'title'         => __( 'Standard Receipt (RTL)', 'woocommerce-pos' ),
+				'title'         => __( 'Standard Receipt (RTL)', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Right-to-left version of the Standard Receipt for Arabic, Hebrew, Persian and Urdu sites. Mirrors layout and uses an RTL-friendly font stack.', 'woocommerce-pos' ),
+				'description'   => __( 'Right-to-left version of the Standard Receipt for Arabic, Hebrew, Persian and Urdu sites. Mirrors layout and uses an RTL-friendly font stack.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'direction'     => 'rtl',
@@ -509,9 +509,9 @@ class Gallery_Registry {
 			),
 			'thermal-detailed-58mm' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Detailed Thermal Receipt (58mm)', 'woocommerce-pos' ),
+				'title'         => __( 'Detailed Thermal Receipt (58mm)', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Kitchen-sink 58mm receipt: full customer + addresses, tax breakdown, refunds, payments, terms and order barcode.', 'woocommerce-pos' ),
+				'description'   => __( 'Kitchen-sink 58mm receipt: full customer + addresses, tax breakdown, refunds, payments, terms and order barcode.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'engine'        => 'thermal',
@@ -522,9 +522,9 @@ class Gallery_Registry {
 			),
 			'thermal-detailed-80mm' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Detailed Thermal Receipt (80mm)', 'woocommerce-pos' ),
+				'title'         => __( 'Detailed Thermal Receipt (80mm)', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Kitchen-sink 80mm receipt: full customer + addresses, tax breakdown, refunds, payments, terms and order barcode.', 'woocommerce-pos' ),
+				'description'   => __( 'Kitchen-sink 80mm receipt: full customer + addresses, tax breakdown, refunds, payments, terms and order barcode.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'engine'        => 'thermal',
@@ -535,9 +535,9 @@ class Gallery_Registry {
 			),
 			'thermal-kitchen-ticket' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Kitchen Ticket', 'woocommerce-pos' ),
+				'title'         => __( 'Kitchen Ticket', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Order items only with large font, no pricing. Designed for kitchen display or prep stations.', 'woocommerce-pos' ),
+				'description'   => __( 'Order items only with large font, no pricing. Designed for kitchen display or prep stations.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'kitchen-ticket',
 				'engine'        => 'thermal',
@@ -548,9 +548,9 @@ class Gallery_Registry {
 			),
 			'thermal-simple-58mm' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Simple Thermal Receipt (58mm)', 'woocommerce-pos' ),
+				'title'         => __( 'Simple Thermal Receipt (58mm)', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Clean, minimal thermal receipt for narrow 58mm paper. Same layout as 80mm, adjusted for 32-character width.', 'woocommerce-pos' ),
+				'description'   => __( 'Clean, minimal thermal receipt for narrow 58mm paper. Same layout as 80mm, adjusted for 32-character width.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'engine'        => 'thermal',
@@ -561,9 +561,9 @@ class Gallery_Registry {
 			),
 			'thermal-simple-80mm' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. */
-				'title'         => __( 'Simple Thermal Receipt (80mm)', 'woocommerce-pos' ),
+				'title'         => __( 'Simple Thermal Receipt (80mm)', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. */
-				'description'   => __( 'Clean, minimal thermal receipt for standard 80mm paper. Store header, line items, totals, and barcode.', 'woocommerce-pos' ),
+				'description'   => __( 'Clean, minimal thermal receipt for standard 80mm paper. Store header, line items, totals, and barcode.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'engine'        => 'thermal',
@@ -574,9 +574,9 @@ class Gallery_Registry {
 			),
 			'thermal-simple-80mm-rtl' => array(
 				/* translators: Gallery template name shown in the admin Template Gallery. The (RTL) suffix marks right-to-left layout. */
-				'title'         => __( 'Simple Thermal Receipt 80mm (RTL)', 'woocommerce-pos' ),
+				'title'         => __( 'Simple Thermal Receipt 80mm (RTL)', 'open-pdv-for-woocommerce' ),
 				/* translators: Gallery template description shown in the admin Template Gallery. CP864 / Windows-1256 are printer codepages; keep them verbatim. */
-				'description'   => __( 'Right-to-left thermal receipt for 80mm printers. Mirrors column alignments for Arabic, Hebrew, Persian and Urdu. Requires a printer that supports an Arabic codepage (CP864 or Windows-1256) — check your printer\'s manual before ordering.', 'woocommerce-pos' ),
+				'description'   => __( 'Right-to-left thermal receipt for 80mm printers. Mirrors column alignments for Arabic, Hebrew, Persian and Urdu. Requires a printer that supports an Arabic codepage (CP864 or Windows-1256) — check your printer\'s manual before ordering.', 'open-pdv-for-woocommerce' ),
 				'type'          => 'receipt',
 				'category'      => 'receipt',
 				'direction'     => 'rtl',
@@ -587,8 +587,8 @@ class Gallery_Registry {
 				'preview_data'  => 'standard-receipt-rtl',
 			),
 			'report-default' => array(
-				'title' => __( 'Report', 'woocommerce-pos' ),
-				'description' => __( 'A tabular report with groups, subtotals and totals.', 'woocommerce-pos' ),
+				'title' => __( 'Report', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'A tabular report with groups, subtotals and totals.', 'open-pdv-for-woocommerce' ),
 				'type' => 'report',
 				'category' => 'general',
 				'engine' => 'logicless',
@@ -598,8 +598,8 @@ class Gallery_Registry {
 				'preview_data' => 'report-sales',
 			),
 			'report-letterhead' => array(
-				'title' => __( 'Report (Letterhead)', 'woocommerce-pos' ),
-				'description' => __( 'A printed report on the store\'s letterhead with the scope, the generated time and page-safe tables.', 'woocommerce-pos' ),
+				'title' => __( 'Report (Letterhead)', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'A printed report on the store\'s letterhead with the scope, the generated time and page-safe tables.', 'open-pdv-for-woocommerce' ),
 				'type' => 'report',
 				'category' => 'general',
 				'engine' => 'logicless',
@@ -609,8 +609,8 @@ class Gallery_Registry {
 				'preview_data' => 'report-sales',
 			),
 			'thermal-report-80mm' => array(
-				'title' => __( 'Thermal Report', 'woocommerce-pos' ),
-				'description' => __( 'A tabular report with groups, subtotals and totals.', 'woocommerce-pos' ),
+				'title' => __( 'Thermal Report', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'A tabular report with groups, subtotals and totals.', 'open-pdv-for-woocommerce' ),
 				'type' => 'report',
 				'category' => 'general',
 				'engine' => 'thermal',
@@ -620,8 +620,8 @@ class Gallery_Registry {
 				'preview_data' => 'report-sales',
 			),
 			'thermal-report-58mm' => array(
-				'title' => __( 'Thermal Report (58mm)', 'woocommerce-pos' ),
-				'description' => __( 'A report for 58 mm paper: each row prints as a label line over its values.', 'woocommerce-pos' ),
+				'title' => __( 'Thermal Report (58mm)', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'A report for 58 mm paper: each row prints as a label line over its values.', 'open-pdv-for-woocommerce' ),
 				'type' => 'report',
 				'category' => 'general',
 				'engine' => 'thermal',
@@ -631,8 +631,8 @@ class Gallery_Registry {
 				'preview_data' => 'report-sales',
 			),
 			'closure-default' => array(
-				'title' => __( 'Closure', 'woocommerce-pos' ),
-				'description' => __( 'Closure and X-report with tender counts, cash movements and totals.', 'woocommerce-pos' ),
+				'title' => __( 'Closure', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'Closure and X-report with tender counts, cash movements and totals.', 'open-pdv-for-woocommerce' ),
 				'type' => 'closure',
 				'category' => 'general',
 				'engine' => 'logicless',
@@ -642,8 +642,8 @@ class Gallery_Registry {
 				'preview_data' => 'closure',
 			),
 			'closure-detailed' => array(
-				'title' => __( 'Closure (Detailed)', 'woocommerce-pos' ),
-				'description' => __( 'The full closure with the denomination count and signature lines for the cashier and manager.', 'woocommerce-pos' ),
+				'title' => __( 'Closure (Detailed)', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'The full closure with the denomination count and signature lines for the cashier and manager.', 'open-pdv-for-woocommerce' ),
 				'type' => 'closure',
 				'category' => 'general',
 				'engine' => 'logicless',
@@ -653,8 +653,8 @@ class Gallery_Registry {
 				'preview_data' => 'closure',
 			),
 			'thermal-closure-80mm' => array(
-				'title' => __( 'Thermal Closure', 'woocommerce-pos' ),
-				'description' => __( 'Closure and X-report with tender counts, cash movements and totals.', 'woocommerce-pos' ),
+				'title' => __( 'Thermal Closure', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'Closure and X-report with tender counts, cash movements and totals.', 'open-pdv-for-woocommerce' ),
 				'type' => 'closure',
 				'category' => 'general',
 				'engine' => 'thermal',
@@ -664,8 +664,8 @@ class Gallery_Registry {
 				'preview_data' => 'closure',
 			),
 			'thermal-closure-58mm' => array(
-				'title' => __( 'Thermal Closure (58mm)', 'woocommerce-pos' ),
-				'description' => __( 'Closure and X-report for 58 mm paper. Tender, tax and payment tables stack as label lines over two-column rows.', 'woocommerce-pos' ),
+				'title' => __( 'Thermal Closure (58mm)', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'Closure and X-report for 58 mm paper. Tender, tax and payment tables stack as label lines over two-column rows.', 'open-pdv-for-woocommerce' ),
 				'type' => 'closure',
 				'category' => 'general',
 				'engine' => 'thermal',
@@ -675,8 +675,8 @@ class Gallery_Registry {
 				'preview_data' => 'closure',
 			),
 			'thermal-closure-80mm-rtl' => array(
-				'title' => __( 'Thermal Closure 80mm (RTL)', 'woocommerce-pos' ),
-				'description' => __( 'Closure and X-report for 80 mm paper, with mirrored columns for right-to-left scripts.', 'woocommerce-pos' ),
+				'title' => __( 'Thermal Closure 80mm (RTL)', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'Closure and X-report for 80 mm paper, with mirrored columns for right-to-left scripts.', 'open-pdv-for-woocommerce' ),
 				'type' => 'closure',
 				'category' => 'general',
 				'engine' => 'thermal',
@@ -687,8 +687,8 @@ class Gallery_Registry {
 				'direction' => 'rtl',
 			),
 			'thermal-count-slip-80mm' => array(
-				'title' => __( 'Count Slip (80mm)', 'woocommerce-pos' ),
-				'description' => __( 'The cashier\'s slip for the cash bag: float, counted tenders, denominations, movements, note and signature lines. No sales or tax figures.', 'woocommerce-pos' ),
+				'title' => __( 'Count Slip (80mm)', 'open-pdv-for-woocommerce' ),
+				'description' => __( 'The cashier\'s slip for the cash bag: float, counted tenders, denominations, movements, note and signature lines. No sales or tax figures.', 'open-pdv-for-woocommerce' ),
 				'type' => 'closure',
 				'category' => 'general',
 				'engine' => 'thermal',

@@ -2,17 +2,17 @@
 /**
  * Payment method descriptor builder.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
 use WC_Payment_Gateway;
-use WCPOS\WooCommercePOS\Gateways;
-use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Services\Settings\Payment_Gateways_Section;
+use OpenPDV\Gateways;
+use OpenPDV\Logger;
+use OpenPDV\Services\Settings\Payment_Gateways_Section;
 
 /** Builds the v1 payment method contract from registered gateways. */
 class Descriptor_Builder {
@@ -41,7 +41,7 @@ class Descriptor_Builder {
 
 	/** Build the descriptor envelope for every real gateway. */
 	public function all(): array {
-		$settings = (array) wcpos_get_settings( 'payment_gateways' );
+		$settings = (array) open_pdv_get_settings( 'payment_gateways' );
 		$methods  = array();
 		foreach ( Gateways::registered() as $id => $gateway ) {
 			if ( ! $gateway instanceof WC_Payment_Gateway || 'pre_install_woocommerce_payments_promotion' === $id ) {
@@ -71,7 +71,7 @@ class Descriptor_Builder {
 	 */
 	public function get( string $gateway_id ): ?array {
 		$gateway = $this->gateway( $gateway_id );
-		return $gateway ? $this->build( $gateway, (array) wcpos_get_settings( 'payment_gateways' ) ) : null;
+		return $gateway ? $this->build( $gateway, (array) open_pdv_get_settings( 'payment_gateways' ) ) : null;
 	}
 
 	/**
@@ -105,14 +105,14 @@ class Descriptor_Builder {
 		 * Filters the POS payment method kind.
 		 *
 		 * @since 2.0.0
-		 * @hook wcpos_payment_method_kind
+		 * @hook open_pdv_payment_method_kind
 		 *
 		 * @param string             $kind    Payment method kind.
 		 * @param WC_Payment_Gateway $gateway Gateway instance.
 		 */
-		$kind = apply_filters( 'wcpos_payment_method_kind', $kind, $gateway );
+		$kind = apply_filters( 'open_pdv_payment_method_kind', $kind, $gateway );
 		if ( ! is_string( $kind ) || ! in_array( $kind, Ledger::KINDS, true ) ) {
-			Logger::log( sprintf( 'Unknown WCPOS payment method kind returned for gateway "%s"; using "other".', $gateway->id ) );
+			Logger::log( sprintf( 'Unknown Open PDV payment method kind returned for gateway "%s"; using "other".', $gateway->id ) );
 			return 'other';
 		}
 
@@ -132,12 +132,12 @@ class Descriptor_Builder {
 		 * Filters the POS payment method capture mode.
 		 *
 		 * @since 2.0.0
-		 * @hook wcpos_payment_method_capture_mode
+		 * @hook open_pdv_payment_method_capture_mode
 		 *
 		 * @param string             $mode    Capture mode.
 		 * @param WC_Payment_Gateway $gateway Gateway instance.
 		 */
-		return (string) apply_filters( 'wcpos_payment_method_capture_mode', $mode, $gateway );
+		return (string) apply_filters( 'open_pdv_payment_method_capture_mode', $mode, $gateway );
 	}
 
 	/**
@@ -177,13 +177,13 @@ class Descriptor_Builder {
 		 * Filters the ordered capture modes allowed for a POS payment method.
 		 *
 		 * @since 2.0.0
-		 * @hook wcpos_payment_method_capture_modes
+		 * @hook open_pdv_payment_method_capture_modes
 		 *
 		 * @param array              $mode_keys Capture mode keys, optionally provider-scoped.
 		 * @param WC_Payment_Gateway $gateway   Gateway instance.
 		 */
 		// A filter answering a bare string (the singular hook's shape) must not fatal every payment.
-		$mode_keys = array_filter( (array) apply_filters( 'wcpos_payment_method_capture_modes', $mode_keys, $gateway ), 'is_string' );
+		$mode_keys = array_filter( (array) apply_filters( 'open_pdv_payment_method_capture_modes', $mode_keys, $gateway ), 'is_string' );
 		$registry  = Capture_Mode_Registry::instance();
 		$resolved  = array();
 		foreach ( array_unique( $mode_keys ) as $mode_key ) {
@@ -192,7 +192,7 @@ class Descriptor_Builder {
 			$handler    = $registry->resolve( $mode, $mode_parts[1] ?? null );
 			if ( ! $handler ) {
 				if ( empty( self::$logged_missing_modes[ $mode ] ) ) {
-					Logger::log( sprintf( 'No WCPOS capture-mode handler registered for "%s"; ignoring mode.', $mode ) );
+					Logger::log( sprintf( 'No Open PDV capture-mode handler registered for "%s"; ignoring mode.', $mode ) );
 					self::$logged_missing_modes[ $mode ] = true;
 				}
 				continue;

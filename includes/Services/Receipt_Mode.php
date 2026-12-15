@@ -2,10 +2,10 @@
 /**
  * Receipt mode selection.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 /** Resolve a request override or the configured receipt mode. */
 final class Receipt_Mode {

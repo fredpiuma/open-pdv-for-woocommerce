@@ -8,11 +8,11 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS;
+namespace OpenPDV;
 
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -75,7 +75,7 @@ $active_receipt = get_posts(
 		),
 		'tax_query'      => array(
 			array(
-				'taxonomy' => 'wcpos_template_type',
+				'taxonomy' => 'open_pdv_template_type',
 				'field'    => 'slug',
 				'terms'    => 'receipt',
 			),
@@ -86,7 +86,7 @@ $active_receipt = get_posts(
 
 // If there's an active custom template, set it in the option.
 if ( ! empty( $active_receipt ) ) {
-	update_option( 'wcpos_active_template_receipt', $active_receipt[0] );
+	update_option( 'open_pdv_active_template_receipt', $active_receipt[0] );
 }
 
 // Clean up all _template_active meta (no longer used).
@@ -101,7 +101,7 @@ $templates_without_type = get_posts(
 		'fields'         => 'ids',
 		'tax_query'      => array(
 			array(
-				'taxonomy' => 'wcpos_template_type',
+				'taxonomy' => 'open_pdv_template_type',
 				'operator' => 'NOT EXISTS',
 			),
 		),
@@ -109,5 +109,5 @@ $templates_without_type = get_posts(
 );
 
 foreach ( $templates_without_type as $post_id ) {
-	wp_set_object_terms( $post_id, 'receipt', 'wcpos_template_type' );
+	wp_set_object_terms( $post_id, 'receipt', 'open_pdv_template_type' );
 }

@@ -2,15 +2,15 @@
 /**
  * Account lockout for typed credentials, per account and peer.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /**
- * One failure counter for every place WCPOS checks a typed password: the POS login page and
+ * One failure counter for every place Open PDV checks a typed password: the POS login page and
  * the manager-approval routes. A failure on any of them counts toward one lockout, and a
  * locked account is refused on all of them. The *_bucket_* methods are the atomic counter under
  * it, also used by the login page's per-peer rate limit.
@@ -27,7 +27,7 @@ final class Credential_Lockout {
 	private const IN_FLIGHT_SECONDS = 60;
 
 	/** Option name prefix of the per-bucket attempt counter, read and written only by raw SQL. */
-	private const ROW_PREFIX = 'wcpos_auth_attempts_';
+	private const ROW_PREFIX = 'open_pdv_auth_attempts_';
 
 	/** Times an attempt re-reads a row that changed under it before it fails closed; a change
 	 * needs another request's write in the same instant, so a few tries are plenty. */
@@ -68,7 +68,7 @@ final class Credential_Lockout {
 			return '';
 		}
 		$username_key = self::key( $username );
-		if ( false !== get_transient( 'wcpos_auth_lock_' . $username_key ) ) {
+		if ( false !== get_transient( 'open_pdv_auth_lock_' . $username_key ) ) {
 			return null;
 		}
 		// Only an unknown name's bucket is capped; a real account always locks and counts.
@@ -83,7 +83,7 @@ final class Credential_Lockout {
 	 * then refuses without checking the password. Shared by the account lockout here and the login
 	 * page's per-peer rate limit.
 	 *
-	 * @param string $bucket An md5 bucket key; the row is wcpos_auth_attempts_<bucket>.
+	 * @param string $bucket An md5 bucket key; the row is open_pdv_auth_attempts_<bucket>.
 	 * @param int    $limit  Attempts allowed in the window.
 	 * @param int    $window Seconds a failure keeps counting.
 	 * @param bool   $capped True only for an unknown name's bucket: a new live row for it is refused
@@ -136,7 +136,7 @@ final class Credential_Lockout {
 			}
 		}
 		// Fail closed: an attempt that could not be counted is not checked.
-		Logger::error( 'WCPOS Auth: could not count a credential attempt; refusing it.' );
+		Logger::error( 'Open PDV Auth: could not count a credential attempt; refusing it.' );
 		return null;
 	}
 
@@ -154,16 +154,16 @@ final class Credential_Lockout {
 		// An unknown name gets no lock: its full row already refuses for the same window, and a lock
 		// would leave two option rows that only the daily purge deletes.
 		if ( $attempts >= self::MAX_FAILED_ATTEMPTS && 0 !== strpos( $username_key, self::UNKNOWN_PREFIX ) ) {
-			set_transient( 'wcpos_auth_lock_' . $username_key, time(), self::LOCKOUT_DURATION );
+			set_transient( 'open_pdv_auth_lock_' . $username_key, time(), self::LOCKOUT_DURATION );
 			// A lock stands only over a full count. A give-back between the read above and the
 			// write lifted nothing, so read again after writing; one that lands later lifts the
 			// lock itself. Lifting a lock a newer failure needed is harmless: the full bucket
 			// refuses on its own.
 			if ( (int) self::attempts( $username_key ) < self::MAX_FAILED_ATTEMPTS ) {
-				delete_transient( 'wcpos_auth_lock_' . $username_key );
+				delete_transient( 'open_pdv_auth_lock_' . $username_key );
 				return;
 			}
-			Logger::log( \sprintf( 'WCPOS Auth: Account locked - username: %s, IP: %s, attempts: %d', $username, self::client_ip(), $attempts ) );
+			Logger::log( \sprintf( 'Open PDV Auth: Account locked - username: %s, IP: %s, attempts: %d', $username, self::client_ip(), $attempts ) );
 		}
 	}
 
@@ -183,7 +183,7 @@ final class Credential_Lockout {
 		}
 		$username_key = self::key( $username );
 		if ( self::release_bucket_attempt( $username_key, $generation ) ) {
-			delete_transient( 'wcpos_auth_lock_' . $username_key );
+			delete_transient( 'open_pdv_auth_lock_' . $username_key );
 		}
 	}
 
@@ -257,7 +257,7 @@ final class Credential_Lockout {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Rows written by reserve_attempt(), never through the options API.
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s", self::ROW_PREFIX . $username_key ) );
 		self::sweep();
-		delete_transient( 'wcpos_auth_lock_' . $username_key );
+		delete_transient( 'open_pdv_auth_lock_' . $username_key );
 	}
 
 	/** Delete up to SWEEP_BATCH counter rows whose window has ended, picked from a run of at most

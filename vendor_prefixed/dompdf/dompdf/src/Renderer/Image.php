@@ -5,11 +5,11 @@
  * @link    https://github.com/dompdf/dompdf
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\Dompdf\Renderer;
+namespace OpenPDV\Vendor\Dompdf\Renderer;
 
-use WCPOS\Vendor\Dompdf\Frame;
-use WCPOS\Vendor\Dompdf\FrameDecorator\Image as ImageFrameDecorator;
-use WCPOS\Vendor\Dompdf\Image\Cache;
+use OpenPDV\Vendor\Dompdf\Frame;
+use OpenPDV\Vendor\Dompdf\FrameDecorator\Image as ImageFrameDecorator;
+use OpenPDV\Vendor\Dompdf\Image\Cache;
 /**
  * Image renderer
  *

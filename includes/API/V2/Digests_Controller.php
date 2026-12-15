@@ -1,16 +1,16 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
-use WCPOS\WooCommercePOS\Sync\Api;
-use WCPOS\WooCommercePOS\Sync\Collections;
-use WCPOS\WooCommercePOS\Sync\Digest_Index;
-use WCPOS\WooCommercePOS\Sync\Endpoint_Permissions;
+use OpenPDV\Sync\Api;
+use OpenPDV\Sync\Collections;
+use OpenPDV\Sync\Digest_Index;
+use OpenPDV\Sync\Endpoint_Permissions;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;

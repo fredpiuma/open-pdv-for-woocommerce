@@ -4,16 +4,16 @@
  *
  * @author   Paul Kilmurray <paul@kilbot.com>
  *
- * @see     http://wcpos.com
- * @package WCPOS\WooCommercePOS
+ * @see     https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Templates;
+namespace OpenPDV\Templates;
 
 use Exception;
-use WCPOS\WooCommercePOS\Form_Handler;
-use WCPOS\WooCommercePOS\Services\Receipt_Data_Builder;
-use WCPOS\WooCommercePOS\Services\Settings;
+use OpenPDV\Form_Handler;
+use OpenPDV\Services\Receipt_Data_Builder;
+use OpenPDV\Services\Settings;
 
 /**
  * Payment class.
@@ -106,9 +106,9 @@ class Payment {
 	/**
 	 * Remove enqueued scripts and styles.
 	 *
-	 * This function dequeues all scripts and styles that are not specified in the WCPOS settings,
-	 * unless they are specifically included by the 'wcpos_payment_template_dequeue_script_handles'
-	 * and 'wcpos_payment_template_dequeue_style_handles' filters.
+	 * This function dequeues all scripts and styles that are not specified in the Open PDV settings,
+	 * unless they are specifically included by the 'open_pdv_payment_template_dequeue_script_handles'
+	 * and 'open_pdv_payment_template_dequeue_style_handles' filters.
 	 *
 	 * It runs twice, at wp_enqueue_scripts and again just before the footer scripts print, so the
 	 * list binds the whole page: some gateways enqueue from wp_footer (WooCommerce Stripe's
@@ -125,10 +125,10 @@ class Payment {
 		 * @since 1.3.0
 		 */
 		$script_exclude_list = apply_filters(
-			'wcpos_payment_template_dequeue_script_handles',
+			'open_pdv_payment_template_dequeue_script_handles',
 			Settings::instance()->dequeue_script_handles()
 		);
-		$script_exclude_list = apply_filters_deprecated( 'woocommerce_pos_payment_template_dequeue_script_handles', array( $script_exclude_list ), '2.0.0', 'wcpos_payment_template_dequeue_script_handles' );
+		$script_exclude_list = apply_filters_deprecated( 'open_pdv_payment_template_dequeue_script_handles', array( $script_exclude_list ), '2.0.0', 'open_pdv_payment_template_dequeue_script_handles' );
 
 		/**
 		 * List of style handles to exclude from the payment template.
@@ -136,10 +136,10 @@ class Payment {
 		 * @since 1.3.0
 		 */
 		$style_exclude_list = apply_filters(
-			'wcpos_payment_template_dequeue_style_handles',
+			'open_pdv_payment_template_dequeue_style_handles',
 			Settings::instance()->dequeue_style_handles()
 		);
-		$style_exclude_list = apply_filters_deprecated( 'woocommerce_pos_payment_template_dequeue_style_handles', array( $style_exclude_list ), '2.0.0', 'wcpos_payment_template_dequeue_style_handles' );
+		$style_exclude_list = apply_filters_deprecated( 'open_pdv_payment_template_dequeue_style_handles', array( $style_exclude_list ), '2.0.0', 'open_pdv_payment_template_dequeue_style_handles' );
 
 		// Loop through all enqueued styles and dequeue those that are in the exclusion list.
 		if ( \is_array( $style_exclude_list ) ) {
@@ -170,7 +170,7 @@ class Payment {
 	public function direct_submit_gateway_ids( array $available_gateways ): array {
 		$ids = array();
 		foreach ( $available_gateways as $gateway ) {
-			if ( $gateway instanceof \WCPOS\WooCommercePOS\Payments\Abstract_POS_Gateway ) {
+			if ( $gateway instanceof \OpenPDV\Payments\Abstract_POS_Gateway ) {
 				$ids[] = $gateway->id;
 			}
 		}
@@ -187,8 +187,8 @@ class Payment {
 			\define( 'WOOCOMMERCE_CHECKOUT', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WooCommerce constant.
 		}
 
-		do_action( 'wcpos_before_pay' );
-		do_action_deprecated( 'woocommerce_pos_before_pay', array(), '2.0.0', 'wcpos_before_pay' );
+		do_action( 'open_pdv_before_pay' );
+		do_action_deprecated( 'open_pdv_before_pay', array(), '2.0.0', 'open_pdv_before_pay' );
 
 		try {
 			// initialize order and nonces before the user is switched to customer.
@@ -199,9 +199,9 @@ class Payment {
 			$provided_key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '';
 			if ( ! $provided_key || $provided_key !== $this->order->get_order_key() ) {
 				wp_die(
-					esc_html__( 'Sorry, this order cannot be paid for. The order key is missing or invalid.', 'woocommerce-pos' ),
-					/* translators: Short WCPOS UI label; keep concise. */
-					esc_html__( 'Error', 'woocommerce-pos' ),
+					esc_html__( 'Sorry, this order cannot be paid for. The order key is missing or invalid.', 'open-pdv-for-woocommerce' ),
+					/* translators: Short Open PDV UI label; keep concise. */
+					esc_html__( 'Error', 'open-pdv-for-woocommerce' ),
 					array( 'response' => 403 )
 				);
 			}
@@ -212,9 +212,9 @@ class Payment {
 				// A refresh cannot fix this, so it sends the app no signal.
 				wp_die(
 					/* translators: Checkout/payment form error message shown when the cashier token does not match. */
-					esc_html__( 'Cashier token mismatch.', 'woocommerce-pos' ),
+					esc_html__( 'Cashier token mismatch.', 'open-pdv-for-woocommerce' ),
 					/* translators: Checkout/payment form error message title. */
-					esc_html__( 'Error', 'woocommerce-pos' ),
+					esc_html__( 'Error', 'open-pdv-for-woocommerce' ),
 					array( 'response' => 403 )
 				);
 			}
@@ -231,13 +231,13 @@ class Payment {
 
 				$html = '<p>' .
 					/* translators: Shown on the POS pay page when the cashier's session has expired. */
-					esc_html__( 'Your session has expired. Close this payment window and open it again.', 'woocommerce-pos' )
+					esc_html__( 'Your session has expired. Close this payment window and open it again.', 'open-pdv-for-woocommerce' )
 					. '</p>' . wp_get_inline_script_tag( $js );
 
 				wp_die(
 					$html, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped text and a script tag built from a JSON-encoded order id.
 					/* translators: Checkout/payment form error message title. */
-					esc_html__( 'Error', 'woocommerce-pos' ),
+					esc_html__( 'Error', 'open-pdv-for-woocommerce' ),
 					array( 'response' => 403 )
 				);
 			}
@@ -254,7 +254,7 @@ class Payment {
 
 			// Logged in customer trying to pay for someone else's order.
 			if ( ! current_user_can( 'pay_for_order', $this->order_id ) ) {
-				wp_die( esc_html__( 'This order cannot be paid for. Please contact us if you need assistance.', 'woocommerce-pos' ) );
+				wp_die( esc_html__( 'This order cannot be paid for. Please contact us if you need assistance.', 'open-pdv-for-woocommerce' ) );
 			}
 
 			// We need to reload the gateways here to use the current customer details.
@@ -262,11 +262,11 @@ class Payment {
 			$available_gateways        = WC()->payment_gateways->get_available_payment_gateways();
 			$direct_submit_gateway_ids = $this->direct_submit_gateway_ids( $available_gateways );
 
-			$order_button_text = apply_filters( 'woocommerce_pay_order_button_text', /* translators: Short WCPOS UI label; keep concise. */ __( 'Pay for order', 'woocommerce-pos' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce core hook.
+			$order_button_text = apply_filters( 'woocommerce_pay_order_button_text', /* translators: Short Open PDV UI label; keep concise. */ __( 'Pay for order', 'open-pdv-for-woocommerce' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce core hook.
 
 			add_filter( 'wc_price_args', array( $this, 'apply_store_price_format' ) );
 			try {
-				include wcpos_locate_template( 'payment.php' );
+				include open_pdv_locate_template( 'payment.php' );
 			} finally {
 				remove_filter( 'wc_price_args', array( $this, 'apply_store_price_format' ) );
 			}
@@ -328,71 +328,71 @@ class Payment {
 		$script_floor   = Settings::instance()->dequeue_script_floor( $stripe_version );
 
 		$style_exclude_list = apply_filters(
-			'wcpos_payment_template_dequeue_style_handles',
+			'open_pdv_payment_template_dequeue_style_handles',
 			Settings::instance()->dequeue_style_handles( $stripe_version )
 		);
-		$style_exclude_list = apply_filters_deprecated( 'woocommerce_pos_payment_template_dequeue_style_handles', array( $style_exclude_list ), '2.0.0', 'wcpos_payment_template_dequeue_style_handles' );
+		$style_exclude_list = apply_filters_deprecated( 'open_pdv_payment_template_dequeue_style_handles', array( $style_exclude_list ), '2.0.0', 'open_pdv_payment_template_dequeue_style_handles' );
 
 		$script_exclude_list = apply_filters(
-			'wcpos_payment_template_dequeue_script_handles',
+			'open_pdv_payment_template_dequeue_script_handles',
 			Settings::instance()->dequeue_script_handles( $stripe_version )
 		);
-		$script_exclude_list = apply_filters_deprecated( 'woocommerce_pos_payment_template_dequeue_script_handles', array( $script_exclude_list ), '2.0.0', 'wcpos_payment_template_dequeue_script_handles' );
+		$script_exclude_list = apply_filters_deprecated( 'open_pdv_payment_template_dequeue_script_handles', array( $script_exclude_list ), '2.0.0', 'open_pdv_payment_template_dequeue_script_handles' );
 
 		$merged_style_handles  = array_unique( array_merge( $style_handles, $style_exclude_list ) );
 		$merged_script_handles = array_unique( array_merge( $script_handles, $script_exclude_list ) );
 
 		ob_start();
 		?>
-			<div class="woocommerce-pos-troubleshooting">
+			<div class="open-pdv-for-woocommerce-troubleshooting">
 				<div style="text-align:right">
-					<button type="button" class="open-troubleshooting-modal"><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Checkout Settings', 'woocommerce-pos' ); ?></button>
+					<button type="button" class="open-troubleshooting-modal"><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Checkout Settings', 'open-pdv-for-woocommerce' ); ?></button>
 				</div>
 				<div id="troubleshooting-modal" class="troubleshooting-modal" style="display: none;">
 					<div class="troubleshooting-modal-content">
 						<span class="close-troubleshooting-modal">&times;</span>
 						<form id="troubleshooting-form" method="POST">
-							<p class="woocommerce-info"><?php esc_html_e( 'Scripts and styles may interfere with the custom payment template, use this form to dequeue any problematic scripts.', 'woocommerce-pos' ); ?></p>
+							<p class="woocommerce-info"><?php esc_html_e( 'Scripts and styles may interfere with the custom payment template, use this form to dequeue any problematic scripts.', 'open-pdv-for-woocommerce' ); ?></p>
 							<div style="margin-bottom: 20px;">
-								<h3><?php esc_html_e( 'Disable All Styles and Scripts', 'woocommerce-pos' ); ?></h3>
+								<h3><?php esc_html_e( 'Disable All Styles and Scripts', 'open-pdv-for-woocommerce' ); ?></h3>
 								<label for="disable_wp_head">
 									<input type="checkbox" id="disable_wp_head" name="disable_wp_head" value="1" <?php checked( $this->disable_wp_head ); ?>>
-									<?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Disable wp_head', 'woocommerce-pos' ); ?>
+									<?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Disable wp_head', 'open-pdv-for-woocommerce' ); ?>
 								</label>
 								<br>
 								<label for="disable_wp_footer">
 									<input type="checkbox" id="disable_wp_footer" name="disable_wp_footer" value="1" <?php checked( $this->disable_wp_footer ); ?>>
-									<?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Disable wp_footer', 'woocommerce-pos' ); ?>
+									<?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Disable wp_footer', 'open-pdv-for-woocommerce' ); ?>
 								</label>
 							</div>
 							<div style="display: flex; justify-content: space-between;margin-bottom:20px;">
 								<div style="flex: 1;">
-									<h3><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Disable Selected Styles', 'woocommerce-pos' ); ?></h3>
+									<h3><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Disable Selected Styles', 'open-pdv-for-woocommerce' ); ?></h3>
 									<?php
 									foreach ( $merged_style_handles as $handle ) {
 										$is_default = \in_array( $handle, $style_floor, true );
 										$checked    = ! $is_default && ! \in_array( $handle, $style_exclude_list, true ) ? 'checked' : '';
 										?>
 										<input type="checkbox" id="<?php echo esc_attr( $handle ); ?>" name="styles[]" value="<?php echo esc_attr( $handle ); ?>" <?php echo esc_attr( $checked ); ?> <?php disabled( $is_default ); ?>>
-										<label for="<?php echo esc_attr( $handle ); ?>"><?php echo esc_html( $handle . ( $is_default ? ' — ' . __( 'always removed on the POS payment page', 'woocommerce-pos' ) : '' ) ); ?></label>
+										<label for="<?php echo esc_attr( $handle ); ?>"><?php echo esc_html( $handle . ( $is_default ? ' — ' . __( 'always removed on the POS payment page', 'open-pdv-for-woocommerce' ) : '' ) ); ?></label>
 										<input type="hidden" name="all_styles[]" value="<?php echo esc_attr( $handle ); ?>"><br>
 									<?php } ?>
 								</div>
 								<div style="flex: 1;">
-									<h3><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Disable Selected Scripts', 'woocommerce-pos' ); ?></h3>
+									<h3><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Disable Selected Scripts', 'open-pdv-for-woocommerce' ); ?></h3>
 									<?php
 									foreach ( $merged_script_handles as $handle ) {
 										$is_default = \in_array( $handle, $script_floor, true );
 										$checked    = ! $is_default && ! \in_array( $handle, $script_exclude_list, true ) ? 'checked' : '';
 										?>
 										<input type="checkbox" id="<?php echo esc_attr( $handle ); ?>" name="scripts[]" value="<?php echo esc_attr( $handle ); ?>" <?php echo esc_attr( $checked ); ?> <?php disabled( $is_default ); ?>>
-										<label for="<?php echo esc_html( $handle ); ?>"><?php echo esc_html( $handle . ( $is_default ? ' — ' . __( 'always removed on the POS payment page', 'woocommerce-pos' ) : '' ) ); ?></label>
+										<label for="<?php echo esc_html( $handle ); ?>"><?php echo esc_html( $handle . ( $is_default ? ' — ' . __( 'always removed on the POS payment page', 'open-pdv-for-woocommerce' ) : '' ) ); ?></label>
 										<input type="hidden" name="all_scripts[]" value="<?php echo esc_attr( $handle ); ?>"><br>
 									<?php } ?>
 								</div>
 							</div>
 							<input type="hidden" name="troubleshooting_form_nonce" value="<?php echo esc_attr( $this->troubleshooting_form_nonce ); ?>" />
-							<button type="submit"><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Submit', 'woocommerce-pos' ); ?></button>
+							<button type="submit"><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Submit', 'open-pdv-for-woocommerce' ); ?></button>
 						</form>
 					</div>
 				</div>
@@ -429,7 +429,7 @@ class Payment {
 		ob_start();
 		?>
 		<div class="cashier">
-			<span><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Cashier', 'woocommerce-pos' ); ?>: </span>
+			<span><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Cashier', 'open-pdv-for-woocommerce' ); ?>: </span>
 			<span class="cashier-name"><?php echo esc_html( $cashier_name ); ?></span>
 		</div>
 		<?php
@@ -446,8 +446,8 @@ class Payment {
 		ob_start();
 		?>
 		<div class="current-user">
-			<span><?php /* translators: Short WCPOS UI label; keep concise. */ esc_html_e( 'Paying as customer', 'woocommerce-pos' ); ?>: </span>
-						<span class="user-name"><?php echo 0 === $customer->ID ? /* translators: Short WCPOS UI label; keep concise. */ esc_html__( 'Guest', 'woocommerce-pos' ) : esc_html( $customer->display_name ); ?></span>
+			<span><?php /* translators: Short Open PDV UI label; keep concise. */ esc_html_e( 'Paying as customer', 'open-pdv-for-woocommerce' ); ?>: </span>
+						<span class="user-name"><?php echo 0 === $customer->ID ? /* translators: Short Open PDV UI label; keep concise. */ esc_html__( 'Guest', 'open-pdv-for-woocommerce' ) : esc_html( $customer->display_name ); ?></span>
 		</div>
 		<div class="address-fields" style="display: none;">
 			<section class="woocommerce-customer-details">
@@ -547,11 +547,11 @@ class Payment {
 		$this->order = wc_get_order( $this->order_id );
 
 		if ( ! $this->order || $this->order->get_id() !== $this->order_id ) {
-			wp_die( esc_html__( 'Sorry, this order is invalid and cannot be paid for.', 'woocommerce-pos' ) );
+			wp_die( esc_html__( 'Sorry, this order is invalid and cannot be paid for.', 'open-pdv-for-woocommerce' ) );
 		}
 
 		if ( $this->order->is_paid() ) {
-			wp_die( esc_html__( 'Sorry, this order has already been paid for.', 'woocommerce-pos' ) );
+			wp_die( esc_html__( 'Sorry, this order has already been paid for.', 'open-pdv-for-woocommerce' ) );
 		}
 
 		$this->coupon_nonce               = wp_create_nonce( 'pos_coupon_action' );
@@ -569,9 +569,9 @@ class Payment {
 			// Only allow users with manage_woocommerce capability to modify checkout settings.
 			if ( ! current_user_can( 'manage_woocommerce' ) ) {
 				wp_die(
-					esc_html__( 'You do not have permission to modify checkout settings.', 'woocommerce-pos' ),
-					/* translators: Short WCPOS UI label; keep concise. */
-					esc_html__( 'Error', 'woocommerce-pos' ),
+					esc_html__( 'You do not have permission to modify checkout settings.', 'open-pdv-for-woocommerce' ),
+					/* translators: Short Open PDV UI label; keep concise. */
+					esc_html__( 'Error', 'open-pdv-for-woocommerce' ),
 					array( 'response' => 403 )
 				);
 			}
@@ -618,7 +618,7 @@ class Payment {
 			$disable_wp_footer = isset( $_POST['disable_wp_footer'] ) ? (bool) $_POST['disable_wp_footer'] : false;
 
 			// @TODO - the save settings function should allow saving by key
-			$checkout_settings = wcpos_get_settings( 'checkout' );
+			$checkout_settings = open_pdv_get_settings( 'checkout' );
 			$new_settings      = array_merge(
 				$checkout_settings,
 				array(

@@ -1,18 +1,18 @@
 <?php
 /**
- * WCPOS POS-visibility change observer.
+ * Open PDV POS-visibility change observer.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 /**
  * Journals the moment a record enters or leaves the POS servable set.
  *
  * # Why this exists
  *
- * The catalogue change stream ({@see \WCPOS\WooCommercePOS\API\V2\Changes_Controller::sequence_log})
+ * The catalogue change stream ({@see \OpenPDV\API\V2\Changes_Controller::sequence_log})
  * drops update rows for records {@see Pos_Visibility} hides, because the catalog lane will never
  * serve them: announcing one costs every till a targeted pull that comes back empty, inflates the
  * replay backlog the client re-baselines on, and moves a head no till can act on.
@@ -50,7 +50,7 @@ final class Visibility_Observer {
 	 *  - 1 (1.10.1): first announcement, for records hidden before the observer existed.
 	 *  - 2 (1.10.16): re-announcement. Between 1.10.1 and 1.10.14 the catalogue search
 	 *    lane served hidden records when a search carried late `include` ids
-	 *    (wcpos/woocommerce-pos#1990), so tills that searched during that window hold
+	 *    (wcpos/open-pdv-for-woocommerce#1990), so tills that searched during that window hold
 	 *    hidden products the seed-1 tombstones predate and the stream never mentions
 	 *    again. Re-seeding drops them through the ordinary changes pull on the next
 	 *    tick; the client's existence audit would otherwise be the only path, and on a
@@ -66,7 +66,7 @@ final class Visibility_Observer {
 	 *
 	 * @var string
 	 */
-	public const SEED_VERSION_OPTION = 'woocommerce_pos_sync_visibility_tombstone_seed';
+	public const SEED_VERSION_OPTION = 'open_pdv_sync_visibility_tombstone_seed';
 
 	/**
 	 * The journal rows are appended to.

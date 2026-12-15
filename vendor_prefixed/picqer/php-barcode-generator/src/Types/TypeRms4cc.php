@@ -1,6 +1,6 @@
 <?php
 
-namespace WCPOS\Vendor\Picqer\Barcode\Types;
+namespace OpenPDV\Vendor\Picqer\Barcode\Types;
 
 /*
  * RMS4CC - CBC - KIX
@@ -9,8 +9,8 @@ namespace WCPOS\Vendor\Picqer\Barcode\Types;
  * @param $kix (boolean) if true prints the KIX variation (doesn't use the start and end symbols, and the checksum)
  *     - in this case the house number must be sufficed with an X and placed at the end of the code.
  */
-use WCPOS\Vendor\Picqer\Barcode\Barcode;
-use WCPOS\Vendor\Picqer\Barcode\BarcodeBar;
+use OpenPDV\Vendor\Picqer\Barcode\Barcode;
+use OpenPDV\Vendor\Picqer\Barcode\BarcodeBar;
 class TypeRms4cc implements TypeInterface
 {
     protected $kix = \false;

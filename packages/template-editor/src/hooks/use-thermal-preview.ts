@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 
-import { renderThermalPreview } from '@wcpos/thermal-utils';
+import { renderThermalPreview } from '@open-pdv/thermal-utils';
 
 export function useThermalPreview(
 	template: string,

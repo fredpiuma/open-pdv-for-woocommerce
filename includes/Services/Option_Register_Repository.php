@@ -2,22 +2,22 @@
 /**
  * Registers, held in an option.
  *
- * @package WCPOS\WooCommercePOS\Services
+ * @package OpenPDV\Services
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
-use WCPOS\WooCommercePOS\Logger;
+use OpenPDV\Logger;
 
 /**
- * Registers live in the autoloaded `wcpos_register` option:
+ * Registers live in the autoloaded `open_pdv_register` option:
  * `{ registers: { uuid: row }, retired: { uuid: row } }`. Retired rows keep the names of
  * registers that sessions, closures and receipts still reference. An option written by
  * the older single-register layout (`{ register: row }`) is read as one entry of the map.
  */
 final class Option_Register_Repository implements Register_Repository, Register_Retirement {
 	/** Option name. */
-	public const OPTION = 'wcpos_register';
+	public const OPTION = 'open_pdv_register';
 
 	/**
 	 * Read one register row.

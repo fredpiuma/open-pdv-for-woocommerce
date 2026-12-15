@@ -16,25 +16,25 @@ export interface ChipProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const VARIANT_CLASSES: Record<ChipVariant, string> = {
-	neutral: 'wcpos:bg-gray-100 wcpos:text-gray-700',
-	info: 'wcpos:bg-blue-50 wcpos:text-blue-700',
-	success: 'wcpos:bg-green-50 wcpos:text-green-700',
-	warning: 'wcpos:bg-amber-50 wcpos:text-amber-700',
-	error: 'wcpos:bg-red-50 wcpos:text-red-700',
-	critical: 'wcpos:bg-red-100 wcpos:text-red-800',
-	debug: 'wcpos:bg-gray-100 wcpos:text-gray-600',
+	neutral: 'openpdv:bg-gray-100 openpdv:text-gray-700',
+	info: 'openpdv:bg-blue-50 openpdv:text-blue-700',
+	success: 'openpdv:bg-green-50 openpdv:text-green-700',
+	warning: 'openpdv:bg-amber-50 openpdv:text-amber-700',
+	error: 'openpdv:bg-red-50 openpdv:text-red-700',
+	critical: 'openpdv:bg-red-100 openpdv:text-red-800',
+	debug: 'openpdv:bg-gray-100 openpdv:text-gray-600',
 	brand:
-		'wcpos:bg-wp-admin-theme-color wcpos:text-white wcpos:uppercase wcpos:font-semibold wcpos:tracking-wide',
+		'openpdv:bg-wp-admin-theme-color openpdv:text-white openpdv:uppercase openpdv:font-semibold openpdv:tracking-wide',
 };
 
 const SIZE_CLASSES: Record<ChipSize, string> = {
-	sm: 'wcpos:text-xs wcpos:px-2 wcpos:py-0.5',
-	xs: 'wcpos:text-[10px] wcpos:px-1.5 wcpos:py-0.5',
+	sm: 'openpdv:text-xs openpdv:px-2 openpdv:py-0.5',
+	xs: 'openpdv:text-[10px] openpdv:px-1.5 openpdv:py-0.5',
 };
 
 const SHAPE_CLASSES: Record<ChipShape, string> = {
-	pill: 'wcpos:rounded-full',
-	round: 'wcpos:rounded-full wcpos:min-w-5 wcpos:justify-center',
+	pill: 'openpdv:rounded-full',
+	round: 'openpdv:rounded-full openpdv:min-w-5 openpdv:justify-center',
 };
 
 export function Chip({
@@ -49,7 +49,7 @@ export function Chip({
 	return (
 		<span
 			className={classNames(
-				'wcpos:inline-flex wcpos:items-center wcpos:gap-1 wcpos:font-medium wcpos:leading-none wcpos:shrink-0',
+				'openpdv:inline-flex openpdv:items-center openpdv:gap-1 openpdv:font-medium openpdv:leading-none openpdv:shrink-0',
 				VARIANT_CLASSES[variant],
 				SIZE_CLASSES[size],
 				SHAPE_CLASSES[shape],

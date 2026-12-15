@@ -5,16 +5,16 @@
  * @link    https://github.com/dompdf/php-font-lib
  * @license http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
  */
-namespace WCPOS\Vendor\FontLib\TrueType;
+namespace OpenPDV\Vendor\FontLib\TrueType;
 
-use WCPOS\Vendor\FontLib\AdobeFontMetrics;
-use WCPOS\Vendor\FontLib\Font;
-use WCPOS\Vendor\FontLib\BinaryStream;
-use WCPOS\Vendor\FontLib\Table\Table;
-use WCPOS\Vendor\FontLib\Table\DirectoryEntry;
-use WCPOS\Vendor\FontLib\Table\Type\glyf;
-use WCPOS\Vendor\FontLib\Table\Type\name;
-use WCPOS\Vendor\FontLib\Table\Type\nameRecord;
+use OpenPDV\Vendor\FontLib\AdobeFontMetrics;
+use OpenPDV\Vendor\FontLib\Font;
+use OpenPDV\Vendor\FontLib\BinaryStream;
+use OpenPDV\Vendor\FontLib\Table\Table;
+use OpenPDV\Vendor\FontLib\Table\DirectoryEntry;
+use OpenPDV\Vendor\FontLib\Table\Type\glyf;
+use OpenPDV\Vendor\FontLib\Table\Type\name;
+use OpenPDV\Vendor\FontLib\Table\Type\nameRecord;
 /**
  * TrueType font file.
  *
@@ -304,7 +304,7 @@ class File extends BinaryStream
             return;
         }
         $type = $this->getFontType();
-        $class = "WCPOS\\Vendor\\FontLib\\{$type}\\TableDirectoryEntry";
+        $class = "OpenPDV\\Vendor\\FontLib\\{$type}\\TableDirectoryEntry";
         for ($i = 0; $i < $this->header->data["numTables"]; $i++) {
             /** @var TableDirectoryEntry $entry */
             $entry = new $class($this);
@@ -321,12 +321,12 @@ class File extends BinaryStream
         $this->parseTableEntries();
         if (!self::$raw) {
             $name_canon = \preg_replace("/[^a-z0-9]/", "", \strtolower($tag));
-            $class = "WCPOS\\Vendor\\FontLib\\Table\\Type\\{$name_canon}";
+            $class = "OpenPDV\\Vendor\\FontLib\\Table\\Type\\{$name_canon}";
             if (!isset($this->directory[$tag]) || !@\class_exists($class)) {
                 return;
             }
         } else {
-            $class = "WCPOS\\Vendor\\FontLib\\Table\\Table";
+            $class = "OpenPDV\\Vendor\\FontLib\\Table\\Table";
         }
         /** @var Table $table */
         $table = new $class($this->directory[$tag]);

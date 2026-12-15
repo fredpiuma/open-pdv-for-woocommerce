@@ -2,36 +2,36 @@ import * as React from 'react';
 
 import { render, screen } from '@testing-library/react';
 
-import { Callout } from '@wcpos/ui';
+import { Callout } from '@open-pdv/ui';
 
 describe('Callout', () => {
 	it('renders info status by default', () => {
 		render(<Callout>Body text</Callout>);
 		const body = screen.getByText('Body text');
-		const root = body.closest('div.wcpos\\:flex.wcpos\\:items-start');
+		const root = body.closest('div.openpdv\\:flex.openpdv\\:items-start');
 
 		expect(root).not.toBeNull();
-		expect(root!.className).toContain('wcpos:bg-blue-50');
-		expect(root!.className).toContain('wcpos:border-l-blue-500');
+		expect(root!.className).toContain('openpdv:bg-blue-50');
+		expect(root!.className).toContain('openpdv:border-l-blue-500');
 	});
 
 	it('applies status colours', () => {
 		const { rerender } = render(<Callout status="success">x</Callout>);
-		let root = screen.getByText('x').closest('div.wcpos\\:flex.wcpos\\:items-start')!;
-		expect(root.className).toContain('wcpos:bg-green-50');
+		let root = screen.getByText('x').closest('div.openpdv\\:flex.openpdv\\:items-start')!;
+		expect(root.className).toContain('openpdv:bg-green-50');
 
 		rerender(<Callout status="warning">x</Callout>);
-		root = screen.getByText('x').closest('div.wcpos\\:flex.wcpos\\:items-start')!;
-		expect(root.className).toContain('wcpos:bg-yellow-50');
+		root = screen.getByText('x').closest('div.openpdv\\:flex.openpdv\\:items-start')!;
+		expect(root.className).toContain('openpdv:bg-yellow-50');
 
 		rerender(<Callout status="error">x</Callout>);
-		root = screen.getByText('x').closest('div.wcpos\\:flex.wcpos\\:items-start')!;
-		expect(root.className).toContain('wcpos:bg-red-50');
+		root = screen.getByText('x').closest('div.openpdv\\:flex.openpdv\\:items-start')!;
+		expect(root.className).toContain('openpdv:bg-red-50');
 	});
 
 	it('renders an optional bold title above the body', () => {
 		render(<Callout title="Heads up">Body</Callout>);
-		expect(screen.getByText('Heads up').className).toContain('wcpos:font-semibold');
+		expect(screen.getByText('Heads up').className).toContain('openpdv:font-semibold');
 		expect(screen.getByText('Body')).toBeInTheDocument();
 	});
 
@@ -55,7 +55,7 @@ describe('Callout', () => {
 
 	it('forwards additional className', () => {
 		render(<Callout className="extra-class">Body</Callout>);
-		const root = screen.getByText('Body').closest('div.wcpos\\:flex.wcpos\\:items-start');
+		const root = screen.getByText('Body').closest('div.openpdv\\:flex.openpdv\\:items-start');
 		expect(root!.className).toContain('extra-class');
 	});
 });

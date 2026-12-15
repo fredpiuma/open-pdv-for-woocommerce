@@ -1,20 +1,20 @@
 <?php
 /**
- * WCPOS sync read surface.
+ * Open PDV sync read surface.
  *
- * @package WCPOS\WooCommercePOS\API\V2
+ * @package OpenPDV\API\V2
  */
 
-namespace WCPOS\WooCommercePOS\API\V2;
+namespace OpenPDV\API\V2;
 
 use WC_Product_Variation;
 use WC_REST_Product_Variations_Controller;
-use WCPOS\WooCommercePOS\Sync\Api;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules;
-use WCPOS\WooCommercePOS\Sync\Collection_Rules_Plan;
-use WCPOS\WooCommercePOS\Sync\Digest_Index;
-use WCPOS\WooCommercePOS\Sync\Endpoint_Permissions;
-use WCPOS\WooCommercePOS\Sync\Product_Serializer;
+use OpenPDV\Sync\Api;
+use OpenPDV\Sync\Collection_Rules;
+use OpenPDV\Sync\Collection_Rules_Plan;
+use OpenPDV\Sync\Digest_Index;
+use OpenPDV\Sync\Endpoint_Permissions;
+use OpenPDV\Sync\Product_Serializer;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -35,7 +35,7 @@ use WP_REST_Server;
  * WooCommerce's `get_objects()` already answers a cross-parent query — with no `product_id` in
  * the route there is no parent constraint, and `include`/`search`/`orderby`/pagination are its
  * own collection params. 1.9.x did exactly this: `parent::get_items( $request )`, one line
- * (`API\V1\Product_Variations_Controller::wcpos_get_all_items`).
+ * (`API\V1\Product_Variations_Controller::open_pdv_get_all_items`).
  *
  * The previous version of this class extended a bare `WP_REST_Controller` and rebuilt the query
  * by hand — ~90 lines of raw postmeta SQL, five hand-declared args, no item schema — on the
@@ -54,7 +54,7 @@ class Variations_Controller extends WC_REST_Product_Variations_Controller {
 	 *
 	 * @var array
 	 */
-	private const WCPOS_SORT_PARAM_MAP = array(
+	private const OPEN_PDV_SORT_PARAM_MAP = array(
 		'orderby' => 'orderby',
 		'order'   => 'order',
 		'search'  => 'search',
@@ -65,7 +65,7 @@ class Variations_Controller extends WC_REST_Product_Variations_Controller {
 	 *
 	 * @var null|WP_REST_Request
 	 */
-	private $wcpos_sort_request = null;
+	private $open_pdv_sort_request = null;
 
 	use Endpoint_Permissions;
 
@@ -169,8 +169,8 @@ class Variations_Controller extends WC_REST_Product_Variations_Controller {
 		 */
 		$args['post_status'] = 'publish';
 
-		$this->wcpos_sort_request = $request;
-		$plan = Collection_Rules::for_request( 'variations', $request, self::WCPOS_SORT_PARAM_MAP );
+		$this->open_pdv_sort_request = $request;
+		$plan = Collection_Rules::for_request( 'variations', $request, self::OPEN_PDV_SORT_PARAM_MAP );
 		$args = $plan->filter( Collection_Rules_Plan::HOOK_PREPARE_ARGS, $args );
 
 		return $args;
@@ -178,7 +178,7 @@ class Variations_Controller extends WC_REST_Product_Variations_Controller {
 
 	/** Apply the same rule topology to discovery, collection pages, and named includes. */
 	protected function get_objects( $query_args ) {
-		$plan = Collection_Rules::for_request( 'variations', $this->wcpos_sort_request, self::WCPOS_SORT_PARAM_MAP );
+		$plan = Collection_Rules::for_request( 'variations', $this->open_pdv_sort_request, self::OPEN_PDV_SORT_PARAM_MAP );
 		return $plan->around(
 			function () use ( $query_args ) {
 				return parent::get_objects( $query_args );
@@ -358,19 +358,19 @@ class Variations_Controller extends WC_REST_Product_Variations_Controller {
 		if ( array() !== $skus ) {
 			$sku = implode( ',', $skus );
 			if ( self::MAX_SKU_LENGTH < \strlen( $sku ) ) {
-				return new WP_Error( 'woocommerce_pos_variations_search_limit_exceeded', 'sku must not exceed 4096 bytes', array( 'status' => 400 ) );
+				return new WP_Error( 'open_pdv_variations_search_limit_exceeded', 'sku must not exceed 4096 bytes', array( 'status' => 400 ) );
 			}
 			if ( self::MAX_SKU_TERMS < \count( $skus ) ) {
-				return new WP_Error( 'woocommerce_pos_variations_search_limit_exceeded', 'sku must not contain more than 100 comma-separated terms', array( 'status' => 400 ) );
+				return new WP_Error( 'open_pdv_variations_search_limit_exceeded', 'sku must not contain more than 100 comma-separated terms', array( 'status' => 400 ) );
 			}
 		} elseif ( false === preg_match( '//u', (string) $request->get_param( 'search' ) ) ) {
 			// Unlike mb_check_encoding(), PCRE is independent of blog_charset. A long or many-word
 			// term is not rejected: like products, the search collapses it to one phrase.
-			return new WP_Error( 'woocommerce_pos_variations_search_invalid', 'search must be valid UTF-8', array( 'status' => 400 ) );
+			return new WP_Error( 'open_pdv_variations_search_invalid', 'search must be valid UTF-8', array( 'status' => 400 ) );
 		}
 
 		if ( self::MAX_PAGE < (int) $request->get_param( 'page' ) ) {
-			return new WP_Error( 'woocommerce_pos_variations_search_limit_exceeded', 'page must not exceed 1000', array( 'status' => 400 ) );
+			return new WP_Error( 'open_pdv_variations_search_limit_exceeded', 'page must not exceed 1000', array( 'status' => 400 ) );
 		}
 
 		return true;

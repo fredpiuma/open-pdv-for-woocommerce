@@ -2,23 +2,23 @@
 /**
  * Settings.
  *
- * @package WCPOS\WooCommercePOS
+ * @package OpenPDV
  */
 
-namespace WCPOS\WooCommercePOS\Services;
+namespace OpenPDV\Services;
 
 use WP_Error;
-use WCPOS\WooCommercePOS\Interfaces\Settings_Section_Interface;
-use WCPOS\WooCommercePOS\Services\Settings\Access_Section;
-use WCPOS\WooCommercePOS\Services\Settings\Checkout_Section;
-use WCPOS\WooCommercePOS\Services\Settings\Cloud_Print_Section;
-use WCPOS\WooCommercePOS\Services\Settings\General_Section;
-use WCPOS\WooCommercePOS\Services\Settings\Section_Registry;
-use WCPOS\WooCommercePOS\Services\Settings\Tax_Ids_Section;
-use WCPOS\WooCommercePOS\Services\Settings\Tools_Section;
-use WCPOS\WooCommercePOS\Services\Settings\Payment_Gateways_Section;
-use WCPOS\WooCommercePOS\Services\Settings\Visibility_Section;
-use const WCPOS\WooCommercePOS\VERSION;
+use OpenPDV\Interfaces\Settings_Section_Interface;
+use OpenPDV\Services\Settings\Access_Section;
+use OpenPDV\Services\Settings\Checkout_Section;
+use OpenPDV\Services\Settings\Cloud_Print_Section;
+use OpenPDV\Services\Settings\General_Section;
+use OpenPDV\Services\Settings\Section_Registry;
+use OpenPDV\Services\Settings\Tax_Ids_Section;
+use OpenPDV\Services\Settings\Tools_Section;
+use OpenPDV\Services\Settings\Payment_Gateways_Section;
+use OpenPDV\Services\Settings\Visibility_Section;
+use const OpenPDV\VERSION;
 
 /**
  * Settings Service class.
@@ -46,7 +46,7 @@ class Settings {
 	 *
 	 * @var string
 	 */
-	protected static $db_prefix = 'woocommerce_pos_settings_';
+	protected static $db_prefix = 'open_pdv_settings_';
 
 	/**
 	 * The single instance of the class.
@@ -57,7 +57,7 @@ class Settings {
 
 	/**
 	 * The Section Registry. Built lazily on first access so registrants can
-	 * hook `wcpos_register_settings_sections` during plugins_loaded.
+	 * hook `open_pdv_register_settings_sections` during plugins_loaded.
 	 *
 	 * @var null|Section_Registry
 	 */
@@ -98,10 +98,10 @@ class Settings {
 			 *
 			 * @param Section_Registry $registry The Section Registry.
 			 *
-			 * @hook wcpos_register_settings_sections
+			 * @hook open_pdv_register_settings_sections
 			 */
-			do_action( 'wcpos_register_settings_sections', $this->registry );
-			do_action_deprecated( 'woocommerce_pos_register_settings_sections', array( $this->registry ), '2.0.0', 'wcpos_register_settings_sections' );
+			do_action( 'open_pdv_register_settings_sections', $this->registry );
+			do_action_deprecated( 'open_pdv_register_settings_sections', array( $this->registry ), '2.0.0', 'open_pdv_register_settings_sections' );
 		}
 
 		return $this->registry;
@@ -117,7 +117,7 @@ class Settings {
 
 	/**
 	 * Constructor is private to prevent direct instantiation.
-	 * Use wcpos_get_settings() instead.
+	 * Use open_pdv_get_settings() instead.
 	 * Or Settings::instance() if you must.
 	 */
 	private function __construct() {
@@ -160,9 +160,9 @@ class Settings {
 
 		if ( ! isset( $settings[ $key ] ) ) {
 			return new WP_Error(
-				'woocommerce_pos_settings_error',
+				'open_pdv_settings_error',
 				// translators: 1. %s: Settings group id, 2. %s: Settings key.
-				\sprintf( __( 'Settings with id %1$s and key %2$s not found', 'woocommerce-pos' ), $id, $key ),
+				\sprintf( __( 'Settings with id %1$s and key %2$s not found', 'open-pdv-for-woocommerce' ), $id, $key ),
 				array( 'status' => 400 )
 			);
 		}
@@ -205,7 +205,7 @@ class Settings {
 	 * The error returned for a settings id with no registered Settings Section.
 	 *
 	 * Registering a section through the
-	 * `wcpos_register_settings_sections` action is the only supported
+	 * `open_pdv_register_settings_sections` action is the only supported
 	 * way to add a settings group; there is no generic option fallback.
 	 *
 	 * @param string $id The settings section ID.
@@ -214,9 +214,9 @@ class Settings {
 	 */
 	private function unknown_section_error( string $id ): WP_Error {
 		return new WP_Error(
-			'woocommerce_pos_settings_error',
+			'open_pdv_settings_error',
 			// translators: %s: Settings group id, ie: 'general' or 'checkout'.
-			\sprintf( __( 'Settings with id %s not found', 'woocommerce-pos' ), $id ),
+			\sprintf( __( 'Settings with id %s not found', 'open-pdv-for-woocommerce' ), $id ),
 			array( 'status' => 400 )
 		);
 	}
@@ -289,7 +289,7 @@ class Settings {
 	 *
 	 * @return array
 	 *
-	 * @hook woocommerce_pos_tools_settings
+	 * @hook open_pdv_tools_settings
 	 */
 	public function get_tools_settings(): array {
 		$section = $this->sections()->get( 'tools' );
@@ -498,7 +498,7 @@ class Settings {
 	 * @return string
 	 */
 	public static function get_db_version() {
-		return get_option( 'woocommerce_pos_db_version', '0' );
+		return get_option( 'open_pdv_db_version', '0' );
 	}
 
 	/**
@@ -506,7 +506,7 @@ class Settings {
 	 * bumps the idb version number.
 	 */
 	public static function bump_versions(): void {
-		update_option( 'woocommerce_pos_db_version', VERSION );
+		update_option( 'open_pdv_db_version', VERSION );
 	}
 
 	/**

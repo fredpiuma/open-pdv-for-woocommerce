@@ -35,10 +35,10 @@
  * would lose the information entirely. `<image>` is dropped, matching
  * `Escpos_Thermal_Emitter`.
  *
- * @package WCPOS\WooCommercePOS\Templates\Thermal
+ * @package OpenPDV\Templates\Thermal
  */
 
-namespace WCPOS\WooCommercePOS\Templates\Thermal;
+namespace OpenPDV\Templates\Thermal;
 
 /**
  * Text_Thermal_Emitter class.

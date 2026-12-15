@@ -1,29 +1,29 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\CSSList;
+namespace OpenPDV\Vendor\Sabberworm\CSS\CSSList;
 
-use WCPOS\Vendor\Sabberworm\CSS\Comment\CommentContainer;
-use WCPOS\Vendor\Sabberworm\CSS\CSSElement;
-use WCPOS\Vendor\Sabberworm\CSS\OutputFormat;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\ParserState;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\SourceException;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedEOFException;
-use WCPOS\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Position;
-use WCPOS\Vendor\Sabberworm\CSS\Position\Positionable;
-use WCPOS\Vendor\Sabberworm\CSS\Property\AtRule;
-use WCPOS\Vendor\Sabberworm\CSS\Property\Charset;
-use WCPOS\Vendor\Sabberworm\CSS\Property\CSSNamespace;
-use WCPOS\Vendor\Sabberworm\CSS\Property\Import;
-use WCPOS\Vendor\Sabberworm\CSS\Property\Selector;
-use WCPOS\Vendor\Sabberworm\CSS\RuleSet\AtRuleSet;
-use WCPOS\Vendor\Sabberworm\CSS\RuleSet\DeclarationBlock;
-use WCPOS\Vendor\Sabberworm\CSS\RuleSet\RuleSet;
-use WCPOS\Vendor\Sabberworm\CSS\Value\CSSString;
-use WCPOS\Vendor\Sabberworm\CSS\Value\URL;
-use WCPOS\Vendor\Sabberworm\CSS\Value\Value;
-use function WCPOS\Vendor\Safe\preg_match;
+use OpenPDV\Vendor\Sabberworm\CSS\Comment\CommentContainer;
+use OpenPDV\Vendor\Sabberworm\CSS\CSSElement;
+use OpenPDV\Vendor\Sabberworm\CSS\OutputFormat;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\ParserState;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\SourceException;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedEOFException;
+use OpenPDV\Vendor\Sabberworm\CSS\Parsing\UnexpectedTokenException;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Position;
+use OpenPDV\Vendor\Sabberworm\CSS\Position\Positionable;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\AtRule;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\Charset;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\CSSNamespace;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\Import;
+use OpenPDV\Vendor\Sabberworm\CSS\Property\Selector;
+use OpenPDV\Vendor\Sabberworm\CSS\RuleSet\AtRuleSet;
+use OpenPDV\Vendor\Sabberworm\CSS\RuleSet\DeclarationBlock;
+use OpenPDV\Vendor\Sabberworm\CSS\RuleSet\RuleSet;
+use OpenPDV\Vendor\Sabberworm\CSS\Value\CSSString;
+use OpenPDV\Vendor\Sabberworm\CSS\Value\URL;
+use OpenPDV\Vendor\Sabberworm\CSS\Value\Value;
+use function OpenPDV\Vendor\Safe\preg_match;
 /**
  * This is the most generic container available. It can contain `DeclarationBlock`s (rule sets with a selector),
  * `RuleSet`s as well as other `CSSList` objects.

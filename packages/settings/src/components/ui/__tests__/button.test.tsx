@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { render, screen, fireEvent } from '@testing-library/react';
 
-import { Button as UiButton, LinkButton } from '@wcpos/ui';
+import { Button as UiButton, LinkButton } from '@open-pdv/ui';
 
 import { Button } from '../button';
 
@@ -22,24 +22,24 @@ describe('Button', () => {
 	it('uses a pointer cursor when enabled', () => {
 		render(<Button>Click</Button>);
 		const button = screen.getByRole('button');
-		expect(button.className).toContain('wcpos:cursor-pointer');
-		expect(button.className).not.toContain('wcpos:cursor-not-allowed');
+		expect(button.className).toContain('openpdv:cursor-pointer');
+		expect(button.className).not.toContain('openpdv:cursor-not-allowed');
 	});
 
 	it('disables when disabled prop is true', () => {
 		render(<Button disabled>Click</Button>);
 		const button = screen.getByRole('button');
 		expect(button).toBeDisabled();
-		expect(button.className).toContain('wcpos:cursor-not-allowed');
-		expect(button.className).not.toContain('wcpos:cursor-pointer');
+		expect(button.className).toContain('openpdv:cursor-not-allowed');
+		expect(button.className).not.toContain('openpdv:cursor-pointer');
 	});
 
 	it('disables when loading prop is true', () => {
 		render(<Button loading>Saving</Button>);
 		const button = screen.getByRole('button');
 		expect(button).toBeDisabled();
-		expect(button.className).toContain('wcpos:cursor-not-allowed');
-		expect(button.className).not.toContain('wcpos:cursor-pointer');
+		expect(button.className).toContain('openpdv:cursor-not-allowed');
+		expect(button.className).not.toContain('openpdv:cursor-pointer');
 	});
 
 	it('shows a spinner when loading', () => {
@@ -76,68 +76,68 @@ describe('Button', () => {
 	it('applies primary variant class', () => {
 		render(<Button variant="primary">Primary</Button>);
 		const button = screen.getByRole('button');
-		expect(button.className).toContain('wcpos:bg-wp-admin-theme-color');
-		expect(button.className).toContain('wcpos:hover:bg-wp-admin-theme-color-darker-10');
-		expect(button.className).toContain('wcpos:focus:ring-wp-admin-theme-color');
+		expect(button.className).toContain('openpdv:bg-wp-admin-theme-color');
+		expect(button.className).toContain('openpdv:hover:bg-wp-admin-theme-color-darker-10');
+		expect(button.className).toContain('openpdv:focus:ring-wp-admin-theme-color');
 	});
 
 	it('applies destructive variant class', () => {
 		render(<Button variant="destructive">Delete</Button>);
 		const button = screen.getByRole('button');
-		expect(button.className).toContain('wcpos:bg-red-600');
-		expect(button.className).toContain('wcpos:hover:bg-red-700');
-		expect(button.className).toContain('wcpos:focus:ring-red-500');
+		expect(button.className).toContain('openpdv:bg-red-600');
+		expect(button.className).toContain('openpdv:hover:bg-red-700');
+		expect(button.className).toContain('openpdv:focus:ring-red-500');
 	});
 
 	it('applies outline variant class', () => {
 		render(<Button variant="outline">Outline</Button>);
 		const button = screen.getByRole('button');
-		expect(button.className).toContain('wcpos:bg-transparent');
-		expect(button.className).toContain('wcpos:text-wp-admin-theme-color');
-		expect(button.className).toContain('wcpos:border-wp-admin-theme-color');
-		expect(button.className).toContain('wcpos:hover:bg-wp-admin-theme-color-lightest');
+		expect(button.className).toContain('openpdv:bg-transparent');
+		expect(button.className).toContain('openpdv:text-wp-admin-theme-color');
+		expect(button.className).toContain('openpdv:border-wp-admin-theme-color');
+		expect(button.className).toContain('openpdv:hover:bg-wp-admin-theme-color-lightest');
 	});
 
 	it('applies ghost variant class', () => {
 		render(<Button variant="ghost">Ghost</Button>);
 		const button = screen.getByRole('button');
-		expect(button.className).toContain('wcpos:bg-transparent');
-		expect(button.className).toContain('wcpos:text-gray-700');
-		expect(button.className).toContain('wcpos:hover:bg-gray-100');
+		expect(button.className).toContain('openpdv:bg-transparent');
+		expect(button.className).toContain('openpdv:text-gray-700');
+		expect(button.className).toContain('openpdv:hover:bg-gray-100');
 	});
 
 	it('applies ghost-destructive variant class', () => {
 		render(<Button variant="ghost-destructive">Delete</Button>);
 		const button = screen.getByRole('button');
-		expect(button.className).toContain('wcpos:bg-transparent');
-		expect(button.className).toContain('wcpos:text-red-600');
-		expect(button.className).toContain('wcpos:hover:bg-red-50');
-		expect(button.className).toContain('wcpos:focus:ring-red-500');
+		expect(button.className).toContain('openpdv:bg-transparent');
+		expect(button.className).toContain('openpdv:text-red-600');
+		expect(button.className).toContain('openpdv:hover:bg-red-50');
+		expect(button.className).toContain('openpdv:focus:ring-red-500');
 	});
 
 	it('applies text variant class', () => {
 		render(<Button variant="text">Text</Button>);
 		const button = screen.getByRole('button');
-		expect(button.className).toContain('wcpos:bg-transparent');
-		expect(button.className).toContain('wcpos:text-wp-admin-theme-color');
-		expect(button.className).toContain('wcpos:px-0');
-		expect(button.className).toContain('wcpos:py-0');
-		expect(button.className).toContain('wcpos:hover:underline');
-		expect(button.className).not.toContain('wcpos:px-3');
-		expect(button.className).not.toContain('wcpos:py-1.5');
+		expect(button.className).toContain('openpdv:bg-transparent');
+		expect(button.className).toContain('openpdv:text-wp-admin-theme-color');
+		expect(button.className).toContain('openpdv:px-0');
+		expect(button.className).toContain('openpdv:py-0');
+		expect(button.className).toContain('openpdv:hover:underline');
+		expect(button.className).not.toContain('openpdv:px-3');
+		expect(button.className).not.toContain('openpdv:py-1.5');
 	});
 
 	it('applies default size padding classes', () => {
 		render(<Button>Default</Button>);
 		const button = screen.getByRole('button');
-		expect(button.className).toContain('wcpos:px-3');
-		expect(button.className).toContain('wcpos:py-1.5');
+		expect(button.className).toContain('openpdv:px-3');
+		expect(button.className).toContain('openpdv:py-1.5');
 	});
 
 	it('keeps danger as a deprecated alias for destructive', () => {
 		render(<Button variant="danger">Delete</Button>);
 		const button = screen.getByRole('button');
-		expect(button.className).toContain('wcpos:bg-red-600');
+		expect(button.className).toContain('openpdv:bg-red-600');
 	});
 
 	it('has type="button" by default', () => {
@@ -150,7 +150,7 @@ describe('Button', () => {
 		expect(screen.getByRole('button')).toHaveAttribute('type', 'submit');
 	});
 
-	it('renders Button from @wcpos/ui', () => {
+	it('renders Button from @open-pdv/ui', () => {
 		render(<UiButton>Package Button</UiButton>);
 		expect(screen.getByRole('button')).toHaveTextContent('Package Button');
 	});
@@ -168,7 +168,7 @@ describe('LinkButton', () => {
 		);
 		const link = screen.getByRole('link', { name: 'Manage stores' });
 		expect(link).toHaveAttribute('href', '/wp-admin/edit.php?post_type=wcpos_store');
-		expect(link.className).toContain('wcpos:no-underline');
+		expect(link.className).toContain('openpdv:no-underline');
 		const buttonClasses = screen.getByRole('button').className.split(' ');
 		for (const name of buttonClasses) {
 			expect(link.className.split(' ')).toContain(name);
@@ -177,6 +177,6 @@ describe('LinkButton', () => {
 
 	it('defaults to the secondary variant like Button', () => {
 		render(<LinkButton href="/somewhere">Go</LinkButton>);
-		expect(screen.getByRole('link').className).toContain('wcpos:border-gray-300');
+		expect(screen.getByRole('link').className).toContain('openpdv:border-gray-300');
 	});
 });

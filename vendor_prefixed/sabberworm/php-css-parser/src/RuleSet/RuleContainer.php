@@ -1,9 +1,9 @@
 <?php
 
 declare (strict_types=1);
-namespace WCPOS\Vendor\Sabberworm\CSS\RuleSet;
+namespace OpenPDV\Vendor\Sabberworm\CSS\RuleSet;
 
-use function WCPOS\Vendor\Safe\class_alias;
+use function OpenPDV\Vendor\Safe\class_alias;
 // @phpstan-ignore function.impossibleType
 if (!\class_exists(RuleContainer::class, \false) && !\interface_exists(RuleContainer::class, \false)) {
     class_alias(DeclarationList::class, RuleContainer::class);

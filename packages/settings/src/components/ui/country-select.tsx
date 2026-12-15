@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { CountrySelect as SharedCountrySelect, type CountrySelectProps } from '@wcpos/ui';
+import { CountrySelect as SharedCountrySelect, type CountrySelectProps } from '@open-pdv/ui';
 
 import { t } from '../../translations';
 

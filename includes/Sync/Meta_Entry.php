@@ -1,11 +1,11 @@
 <?php
 /**
- * WCPOS sync meta entry adapter.
+ * Open PDV sync meta entry adapter.
  *
- * @package WCPOS\WooCommercePOS\Sync
+ * @package OpenPDV\Sync
  */
 
-namespace WCPOS\WooCommercePOS\Sync;
+namespace OpenPDV\Sync;
 
 /**
  * Reads array and object forms of WooCommerce meta entries.

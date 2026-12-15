@@ -8,9 +8,9 @@
  * @copyright    2021 smiley
  * @license      MIT
  */
-namespace WCPOS\Vendor\chillerlan\QRCode\Detector;
+namespace OpenPDV\Vendor\chillerlan\QRCode\Detector;
 
-use WCPOS\Vendor\chillerlan\QRCode\QRCodeException;
+use OpenPDV\Vendor\chillerlan\QRCode\QRCodeException;
 /**
  * An exception container
  */

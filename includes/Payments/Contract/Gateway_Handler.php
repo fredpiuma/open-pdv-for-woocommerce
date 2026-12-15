@@ -2,10 +2,10 @@
 /**
  * Gateway payment capture handler.
  *
- * @package WCPOS\WooCommercePOS\Payments\Contract
+ * @package OpenPDV\Payments\Contract
  */
 
-namespace WCPOS\WooCommercePOS\Payments\Contract;
+namespace OpenPDV\Payments\Contract;
 
 \defined( 'ABSPATH' ) || die;
 
@@ -56,7 +56,7 @@ class Gateway_Handler extends Abstract_Capture_Mode_Handler {
 		$gateway = Descriptor_Builder::instance()->gateway( (string) ( $row['method_id'] ?? '' ) );
 		if ( ! $gateway ) {
 			// The plugin that took the money is gone; nobody can give it back from here.
-			return new \WP_Error( 'wcpos_payment_method_not_found', __( 'Payment method not found.', 'woocommerce-pos' ), array( 'status' => 404 ) );
+			return new \WP_Error( 'wcpos_payment_method_not_found', __( 'Payment method not found.', 'open-pdv-for-woocommerce' ), array( 'status' => 404 ) );
 		}
 		if ( $gateway->supports( 'refunds' ) ) {
 			$refund = $refund_id > 0 ? wc_get_order( $refund_id ) : null;
@@ -70,7 +70,7 @@ class Gateway_Handler extends Abstract_Capture_Mode_Handler {
 			}
 			// wc_refund_payment() treats any truthy result as success; so does this.
 			if ( ! $result ) {
-				return new \WP_Error( 'wcpos_provider_error', __( 'The payment provider did not refund this payment.', 'woocommerce-pos' ), array( 'status' => 502 ) );
+				return new \WP_Error( 'wcpos_provider_error', __( 'The payment provider did not refund this payment.', 'open-pdv-for-woocommerce' ), array( 'status' => 502 ) );
 			}
 		}
 		// process_refund() answers a boolean, never a refund reference, so none is recorded.
@@ -112,7 +112,7 @@ class Gateway_Handler extends Abstract_Capture_Mode_Handler {
 		if ( ! $after ) {
 			return new \WP_Error(
 				'wcpos_provider_error',
-				__( 'The order was paid before this payment attempt was sent.', 'woocommerce-pos' ),
+				__( 'The order was paid before this payment attempt was sent.', 'open-pdv-for-woocommerce' ),
 				array(
 					'status'        => 502,
 					'indeterminate' => true,
@@ -141,7 +141,7 @@ class Gateway_Handler extends Abstract_Capture_Mode_Handler {
 	public function void( array $row, string $reason ) {
 		return new \WP_Error(
 			'wcpos_invalid_transition',
-			__( 'This payment cannot be voided.', 'woocommerce-pos' ),
+			__( 'This payment cannot be voided.', 'open-pdv-for-woocommerce' ),
 			array( 'status' => 409 )
 		);
 	}
