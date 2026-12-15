@@ -12,12 +12,6 @@ import {
 
 // Every request stays pending, so each screen is held in its loading state.
 vi.mock('@wordpress/api-fetch', () => ({ default: () => new Promise(() => {}) }));
-vi.mock('./lib/analytics', () => ({
-	captureSettingsSectionViewed: vi.fn(),
-	captureUpgradeCtaClicked: vi.fn(),
-	captureUpgradeCtaViewed: vi.fn(),
-}));
-
 /** Renders the real settings app at `path`, with fresh router and query cache. */
 async function renderAppAt(path: string) {
 	window.location.hash = `#${path}`;

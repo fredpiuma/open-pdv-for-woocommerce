@@ -2,7 +2,6 @@ import * as React from 'react';
 
 import { isNumber, isString } from 'lodash';
 
-import { PrivacyInfoModal } from '@wcpos/consent';
 import { Callout, type TaxId } from '@wcpos/ui';
 
 import BarcodeSelect from './barcode-select';
@@ -17,7 +16,6 @@ import Label from '../../components/label';
 import { FormSkeleton, Skeleton } from '../../components/skeleton';
 import { Button, Toggle, Checkbox } from '../../components/ui';
 import useSettingsApi from '../../hooks/use-settings-api';
-import { syncConsent } from '../../lib/analytics';
 import { t } from '../../translations';
 
 export interface StoreDefaults {
@@ -41,7 +39,6 @@ export interface GeneralSettingsProps {
 	restore_stock_on_delete: boolean;
 	storefront_receipt_enabled: boolean;
 	storefront_receipt_template: string;
-	tracking_consent: 'undecided' | 'allowed' | 'denied';
 	store_name: string;
 	store_phone: string;
 	store_email: string;
@@ -80,7 +77,6 @@ function getStoreDetailsBlockOverride(): React.ComponentType<StoreDetailsBlockPr
 
 function General() {
 	const { data, mutate } = useSettingsApi('general');
-	const [privacyInfoOpen, setPrivacyInfoOpen] = React.useState(false);
 
 	// The settings query resolves to an error object (code + message) instead
 	// of throwing, so a failed request never carries force_ssl. Treat that as
@@ -110,15 +106,6 @@ function General() {
 				RegisterSection) as React.ComponentType<RegisterSectionProps>,
 		[]
 	);
-
-	const setTrackingConsent = (choice: 'allowed' | 'denied') => {
-		// Apply it to the live client first. The page does not reload on
-		// save, so a client initialised while consent was allowed would
-		// otherwise keep capturing for the rest of the session after the
-		// user opted out.
-		syncConsent(choice);
-		mutate({ tracking_consent: choice });
-	};
 
 	return (
 		<>
@@ -223,42 +210,6 @@ function General() {
 					<TaxIdsSection />
 				</React.Suspense>
 			</FormSection>
-			<FormSection title={t('settings.privacy_section_title')} divider>
-				{data?.tracking_consent === 'undecided' && (
-					<div data-testid="privacy-undecided-prompt" className="wcpos:mb-4">
-						<Callout status="info">
-							<p className="wcpos:m-0">{t('settings.privacy_undecided_prompt')}</p>
-							<div className="wcpos:mt-2 wcpos:flex wcpos:gap-2">
-								<Button onClick={() => setTrackingConsent('allowed')}>
-									{t('settings.privacy_undecided_allow')}
-								</Button>
-								<Button variant="secondary" onClick={() => setTrackingConsent('denied')}>
-									{t('settings.privacy_undecided_deny')}
-								</Button>
-							</div>
-						</Callout>
-					</div>
-				)}
-				<FormRow>
-					<Label>
-						<Toggle
-							checked={data?.tracking_consent === 'allowed'}
-							onChange={(enabled: boolean) => setTrackingConsent(enabled ? 'allowed' : 'denied')}
-							label={t('settings.allow_anonymous_usage_data_v2')}
-						/>
-					</Label>
-				</FormRow>
-				<p className="wcpos:text-sm wcpos:text-gray-500">
-					{t('settings.allow_anonymous_usage_data_tip_v3')}{' '}
-					<button
-						type="button"
-						onClick={() => setPrivacyInfoOpen(true)}
-						className="wcpos:underline wcpos:text-wp-admin-theme-color wcpos:cursor-pointer wcpos:bg-transparent wcpos:border-0 wcpos:p-0"
-					>
-						{t('settings.privacy_learn_more')}
-					</button>
-				</p>
-			</FormSection>
 			<FormSection title={t('settings.advanced_section_title')} divider>
 				<FormRow>
 					<Label tip={t('settings.force_ssl_tip')}>
@@ -277,7 +228,6 @@ function General() {
 					</Label>
 				</FormRow>
 			</FormSection>
-			<PrivacyInfoModal open={privacyInfoOpen} onClose={() => setPrivacyInfoOpen(false)} />
 		</>
 	);
 }

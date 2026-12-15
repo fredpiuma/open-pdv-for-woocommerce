@@ -11,8 +11,6 @@
 
 namespace WCPOS\WooCommercePOS;
 
-use Automattic\WooCommerce\Admin\PageController;
-use WCPOS\WooCommercePOS\Admin\Analytics;
 use WCPOS\WooCommercePOS\Admin\Font_Pack_Notice;
 use WCPOS\WooCommercePOS\Admin\Notices;
 use WCPOS\WooCommercePOS\Admin\Orders\HPOS_List_Orders;
@@ -25,7 +23,6 @@ use WCPOS\WooCommercePOS\Admin\Products\List_Products;
 use WCPOS\WooCommercePOS\Admin\Products\Single_Product;
 use WCPOS\WooCommercePOS\Admin\Settings;
 use WCPOS\WooCommercePOS\Admin\Templates\Single_Template;
-use WCPOS\WooCommercePOS\Admin\User_Identity_Tool;
 use WP_Screen;
 
 /**
@@ -84,7 +81,6 @@ class Admin {
 			'plugins'                    => Plugins::class,
 			'wcpos_template'             => Single_Template::class,
 			'woocommerce_page_wc-orders' => array( $this, 'handle_wc_hpos_orders_screen' ),
-			'woocommerce_page_wc-admin'  => array( $this, 'handle_wc_analytics_screen' ),
 		);
 	}
 
@@ -94,7 +90,6 @@ class Admin {
 	public function init(): void {
 		new Notices();
 		new Font_Pack_Notice();
-		new User_Identity_Tool();
 	}
 
 	/**
@@ -170,24 +165,6 @@ class Admin {
 			new HPOS_Single_Order();
 		} else {
 			new HPOS_List_Orders();
-		}
-	}
-
-	/**
-	 * Handle WooCommerce analytics screen.
-	 */
-	public function handle_wc_analytics_screen(): void {
-		if ( class_exists( '\Automattic\WooCommerce\Admin\PageController' ) ) {
-			$wc_admin_page_controller = PageController::get_instance();
-			if ( $wc_admin_page_controller ) {
-				$wc_admin_current_page    = $wc_admin_page_controller->get_current_page();
-				$id                       = $wc_admin_current_page['id'] ?? null;
-				$parent                   = $wc_admin_current_page['parent'] ?? null;
-
-				if ( 'woocommerce-analytics' === $id || 'woocommerce-analytics' === $parent ) {
-					new Analytics();
-				}
-			}
 		}
 	}
 }

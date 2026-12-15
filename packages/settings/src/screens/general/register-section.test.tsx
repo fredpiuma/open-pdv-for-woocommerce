@@ -11,12 +11,7 @@ import { i18n } from '../../translations';
 import en from '../../translations/locales/en/wp-admin-settings.json';
 
 const apiFetchMock = vi.fn();
-const capture = vi.fn();
 vi.mock('@wordpress/api-fetch', () => ({ default: (...args: unknown[]) => apiFetchMock(...args) }));
-vi.mock('../../lib/analytics', () => ({
-	captureUpgradeCtaClicked: (...args: unknown[]) => capture(...args),
-}));
-
 const register = {
 	id: '11111111-1111-4111-8111-111111111111',
 	name: 'Front desk',
@@ -57,7 +52,6 @@ function swapMessage(key: keyof typeof en, value: string) {
 
 beforeEach(() => {
 	apiFetchMock.mockReset().mockResolvedValue([register]);
-	capture.mockReset();
 	window.wcpos = { settings: { currencySymbol: '€' } as WcposSettings };
 });
 afterEach(() => {

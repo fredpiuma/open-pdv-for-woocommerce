@@ -592,29 +592,6 @@ class Settings {
 	}
 
 	/**
-	 * The analytics tracking consent state: allowed | denied | undecided.
-	 */
-	public function tracking_consent(): string {
-		return (string) $this->section_value( 'general', 'tracking_consent' );
-	}
-
-	/**
-	 * The PERSISTED tracking consent, ignoring the settings read filter.
-	 *
-	 * Use this — never `tracking_consent()` — to decide whether data may be
-	 * sent off-site. See General_Section::raw_tracking_consent().
-	 */
-	public function raw_tracking_consent(): string {
-		$section = $this->sections()->get( 'general' );
-
-		if ( $section instanceof General_Section ) {
-			return $section->raw_tracking_consent();
-		}
-
-		return '';
-	}
-
-	/**
 	 * Admin email toggles for POS orders.
 	 */
 	public function admin_emails(): array {

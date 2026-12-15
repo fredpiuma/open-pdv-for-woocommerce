@@ -19,8 +19,6 @@ declare global {
 		unreadLogCounts?: Record<string, number>;
 		currentUserId?: number;
 		cloudPrintStoreOptions?: { id: number; name: string }[];
-		anon_id?: string;
-		site_uuid?: string;
 	}
 
 	/** Merges with the `WcposGlobal` declared by `@wcpos/i18n`. */

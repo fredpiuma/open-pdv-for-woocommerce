@@ -8,11 +8,6 @@ import Extensions, { type Extension } from './index';
 
 const apiFetchMock = vi.fn();
 vi.mock('@wordpress/api-fetch', () => ({ default: (...args: unknown[]) => apiFetchMock(...args) }));
-vi.mock('../../lib/analytics', () => ({
-	captureUpgradeCtaClicked: vi.fn(),
-	captureUpgradeCtaViewed: vi.fn(),
-}));
-
 const oldExtension: Extension = {
 	slug: 'old-extension',
 	name: 'Old Extension',

@@ -6,11 +6,9 @@ import apiFetch from '@wordpress/api-fetch';
 import { Button, FilterTabs } from '@wcpos/ui';
 
 import ExtensionCard from './extension-card';
-import { getSlot } from './extension-slots';
 import { setUpdateExtensionsCount } from './use-update-extensions-count';
 import { CardGrid } from '../../components/card-grid';
 import Notice from '../../components/notice';
-import { captureUpgradeCtaClicked, captureUpgradeCtaViewed } from '../../lib/analytics';
 import { t } from '../../translations';
 
 /**
@@ -56,7 +54,6 @@ function Extensions() {
 		queryFn: () => apiFetch({ path: 'wcpos/v2/extensions?wcpos=1', method: 'GET' }),
 	});
 
-	const isPro = !!getSlot('extensions.action');
 	const refresh = async () => {
 		setIsRefreshing(true);
 		try {
@@ -81,12 +78,6 @@ function Extensions() {
 		setUpdateExtensionsCount(updateCount);
 	}, [extensions]);
 
-	React.useEffect(() => {
-		if (!isPro) {
-			captureUpgradeCtaViewed('extensions_screen');
-		}
-	}, [isPro]);
-
 	const categories = React.useMemo(() => {
 		const cats = new Set(extensions.map((ext) => ext.category || 'other'));
 		return ['all', ...Array.from(cats).sort()];
@@ -110,19 +101,6 @@ function Extensions() {
 			{refreshFailed && (
 				<Notice status="error" isDismissible={false} className="wcpos:mb-4">
 					{t('extensions.refresh_failed', 'Could not refresh extensions. Please try again.')}
-				</Notice>
-			)}
-
-			{!isPro && (
-				<Notice status="info" isDismissible={false} className="wcpos:mb-4">
-					{t('extensions.upgrade_to_pro', 'Upgrade to Pro to install and manage extensions.')}{' '}
-					<a
-						href="https://wcpos.com/pro"
-						onClick={() => captureUpgradeCtaClicked('extensions_screen', 'https://wcpos.com/pro')}
-					>
-						{t('common.upgrade_to_pro')}
-					</a>
-					.
 				</Notice>
 			)}
 

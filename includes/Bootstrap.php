@@ -47,23 +47,6 @@ final class Bootstrap {
 			require_once __DIR__ . '/Vendor_Prefixed_Polyfills.php';
 		}
 
-		if ( \defined( 'WP_CLI' ) && WP_CLI ) {
-			if ( ! class_exists( Services\Anon_ID::class ) ) {
-				require_once __DIR__ . '/Services/Anon_ID.php';
-			}
-			if ( ! class_exists( CLI\Anon_ID_Command::class ) ) {
-				require_once __DIR__ . '/CLI/Anon_ID_Command.php';
-			}
-
-			// @phpstan-ignore-next-line -- WP_CLI exists only under the wp-cli runtime.
-			\WP_CLI::add_command( 'wcpos anon-id', CLI\Anon_ID_Command::class );
-			if ( ! class_exists( CLI\User_Identity_Command::class ) ) {
-				require_once __DIR__ . '/CLI/User_Identity_Command.php';
-			}
-			// @phpstan-ignore-next-line -- WP_CLI exists only under the wp-cli runtime.
-			\WP_CLI::add_command( 'wcpos user-identity', CLI\User_Identity_Command::class );
-		}
-
 		// Environment variables.
 		self::load_env( \dirname( $host_file ) . '/.env' );
 

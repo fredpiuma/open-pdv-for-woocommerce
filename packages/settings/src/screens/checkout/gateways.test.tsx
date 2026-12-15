@@ -9,11 +9,6 @@ let settings: Record<string, unknown> = {};
 vi.mock('../../hooks/use-settings-api', () => ({
 	default: () => ({ data: settings, mutate: vi.fn() }),
 }));
-vi.mock('../../lib/analytics', () => ({
-	captureUpgradeCtaClicked: vi.fn(),
-	captureUpgradeCtaViewed: vi.fn(),
-}));
-
 function gateway(id: string, order: number, enabled: boolean, needs_setup: boolean | null) {
 	return { id, title: `Title ${id}`, order, enabled, needs_setup };
 }

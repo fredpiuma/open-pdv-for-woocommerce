@@ -10,7 +10,6 @@
 
 namespace WCPOS\WooCommercePOS;
 
-use WCPOS\WooCommercePOS\Admin\Consent;
 use WCPOS\WooCommercePOS\Services\Auth as AuthService;
 use WCPOS\WooCommercePOS\Services\Font_Pack_Loader;
 use WCPOS\WooCommercePOS\Services\Service_Groups;
@@ -70,16 +69,6 @@ class Init {
 	 */
 	public function hook_rows( bool $sync_latched ): array {
 		$rows = array(
-			array(
-				'hook'     => null,
-				'callback' => static function (): void {
-					new Consent();
-				},
-				'priority' => 10,
-				'args'     => 0,
-				'reason'   => 'Default 10; lifecycle hooks must exist during plugins_loaded, before activation/update actions.',
-				'phase'    => 'pre-latch',
-			),
 			array(
 				'hook'     => 'wcpos_rest_api_controllers',
 				'callback' => array( Sync\Api::class, 'register_controllers' ),
@@ -282,26 +271,6 @@ class Init {
 			array(
 				'hook'     => null,
 				'callback' => static function (): void {
-					( new Services\Lifecycle_Events() )->register_hooks();
-				},
-				'priority' => 10,
-				'args'     => 0,
-				'reason'   => 'Default 10; append after auth pair; admin_init flushes pending events and consent-gates refresh scheduling, not the cron listener.',
-				'phase'    => 'post-latch',
-			),
-			array(
-				'hook'     => null,
-				'callback' => static function (): void {
-					Services\Error_Reporter::instance()->register_hooks();
-				},
-				'priority' => 10,
-				'args'     => 0,
-				'reason'   => 'Append after lifecycle; REST priority 999 reports the final response status, gated by consent (#1811).',
-				'phase'    => 'post-latch',
-			),
-			array(
-				'hook'     => null,
-				'callback' => static function (): void {
 					add_action( 'wp_logout', array( Services\Auth::class, 'revoke_web_session_on_logout' ), 10, 1 );
 					add_action( 'password_reset', array( Services\Auth::class, 'revoke_sessions_on_password_reset' ), 10, 1 );
 					add_action( 'profile_update', array( Services\Auth::class, 'revoke_sessions_on_password_change' ), 10, 2 );
@@ -317,14 +286,6 @@ class Init {
 				'priority' => 10,
 				'args'     => 0,
 				'reason'   => 'Background snapshot cleanup runs independently of the sync schema latch.',
-				'phase'    => 'post-latch',
-			),
-			array(
-				'hook'     => null,
-				'callback' => array( Services\File_Integrity::class, 'register' ),
-				'priority' => 10,
-				'args'     => 0,
-				'reason'   => 'Default 10; checksum check after updates, daily and in Site Health, independent of the sync latch.',
 				'phase'    => 'post-latch',
 			),
 		);

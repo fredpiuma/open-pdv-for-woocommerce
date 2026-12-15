@@ -11,7 +11,7 @@
  *
  * It runs exactly when other WCPOS files may be missing, so it is loaded at
  * boot (Composer `files`) and never autoloaded. The loader itself needs nothing
- * but PHP; reporting goes through Error_Reporter on a best-effort basis.
+ * but PHP; nothing is reported anywhere.
  *
  * @package WCPOS\WooCommercePOS
  */
@@ -56,13 +56,6 @@ class Load_Integrity {
 	 * @var bool
 	 */
 	private static $waited = false;
-
-	/**
-	 * Missing classes already reported this request, so the fatal reporter skips them.
-	 *
-	 * @var array<string, true>
-	 */
-	private static $reported = array();
 
 	/**
 	 * Shipped classes the fallback could not load this request: class => file.
@@ -270,7 +263,7 @@ class Load_Integrity {
 	}
 
 	/**
-	 * Classify an affected file and report it once per request.
+	 * Classify an affected file.
 	 *
 	 * @param string $file    The affected file (absolute).
 	 * @param string $message Error message for the report.
@@ -283,25 +276,7 @@ class Load_Integrity {
 			'classification' => self::classify( $signals ),
 			'path'           => $signals['path'],
 		);
-		if ( ! isset( self::$reported[ $file ] ) ) {
-			try {
-				if ( Services\Error_Reporter::instance()->report_integrity( $result['classification'], $result['path'], $message ) ) {
-					self::$reported[ $file ] = true;
-				}
-			} catch ( \Throwable $throwable ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch
-				// The reporter's own file may be the one missing.
-			}
-		}
 		return $result;
-	}
-
-	/**
-	 * Whether report() already sent this file this request.
-	 *
-	 * @param string $file Affected file (absolute).
-	 */
-	public static function was_reported( string $file ): bool {
-		return isset( self::$reported[ $file ] );
 	}
 
 	/**

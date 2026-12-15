@@ -48,60 +48,12 @@ class General_Section extends Abstract_Section {
 			'restore_stock_on_delete'     => true,
 			'storefront_receipt_enabled'  => false,
 			'storefront_receipt_template' => '',
-			'tracking_consent'            => 'undecided',
 			'store_name'                  => '',
 			'store_phone'                 => '',
 			'store_email'                 => '',
 			'policies_and_conditions'     => '',
 			'store_tax_ids'               => array(),
 		);
-	}
-
-	/**
-	 * The PERSISTED tracking consent, bypassing the read view.
-	 *
-	 * `read()` ends by applying `wcpos_general_settings`, so the
-	 * ordinary accessor lets any plugin filtering that hook manufacture a
-	 * consent the merchant never gave. Telemetry send-gates must ask the
-	 * database instead. Still runs `migrate()`, so a merchant whose choice
-	 * predates the move out of the legacy `tools` option is honoured rather
-	 * than silently switched off.
-	 *
-	 * Display and UI reads keep using the filtered accessor.
-	 *
-	 * Falls back to the section default rather than an empty string: the value
-	 * is mirrored to the POS client, whose schema expects one of the three
-	 * states, and `undecided` is the fail-closed one.
-	 *
-	 * @return string One of allowed|denied|undecided.
-	 */
-	public function raw_tracking_consent(): string {
-		$raw      = $this->migrate( $this->read_raw() );
-		$defaults = $this->defaults();
-		$fallback = \is_string( $defaults['tracking_consent'] ?? null ) ? $defaults['tracking_consent'] : 'undecided';
-
-		$consent = $raw['tracking_consent'] ?? $fallback;
-
-		return \is_string( $consent ) ? $consent : $fallback;
-	}
-
-	/**
-	 * Migrate tracking_consent from the legacy `tools` option if it was set
-	 * there before being moved to `general`. In-memory only — an explicit
-	 * general-level choice always wins, and the database is never written
-	 * from a read path.
-	 *
-	 * @param array $raw Raw option value.
-	 */
-	protected function migrate( array $raw ): array {
-		if ( ! \array_key_exists( 'tracking_consent', $raw ) ) {
-			$legacy_tools = get_option( self::DB_PREFIX . 'tools', array() );
-			if ( \is_array( $legacy_tools ) && \array_key_exists( 'tracking_consent', $legacy_tools ) ) {
-				$raw['tracking_consent'] = $legacy_tools['tracking_consent'];
-			}
-		}
-
-		return $raw;
 	}
 
 	/**
@@ -253,11 +205,6 @@ class General_Section extends Abstract_Section {
 			'restore_stock_on_delete'    => array(
 				'validate_callback' => function ( $param, $request, $key ) {
 					return \is_bool( $param );
-				},
-			),
-			'tracking_consent'           => array(
-				'validate_callback' => function ( $param, $request, $key ) {
-					return \is_string( $param ) && \in_array( $param, array( 'allowed', 'denied', 'undecided' ), true );
 				},
 			),
 			'store_tax_ids'              => array(

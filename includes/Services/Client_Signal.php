@@ -1,6 +1,6 @@
 <?php
 /**
- * WCPOS client protocol signal telemetry.
+ * WCPOS client protocol signal (read only; used by the protocol gate).
  *
  * @package WCPOS\WooCommercePOS\Services
  */
@@ -9,7 +9,7 @@ namespace WCPOS\WooCommercePOS\Services;
 
 use WP_REST_Request;
 
-/** Reads and records the client protocol signal carried by REST requests. */
+/** Reads the client protocol signal carried by REST requests. */
 final class Client_Signal {
 	/**
 	 * Read a sanitized client signal from its header or query transport.
@@ -34,17 +34,6 @@ final class Client_Signal {
 			'app_version' => $client[1],
 			'channel'     => $has_header ? 'header' : ( $has_query ? 'query' : 'none' ),
 		);
-	}
-
-	/**
-	 * Record the signal once daily for each distinct signal tuple.
-	 *
-	 * @param WP_REST_Request $request Request to inspect.
-	 */
-	public static function record( WP_REST_Request $request ): void {
-		$properties = self::read( $request );
-		$dedup_key  = 'pos_client_signal:' . md5( wp_json_encode( $properties ) );
-		Analytics::instance()->capture_once( 'pos_client_signal', $properties, $dedup_key );
 	}
 
 	/**

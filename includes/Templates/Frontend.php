@@ -12,7 +12,6 @@ namespace WCPOS\WooCommercePOS\Templates;
 
 use WCPOS\WooCommercePOS\Services\Auth;
 use WCPOS\WooCommercePOS\Services\Cashier;
-use WCPOS\WooCommercePOS\Services\Lifecycle_Events;
 use WCPOS\WooCommercePOS\Services\Settings;
 use WCPOS\WooCommercePOS\Sync\Pos_Uuid;
 use WCPOS\WooCommercePOS\Template_Router;
@@ -81,15 +80,6 @@ class Frontend {
 		$user                 = wp_get_current_user();
 		$auth_service         = Auth::instance();
 		$this->wp_credentials = $auth_service->get_user_data( $user, true );
-
-		// The activation funnel's step the admin side cannot see: the POS itself
-		// being opened. Recorded here rather than by tracking the menu link, so
-		// a bookmark, a direct URL or a till that never touches wp-admin all
-		// count — and so it counts opens, not clicks that may never arrive.
-		//
-		// Everything above has already established that this is a logged-in user
-		// with `access_woocommerce_pos`, past the SSL redirect.
-		( new Lifecycle_Events() )->report_app_opened();
 
 		include wcpos_locate_template( 'pos.php' );
 		exit;
@@ -284,7 +274,6 @@ class Frontend {
 				'manifest_url'      => $manifest_url,
 				'fallback_manifest' => $cdn_base_url . '/metadata.json?v=' . $opfs_worker_hash,
 				'fallback_base'     => $cdn_base_url,
-				'beacon_url'        => Web_Bundle_Loader_Config::BEACON_URL,
 				'timeout_ms'        => Web_Bundle_Loader_Config::MANIFEST_TIMEOUT_MS,
 				'lane'              => 'next' === $bundle_ref ? 'next' : ( preg_match( '/^[0-9]+\.[0-9]+$/', $bundle_ref ) ? $bundle_ref : null ),
 				'worker_version'    => $worker_version,

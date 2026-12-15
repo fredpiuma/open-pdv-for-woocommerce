@@ -10,7 +10,6 @@
 
 namespace WCPOS\WooCommercePOS\Admin;
 
-use WCPOS\WooCommercePOS\Services\Analytics;
 use const WCPOS\WooCommercePOS\PLUGIN_FILE;
 use const WCPOS\WooCommercePOS\VERSION;
 

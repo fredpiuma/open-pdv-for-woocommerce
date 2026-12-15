@@ -129,8 +129,6 @@ class Settings {
 			)
 		);
 
-		wp_add_inline_script( PLUGIN_NAME . '-settings', Menu::get_posthog_inline_script(), 'before' );
-
 		// Add inline script.
 		wp_add_inline_script( PLUGIN_NAME . '-settings', $this->inline_script(), 'before' );
 	}
@@ -155,8 +153,6 @@ class Settings {
 			: '';
 		$store_options = apply_filters( 'wcpos_cloud_print_store_options', array() );
 		$store_options = apply_filters_deprecated( 'woocommerce_pos_cloud_print_store_options', array( $store_options ), '2.0.0', 'wcpos_cloud_print_store_options' );
-		$anon_id         = ( new \WCPOS\WooCommercePOS\Services\Anon_ID() )->get();
-		$site_uuid       = get_option( 'woocommerce_pos_uuid', '' );
 		// Embedded data is encoded with markup characters hex-escaped.
 		$json_flags      = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 
@@ -172,9 +168,7 @@ class Settings {
             cloudPrintStoreOptions: %s,
             updateExtensionsCount: %s,
             unreadLogCounts: %s,
-            currentUserId: %s,
-            anon_id: %s,
-            site_uuid: %s
+            currentUserId: %s
         }; wcpos.translationVersion = %s;',
 			wp_json_encode(
 				array(
@@ -196,8 +190,6 @@ class Settings {
 			wp_json_encode( $update_ext_count, $json_flags ),
 			wp_json_encode( $unread_logs, $json_flags ),
 			wp_json_encode( $current_user_id, $json_flags ),
-			wp_json_encode( $anon_id, $json_flags ),
-			wp_json_encode( $site_uuid, $json_flags ),
 			wp_json_encode( TRANSLATION_VERSION, $json_flags )
 		);
 	}

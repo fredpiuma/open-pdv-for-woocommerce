@@ -71,31 +71,8 @@
         return attempt(0);
     }
     function boot(config, deps) {
-        var queueKey = 'wcpos_cdn_beacons';
         var quiet = !config.manifest_url || !deps.subtle;
-        function queued() {
-            try { return JSON.parse(deps.storage.getItem(queueKey) || '[]'); } catch (_) { return []; }
-        }
-        function beacon(outcome, reason, buildId) {
-            if (quiet) return;
-            var body = { outcome: outcome, plugin: config.plugin_version, at: new Date(deps.now()).toISOString() };
-            if (config.pro_version) body.pro = config.pro_version;
-            if (reason) body.reason = reason;
-            if (buildId) body.build_id = buildId;
-            try { if (deps.sendBeacon(config.beacon_url, JSON.stringify(body))) return; } catch (_) {}
-            try { deps.storage.setItem(queueKey, JSON.stringify(queued().concat([body]).slice(-20))); } catch (_) {}
-        }
-        function flushQueuedBeacons() {
-            var pending = queued();
-            if (!pending.length) return;
-            // Telemetry must never delay the POS boot, even when the CDN is down.
-            Promise.all(pending.map(function (body) {
-                return deps.fetch(config.beacon_url, { method: 'POST', keepalive: true, body: JSON.stringify(body) })
-                    .then(function (response) { if (!response.ok) throw new Error('beacon'); });
-            })).then(function () { deps.storage.removeItem(queueKey); }).catch(function () {});
-        }
         function fail(reason) {
-            beacon('fail', reason);
             console.error('Error loading POS bundle:', reason);
         }
         function checked(text, signature) {
@@ -128,7 +105,7 @@
             return new Promise(function (resolve, reject) {
                 if (!d.files.css) return resolve();
                 loadWithRetry(deps.loadCSS, d.files.css, resolve, function () { reject('asset_css'); });
-            }).then(function () { return scripts(0); }).then(function () { beacon('ok', null, d.build_id); });
+            }).then(function () { return scripts(0); });
         }
         function legacy() {
             return deps.fetch(config.fallback_manifest, { cache: 'no-cache' }).then(function (response) {
@@ -142,7 +119,6 @@
         }
         function loadFromFallback(reason) {
             deps.setGlobalBase(config.fallback_base);
-            if (reason !== 'no_manifest') beacon('fallback', reason);
             // Insecure contexts retain today's unsigned metadata boot, not an unverifiable signed boot.
             if (!deps.subtle) return legacy().catch(function () { fail('manifest_error'); });
             return Promise.all(['bundle.json', 'bundle.sig'].map(function (path) {
@@ -155,7 +131,6 @@
                 }).then(function (d) { return loadAssets(d, config.fallback_base); });
             }).catch(function (error) { fail(typeof error === 'string' ? error : 'manifest_error'); });
         }
-        flushQueuedBeacons();
         if (quiet) return loadFromFallback('no_manifest');
         var controller = new AbortController(), timer;
         var request = new Promise(function (resolve, reject) {
@@ -165,7 +140,7 @@
                 return response.json();
             }).then(resolve, function (error) {
                 // The browser aborts an in-flight fetch when the page navigates or reloads; that
-                // is not a CDN failure and must not fall back or beacon. Our own timeout rejects first.
+                // is not a CDN failure and must not fall back. Our own timeout rejects first.
                 if (error && error.name === 'AbortError') return reject('navigation_abort');
                 reject(typeof error === 'string' ? error : 'manifest_error');
             });
@@ -178,7 +153,6 @@
                 message.id = 'wcpos-killed';
                 message.textContent = manifest.message;
                 document.body.appendChild(message);
-                beacon('killed');
                 return;
             }
             if (manifest.error) return loadFromFallback('no_compatible');
@@ -207,7 +181,6 @@
             // Bound: a bare global called as deps.setTimeout(...) has deps as its receiver and throws in browsers.
             setTimeout: function (fn, ms) { return window.setTimeout(fn, ms); },
             getScript: getScript, loadCSS: loadCSS, storage: storage,
-            sendBeacon: function (url, body) { return window.navigator.sendBeacon(url, body); },
             now: function () { return new Date(); }, setGlobalBase: function (url) { window.cdnBaseUrl = url; } };
     }
     if (typeof window !== 'undefined' && typeof initialProps !== 'undefined') WCPOSLoader.boot(initialProps.loader, defaultDeps);

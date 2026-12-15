@@ -12,7 +12,6 @@ namespace WCPOS\WooCommercePOS\Templates;
  */
 class Web_Bundle_Loader_Config {
 	const MANIFEST_URL = 'https://cdn.wcpos.com/manifest';
-	const BEACON_URL   = 'https://cdn.wcpos.com/beacon';
 	// A slow edge must never hold the POS longer than this before jsDelivr takes over.
 	const MANIFEST_TIMEOUT_MS     = 5000;
 	const SIGNING_PUBLIC_KEYS_JWK = array(

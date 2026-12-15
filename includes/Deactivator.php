@@ -52,12 +52,6 @@ class Deactivator {
 	 * Fired when the plugin is deactivated.
 	 */
 	public function single_deactivate(): void {
-		// Report churn before tearing anything down, while settings (and so the
-		// consent state) are still readable.
-		$lifecycle = new \WCPOS\WooCommercePOS\Services\Lifecycle_Events();
-		$lifecycle->report_deactivation();
-		$lifecycle->clear_schedule();
-
 		// POS Only products carry a forced WooCommerce catalog visibility
 		// (#1862); give them their own value back so nothing plugin-managed
 		// outlives the plugin. Activation re-applies it.
@@ -72,9 +66,6 @@ class Deactivator {
 		// stop the journal retention purge.
 		wp_clear_scheduled_hook( \WCPOS\WooCommercePOS\Sync\Sync_Journal_Purge::PURGE_HOOK );
 		wp_clear_scheduled_hook( \WCPOS\WooCommercePOS\Payments\Contract\Payments_Sweeper::HOOK );
-
-		// stop the file integrity checks (daily and post-update).
-		wp_unschedule_hook( \WCPOS\WooCommercePOS\Services\File_Integrity::CRON_HOOK );
 
 		// remove pos rewrite rule.
 		flush_rewrite_rules( false ); // false will not overwrite .htaccess.

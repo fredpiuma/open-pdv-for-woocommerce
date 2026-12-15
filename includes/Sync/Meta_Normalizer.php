@@ -19,7 +19,7 @@ final class Meta_Normalizer {
 	 * attribute maps, line-item meta) is a few hundred nodes; anything past this is another
 	 * plugin's bulk data and is not served: one store carried a 16.7-million-element meta
 	 * value, and the JSON round trip below killed every request that touched the record
-	 * (Sentry WOOCOMMERCE-POS-2KQ, ~22 fatals an hour).
+	 *.
 	 */
 	public const OVERSIZED_META_NODE_LIMIT = 20000;
 
@@ -74,7 +74,7 @@ final class Meta_Normalizer {
 	 * Recursively normalize every meta_data array in a document or payload.
 	 *
 	 * Unchanged subtrees are returned as the same arrays, so a payload with nothing to
-	 * normalize is never copied (copy-on-write; Sentry POS-34M).
+	 * normalize is never copied (copy-on-write).
 	 *
 	 * @param mixed $payload Document or payload being prepared for the wire.
 	 *

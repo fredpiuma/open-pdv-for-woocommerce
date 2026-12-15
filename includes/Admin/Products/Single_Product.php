@@ -13,7 +13,6 @@
 namespace WCPOS\WooCommercePOS\Admin\Products;
 
 use WCPOS\WooCommercePOS\Catalog_Visibility;
-use WCPOS\WooCommercePOS\Services\Analytics;
 use WCPOS\WooCommercePOS\Services\Settings;
 use WP_Post;
 
@@ -62,10 +61,6 @@ class Single_Product {
 			add_action( 'woocommerce_save_product_variation', array( $this, 'save_product_variation_pos_only_products' ) );
 		}
 
-		add_action( 'woocommerce_product_options_pricing', array( $this, 'add_store_price_fields' ) );
-		add_action( 'woocommerce_product_options_tax', array( $this, 'add_store_tax_fields' ) );
-		add_action( 'woocommerce_variation_options_pricing', array( $this, 'add_variations_store_price_fields' ), 10, 3 );
-		add_action( 'woocommerce_variation_options_tax', array( $this, 'add_variations_store_tax_fields' ), 10, 3 );
 	}
 
 	/**
@@ -78,56 +73,6 @@ class Single_Product {
 				'label'       => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'POS Barcode', 'woocommerce-pos' ),
 				'desc_tip'    => 'true',
 				'description' => __( 'Product barcode used at the point of sale', 'woocommerce-pos' ),
-			)
-		);
-	}
-
-	/**
-	 * Add store price fields to the product edit page.
-	 */
-	public function add_store_price_fields(): void {
-		Analytics::instance()->capture_once(
-			'upgrade_cta_viewed',
-			array(
-				'placement' => 'product_edit_price',
-			),
-			'product_edit_price',
-			Analytics::AMBIENT_IMPRESSION_TTL
-		);
-
-		woocommerce_wp_checkbox(
-			array(
-				'id'                => '',
-				'label'             => '',
-				'value'             => true,
-				'cbvalue'           => false,
-				'description'       => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'Enable POS specific prices.', 'woocommerce-pos' ) . ' ' . $this->get_pro_link( 'product_edit_price' ),
-				'custom_attributes' => array( 'disabled' => 'disabled' ),
-			)
-		);
-	}
-
-	/**
-	 * Add store tax fields to the product edit page.
-	 */
-	public function add_store_tax_fields(): void {
-		Analytics::instance()->capture_once(
-			'upgrade_cta_viewed',
-			array(
-				'placement' => 'product_edit_tax',
-			),
-			'product_edit_tax',
-			Analytics::AMBIENT_IMPRESSION_TTL
-		);
-
-		woocommerce_wp_checkbox(
-			array(
-				'id'                => '',
-				'label'             => '',
-				'value'             => true,
-				'cbvalue'           => false,
-				'description'       => /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'Enable POS specific taxes.', 'woocommerce-pos' ) . ' ' . $this->get_pro_link( 'product_edit_tax' ),
-				'custom_attributes' => array( 'disabled' => 'disabled' ),
 			)
 		);
 	}
@@ -167,45 +112,6 @@ class Single_Product {
 		if ( isset( $_POST['variable_pos_barcode'][ $variation_id ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by WooCommerce.
 			update_post_meta( $variation_id, $this->barcode_field, sanitize_text_field( wp_unslash( $_POST['variable_pos_barcode'][ $variation_id ] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by WooCommerce.
 		}
-	}
-
-	/**
-	 * Add store price fields to the variation edit page.
-	 *
-	 * @param int     $loop           Position in the loop.
-	 * @param array   $variation_data Variation data.
-	 * @param WP_Post $variation      Post data.
-	 */
-	public function add_variations_store_price_fields( $loop, $variation_data, $variation ): void {
-		echo '<p class="form-row form-row-full"><label>';
-		echo /* translators: Product POS visibility or barcode label in WooCommerce admin. */ esc_html__( 'Enable POS specific prices.', 'woocommerce-pos' ) . ' ' . wp_kses_post( $this->get_pro_link( 'product_edit_price' ) );
-		echo '<input style="vertical-align:middle;margin:0 5px 0 0 !important;" type="checkbox" class="checkbox" disabled />';
-		echo '</label></p>';
-	}
-
-	/**
-	 * Add store tax fields to the variation edit page.
-	 *
-	 * @param int     $loop           Position in the loop.
-	 * @param array   $variation_data Variation data.
-	 * @param WP_Post $variation      Post data.
-	 */
-	public function add_variations_store_tax_fields( $loop, $variation_data, $variation ): void {
-		echo '<p class="form-row form-row-full"><label>';
-		echo /* translators: Product POS visibility or barcode label in WooCommerce admin. */ esc_html__( 'Enable POS specific taxes.', 'woocommerce-pos' ) . ' ' . wp_kses_post( $this->get_pro_link( 'product_edit_tax' ) );
-		echo '<input style="vertical-align:middle;margin:0 5px 0 0 !important;" type="checkbox" class="checkbox" disabled />';
-		echo '</label></p>';
-	}
-
-	/**
-	 * Build a tracked upgrade link for a product-edit upsell placement.
-	 *
-	 * @param string $placement Stable CTA placement identifier.
-	 *
-	 * @return string
-	 */
-	private function get_pro_link( string $placement ): string {
-		return '<a href="https://wcpos.com/pro" data-wcpos-upgrade-placement="' . esc_attr( $placement ) . '">' . /* translators: Product POS visibility or barcode label in WooCommerce admin. */ __( 'Upgrade to Pro', 'woocommerce-pos' ) . '</a>.';
 	}
 
 	/**

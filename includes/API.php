@@ -12,7 +12,6 @@ namespace WCPOS\WooCommercePOS;
 
 use WCPOS\WooCommercePOS\API\Controller_Registry;
 use WCPOS\WooCommercePOS\Services\Auth;
-use WCPOS\WooCommercePOS\Services\Client_Signal;
 use WCPOS\WooCommercePOS\Services\Protocol_Gate;
 use WCPOS\WooCommercePOS\Sync\Collection_Rules;
 use WP_HTTP_Response;
@@ -351,28 +350,9 @@ class API {
 		}
 
 		// The protocol gate's scope (free#1752, #1868): the wcpos/v2 surface minus
-		// the classifier's carve-outs. Computed once — the telemetry below and the
-		// gate itself must agree on exactly which requests are in play.
+		// the classifier's carve-outs. Computed once.
 		$is_gated_v2_route = 0 === stripos( $request->get_route(), '/' . Sync\Api::ROUTE_NAMESPACE . '/' )
 			&& ! $this->route_classifier->is_protocol_exempt( $request->get_route() );
-
-		// Marker-gated on purpose (query var or header, NOT the rest_route arm,
-		// which matches this namespace by construction): every real POS client,
-		// old or new, carries the marker, while unmarked scanner traffic would
-		// otherwise inflate the `channel: none` tail this telemetry exists to
-		// measure (free#1752). The protocol gate's carve-outs are excluded for the
-		// same reason: a protocol-2 client's connect-time probes deliberately carry
-		// no signal — counting them would stamp every modern client with a daily
-		// false `none` row. The gate owns the marker predicate too, so the
-		// telemetry counts exactly the requests the gate can refuse, including the
-		// refused tail it exists to watch.
-		if ( $is_gated_v2_route && Protocol_Gate::is_marked( $request ) ) {
-			try {
-				Client_Signal::record( $request );
-			} catch ( \Throwable $e ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch -- Telemetry failures are deliberately ignored.
-				// Telemetry must never interrupt a POS request.
-			}
-		}
 
 		// Latch the till's store scope for the whole request (pro#425). Set
 		// unconditionally — including to null — so a scope never leaks from one

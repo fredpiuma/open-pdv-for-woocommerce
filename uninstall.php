@@ -47,12 +47,6 @@ if ( ! function_exists( 'woocommerce_pos_uninstall_site' ) ) {
 
 // Run the sweep only when WordPress is actually uninstalling the plugin.
 if ( \defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-	// Report churn ONCE, before anything is deleted: the report needs the
-	// consent setting, the site UUID and the user meta that the sweep removes,
-	// and firing it per site would put a network request in front of every blog
-	// of a large multisite uninstall.
-	woocommerce_pos_uninstall_report();
-
 	if ( \function_exists( 'is_multisite' ) && is_multisite() ) {
 		// number => 0 removes WP_Site_Query's default 100-site cap.
 		$woocommerce_pos_sites = get_sites(

@@ -22,12 +22,6 @@ vi.mock('@wordpress/api-fetch', () => ({
 			resolvers[path.split('?')[0]] = resolve;
 		}),
 }));
-vi.mock('./lib/analytics', () => ({
-	captureSettingsSectionViewed: vi.fn(),
-	captureUpgradeCtaClicked: vi.fn(),
-	captureUpgradeCtaViewed: vi.fn(),
-}));
-
 describe('Extensions route', () => {
 	it('shows the extensions skeleton while the extensions load, then the list', async () => {
 		render(

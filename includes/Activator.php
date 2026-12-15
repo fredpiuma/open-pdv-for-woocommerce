@@ -10,9 +10,7 @@
 
 namespace WCPOS\WooCommercePOS;
 
-use WCPOS\WooCommercePOS\Admin\Consent;
 use WCPOS\WooCommercePOS\Services\Font_Pack_Loader;
-use WCPOS\WooCommercePOS\Services\Lifecycle_Events;
 use WCPOS\WooCommercePOS\Services\Receipt_Snapshot_Cleanup;
 use WCPOS\WooCommercePOS\Sync\Api as Sync_Api;
 use WCPOS\WooCommercePOS\Sync\Health as Sync_Health;
@@ -210,34 +208,10 @@ class Activator {
 			update_option( 'woocommerce_pos_role_caps_fingerprint', $this->role_caps_fingerprint(), true );
 		}
 
-		// Flag the consent pop-up for the next admin page load, and open the
-		// 7-day window that shows the callout on WooCommerce screens. Done here
-		// because the `activated_plugin` action in Admin\Consent fires
-		// inside the activation request, at which point our plugin's
-		// `plugins_loaded` callback hasn't yet instantiated Init on a
-		// fresh install.
-		//
-		// Read the option directly — wcpos_get_settings() lives in
-		// wcpos-functions.php which Init loads on `plugins_loaded`, but
-		// plugins_loaded has already fired by the time activation runs.
-		$general_settings = get_option( 'woocommerce_pos_settings_general', array() );
-		$tracking_consent = is_array( $general_settings ) && isset( $general_settings['tracking_consent'] )
-			? $general_settings['tracking_consent']
-			: 'undecided';
-		if ( 'undecided' === $tracking_consent ) {
-			set_transient( Consent::MODAL_TRANSIENT, 1, Consent::MODAL_TRANSIENT_TTL );
-			set_transient( Consent::REACH_TRANSIENT, 1, Consent::REACH_TRANSIENT_TTL );
-		}
-
 		if ( $install_sync_schema ) {
 			Font_Pack_Loader::schedule();
 			$this->install_sync_schema();
 		}
-
-		// Record the install for analytics. Consent is still `undecided` at this
-		// point, so the event is held until the user answers the pop-up flagged
-		// above; Lifecycle_Events owns that deferral and reports at most once.
-		( new Lifecycle_Events() )->record_install();
 	}
 
 	/**
@@ -486,15 +460,6 @@ class Activator {
 				try {
 					if ( $free_needs_upgrade ) {
 						$this->db_upgrade( $locked_old, VERSION );
-
-						// Report the upgrade only once the migration has actually
-						// completed — queueing it beside bump_versions() would claim a
-						// finished upgrade even when db_upgrade() threw or never ran.
-						// Still exactly-once: the version was bumped above, so the
-						// upgrade is not re-detected on the next request.
-						if ( $locked_plugin_needs_upgrade ) {
-							( new Lifecycle_Events() )->record_upgrade( $locked_old, VERSION );
-						}
 					}
 					// Reached only when Free's own upgrade did not throw; catches each plan's own throws.
 					self::run_update_plans();
@@ -918,10 +883,7 @@ class Activator {
 			}
 			$option_name = $section->autoload_option_name();
 			if ( false === get_option( $option_name ) ) {
-				$value = $section instanceof Services\Settings\General_Section
-					? array( 'tracking_consent' => $section->raw_tracking_consent() )
-					: array();
-				add_option( $option_name, $value, '', true );
+				add_option( $option_name, array(), '', true );
 			}
 		}
 		$options      = self::request_option_names();
