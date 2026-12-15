@@ -13,7 +13,6 @@ namespace WCPOS\WooCommercePOS\Admin;
 use WCPOS\WooCommercePOS\Logger;
 use WCPOS\WooCommercePOS\Services\Analytics;
 use WCPOS\WooCommercePOS\Services\Analytics_Profile;
-use WCPOS\WooCommercePOS\Services\Landing_Profile;
 use WCPOS\WooCommercePOS\Services\Lifecycle_Events;
 use WCPOS\WooCommercePOS\Services\Settings;
 use WCPOS\WooCommercePOS\Templates\Frontend;
@@ -27,11 +26,6 @@ use const WCPOS\WooCommercePOS\VERSION as PLUGIN_VERSION;
  * Menu class.
  */
 class Menu {
-	/**
-	 * Origin the welcome screen's landing bundle (CSS and JS) loads from.
-	 */
-	const LANDING_CDN_ORIGIN = 'https://cdn.jsdelivr.net';
-
 	/**
 	 * Unique top level menu identifier.
 	 *
@@ -69,8 +63,6 @@ class Menu {
 			add_filter( 'custom_menu_order', '__return_true' );
 			add_filter( 'menu_order', array( $this, 'menu_order' ), 9, 1 );
 			add_filter( 'parent_file', array( $this, 'highlight_templates_menu' ) );
-			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_landing_scripts_and_styles' ) );
-			add_action( 'admin_footer', array( $this, 'print_upgrade_click_tracking_script' ) );
 			add_action( 'admin_init', array( $this, 'redirect_template_list_page' ) );
 		}
 	}
@@ -95,22 +87,9 @@ class Menu {
 			// rearrange menu.
 			unset( $menu_order[ $pos ] );
 			array_splice( $menu_order, ++$woo, 0, PLUGIN_NAME );
-
-			// rearrange submenu.
-			global $submenu;
-			$pos_submenu      = &$submenu[ PLUGIN_NAME ];
-			$pos_submenu[500] = $pos_submenu[1];
-			unset( $pos_submenu[1] );
 		}
 
 		return $menu_order;
-	}
-
-	/**
-	 * Render the upgrade page.
-	 */
-	public function display_upgrade_page(): void {
-		include_once 'views/upgrade.php';
 	}
 
 	/**
@@ -124,18 +103,8 @@ class Menu {
 			__( 'POS', 'woocommerce-pos' ),
 			'manage_woocommerce_pos',
 			PLUGIN_NAME,
-			array( $this, 'display_upgrade_page' ),
+			array( $this, 'display_pos_redirect_page' ),
 			'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjYwIDEyNjAiPgo8cGF0aCBmaWxsPSIjYTdhYWFkIiBkPSJNMTE3MCwwaC05MEg5MDBINzIwSDU0MEgzNjBIMTgwSDkwQzMwLDAsMCwzMCwwLDkwdjE4MGMwLDQ5LjcsNDAuMyw5MCw5MCw5MHM5MC00MC4zLDkwLTkwVjkwaDE4MHYxODAKCWMwLDQ5LjcsNDAuMyw5MCw5MCw5MHM5MC00MC4zLDkwLTkwVjkwaDE4MHYxODBjMCw0OS43LDQwLjMsOTAsOTAsOTBzOTAtNDAuMyw5MC05MFY5MGgxODB2MTgwYzAsNDkuNyw0MC4zLDkwLDkwLDkwczkwLTQwLjMsOTAtOTAKCVY5MEMxMjYwLDMwLDEyMzAsMCwxMTcwLDB6Ii8+CjxwYXRoIGZpbGw9IiNhN2FhYWQiIGQ9Ik0xMDgwLDM2MGMtNDUsNDUtMTM1LDQ1LTE4MCwwYy00NSw0NS0xMzUsNDUtMTgwLDBjLTQ1LDQ1LTEzNSw0NS0xODAsMGMtNDUsNDUtMTM1LDQ1LTE4MCwwYy00NSw0NS0xMzUsNDUtMTgwLDAKCWMtNDUsNDUtMTM1LDQ1LTE4MCwwdjkwMGwzNjAtMjcwaDgxMGM2MCwwLDkwLTMwLDkwLTkwVjM2MEMxMjE1LDQwNSwxMTI1LDQwNSwxMDgwLDM2MHogTTI2MC41LDgyOGMtMzUuNSwwLTY4LjUtMTEuMy05NS41LTMwLjQKCXYxMjUuOWMwLDE5LjMtMTUuNywzNS0zNSwzNXMtMzUtMTUuNy0zNS0zNVY1MzJjMC0xOS4zLDE1LjctMzUsMzUtMzVjMTcuOCwwLDMyLjYsMTMuMywzNC43LDMwLjZjMjcuMS0xOS4zLDYwLjEtMzAuNiw5NS44LTMwLjYKCWM5MS4zLDAsMTY1LjUsNzQuMiwxNjUuNSwxNjUuNVMzNTEuOCw4MjgsMjYwLjUsODI4eiBNNjMwLDgyOGMtOTEuNSwwLTE2Ni03NC41LTE2Ni0xNjZjMC05MS41LDc0LjUtMTY2LDE2Ni0xNjYKCWM5MS41LDAsMTY2LDc0LjUsMTY2LDE2NkM3OTYsNzUzLjUsNzIxLjUsODI4LDYzMCw4Mjh6IE05MTguMyw2MTMuOWMxMS41LDUuOCwzNS4xLDEyLjYsODIuMiwxMi42YzQ5LjUsMCw4Ni42LDYuNSwxMTMuNSwyMAoJYzMzLjUsMTYuOCw1Miw0NS4zLDUyLDgwLjJzLTE4LjUsNjMuNS01Miw4MC4yYy0yNi45LDEzLjUtNjQuMSwyMC0xMTMuNSwyMEM5NDYsODI3LDg5Niw4MTMuNiw4NTIsNzg3LjJjLTE2LjYtOS45LTIyLTMxLjQtMTItNDgKCWM5LjktMTYuNiwzMS40LTIyLDQ4LTEyYzMzLDE5LjgsNzAuOCwyOS44LDExMi41LDI5LjhjNDcuMSwwLDcwLjctNi45LDgyLjItMTIuNmM3LjMtMy42LDEzLjMtNy41LDEzLjMtMTcuNnMtNi0xNC0xMy4zLTE3LjYKCWMtMTEuNS01LjgtMzUuMS0xMi42LTgyLjItMTIuNmMtNDkuNSwwLTg2LjYtNi41LTExMy41LTIwYy0zMy41LTE2LjgtNTItNDUuMy01Mi04MC4yYzAtMzUsMTguNS02My41LDUyLTgwLjIKCWMyNi45LTEzLjUsNjQuMS0yMCwxMTMuNS0yMGM1NC41LDAsMTA0LjUsMTMuNCwxNDguNSwzOS44YzE2LjYsOS45LDIyLDMxLjQsMTIsNDhjLTkuOSwxNi42LTMxLjQsMjEuOS00OCwxMgoJYy0zMy0xOS44LTcwLjgtMjkuOC0xMTIuNS0yOS44Yy00Ny4xLDAtNzAuNyw2LjktODIuMiwxMi42Yy03LjMsMy42LTEzLjMsNy41LTEzLjMsMTcuNlM5MTEsNjEwLjMsOTE4LjMsNjEzLjl6Ii8+CjxjaXJjbGUgZmlsbD0iI2E3YWFhZCIgY3g9IjYzMCIgY3k9IjY2MiIgcj0iOTYiLz4KPGNpcmNsZSBmaWxsPSIjYTdhYWFkIiBjeD0iMjYwLjUiIGN5PSI2NjIuNSIgcj0iOTUuNSIvPgo8L3N2Zz4K'
-		);
-
-		$this->view_pos_screen_id = add_submenu_page(
-			PLUGIN_NAME,
-			/* translators: WordPress admin menu label for WCPOS. */
-			__( 'View POS', 'woocommerce-pos' ),
-			/* translators: WordPress admin menu label for WCPOS. */
-			__( 'View POS', 'woocommerce-pos' ),
-			'manage_woocommerce_pos',
-			PLUGIN_NAME . '-view-pos',
 		);
 
 		$this->settings_screen_id = add_submenu_page(
@@ -162,21 +131,11 @@ class Menu {
 		);
 		add_action( 'load-' . $this->gallery_screen_id, array( $this, 'enqueue_gallery_assets' ) );
 
-		// adjust submenu.
+		// The first submenu entry (the top-level page itself) is the POS: it opens the till.
 		global $submenu;
 		$pos_submenu       = &$submenu[ PLUGIN_NAME ];
-		$pos_submenu[0][0] = /* translators: WordPress admin menu label for WCPOS. */ __( 'Upgrade to Pro', 'woocommerce-pos' );
-		$pos_submenu[0][2] = self::get_upgrade_tracking_url(
-			'menu_submenu',
-			admin_url( 'admin.php?page=' . PLUGIN_NAME )
-		);
-		$pos_submenu[1][2] = wcpos_url();
-
-		// The "Upgrade to Pro" submenu link is persistent navigation rendered
-		// on every wp-admin page, so we deliberately do NOT emit an
-		// `upgrade_cta_viewed` impression here — doing so fired the event on
-		// every admin request and buried the rest of the funnel. Clicks are
-		// still tracked via the tracking URL set on $pos_submenu[0][2] above.
+		$pos_submenu[0][0] = /* translators: WordPress admin submenu label that opens the POS. */ __( 'PDV', 'woocommerce-pos' );
+		add_action( 'load-' . $this->toplevel_screen_id, array( $this, 'redirect_to_pos' ) );
 
 		/*
 		 * Fires after POS admin menus are registered.
@@ -212,107 +171,6 @@ class Menu {
 			'2.0.0',
 			'wcpos_register_pos_admin'
 		);
-	}
-
-	/**
-	 * Enqueue landing page scripts and styles.
-	 *
-	 * @param string $hook_suffix The current admin page hook suffix.
-	 */
-	public function enqueue_landing_scripts_and_styles( $hook_suffix ): void {
-		if ( $hook_suffix === $this->toplevel_screen_id ) {
-			$analytics = Analytics::instance();
-
-			$analytics->capture_once(
-				'upgrade_cta_viewed',
-				array(
-					'placement' => 'admin_landing_banner',
-				),
-				'admin_landing_banner'
-			);
-
-			// Bind this install to its `site` group and refresh the profile that
-			// hangs off it. Sending the properties matters: a bare group() call
-			// creates the group with an empty property set, which is what made
-			// every environment and store-size breakdown unqueryable (#793).
-			( new Lifecycle_Events() )->maybe_refresh_group_properties();
-
-			// The activation funnel's middle step, carrying the feature-adoption
-			// snapshot. One snapshot per view answers "what share of stores
-			// enable X" without an event per settings toggle.
-			$analytics->capture(
-				'admin_landing_viewed',
-				array( 'settings_summary' => ( new Analytics_Profile() )->get_settings_summary() )
-			);
-
-			$is_development = isset( $_ENV['DEVELOPMENT'] )
-			&& wp_validate_boolean( sanitize_text_field( wp_unslash( $_ENV['DEVELOPMENT'] ) ) );
-			$url            = $is_development ? 'http://localhost:9000/' : self::LANDING_CDN_ORIGIN . '/gh/wcpos/wp-admin-landing@2/assets/';
-
-			if ( ! $is_development ) {
-				add_action( 'admin_print_styles', array( $this, 'print_landing_resource_hints' ), 1 );
-			}
-
-			// Enqueue the landing page CSS from CDN.
-			wp_enqueue_style(
-				'wcpos-welcome',
-				$url . 'css/welcome.css',
-				array(),
-				PLUGIN_VERSION
-			);
-
-			// Ensure WordPress bundled React and lodash are loaded as dependencies.
-			wp_enqueue_script( 'react' );
-			wp_enqueue_script( 'lodash' );
-
-			// Enqueue the landing page JS from CDN, with React and lodash as dependencies.
-			wp_enqueue_script(
-				'wcpos-welcome',
-				$url . 'js/welcome.js',
-				array(
-					'react',
-					'react-dom',
-					'wp-element',
-					'lodash',
-				),
-				PLUGIN_VERSION,
-				true
-			);
-
-			// Inject functional data (locale, version, anon_id, experiment
-			// bootstrap flags). The landing bundle owns PostHog initialisation,
-			// flag resolution, and identify ordering (flag-before-identify, spec
-			// §5.1); the plugin must NOT init PostHog or identify here — doing so
-			// shares the bundle's localStorage identity, breaks the anon-bucket
-			// exposure, and double-fires CTA tracking.
-			wp_add_inline_script( 'wcpos-welcome', $this->landing_inline_script(), 'before' );
-		}
-	}
-
-	/**
-	 * Print connection warm-up hints for the welcome screen.
-	 *
-	 * Hooked to `admin_print_styles` at priority 1, ahead of core's styles at
-	 * 20, so DNS and TLS setup start before the stylesheets are requested.
-	 * Printed by hand because core hooks `wp_resource_hints` to `wp_head`
-	 * only, so that filter does nothing in wp-admin.
-	 *
-	 * The CDN preconnect has no `crossorigin`: welcome.css and welcome.js load
-	 * as plain `<link>` and `<script>` tags, and browsers keep CORS and
-	 * non-CORS connections apart, so a CORS preconnect would go unused.
-	 * PostHog's requests are CORS, so its preconnect keeps the attribute.
-	 *
-	 * A preconnect sends the merchant's IP to the host, so the PostHog line
-	 * prints only when the persisted tracking consent allows analytics.
-	 */
-	public function print_landing_resource_hints(): void {
-		echo '<link rel="preconnect" href="' . esc_url( self::LANDING_CDN_ORIGIN ) . '">' . "\n";
-		echo '<link rel="dns-prefetch" href="' . esc_url( self::LANDING_CDN_ORIGIN ) . '">' . "\n";
-
-		$analytics = Analytics::instance();
-		if ( $analytics->is_enabled() ) {
-			echo '<link rel="preconnect" href="' . esc_url( $analytics->get_host() ) . '" crossorigin>' . "\n";
-		}
 	}
 
 	/**
@@ -410,155 +268,17 @@ JS;
 	}
 
 	/**
-	 * Build an admin-post URL that tracks an upgrade click before redirecting.
-	 *
-	 * @param string $placement   Stable CTA placement identifier.
-	 * @param string $destination Final redirect URL.
-	 *
-	 * @return string
+	 * The top-level page has no content of its own.
 	 */
-	public static function get_upgrade_tracking_url( string $placement, string $destination ): string {
-		return add_query_arg(
-			array(
-				'action'      => 'wcpos_track_upgrade_click',
-				'placement'   => $placement,
-				'destination' => $destination,
-				'_wpnonce'    => wp_create_nonce( 'wcpos_track_upgrade_click' ),
-			),
-			admin_url( 'admin-post.php' )
-		);
+	public function display_pos_redirect_page(): void {
 	}
 
 	/**
-	 * Track an upgrade click and return a safe redirect destination.
-	 *
-	 * @param string $placement   Stable CTA placement identifier.
-	 * @param string $destination Final redirect URL.
-	 *
-	 * @return string
+	 * Open the POS when the top-level menu entry is clicked.
 	 */
-	public static function track_upgrade_click( string $placement, string $destination ): string {
-		$safe_destination = self::sanitize_upgrade_destination( $destination );
-
-		Analytics::instance()->capture(
-			'pro_link_clicked',
-			array(
-				'placement'   => sanitize_key( $placement ),
-				'destination' => $safe_destination,
-			)
-		);
-
-		return $safe_destination;
-	}
-
-	/**
-	 * Handle admin-post upgrade click tracking and redirect.
-	 */
-	public static function handle_upgrade_click_redirect(): void {
-		check_admin_referer( 'wcpos_track_upgrade_click' );
-
-		if ( ! current_user_can( 'manage_woocommerce_pos' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'woocommerce-pos' ) );
-		}
-
-		$placement   = isset( $_GET['placement'] ) ? sanitize_text_field( wp_unslash( $_GET['placement'] ) ) : '';
-		$destination = isset( $_GET['destination'] ) ? sanitize_text_field( wp_unslash( $_GET['destination'] ) ) : '';
-		$redirect_to = self::track_upgrade_click( $placement, $destination );
-
-		wp_safe_redirect( $redirect_to );
+	public function redirect_to_pos(): void {
+		wp_safe_redirect( wcpos_url() );
 		exit;
-	}
-
-	/**
-	 * Generate the inline script for landing page data.
-	 *
-	 * Always emits functional data (locale, version, pro status).
-	 * Merges in store profile and updates-server config only when
-	 * the user has explicitly allowed tracking.
-	 *
-	 * @return string
-	 */
-	private function landing_inline_script(): string {
-		$json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
-		$profile    = new Landing_Profile();
-		$data       = $profile->get_functional_data();
-
-		// Send gate: the persisted answer, not the filtered read view.
-		$consent = Settings::instance()->raw_tracking_consent();
-		if ( 'allowed' === $consent ) {
-			$data = array_merge( $data, $profile->get_consented_data() );
-		}
-
-		$encoded = wp_json_encode( $data, $json_flags );
-
-		if ( false === $encoded ) {
-			Logger::error( 'Landing data JSON encoding failed: ' . json_last_error_msg() );
-			$encoded = '{}';
-		}
-
-		return \sprintf(
-			'var wcpos = wcpos || {}; wcpos.landing = %s;',
-			$encoded
-		);
-	}
-
-	/**
-	 * Print a tiny global click tracker for PHP-rendered admin upsell links.
-	 */
-	public function print_upgrade_click_tracking_script(): void {
-		$nonce = wp_create_nonce( 'wcpos_track_upgrade_click' );
-		?>
-		<script>
-		(function() {
-			if (!window.ajaxurl) {
-				return;
-			}
-
-			document.addEventListener('click', function(event) {
-				var target = event.target;
-				if (!target || !target.closest) {
-					return;
-				}
-
-				var link = target.closest('[data-wcpos-upgrade-placement]');
-				if (!link) {
-					return;
-				}
-
-				var placement = link.getAttribute('data-wcpos-upgrade-placement');
-				var destination = link.getAttribute('href');
-				if (!placement || !destination || !window.navigator || !window.navigator.sendBeacon) {
-					return;
-				}
-
-				var data = new URLSearchParams();
-				data.set('action', 'wcpos_track_upgrade_click_ajax');
-				data.set('placement', placement);
-				data.set('destination', destination);
-				data.set('_ajax_nonce', '<?php echo esc_js( $nonce ); ?>');
-				window.navigator.sendBeacon(window.ajaxurl, data);
-			});
-		})();
-		</script>
-		<?php
-	}
-
-	/**
-	 * AJAX handler for admin upgrade click tracking.
-	 */
-	public static function handle_upgrade_click_ajax(): void {
-		check_ajax_referer( 'wcpos_track_upgrade_click' );
-
-		if ( ! current_user_can( 'manage_woocommerce_pos' ) ) {
-			wp_send_json_error( 'Unauthorized', 403 );
-		}
-
-		$placement   = isset( $_POST['placement'] ) ? sanitize_text_field( wp_unslash( $_POST['placement'] ) ) : '';
-		$destination = isset( $_POST['destination'] ) ? sanitize_text_field( wp_unslash( $_POST['destination'] ) ) : '';
-
-		self::track_upgrade_click( $placement, $destination );
-
-		wp_send_json_success();
 	}
 
 	/**
@@ -695,30 +415,4 @@ JS;
 		return $parent_file;
 	}
 
-	/**
-	 * Sanitize an upgrade redirect destination to trusted hosts only.
-	 *
-	 * @param string $destination Candidate destination URL.
-	 *
-	 * @return string
-	 */
-	private static function sanitize_upgrade_destination( string $destination ): string {
-		$fallback      = 'https://wcpos.com/pro';
-		$destination   = rawurldecode( $destination );
-		$parsed_url    = wp_parse_url( $destination );
-		$parsed_admin  = wp_parse_url( admin_url() );
-		$allowed_hosts = array_filter(
-			array(
-				$parsed_admin['host'] ?? '',
-				'wcpos.com',
-				'www.wcpos.com',
-			)
-		);
-
-		if ( empty( $parsed_url['host'] ) || ! \in_array( $parsed_url['host'], $allowed_hosts, true ) ) {
-			return $fallback;
-		}
-
-		return esc_url_raw( $destination );
-	}
 }

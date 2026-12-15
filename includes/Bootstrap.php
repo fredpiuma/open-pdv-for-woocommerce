@@ -40,9 +40,6 @@ final class Bootstrap {
 		if ( ! \defined( __NAMESPACE__ . '\PHP_MIN_VERSION' ) ) {
 			\define( __NAMESPACE__ . '\PHP_MIN_VERSION', '7.4' );
 		}
-		if ( ! \defined( __NAMESPACE__ . '\MIN_PRO_VERSION' ) ) {
-			\define( __NAMESPACE__ . '\MIN_PRO_VERSION', '1.8.7' );
-		}
 
 		// Prefixed vendor libraries, and the shims for PHP functions php-scoper prefixed by mistake.
 		if ( file_exists( \dirname( __DIR__ ) . '/vendor_prefixed/autoload.php' ) ) {

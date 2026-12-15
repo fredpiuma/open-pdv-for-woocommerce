@@ -50,58 +50,36 @@ class Payment_Gateways_Section extends Abstract_Section {
 					'enabled'      => true,
 					'order_status' => 'wc-completed',
 				),
+				'pos_pix' => array(
+					'order'          => 2,
+					'enabled'        => true,
+					'order_status'   => 'wc-completed',
+					'mapped_gateway' => '',
+				),
+				'pos_debit' => array(
+					'order'          => 3,
+					'enabled'        => true,
+					'order_status'   => 'wc-completed',
+					'mapped_gateway' => '',
+				),
 			),
 		);
 	}
 
 	/**
-	 * The gateways a free site may enable at the till.
+	 * The WooCommerce gateway id a till gateway reports under, or '' when it is not mapped.
 	 *
-	 * @var string[]
+	 * Reads the stored option directly: this runs while a payment is taken, where the
+	 * full view (which re-initialises every gateway) is not wanted.
+	 *
+	 * @param string $pos_gateway_id Till gateway id, for example `pos_pix`.
+	 * @return string
 	 */
-	const FREE_TIER_GATEWAYS = array( 'pos_cash', 'pos_card' );
+	public static function mapped_gateway_id( string $pos_gateway_id ): string {
+		$stored = get_option( self::DB_PREFIX . 'payment_gateways', array() );
+		$value  = \is_array( $stored ) ? ( $stored['gateways'][ $pos_gateway_id ]['mapped_gateway'] ?? '' ) : '';
 
-	/**
-	 * Arm the free-tier rule on the stored option, once, for every lane.
-	 *
-	 * The rule is an `option_` filter so Pro can lift it exactly as it does today
-	 * (`pre_option_` + `remove_all_filters`). It is part of the Section: a tier rule
-	 * on a group applies to every reader, not only the REST projection.
-	 */
-	public static function register_free_tier_rule(): void {
-		add_filter( 'option_' . self::DB_PREFIX . 'payment_gateways', array( __CLASS__, 'free_tier_rule' ) );
-	}
-
-	/**
-	 * Free sites enable only cash and card; the default gateway must be one of them.
-	 *
-	 * @param mixed $options The stored option value.
-	 * @return mixed
-	 */
-	public static function free_tier_rule( $options ) {
-		if ( ! \is_array( $options ) ) {
-			return $options;
-		}
-		if ( isset( $options['gateways'] ) && \is_array( $options['gateways'] ) ) {
-			foreach ( $options['gateways'] as $gateway_id => $gateway_data ) {
-				if ( \is_array( $gateway_data ) && ! \in_array( $gateway_id, self::FREE_TIER_GATEWAYS, true ) ) {
-					$options['gateways'][ $gateway_id ]['enabled'] = false;
-				}
-			}
-		}
-		if ( ! isset( $options['default_gateway'] ) || ! \in_array( $options['default_gateway'], self::FREE_TIER_GATEWAYS, true ) ) {
-			// The first free-tier gateway not explicitly disabled, so the pay form always has
-			// a chosen gateway. An absent row is enabled: that is the Section default the
-			// read merges in later. pos_cash when both are stored disabled.
-			$options['default_gateway'] = 'pos_cash';
-			foreach ( self::FREE_TIER_GATEWAYS as $candidate ) {
-				if ( ! isset( $options['gateways'][ $candidate ]['enabled'] ) || $options['gateways'][ $candidate ]['enabled'] ) {
-					$options['default_gateway'] = $candidate;
-					break;
-				}
-			}
-		}
-		return $options;
+		return \is_string( $value ) ? sanitize_key( $value ) : '';
 	}
 
 	/**
@@ -216,6 +194,9 @@ class Payment_Gateways_Section extends Abstract_Section {
 			unset( $settings['gateways'][ $id ]['capture_mode'], $settings['gateways'][ $id ]['kind'], $settings['gateways'][ $id ]['needs_setup'] );
 			// A writer that skipped the endpoint (save_settings) cannot store a value the list and the
 			// till would refuse; it becomes no rounding. The pre-save filter runs after this.
+			if ( \array_key_exists( 'mapped_gateway', $gateway ) ) {
+				$settings['gateways'][ $id ]['mapped_gateway'] = sanitize_key( (string) $gateway['mapped_gateway'] );
+			}
 			$increment = (string) ( $gateway['rounding_increment'] ?? '' );
 			$settings['gateways'][ $id ]['rounding_increment'] = \in_array( $increment, self::ROUNDING_INCREMENTS, true ) ? $increment : '';
 			if ( \array_key_exists( 'default_reader', $gateway ) ) {
@@ -293,6 +274,7 @@ class Payment_Gateways_Section extends Abstract_Section {
 					'allowed_readers'    => array(),
 					'lock_to_default'    => false,
 					'rounding_increment' => '',
+					'mapped_gateway'     => '',
 				),
 				$gateways_settings['gateways'][ $id ] ?? array(),
 				// The bare mode: a handler may scope the resolved value as `<mode>:<provider>`.

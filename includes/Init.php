@@ -11,7 +11,6 @@
 namespace WCPOS\WooCommercePOS;
 
 use WCPOS\WooCommercePOS\Admin\Consent;
-use WCPOS\WooCommercePOS\Admin\Menu;
 use WCPOS\WooCommercePOS\Services\Auth as AuthService;
 use WCPOS\WooCommercePOS\Services\Font_Pack_Loader;
 use WCPOS\WooCommercePOS\Services\Service_Groups;
@@ -599,10 +598,6 @@ class Init {
 	 */
 	private function init_admin(): void {
 		if ( is_admin() ) {
-			// Register AJAX handler before the branch so it's available during AJAX requests.
-			add_action( 'wp_ajax_wcpos_track_upgrade_click_ajax', array( Menu::class, 'handle_upgrade_click_ajax' ) );
-			add_action( 'admin_post_wcpos_track_upgrade_click', array( Menu::class, 'handle_upgrade_click_redirect' ) );
-
 			if ( wp_doing_ajax() ) {
 				new AJAX();
 			} else {

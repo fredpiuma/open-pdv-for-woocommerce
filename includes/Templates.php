@@ -657,10 +657,8 @@ class Templates {
 	 * @return bool True if Pro license is active.
 	 */
 	public static function is_pro_license_active(): bool {
-		if ( \function_exists( 'woocommerce_pos_pro_activated' ) ) {
-			return (bool) woocommerce_pos_pro_activated();
-		}
-		return false;
+		// No license is required in this fork.
+		return true;
 	}
 
 	/**
@@ -687,12 +685,7 @@ class Templates {
 				break;
 
 			case self::TEMPLATE_PLUGIN_PRO:
-				// Pro template requires both the plugin AND an active license.
-				if ( \defined( 'WCPOS\WooCommercePOSPro\PLUGIN_PATH' ) && self::is_pro_license_active() ) {
-					$directory = \WCPOS\WooCommercePOSPro\PLUGIN_PATH . 'templates/';
-					$path      = $directory . $file_name;
-					break;
-				}
+				// The separate Pro plugin does not exist in this fork.
 				return null;
 
 			case self::TEMPLATE_PLUGIN_CORE:

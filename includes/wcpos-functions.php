@@ -248,8 +248,8 @@ if ( ! \function_exists( 'wcpos_is_pro_active' ) ) {
 	 * Determine whether WCPOS Pro is active.
 	 */
 	function wcpos_is_pro_active(): bool { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
-		$filtered = apply_filters( 'wcpos_is_pro_active', \defined( 'WCPOS\WooCommercePOSPro\VERSION' ) );
-		return (bool) apply_filters_deprecated( 'woocommerce_pos_is_pro_active', array( $filtered ), '2.0.0', 'wcpos_is_pro_active' );
+		// This fork ships every feature unlocked: there is no edition check.
+		return true;
 	}
 }
 

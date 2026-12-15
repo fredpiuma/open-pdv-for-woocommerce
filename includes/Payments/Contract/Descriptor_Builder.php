@@ -93,6 +93,8 @@ class Descriptor_Builder {
 		$map  = array(
 			'pos_cash' => 'cash',
 			'pos_card' => 'card',
+			'pos_debit' => 'card',
+			'pos_pix' => 'bank_transfer',
 			'cod' => 'cash',
 			'bacs' => 'bank_transfer',
 			'cheque' => 'other',
@@ -123,7 +125,7 @@ class Descriptor_Builder {
 	 * @param WC_Payment_Gateway $gateway Gateway instance.
 	 */
 	public static function resolve_mode( WC_Payment_Gateway $gateway ): string {
-		$manual = array( 'pos_cash', 'pos_card', 'cod', 'bacs', 'cheque' );
+		$manual = array( 'pos_cash', 'pos_card', 'pos_pix', 'pos_debit', 'cod', 'bacs', 'cheque' );
 		$mode   = in_array( $gateway->id, $manual, true ) ? 'manual' : 'webview';
 
 		/**

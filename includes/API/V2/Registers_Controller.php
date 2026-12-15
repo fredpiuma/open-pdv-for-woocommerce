@@ -7,9 +7,7 @@
 
 namespace WCPOS\WooCommercePOS\API\V2;
 
-use WCPOS\WooCommercePOS\Services\Option_Register_Repository;
 use WCPOS\WooCommercePOS\Services\Register_Repository;
-use WCPOS\WooCommercePOS\Services\Register_Retirement;
 use WCPOS\WooCommercePOS\Services\Store_Reach;
 use WCPOS\WooCommercePOS\Services\Pos_Order_Audit;
 use WCPOS\WooCommercePOS\Services\Provenance_Health;
@@ -86,12 +84,6 @@ class Registers_Controller extends WP_REST_Controller {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function create_item( $request ) {
-		// Free holds one register; Pro binds a repository that holds more.
-		$repository = apply_filters( 'wcpos_register_repository', new Option_Register_Repository() );
-		$repository = apply_filters_deprecated( 'woocommerce_pos_register_repository', array( $repository ), '2.0.0', 'wcpos_register_repository' );
-		if ( ! $repository instanceof Register_Repository || $repository instanceof Option_Register_Repository ) {
-			return new WP_Error( 'wcpos_registers_pro', __( 'More registers need WCPOS Pro.', 'woocommerce-pos' ), array( 'status' => 403 ) );
-		}
 		foreach ( array( 'id', 'platform', 'app_version' ) as $key ) {
 			if ( $request->has_param( $key ) ) {
 				return $this->invalid( $key );
@@ -173,11 +165,6 @@ class Registers_Controller extends WP_REST_Controller {
 		$row = $store->get( $id );
 		if ( ! $row || ! Store_Reach::for_request( $request )->admits( $row['store_id'] ) ) {
 			return $this->not_found();
-		}
-		$repository = apply_filters( 'wcpos_register_repository', new Option_Register_Repository() );
-		$repository = apply_filters_deprecated( 'woocommerce_pos_register_repository', array( $repository ), '2.0.0', 'wcpos_register_repository' );
-		if ( ! $repository instanceof Register_Retirement ) {
-			return new WP_Error( 'wcpos_registers_pro', __( 'More registers need WCPOS Pro.', 'woocommerce-pos' ), array( 'status' => 403 ) );
 		}
 		try {
 			$result = $store->retire(

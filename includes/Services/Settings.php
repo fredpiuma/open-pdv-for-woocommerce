@@ -13,7 +13,6 @@ use WCPOS\WooCommercePOS\Services\Settings\Access_Section;
 use WCPOS\WooCommercePOS\Services\Settings\Checkout_Section;
 use WCPOS\WooCommercePOS\Services\Settings\Cloud_Print_Section;
 use WCPOS\WooCommercePOS\Services\Settings\General_Section;
-use WCPOS\WooCommercePOS\Services\Settings\License_Section;
 use WCPOS\WooCommercePOS\Services\Settings\Section_Registry;
 use WCPOS\WooCommercePOS\Services\Settings\Tax_Ids_Section;
 use WCPOS\WooCommercePOS\Services\Settings\Tools_Section;
@@ -85,7 +84,6 @@ class Settings {
 			$this->registry->register( new Visibility_Section() );
 			$this->registry->register( new Payment_Gateways_Section() );
 			$this->registry->register( new Access_Section() );
-			$this->registry->register( new License_Section() );
 			$this->registry->register( new Cloud_Print_Section() );
 
 			/**
@@ -295,17 +293,6 @@ class Settings {
 	 */
 	public function get_tools_settings(): array {
 		$section = $this->sections()->get( 'tools' );
-
-		return $section ? $section->read() : array();
-	}
-
-	/**
-	 * Get license settings.
-	 *
-	 * @return array
-	 */
-	public function get_license_settings(): array {
-		$section = $this->sections()->get( 'license' );
 
 		return $section ? $section->read() : array();
 	}

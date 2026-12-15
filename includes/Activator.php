@@ -99,7 +99,6 @@ class Activator {
 
 			// Init update script if required.
 			$this->version_check();
-			$this->pro_version_check();
 
 			// resolve plugin plugins.
 			$this->plugin_check();
@@ -940,42 +939,5 @@ class Activator {
 			wp_cache_delete( $option, 'options' );
 		}
 		wp_cache_delete( 'alloptions', 'options' );
-	}
-
-	/**
-	 * If \WCPOS\WooCommercePOSPro\ is installed, check the version is above MIN_PRO_VERSION.
-	 */
-	private function pro_version_check(): void {
-		if ( class_exists( '\WCPOS\WooCommercePOSPro\Activator' ) ) {
-			if ( version_compare( \WCPOS\WooCommercePOSPro\VERSION, MIN_PRO_VERSION, '<' ) ) { // @phpstan-ignore-line
-
-				/*
-				 * NOTE: the deactivate_plugins function is not available in the frontend or ajax
-				 * This is an extreme situation where the Pro plugin could crash the site, so we need to deactivate it
-				 */
-				if ( ! \function_exists( 'deactivate_plugins' ) ) {
-					require_once ABSPATH . '/wp-admin/includes/plugin.php';
-				}
-
-				// WCPOS Pro is activated, but the version is too low - use the constant for dynamic folder name.
-				deactivate_plugins( \WCPOS\WooCommercePOSPro\PLUGIN_FILE ); // @phpstan-ignore-line
-
-				// Defer __() call to avoid "too early" warning in WordPress 6.7+.
-				add_action(
-					'admin_init',
-					function () {
-						$message = \sprintf(
-							// translators: 1: WCPOS Pro URL, 2: Minimum Pro version, 3: Plugins URL.
-							__( '<strong>WCPOS</strong> requires <a href="%1$s">WCPOS Pro %2$s or higher</a>. Please <a href="%3$s">install and activate WCPOS Pro</a>', 'woocommerce-pos' ),
-							'https://wcpos.com/my-account',
-							MIN_PRO_VERSION,
-							admin_url( 'plugins.php' )
-						) . ' &raquo;';
-
-						Admin\Notices::add( $message );
-					}
-				);
-			}
-		}
 	}
 }

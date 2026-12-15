@@ -1,6 +1,6 @@
 <?php
 /**
- * Free's one register, held in an option.
+ * Registers, held in an option.
  *
  * @package WCPOS\WooCommercePOS\Services
  */
@@ -10,12 +10,12 @@ namespace WCPOS\WooCommercePOS\Services;
 use WCPOS\WooCommercePOS\Logger;
 
 /**
- * Free holds exactly one register in the autoloaded `wcpos_register` option:
- * `{ register: row, retired: { uuid: row } }`. Retired rows keep the names of registers
- * that sessions, closures and receipts still reference. Free's register has no store on
- * the wire; a stored `store_id` (schema 12 keeps a dev site's) is only for Pro's adoption.
+ * Registers live in the autoloaded `wcpos_register` option:
+ * `{ registers: { uuid: row }, retired: { uuid: row } }`. Retired rows keep the names of
+ * registers that sessions, closures and receipts still reference. An option written by
+ * the older single-register layout (`{ register: row }`) is read as one entry of the map.
  */
-final class Option_Register_Repository implements Register_Repository {
+final class Option_Register_Repository implements Register_Repository, Register_Retirement {
 	/** Option name. */
 	public const OPTION = 'wcpos_register';
 
@@ -25,46 +25,43 @@ final class Option_Register_Repository implements Register_Repository {
 	 * @param string $id Register UUID.
 	 */
 	public function get( string $id ): ?array {
-		$row = self::register();
-		return null !== $row && $row['id'] === $id ? $row : null;
+		return self::registers()[ $id ] ?? null;
 	}
 
 	/**
-	 * List the register when it is in the requested store scope.
+	 * List the registers that are in the requested store scope.
 	 *
 	 * @param array $args Filters.
 	 */
 	public function list( array $args ): array {
-		$row = self::register();
-		return null !== $row && self::in_scope( $row, $args ) ? array( $row ) : array();
+		return array_values(
+			array_filter(
+				self::registers(),
+				static function ( array $row ) use ( $args ): bool {
+					return self::in_scope( $row, $args );
+				}
+			)
+		);
 	}
 
 	/**
-	 * Store the register; a second, different register is refused.
+	 * Store a new register.
 	 *
 	 * @param array $row Register row with its id.
-	 * @throws \RuntimeException When the option holds another register or the write fails.
+	 * @throws \RuntimeException When the id is already held or the write fails.
 	 */
 	public function insert( array $row ): void {
 		self::locked(
 			static function ( array $option ) use ( $row ): array {
-				$held = $option['register']['id'] ?? null;
-				if ( null !== $held && $held !== $row['id'] ) {
-					Logger::warning(
-						'Register create refused: Free holds one register',
-						array(
-							'register_id' => $held,
-							'user_id' => get_current_user_id(),
-						)
-					);
-					throw new \RuntimeException( 'Free holds one register.' );
+				$option = self::normalized( $option );
+				if ( isset( $option['registers'][ $row['id'] ] ) ) {
+					throw new \RuntimeException( 'Register already exists.' );
 				}
-				$option['register'] = array(
-					'id' => $row['id'],
-					'name' => $row['name'],
-					// Free's register has no store; the app filters out a register in another store.
-					'store_id' => null,
-					'default_float' => $row['default_float'] ?? null,
+				$option['registers'][ $row['id'] ] = array(
+					'id'             => $row['id'],
+					'name'           => $row['name'],
+					'store_id'       => empty( $row['store_id'] ) ? null : (int) $row['store_id'],
+					'default_float'  => $row['default_float'] ?? null,
 					'created_at_gmt' => $row['created_at_gmt'],
 				);
 				return $option;
@@ -73,7 +70,7 @@ final class Option_Register_Repository implements Register_Repository {
 	}
 
 	/**
-	 * Change the name or default float; store and status are not Free's to set.
+	 * Change the name, default float or store of a register.
 	 *
 	 * @param string $id Register UUID.
 	 * @param array  $fields Fields to change.
@@ -82,11 +79,35 @@ final class Option_Register_Repository implements Register_Repository {
 	public function update( string $id, array $fields ): void {
 		self::locked(
 			static function ( array $option ) use ( $id, $fields ): array {
-				if ( ( $option['register']['id'] ?? null ) !== $id ) {
+				$option = self::normalized( $option );
+				if ( ! isset( $option['registers'][ $id ] ) ) {
 					throw new \RuntimeException( 'Register write failed.' );
 				}
-				// The stored store_id stays as it is: only Pro's adoption reads it.
-				$option['register'] = array_replace( $option['register'], array_intersect_key( $fields, array_flip( array( 'name', 'default_float' ) ) ) );
+				$changes = array_intersect_key( $fields, array_flip( array( 'name', 'default_float', 'store_id' ) ) );
+				if ( array_key_exists( 'store_id', $changes ) ) {
+					$changes['store_id'] = empty( $changes['store_id'] ) ? null : (int) $changes['store_id'];
+				}
+				$option['registers'][ $id ] = array_replace( $option['registers'][ $id ], $changes );
+				return $option;
+			}
+		);
+	}
+
+	/**
+	 * Retire a register: it leaves the list and keeps its row for history.
+	 *
+	 * @param string $id Register UUID.
+	 * @throws \RuntimeException When the register is not held or the write fails.
+	 */
+	public function retire( string $id ): void {
+		self::locked(
+			static function ( array $option ) use ( $id ): array {
+				$option = self::normalized( $option );
+				if ( ! isset( $option['registers'][ $id ] ) ) {
+					throw new \RuntimeException( 'Register write failed.' );
+				}
+				$option['retired'][ $id ] = $option['registers'][ $id ];
+				unset( $option['registers'][ $id ] );
 				return $option;
 			}
 		);
@@ -107,14 +128,14 @@ final class Option_Register_Repository implements Register_Repository {
 	 * @param string $id Register UUID.
 	 */
 	public function retired_name( string $id ): ?string {
-		$name = self::read()['retired'][ $id ]['name'] ?? null;
+		$name = self::normalized( self::read() )['retired'][ $id ]['name'] ?? null;
 		return is_string( $name ) ? $name : null;
 	}
 
 	/** Ids in the retired map. */
 	public function retired_ids(): array {
-		$retired = self::read()['retired'] ?? array();
-		return is_array( $retired ) ? array_map( 'strval', array_keys( $retired ) ) : array();
+		$retired = self::normalized( self::read() )['retired'];
+		return array_map( 'strval', array_keys( $retired ) );
 	}
 
 	/**
@@ -142,10 +163,30 @@ final class Option_Register_Repository implements Register_Repository {
 		}
 	}
 
-	/** The held register as Free serves it: with no store. */
-	private static function register(): ?array {
-		$row = self::read()['register'] ?? null;
-		return is_array( $row ) && isset( $row['id'] ) ? array_replace( $row, array( 'store_id' => null ) ) : null;
+	/**
+	 * The held registers by id.
+	 *
+	 * @return array<string,array>
+	 */
+	private static function registers(): array {
+		return self::normalized( self::read() )['registers'];
+	}
+
+	/**
+	 * Bring an option value to the `{ registers, retired }` layout.
+	 *
+	 * @param array $option Stored option value.
+	 */
+	private static function normalized( array $option ): array {
+		$registers = isset( $option['registers'] ) && is_array( $option['registers'] ) ? $option['registers'] : array();
+		if ( isset( $option['register']['id'] ) && is_array( $option['register'] ) && ! isset( $registers[ $option['register']['id'] ] ) ) {
+			$registers[ $option['register']['id'] ] = $option['register'];
+		}
+		$retired = isset( $option['retired'] ) && is_array( $option['retired'] ) ? $option['retired'] : array();
+		return array(
+			'registers' => $registers,
+			'retired'   => $retired,
+		);
 	}
 
 	/**

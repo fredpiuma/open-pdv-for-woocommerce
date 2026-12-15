@@ -172,7 +172,6 @@ final class Service_Groups {
 		// init the Services.
 		Settings::instance();
 		// The free-tier gateway rule applies on every lane, not only where the REST controllers load.
-		Payment_Gateways_Section::register_free_tier_rule();
 		Auth::instance();
 
 		new i18n();

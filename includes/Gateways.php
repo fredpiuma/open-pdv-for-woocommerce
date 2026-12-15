@@ -45,7 +45,7 @@ class Gateways {
 		$registry = WC()->payment_gateways();
 		$gateways = $registry->payment_gateways();
 
-		if ( ( ! isset( $gateways['pos_cash'] ) || ! isset( $gateways['pos_card'] ) )
+		if ( ( ! isset( $gateways['pos_cash'] ) || ! isset( $gateways['pos_card'] ) || ! isset( $gateways['pos_pix'] ) || ! isset( $gateways['pos_debit'] ) )
 			&& ! self::should_suppress_pos_gateways( is_admin(), $GLOBALS['plugin_page'] ?? null )
 			&& self::$rebuilt_registry !== $registry ) {
 			self::$rebuilt_registry = $registry;
@@ -79,6 +79,8 @@ class Gateways {
 			array(
 				'WCPOS\WooCommercePOS\Gateways\Cash',
 				'WCPOS\WooCommercePOS\Gateways\Card',
+				'WCPOS\WooCommercePOS\Gateways\Pix',
+				'WCPOS\WooCommercePOS\Gateways\Debit',
 			)
 		);
 	}

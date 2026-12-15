@@ -20,7 +20,7 @@ class Filter_Gateway_Adapter implements Gateway_Adapter_Interface {
 	/**
 	 * Built-in gateways with manual POS handling.
 	 */
-	private const MANUAL_GATEWAYS = array( 'pos_cash', 'pos_card' );
+	private const MANUAL_GATEWAYS = array( 'pos_cash', 'pos_card', 'pos_pix', 'pos_debit' );
 
 	/**
 	 * Wrapped WooCommerce gateway.

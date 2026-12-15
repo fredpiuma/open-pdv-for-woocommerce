@@ -38,22 +38,6 @@ class Plugins {
 			__( 'Settings', 'woocommerce-pos' ) . '</a>',
 		);
 
-		// Add "Upgrade to Pro" link if Pro is not installed.
-		if ( ! defined( 'WCPOS\WooCommercePOSPro\VERSION' ) ) {
-			Analytics::instance()->capture_once(
-				'upgrade_cta_viewed',
-				array(
-					'placement' => 'plugin_row_action',
-				),
-				'plugin_row_action',
-				Analytics::AMBIENT_IMPRESSION_TTL
-			);
-
-			$actions['upgrade'] = '<a href="https://wcpos.com/pro" target="_blank" rel="noopener noreferrer" data-wcpos-upgrade-placement="plugin_row_action" style="color: #d63638; font-weight: 600;">' .
-				/* translators: Plugin admin screen label or notice for WCPOS. */
-				__( 'Upgrade to Pro', 'woocommerce-pos' ) . '</a>';
-		}
-
 		return $settings + $actions;
 	}
 
@@ -103,17 +87,6 @@ class Plugins {
 			</p>
 			<p style="margin: 0 0 10px 0; color: #856404;">
 				<?php esc_html_e( 'Update when you have time to test the POS. You can rollback to the previous version if needed.', 'woocommerce-pos' ); ?>
-			</p>
-			<p style="margin: 0; padding: 10px; background-color: rgba(255,255,255,0.5); border-radius: 3px; color: #0073aa;">
-				<span class="dashicons dashicons-star-filled" style="color: #ffb900; margin-right: 5px;"></span>
-				<strong><?php /* translators: Plugin admin screen label or notice for WCPOS. */ esc_html_e( 'Pro Users:', 'woocommerce-pos' ); ?></strong>
-				<?php
-				printf(
-					/* translators: %s: URL to My Account page */
-					esc_html__( 'WCPOS Pro is now a standalone plugin. Download the latest version from %s', 'woocommerce-pos' ),
-					'<a href="https://wcpos.com/my-account" target="_blank" rel="noopener noreferrer" style="color: #0073aa; text-decoration: underline;">wcpos.com/my-account</a>'
-				);
-				?>
 			</p>
 		</div>
 		<?php

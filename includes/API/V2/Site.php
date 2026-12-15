@@ -76,10 +76,6 @@ final class Site {
 			$data['namespaces'][] = 'wc/v3';
 		}
 
-		if ( \defined( 'WCPOS\WooCommercePOSPro\VERSION' ) ) {
-			$data['wcpos_pro_version'] = \constant( 'WCPOS\WooCommercePOSPro\VERSION' );
-		}
-
 		/**
 		 * Filters the public site discovery data.
 		 *

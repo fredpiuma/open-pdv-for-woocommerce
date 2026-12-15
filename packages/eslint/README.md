@@ -1,0 +1,1 @@
+# Shared Eslint configuration for [WCPOS](https://wcpos.com) React Native app
