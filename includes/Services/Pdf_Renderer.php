@@ -5,7 +5,7 @@
  * Thin wrapper around OpenPDV\Vendor\Dompdf\Dompdf. Remote/PHP/JS are disabled for
  * safety; local WordPress/plugin images are embedded as data URIs before Dompdf
  * sees the HTML. Dompdf's writable font cache and temp dir are pointed at a
- * WCPOS-owned subdirectory of the system temp so nothing is written into the
+ * plugin-owned subdirectory of the system temp so nothing is written into the
  * read-only, committed vendor_prefixed/ tree.
  *
  * @package OpenPDV\Services
@@ -304,7 +304,7 @@ class Pdf_Renderer {
 	/**
 	 * Resolve a writable directory for Dompdf's font cache and temp files.
 	 *
-	 * @return string Absolute path to a writable WCPOS-owned temp directory.
+	 * @return string Absolute path to a writable plugin-owned temp directory.
 	 */
 	private function writable_dir(): string {
 		$dir = rtrim( get_temp_dir(), '/\\' ) . '/open-pdv-dompdf';

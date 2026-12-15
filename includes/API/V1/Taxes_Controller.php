@@ -51,7 +51,7 @@ class Taxes_Controller extends WC_REST_Taxes_Controller {
 	 * @param string          $route           Route matched for the request.
 	 * @param array           $handler         Route handler used for the request.
 	 */
-	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
+	public function open_pdv_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
 		$this->open_pdv_request = $request;
 
 		add_filter( 'woocommerce_rest_tax_query', array( $this, 'open_pdv_tax_query' ), 10, 2 );

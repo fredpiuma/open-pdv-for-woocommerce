@@ -246,7 +246,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	 * @param string          $route           Route matched for the request.
 	 * @param array           $handler         Route handler used for the request.
 	 */
-	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
+	public function open_pdv_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
 		/*
 		 * Force decimal rounding to 6 places for all order data. This matches the POS.
 		 *
@@ -887,7 +887,7 @@ class Orders_Controller extends WC_REST_Orders_Controller {
 	}
 
 	/**
-	 * Add extra data for wcpos orders.
+	 * Add extra data for POS orders.
 	 * - Add custom 'created_via' prop for POS orders, used in WC Admin display.
 	 *
 	 * @param WC_Abstract_Order $order The object being saved.

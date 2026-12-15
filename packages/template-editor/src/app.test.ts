@@ -95,12 +95,12 @@ describe('display editor', () => {
 			expect(editorContent).toContain('data-open-pdv-state');
 			await act(async () => {
 				window.dispatchEvent(
-					new CustomEvent('wcposEngineChange', {
+					new CustomEvent('openPdvEngineChange', {
 						detail: { engine: 'thermal' },
 					})
 				);
 				window.dispatchEvent(
-					new CustomEvent('wcposPaperWidthChange', {
+					new CustomEvent('openPdvPaperWidthChange', {
 						detail: { paperWidth: '58mm' },
 					})
 				);

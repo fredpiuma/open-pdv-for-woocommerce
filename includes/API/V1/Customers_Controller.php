@@ -69,11 +69,11 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 * @param string          $route           Route matched for the request.
 	 * @param array           $handler         Route handler used for the request.
 	 */
-	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
+	public function open_pdv_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
 		$this->open_pdv_request = $request;
 
 		add_filter( 'woocommerce_rest_prepare_customer', array( $this, 'open_pdv_customer_response' ), 10, 3 );
-		add_filter( 'woocommerce_rest_customer_query', array( $this, 'wcpos_customer_query' ), 10, 2 );
+		add_filter( 'woocommerce_rest_customer_query', array( $this, 'open_pdv_customer_query' ), 10, 2 );
 		add_filter( 'is_protected_meta', array( $this, 'open_pdv_allow_uuid_meta' ), 10, 3 );
 
 		/*
@@ -524,7 +524,7 @@ class Customers_Controller extends WC_REST_Customers_Controller {
 	 *
 	 * @return array $prepared_args Array of arguments for WP_User_Query.
 	 */
-	public function wcpos_customer_query( array $prepared_args, WP_REST_Request $request ): array {
+	public function open_pdv_customer_query( array $prepared_args, WP_REST_Request $request ): array {
 		$query_params = $request->get_query_params();
 
 		// add modified_after date_modified_gmt.

@@ -27,7 +27,7 @@ namespace OpenPDV\Sync;
  * to apply the touch itself — hence this shared helper rather than a second
  * copy of the SQL.
  *
- * @see https://github.com/wcpos/open-pdv-for-woocommerce-pro/issues/86
+ * @see upstream WCPOS issue tracker
  */
 class Coupon_Modified_Date {
 	/**

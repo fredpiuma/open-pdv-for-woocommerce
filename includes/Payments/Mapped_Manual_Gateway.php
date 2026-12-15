@@ -26,6 +26,31 @@ abstract class Mapped_Manual_Gateway extends Abstract_POS_Gateway {
 	const META_POS_GATEWAY = '_pos_payment_gateway';
 
 	/**
+	 * The method id and title an order is saved under: the mapped WooCommerce gateway when the
+	 * till gateway is mapped to an installed one, otherwise the values given.
+	 *
+	 * @param string $pos_id Till gateway id, for example `pos_pix`.
+	 * @param string $title  Title the order would carry.
+	 * @param WC_Order|null $order Order that keeps the till gateway in its meta.
+	 * @return array{0:string,1:string}
+	 */
+	public static function reporting_method( string $pos_id, string $title, ?WC_Order $order = null ): array {
+		$target_id = Payment_Gateways_Section::mapped_gateway_id( $pos_id );
+		if ( '' === $target_id || $target_id === $pos_id || ! \function_exists( 'WC' ) || ! WC()->payment_gateways() ) {
+			return array( $pos_id, $title );
+		}
+		$target = WC()->payment_gateways()->payment_gateways()[ $target_id ] ?? null;
+		if ( ! $target instanceof \WC_Payment_Gateway ) {
+			return array( $pos_id, $title );
+		}
+		if ( $order ) {
+			$order->update_meta_data( self::META_POS_GATEWAY, $pos_id );
+		}
+		// A split sale keeps its combined title; a single method takes the mapped gateway's.
+		return array( $target->id, false === strpos( $title, ' + ' ) ? $target->get_title() : $title );
+	}
+
+	/**
 	 * Shared gateway setup.
 	 *
 	 * @param string $id    Gateway id.

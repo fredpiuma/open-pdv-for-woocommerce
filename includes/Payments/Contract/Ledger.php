@@ -2723,8 +2723,10 @@ class Ledger {
 		Attempts::settle( $draft, $projection );
 		$staged = $draft->attempts() || $wire !== $stored;
 		if ( null !== $projection['method'] ) {
-			$order->set_payment_method( $projection['method'] );
-			$order->set_payment_method_title( (string) $projection['title'] );
+			// A till gateway mapped to a WooCommerce one (PIX, debit) reports under that gateway.
+			list( $method_id, $method_title ) = \OpenPDV\Payments\Mapped_Manual_Gateway::reporting_method( (string) $projection['method'], (string) $projection['title'], $order );
+			$order->set_payment_method( $method_id );
+			$order->set_payment_method_title( $method_title );
 			$order->set_transaction_id( (string) $projection['txn'] );
 		}
 		if ( null !== $projection['status'] ) {

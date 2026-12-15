@@ -118,7 +118,7 @@ class Coupons_Controller extends WC_REST_Coupons_Controller {
 	 * @param array           $handler         Route handler used for the request.
 	 * @return mixed
 	 */
-	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
+	public function open_pdv_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
 		$this->open_pdv_request = $request;
 
 		add_filter( 'woocommerce_rest_prepare_shop_coupon_object', array( $this, 'open_pdv_coupon_response' ), 10, 3 );

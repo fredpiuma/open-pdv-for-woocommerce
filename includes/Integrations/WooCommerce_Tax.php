@@ -24,7 +24,7 @@ use OpenPDV\Services\Order_Write_Intent;
  * for them. With the snapshot restored, the server answers with the previous
  * save's tax while the POS has computed tax for the current lines, and the
  * client shows the totals-disagree banner. See
- * https://github.com/wcpos/open-pdv-for-woocommerce/issues/1896.
+ * upstream WCPOS issue tracker.
  *
  * The plugin primes TaxJar rates only from the cart and wp-admin, while POS
  * writes arrive through REST. Prime rates for the current order before WooCommerce

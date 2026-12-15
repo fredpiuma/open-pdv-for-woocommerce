@@ -522,9 +522,9 @@ class API {
 		@ini_set( 'precision', '10' );
 		@ini_set( 'serialize_precision', '10' );
 
-		if ( method_exists( $controller, 'wcpos_dispatch_request' ) ) {
+		if ( method_exists( $controller, 'open_pdv_dispatch_request' ) ) {
 			try {
-				$result = $controller->wcpos_dispatch_request( $dispatch_result, $request, $route, $handler );
+				$result = $controller->open_pdv_dispatch_request( $dispatch_result, $request, $route, $handler );
 			} catch ( \Error $error ) {
 				return self::unavailable_or_rethrow( $error );
 			}

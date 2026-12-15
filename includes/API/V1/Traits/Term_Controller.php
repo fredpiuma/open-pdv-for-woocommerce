@@ -56,7 +56,7 @@ trait Term_Controller {
 	 *
 	 * @return mixed
 	 */
-	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
+	public function open_pdv_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
 		$this->open_pdv_request_stack[] = $request;
 		$this->open_pdv_request         = $request;
 		$taxonomy                    = static::OPEN_PDV_TAXONOMY;

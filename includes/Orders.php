@@ -266,7 +266,7 @@ class Orders {
 	 */
 	public function payment_complete_order_status( string $status, int $id, WC_Abstract_Order $order ): string {
 		if ( open_pdv_request() || open_pdv_is_pos_order( $order ) ) {
-			$configured = $this->normalize_status( $this->get_gateway_order_status( $order->get_payment_method() ), $status );
+			$configured = $this->normalize_status( $this->get_gateway_order_status( (string) ( $order->get_meta( \OpenPDV\Payments\Mapped_Manual_Gateway::META_POS_GATEWAY ) ?: $order->get_payment_method() ) ), $status );
 
 			if (
 				Paid_Date_Suppression::withholds( $order, $configured )
@@ -302,7 +302,7 @@ class Orders {
 			return $status;
 		}
 
-		$configured = $this->normalize_status( $this->get_gateway_order_status( $order->get_payment_method() ), $status );
+		$configured = $this->normalize_status( $this->get_gateway_order_status( (string) ( $order->get_meta( \OpenPDV\Payments\Mapped_Manual_Gateway::META_POS_GATEWAY ) ?: $order->get_payment_method() ) ), $status );
 
 		/*
 		 * The gateway writes this status itself with update_status(), and no money

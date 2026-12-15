@@ -18,7 +18,7 @@ use OpenPDV\Sync\Meta_Entry;
  * Negative fees remain accepted, unchanged.
  *
  * @see https://github.com/wcpos/roadmap/issues/91
- * @see https://github.com/wcpos/open-pdv-for-woocommerce/issues/1504
+ * @see upstream WCPOS issue tracker
  */
 final class Quick_Discount {
 	/** Coupon-line metadata carrying cashier intent. */

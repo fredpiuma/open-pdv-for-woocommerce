@@ -47,14 +47,14 @@ final class Receipt_Snapshot_Cleanup {
 			$pending = as_get_scheduled_actions(
 				array(
 					'hook' => self::HOOK,
-					'group' => 'wcpos',
+					'group' => 'open-pdv',
 					'status' => 'pending',
 					'per_page' => 1,
 				),
 				'ids'
 			);
 			if ( ! $pending ) {
-				as_schedule_single_action( time() + MINUTE_IN_SECONDS, self::HOOK, array(), 'wcpos' );
+				as_schedule_single_action( time() + MINUTE_IN_SECONDS, self::HOOK, array(), 'open-pdv' );
 			}
 		} elseif ( ! wp_next_scheduled( self::HOOK ) ) {
 			wp_schedule_single_event( time() + MINUTE_IN_SECONDS, self::HOOK );

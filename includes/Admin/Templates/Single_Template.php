@@ -316,13 +316,13 @@ class Single_Template {
 					if (descEl) {
 						descEl.textContent = descriptions[val] || '';
 					}
-					window.dispatchEvent(new CustomEvent('wcposEngineChange', { detail: { engine: val } }));
+					window.dispatchEvent(new CustomEvent('openPdvEngineChange', { detail: { engine: val } }));
 				});
 			}
 
 			if (paperSelect) {
 				paperSelect.addEventListener('change', function() {
-					window.dispatchEvent(new CustomEvent('wcposPaperWidthChange', { detail: { paperWidth: this.value } }));
+					window.dispatchEvent(new CustomEvent('openPdvPaperWidthChange', { detail: { paperWidth: this.value } }));
 				});
 			}
 		})();

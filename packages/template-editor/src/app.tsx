@@ -336,7 +336,7 @@ export function App({ config }: AppProps) {
 	}, [syncContent]);
 
 	// Listen for engine changes dispatched by the PHP metabox select
-	// (see Single_Template.php — dispatches wcposEngineChange on <select> change).
+	// (see Single_Template.php — dispatches openPdvEngineChange on <select> change).
 	useEffect(() => {
 		if (config.type === 'display') return;
 		const handler = (e: Event) => {
@@ -381,12 +381,12 @@ export function App({ config }: AppProps) {
 			syncContent(nextDoc);
 		};
 
-		window.addEventListener('wcposEngineChange', handler);
-		return () => window.removeEventListener('wcposEngineChange', handler);
+		window.addEventListener('openPdvEngineChange', handler);
+		return () => window.removeEventListener('openPdvEngineChange', handler);
 	}, [syncContent, config.type, config.reportStarters, config.closureStarters]);
 
 	// Listen for paper width changes dispatched by the PHP metabox select
-	// (see Single_Template.php — dispatches wcposPaperWidthChange on <select> change).
+	// (see Single_Template.php — dispatches openPdvPaperWidthChange on <select> change).
 	useEffect(() => {
 		if (config.type === 'display') return;
 		const handler = (e: Event) => {
@@ -422,8 +422,8 @@ export function App({ config }: AppProps) {
 			syncContent(nextDoc);
 		};
 
-		window.addEventListener('wcposPaperWidthChange', handler);
-		return () => window.removeEventListener('wcposPaperWidthChange', handler);
+		window.addEventListener('openPdvPaperWidthChange', handler);
+		return () => window.removeEventListener('openPdvPaperWidthChange', handler);
 	}, [syncContent, config.type, config.reportStarters, config.closureStarters]);
 
 	const handleChange = useCallback(

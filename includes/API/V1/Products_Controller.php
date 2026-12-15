@@ -82,7 +82,7 @@ class Products_Controller extends WC_REST_Products_Controller {
 	 *
 	 * @return mixed $dispatch_result Dispatch result, will be used if not empty.
 	 */
-	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
+	public function open_pdv_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
 		add_filter( 'woocommerce_rest_prepare_product_object', array( $this, 'open_pdv_product_response' ), 10, 3 );
 		add_filter( 'woocommerce_rest_pre_insert_product_object', array( $this, 'open_pdv_pre_insert_product_object' ), 10, 3 );
 

@@ -61,8 +61,6 @@ function open_pdv_uninstall_cron_hooks(): array {
 		'open_pdv_sync_journal_purge',
 		'open_pdv_print_job_purge',
 		'open_pdv_integrity_digest_rebuild',
-		'open_pdv_cloud_print_submit',
-		'open_pdv_relay_reregister',
 		'open_pdv_payments_sweep',
 		// Fiscal late-check retries (Fiscal_Record_Writers::*_RETRY_HOOK).
 		'open_pdv_fiscal_refund_retry',
@@ -254,10 +252,6 @@ function open_pdv_uninstall_site( ?bool $remove_all = null ): void {
 
 	// 1. Clear scheduled events (all events per hook, regardless of args).
 	foreach ( open_pdv_uninstall_cron_hooks() as $hook ) {
-		// Queued print jobs kept for Pro are only ever submitted from these one-time events.
-		if ( $pro_installed && 'open_pdv_cloud_print_submit' === $hook ) {
-			continue;
-		}
 		wp_unschedule_hook( $hook );
 	}
 	// The background font install is queued on Action Scheduler (WooCommerce is
@@ -266,7 +260,7 @@ function open_pdv_uninstall_site( ?bool $remove_all = null ): void {
 	// leave the action with no callback, and an active Pro re-queues on demand.
 	if ( \function_exists( 'as_unschedule_all_actions' ) ) {
 		as_unschedule_all_actions( 'open_pdv_install_font_packs' );
-		as_unschedule_all_actions( 'open_pdv_receipt_snapshot_cleanup', array(), 'wcpos' );
+		as_unschedule_all_actions( 'open_pdv_receipt_snapshot_cleanup', array(), 'open-pdv' );
 	}
 
 	// 2. Drop plugin tables. All are derived from WooCommerce data and are

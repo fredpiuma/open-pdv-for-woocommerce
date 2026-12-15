@@ -46,7 +46,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	/**
 	 * Store the request object for use in lifecycle methods.
 	 *
-	 * Null until `wcpos_dispatch_request()` runs: the instance exists, and its filters are
+	 * Null until `open_pdv_dispatch_request()` runs: the instance exists, and its filters are
 	 * registered, before any request is assigned — which is why the readers guard with
 	 * `isset()`. Matches the same property on `API\V1\Products_Controller`.
 	 *
@@ -76,7 +76,7 @@ class Product_Variations_Controller extends WC_REST_Product_Variations_Controlle
 	 * @param string          $route           Route matched for the request.
 	 * @param array           $handler         Route handler used for the request.
 	 */
-	public function wcpos_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
+	public function open_pdv_dispatch_request( $dispatch_result, WP_REST_Request $request, $route, $handler ) {
 		$this->open_pdv_request = $request;
 
 		add_filter( 'woocommerce_rest_prepare_product_variation_object', array( $this, 'open_pdv_variation_response' ), 10, 3 );

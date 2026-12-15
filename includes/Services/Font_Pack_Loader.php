@@ -134,7 +134,7 @@ class Font_Pack_Loader {
 					return;
 				}
 			}
-			as_schedule_single_action( time() + $delay, self::ACTION, array( 'refresh' => $refresh ), 'wcpos' );
+			as_schedule_single_action( time() + $delay, self::ACTION, array( 'refresh' => $refresh ), 'open-pdv' );
 			return;
 		}
 		wp_schedule_single_event( time() + $delay, self::ACTION, array( $refresh ) );

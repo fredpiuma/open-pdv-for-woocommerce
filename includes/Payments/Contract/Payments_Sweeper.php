@@ -37,6 +37,12 @@ final class Payments_Sweeper {
 		add_filter( 'cron_schedules', array( $this, 'schedules' ) );
 		add_action( 'woocommerce_before_delete_order', array( $this, 'void_live_legs_on_delete' ), 10, 1 );
 		add_action( 'before_delete_post', array( $this, 'void_live_legs_on_post_delete' ), 10, 1 );
+		// Scheduling reads the cron schedules, whose label is translated: wait for init.
+		add_action( 'init', array( $this, 'ensure_scheduled' ) );
+	}
+
+	/** Schedule the recurring reconciliation event when it is missing. */
+	public function ensure_scheduled(): void {
 		if ( ! wp_next_scheduled( self::HOOK ) ) {
 			wp_schedule_event( time() + 10 * MINUTE_IN_SECONDS, 'open_pdv_ten_minutes', self::HOOK );
 		}
