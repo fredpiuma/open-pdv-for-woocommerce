@@ -138,15 +138,7 @@ export function GalleryGrid() {
 			<section>
 				{type === 'display' && !isProActive && (
 					<p className="wcpos:text-sm wcpos:text-gray-500">
-						{t('gallery.display_needs_pro')}{' '}
-						<a
-							href="https://docs.wcpos.com/getting-started/free-vs-pro#customer-display"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="wcpos:text-wp-admin-theme-color wcpos:hover:underline"
-						>
-							{t('layout.learn_more')}
-						</a>
+						{t('gallery.display_needs_pro')}
 					</p>
 				)}
 				<div className="wcpos:flex wcpos:items-center wcpos:gap-3 wcpos:mb-3">

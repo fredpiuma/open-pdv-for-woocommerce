@@ -15,7 +15,6 @@ import AccessPage from './screens/access';
 import CheckoutPage from './screens/checkout';
 import CloudPrintPage from './screens/cloud-print';
 import ExportClosuresPage from './screens/export-closures';
-import ExtensionsPage from './screens/extensions';
 import GeneralPage from './screens/general';
 import LogsPage from './screens/logs';
 import SessionsPage from './screens/sessions';
@@ -89,24 +88,6 @@ const exportClosuresRoute = createRoute({
 	// No loader — this downloads a file, not a settings section.
 });
 
-const extensionsRoute = createRoute({
-	getParentRoute: () => rootRoute,
-	path: '/extensions',
-	loader: () => {
-		queryClient.prefetchQuery({
-			queryKey: ['extensions'],
-			queryFn: () => apiFetch({ path: 'wcpos/v2/extensions?wcpos=1', method: 'GET' }),
-			retry: 1,
-		});
-		// Active payment extensions' cards read their gateway from these settings.
-		settingsLoader('payment-gateways')();
-	},
-	// The route's own Suspense boundary catches the screen's query before the layout's
-	// does, so the skeleton the layout lists for this page is shown from here.
-	pendingComponent: () => <CardGridSkeleton cards={4} />,
-	component: ExtensionsPage,
-});
-
 const logsRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: '/logs',
@@ -121,7 +102,6 @@ const routeTree = rootRoute.addChildren([
 	accessRoute,
 	sessionsRoute,
 	exportClosuresRoute,
-	extensionsRoute,
 	logsRoute,
 ]);
 

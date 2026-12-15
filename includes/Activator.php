@@ -326,11 +326,10 @@ class Activator {
 			'admin_init',
 			function () {
 				$message = \sprintf(
-					// translators: 1: Minimum PHP version, 2: Update URL.
-					__( '<strong>WCPOS</strong> requires PHP %1$s or higher. Read more information about <a href="%2$s">how you can update</a>', 'woocommerce-pos' ),
-					PHP_MIN_VERSION,
-					'http://www.wpupdatephp.com/update/'
-				) . ' &raquo;';
+					// translators: %s: Minimum PHP version.
+					__( '<strong>WCPOS</strong> requires PHP %s or higher. Ask your host to update PHP.', 'woocommerce-pos' ),
+					PHP_MIN_VERSION
+				);
 
 				Admin\Notices::add( $message );
 			}
@@ -350,9 +349,8 @@ class Activator {
 			'admin_init',
 			function () {
 				$message = \sprintf(
-					// translators: 1: WooCommerce URL, 2: Minimum WC version, 3: Plugins URL.
-					__( '<strong>WCPOS</strong> requires <a href="%1$s">WooCommerce %2$s or higher</a>. Please <a href="%3$s">install and activate WooCommerce</a>', 'woocommerce-pos' ),
-					'http://wordpress.org/plugins/woocommerce/',
+					// translators: 1: Minimum WC version, 2: Plugins URL.
+					__( '<strong>WCPOS</strong> requires WooCommerce %1$s or higher. Please <a href="%2$s">install and activate WooCommerce</a>', 'woocommerce-pos' ),
 					WC_MIN_VERSION,
 					admin_url( 'plugins.php' )
 				) . ' &raquo;';

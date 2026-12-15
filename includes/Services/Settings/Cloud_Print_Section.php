@@ -8,19 +8,16 @@
 namespace WCPOS\WooCommercePOS\Services\Settings;
 
 use WCPOS\WooCommercePOS\Services\Cloud_Print_Registry;
-use WCPOS\WooCommercePOS\Services\Cloud_Print_Relay_Service;
 use WCPOS\WooCommercePOS\Services\Cloud_Print_Trigger_Service;
 use WCPOS\WooCommercePOS\Services\Print_Job_Service;
 use WCPOS\WooCommercePOS\Services\Provider;
-use WCPOS\WooCommercePOS\Services\Star_Online_Client;
 use WP_Error;
 
 /**
  * The Cloud Print Settings Section: printer rows and store assignments.
  *
- * Owns the per-provider schema (PrintNode, Star CloudPRNT, Star Online),
- * sanitization, secret redaction (poll_token_hash / printnode_api_key /
- * star_api_key), preserve-on-omitted-key write semantics, and poll-token
+ * Owns the per-provider schema (Star CloudPRNT, Epson Server Direct Print),
+ * sanitization, secret redaction (poll_token_hash), preserve-on-omitted-key write semantics, and poll-token
  * generation. Write is a full replacement of printers+assignments, not a
  * PATCH; the persisted option shape is frozen (no date_modified_gmt stamp).
  *
@@ -38,7 +35,7 @@ class Cloud_Print_Section extends Abstract_Section {
 	 *
 	 * @var string[]
 	 */
-	const SECRET_FIELDS = array( 'poll_token_hash', 'printnode_api_key', 'star_api_key' );
+	const SECRET_FIELDS = array( 'poll_token_hash' );
 	/**
 	 * Section id. Option name: woocommerce_pos_settings_cloud_print.
 	 */
@@ -74,11 +71,7 @@ class Cloud_Print_Section extends Abstract_Section {
 				$printer              = $this->redact_printer( $printer );
 				$printer['status']    = $registry->status_for( $id );
 				$printer['last_seen'] = $seen > 0 ? $seen : null;
-				if ( 'blocked' === $printer['status'] ) {
-					$printer['status_detail'] = $registry->status_detail_for( $id );
-				} else {
-					unset( $printer['status_detail'] );
-				}
+				unset( $printer['status_detail'] );
 
 				return $printer;
 			},
@@ -101,7 +94,6 @@ class Cloud_Print_Section extends Abstract_Section {
 			},
 			$assignments
 		);
-		$settings['relay'] = Cloud_Print_Relay_Service::public_state();
 		// Read-only provider facts (currently: which template engines a
 		// provider can render). The admin app mirrors this in its own table;
 		// serving it makes the server the authority.
@@ -143,9 +135,7 @@ class Cloud_Print_Section extends Abstract_Section {
 
 		$existing        = $this->read_raw();
 		$existing_hashes = array();
-		$existing_keys      = array();
-		$existing_star_keys = array();
-		$existing_ids       = array();
+		$existing_ids    = array();
 		if ( isset( $existing['printers'] ) && \is_array( $existing['printers'] ) ) {
 			foreach ( $existing['printers'] as $printer ) {
 				if ( ! empty( $printer['id'] ) ) {
@@ -153,12 +143,6 @@ class Cloud_Print_Section extends Abstract_Section {
 				}
 				if ( ! empty( $printer['id'] ) && ! empty( $printer['poll_token_hash'] ) ) {
 					$existing_hashes[ $printer['id'] ] = $printer['poll_token_hash'];
-				}
-				if ( ! empty( $printer['id'] ) && ! empty( $printer['printnode_api_key'] ) ) {
-					$existing_keys[ $printer['id'] ] = $printer['printnode_api_key'];
-				}
-				if ( ! empty( $printer['id'] ) && ! empty( $printer['star_api_key'] ) ) {
-					$existing_star_keys[ $printer['id'] ] = $printer['star_api_key'];
 				}
 			}
 		}
@@ -173,30 +157,6 @@ class Cloud_Print_Section extends Abstract_Section {
 				$printer['id'] = Cloud_Print_Registry::derive_id( $printer['name'], array_merge( $existing_ids, array_keys( $seen_ids ) ) );
 			}
 			$id = $printer['id'];
-
-			// Preserve a previously stored PrintNode API key when the incoming
-			// payload omits it (GET strips the key, so the React app re-POSTs
-			// printers without it when toggling other fields). A non-empty
-			// incoming key still overwrites, letting users rotate it.
-			if ( 'printnode' === $printer['provider'] && '' === $printer['printnode_api_key'] && ! empty( $existing_keys[ $id ] ) ) {
-				$printer['printnode_api_key'] = $existing_keys[ $id ];
-			}
-
-			if ( 'star-online' === $printer['provider'] && '' === $printer['star_api_key'] && ! empty( $existing_star_keys[ $id ] ) ) {
-				$printer['star_api_key'] = $existing_star_keys[ $id ];
-			}
-
-			if ( 'star-online' === $printer['provider'] ) {
-				$api_base = Star_Online_Client::api_base_from_cloudprnt_url( (string) $printer['star_cloudprnt_url'] );
-				$group    = Star_Online_Client::group_from_cloudprnt_url( (string) $printer['star_cloudprnt_url'] );
-				if ( '' === $printer['star_api_key'] || null === $api_base || '' === $group || '' === $printer['star_device_id'] ) {
-					return new WP_Error(
-						'wcpos_cloud_print_star_online_invalid',
-						__( 'Star Online printers need an API key, a valid stario.online CloudPRNT URL, and a device.', 'woocommerce-pos' ),
-						array( 'status' => 400 )
-					);
-				}
-			}
 
 			if ( isset( $seen_ids[ $id ] ) ) {
 				return new WP_Error(
@@ -272,12 +232,6 @@ class Cloud_Print_Section extends Abstract_Section {
 			'store_id'         => isset( $printer['store_id'] ) ? (int) $printer['store_id'] : 0,
 			'regenerate_token' => ! empty( $printer['regenerate_token'] ),
 		);
-		if ( 'printnode' === $provider ) {
-			$clean['printnode_api_key']    = sanitize_text_field( $printer['printnode_api_key'] ?? '' );
-			$clean['printnode_printer_id'] = isset( $printer['printnode_printer_id'] ) ? (int) $printer['printnode_printer_id'] : 0;
-			$clean['printnode_format']     = \in_array( $printer['printnode_format'] ?? '', array( 'pdf', 'raw' ), true )
-				? $printer['printnode_format'] : 'pdf';
-		}
 		if ( 'star-cloudprnt' === $provider ) {
 			$encoding_fields = array_intersect_key(
 				$printer,
@@ -286,12 +240,6 @@ class Cloud_Print_Section extends Abstract_Section {
 			$clean           = $this->with_encoding_fields(
 				array_merge( $clean, $encoding_fields )
 			);
-		}
-		if ( 'star-online' === $provider ) {
-			$clean['star_api_key']       = sanitize_text_field( $printer['star_api_key'] ?? '' );
-			$clean['star_cloudprnt_url'] = esc_url_raw( $printer['star_cloudprnt_url'] ?? '' );
-			$clean['star_device_id']     = sanitize_text_field( $printer['star_device_id'] ?? '' );
-			$clean['star_client_type']   = sanitize_text_field( $printer['star_client_type'] ?? '' );
 		}
 
 		return $clean;

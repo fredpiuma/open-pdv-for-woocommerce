@@ -14,9 +14,7 @@ namespace WCPOS\WooCommercePOS\Services;
 use WCPOS\WooCommercePOS\Interfaces\Provider_Adapter_Interface;
 use WCPOS\WooCommercePOS\Interfaces\Poll_Provider_Adapter_Interface;
 use WCPOS\WooCommercePOS\Services\Providers\Epson_Sdp_Adapter;
-use WCPOS\WooCommercePOS\Services\Providers\Printnode_Adapter;
 use WCPOS\WooCommercePOS\Services\Providers\Star_Cloudprnt_Adapter;
-use WCPOS\WooCommercePOS\Services\Providers\Star_Online_Adapter;
 
 /**
  * Provider class.
@@ -46,7 +44,6 @@ class Provider {
 			'supports_server_diagnostic' => true,
 			'thermal_wire_format'        => 'starprnt',
 			'template_engines'           => 'thermal',
-			'stores_job_kind'            => false,
 			// The StarPRNT emitter emits a native drawer pulse (and inserts one
 			// before the trailing cut when a job asks for it), so drawer metadata
 			// has to survive to render time.
@@ -59,28 +56,7 @@ class Provider {
 			'supports_server_diagnostic' => true,
 			'thermal_wire_format'        => 'epos-xml',
 			'template_engines'           => 'thermal',
-			'stores_job_kind'            => false,
 			'supports_drawer'            => true,
-		),
-		'printnode'      => array(
-			'polling'                    => false,
-			'content_type'               => 'application/pdf',
-			'poll_endpoint'              => null,
-			'supports_server_diagnostic' => false,
-			'thermal_wire_format'        => null,
-			'template_engines'           => 'all',
-			'stores_job_kind'            => true,
-			'supports_drawer'            => true,
-		),
-		'star-online'    => array(
-			'polling'                    => false,
-			'content_type'               => 'text/vnd.star.markup',
-			'poll_endpoint'              => null,
-			'supports_server_diagnostic' => false,
-			'thermal_wire_format'        => 'star-markup',
-			'template_engines'           => 'thermal',
-			'stores_job_kind'            => false,
-			'supports_drawer'            => false,
 		),
 	);
 
@@ -127,10 +103,6 @@ class Provider {
 				return new Star_Cloudprnt_Adapter();
 			case 'epson-sdp':
 				return new Epson_Sdp_Adapter();
-			case 'printnode':
-				return new Printnode_Adapter();
-			case 'star-online':
-				return new Star_Online_Adapter();
 			default:
 				return null;
 		}
@@ -162,11 +134,9 @@ class Provider {
 	 * Resolve the HTTP content type for a printer when no template is in hand.
 	 *
 	 * The reprint path uses this only when the template cannot be rendered and
-	 * the job carries no `pn_kind`; otherwise it keeps the stored content type
+	 * the job has no stored kind; otherwise it keeps the stored content type
 	 * so the two halves cannot drift apart.
 	 *
-	 * PrintNode reports its PDF default even for a printer in raw mode. The
-	 * reprint path's `pn_kind` condition keeps raw jobs away from this answer.
 	 * Prefer format() when a template is in hand to resolve both halves together.
 	 *
 	 * @param array $printer Printer configuration.
@@ -200,18 +170,6 @@ class Provider {
 	 */
 	public static function is_polling( string $provider ): bool {
 		return (bool) ( self::CAPABILITIES[ $provider ]['polling'] ?? false );
-	}
-
-	/**
-	 * Whether the provider needs an out-of-band submit (we push jobs to it),
-	 * as opposed to a polling provider that fetches jobs itself.
-	 *
-	 * @param string $provider Provider key.
-	 *
-	 * @return bool
-	 */
-	public static function requires_submit( string $provider ): bool {
-		return \in_array( $provider, self::valid(), true ) && ! self::is_polling( $provider );
 	}
 
 	/**
@@ -282,17 +240,6 @@ class Provider {
 	}
 
 	/**
-	 * Whether jobs for the provider persist their resolved kind separately.
-	 *
-	 * @param string $provider Provider key.
-	 *
-	 * @return bool
-	 */
-	public static function stores_job_kind( string $provider ): bool {
-		return (bool) ( self::CAPABILITIES[ $provider ]['stores_job_kind'] ?? false );
-	}
-
-	/**
 	 * Whether the provider supports the generic drawer metadata contract.
 	 *
 	 * @param string $provider Provider key.
@@ -306,8 +253,7 @@ class Provider {
 	/**
 	 * Per-provider facts the settings screen cannot derive, keyed by provider.
 	 *
-	 * Projected onto the cloud-print settings response (cf.
-	 * Cloud_Print_Relay_Service::public_state()) so the admin app can read the
+	 * Projected onto the cloud-print settings response so the admin app can read the
 	 * provider table from the server instead of re-declaring it. Deliberately
 	 * narrow: presentation (labels, badges) stays in the client, and facts the
 	 * client already renders from its own table are not duplicated here until

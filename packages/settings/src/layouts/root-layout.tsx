@@ -19,7 +19,6 @@ const pageTitles: Record<string, string> = {
 	'/cloud-print': 'common.cloud_print',
 	'/access': 'common.access',
 	'/sessions': 'sessions.sessions',
-	'/extensions': 'common.extensions',
 	'/export-closures': 'export_closures.title',
 	'/logs': 'common.logs',
 };

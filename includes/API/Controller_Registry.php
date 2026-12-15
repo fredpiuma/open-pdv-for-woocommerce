@@ -111,7 +111,6 @@ final class Controller_Registry {
 
 			// TODO: remove this?
 			'stores'                => V1\Stores::class,
-			'extensions'            => V1\Extensions::class,
 			'logs'                  => V1\Logs::class,
 			'payment_gateways'      => V1\Payment_Gateways::class,
 			'gateway_bootstrap'     => V1\Gateway_Bootstrap_Controller::class,

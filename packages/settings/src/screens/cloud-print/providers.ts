@@ -20,10 +20,10 @@ export interface ProviderMeta {
 	/** Brand/product name (a proper noun, intentionally not translated). */
 	label: string;
 	badge: ProviderBadge;
-	/** Polling printers fetch jobs from this site; push providers are submitted to. */
+	/** Polling printers fetch jobs from this site. */
 	isPolling: boolean;
-	/** REST poll endpoint slug, or `null` for push providers. */
-	pollEndpoint: 'cloudprnt' | 'epson-sdp' | null;
+	/** REST poll endpoint slug. */
+	pollEndpoint: 'cloudprnt' | 'epson-sdp';
 	/**
 	 * Receipt-template engines this provider can render for automatic jobs.
 	 *
@@ -35,20 +35,6 @@ export interface ProviderMeta {
 }
 
 export const PROVIDERS: Record<CloudProvider, ProviderMeta> = {
-	printnode: {
-		label: 'PrintNode',
-		badge: { mark: 'PN', className: 'wcpos:bg-teal-600 wcpos:text-white' },
-		isPolling: false,
-		pollEndpoint: null,
-		templateEngines: 'all',
-	},
-	'star-online': {
-		label: 'Star Online',
-		badge: { mark: '☆', className: 'wcpos:bg-indigo-600 wcpos:text-white' },
-		isPolling: false,
-		pollEndpoint: null,
-		templateEngines: 'thermal',
-	},
 	'star-cloudprnt': {
 		label: 'Star CloudPRNT',
 		badge: { mark: '★', className: 'wcpos:bg-blue-500 wcpos:text-white' },
@@ -75,9 +61,7 @@ export function getProvider(id: CloudProvider): ProviderMeta {
 /**
  * Filter receipt-template options to those a given provider can render.
  *
- * Providers declare their renderable template engines independently from
- * polling/push delivery. PrintNode accepts every active template; Star Online,
- * Star CloudPRNT, and Epson SDP accept only thermal templates. The input objects
+ * Both providers (Star CloudPRNT and Epson SDP) accept only thermal templates. The input objects
  * are returned untouched, so any extra fields are preserved.
  */
 export function templateOptionsForProvider<T extends { engine: TemplateEngine }>(

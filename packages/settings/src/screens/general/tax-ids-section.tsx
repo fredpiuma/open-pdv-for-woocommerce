@@ -63,8 +63,6 @@ interface TaxIdsDetection {
 	types: string[];
 }
 
-const DOCS_URL = 'https://docs.wcpos.com/settings/wp-admin/customer-tax-ids';
-
 type Source = 'plugin' | 'default' | 'override';
 
 /**
@@ -110,19 +108,6 @@ function SourceBadge({ source }: { source: Source }) {
 		>
 			{labels[source]}
 		</span>
-	);
-}
-
-function DocsLink() {
-	return (
-		<a
-			href={DOCS_URL}
-			target="_blank"
-			rel="noreferrer noopener"
-			className="wcpos:text-wp-admin-theme-color wcpos:underline"
-		>
-			{t('tax_ids.learn_more')}
-		</a>
 	);
 }
 
@@ -283,7 +268,7 @@ export function TaxIdsSection() {
 				{t('tax_ids.section_title')}
 			</h4>
 			<p className="wcpos:text-sm wcpos:text-gray-500 wcpos:mb-3">
-				{t('tax_ids.section_intro')} <DocsLink />
+				{t('tax_ids.section_intro')}
 			</p>
 
 			<DetectionBanner plugins={detection.plugins} overrideCount={overrideCount} />

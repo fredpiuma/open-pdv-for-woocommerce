@@ -26,17 +26,14 @@ describe('CloudflareCallout', () => {
 		expect(container).toBeEmptyDOMElement();
 	});
 
-	it('shows the title and docs link when proxied, without an inactive plugin note', () => {
+	it('shows the title when proxied, without an inactive plugin note', () => {
 		window.wcpos = {
 			settings: { environment: { cloudflare: { proxied: true, plugin_active: false } } },
 		};
 		render(<CloudflareCallout />);
 		expect(screen.getByTestId('cloudflare-callout')).toBeInTheDocument();
 		expect(screen.getByText('Your store is behind Cloudflare')).toBeInTheDocument();
-		expect(screen.getByRole('link', { name: 'How to add the rule' })).toHaveAttribute(
-			'href',
-			'https://docs.wcpos.com/support/troubleshooting/cloudflare'
-		);
+		expect(screen.queryByRole('link')).not.toBeInTheDocument();
 		expect(screen.queryByText(/The Cloudflare WordPress plugin/)).not.toBeInTheDocument();
 	});
 

@@ -22,9 +22,7 @@ use WP_REST_Server;
  * The same set used to be published by two hand-maintained writers — Init's
  * preflight handler and API's `rest_allowed_cors_headers` callback — and they
  * drifted apart twice in one week (`23bcdb47`, `118a091f`), each time taking
- * every cross-origin till down. `6b10fdcd` then moved the cache contract to
- * Init because the relay's consent route is served WITHOUT constructing API.
- * All of that lives here now, in one class, published by one handler.
+ * every cross-origin till down. * All of that lives here now, in one class, published by one handler.
  *
  * ## Why priority 20
  *
@@ -43,12 +41,8 @@ use WP_REST_Server;
  *
  * ## Why registered unconditionally
  *
- * The Cloud Print relay proves site consent by fetching the verification
- * route WITHOUT the `X-WCPOS` marker, and it is served without constructing
- * API ({@see Init::register_public_relay_routes()}), so a hook registered
- * behind the marker gate would miss it — a shared cache could then replay a
- * single-use verification token as stale proof. CORS preflights carry no
- * request headers at all (Fetch spec), so they cannot be gated either.
+ * CORS preflights carry no request headers at all (Fetch spec), so they
+ * cannot be gated behind the marker.
  * Registration is unconditional; {@see self::owns_request()} decides per
  * request what is published.
  */
@@ -308,8 +302,7 @@ final class Rest_Cors {
 	/**
 	 * Whether this request is destined for WCPOS.
 	 *
-	 * Ours is: a WCPOS-namespace route (marked or not — the relay consent
-	 * route is deliberately unmarked), a marked request whatever the route
+	 * Ours is: a WCPOS-namespace route (marked or not), a marked request whatever the route
 	 * (the POS reads `wc/v3` collections too), or a preflight that ANNOUNCES
 	 * one of our headers.
 	 *

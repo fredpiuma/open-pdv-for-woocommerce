@@ -8,31 +8,6 @@
  */
 import i18n from 'i18next';
 
-// Mock backends so no real network requests are made.
-// ChainedBackend always reports "not found", simulating CDN unavailable.
-jest.mock('i18next-chained-backend', () => ({
-	__esModule: true,
-	default: {
-		type: 'backend',
-		init: jest.fn(),
-		read: jest.fn(
-			(_lang: string, _ns: string, callback: (err: Error | null, data: boolean) => void) => {
-				callback(new Error('mocked: CDN unavailable'), false);
-			}
-		),
-	},
-}));
-
-jest.mock('i18next-http-backend', () => ({
-	__esModule: true,
-	default: { type: 'backend', init: jest.fn(), read: jest.fn() },
-}));
-
-jest.mock('i18next-localstorage-backend', () => ({
-	__esModule: true,
-	default: { type: 'backend', init: jest.fn(), read: jest.fn() },
-}));
-
 jest.mock('react-i18next', () => ({
 	initReactI18next: { type: '3rdParty', init: jest.fn() },
 	Trans: jest.fn(),
@@ -221,7 +196,7 @@ describe('createI18nInstance fallback to bundled English', () => {
 		expect(element.props.ns).toBe(NS);
 	});
 
-	it('returns bundled English when CDN is unavailable', async () => {
+	it('returns bundled English when no other language is bundled', async () => {
 		const { i18nPromise, t } = createI18nInstance({
 			namespace: NS,
 			project: 'woocommerce-pos',
@@ -233,81 +208,5 @@ describe('createI18nInstance fallback to bundled English', () => {
 		await i18nPromise;
 		expect(t('common.hello')).toBe('Hello');
 		expect(t('common.settings')).toBe('Settings');
-	});
-});
-
-describe('createI18nInstance localStorage cache lifetime', () => {
-	const originalWcpos = (window as any).wcpos;
-
-	afterEach(() => {
-		(window as any).wcpos = originalWcpos;
-	});
-
-	function cacheExpirationFor(translationVersion: string): number {
-		(window as any).wcpos = { translationVersion };
-		const { i18n } = createI18nInstance({
-			namespace: NS,
-			project: 'woocommerce-pos',
-			resources: { en: { [NS]: enTranslations } },
-		});
-		return (i18n.options.backend as any).backendOptions[0].expirationTime;
-	}
-
-	it('keeps a pinned CalVer version for 7 days', () => {
-		expect(cacheExpirationFor('2026.9.12')).toBe(7 * 24 * 60 * 60 * 1000);
-	});
-
-	it('expires the rolling next ref after 12 hours', () => {
-		expect(cacheExpirationFor('next')).toBe(12 * 60 * 60 * 1000);
-	});
-});
-
-// ---------------------------------------------------------------------------
-// Source locale – en_US is served from the bundled strings, never the CDN export
-// ---------------------------------------------------------------------------
-describe('createI18nInstance source locale', () => {
-	// ChainedBackend fronts the localStorage and HTTP backends, so every language
-	// the HTTP loadPath could be asked for passes through its read() first.
-	const ChainedBackend = jest.requireMock('i18next-chained-backend').default;
-
-	function requestedLanguages(): string[] {
-		return ChainedBackend.read.mock.calls.map((call: unknown[]) => call[0] as string);
-	}
-
-	beforeEach(() => {
-		ChainedBackend.read.mockClear();
-	});
-
-	afterEach(() => {
-		document.documentElement.removeAttribute('lang');
-	});
-
-	it('serves en-US from the bundled source strings without asking the backend for en_US', async () => {
-		document.documentElement.setAttribute('lang', 'en-US');
-		const { i18n, i18nPromise, t } = createI18nInstance({
-			namespace: NS,
-			project: 'woocommerce-pos',
-			resources: { en: { [NS]: enTranslations } },
-		});
-
-		await i18nPromise;
-
-		expect(i18n.language).toBe('en');
-		expect(requestedLanguages()).not.toContain('en_US');
-		expect(t('common.hello')).toBe('Hello');
-	});
-
-	it('still asks the backend for en_GB, which can carry real localisation', async () => {
-		document.documentElement.setAttribute('lang', 'en-GB');
-		const { i18n, i18nPromise } = createI18nInstance({
-			namespace: NS,
-			project: 'woocommerce-pos',
-			resources: { en: { [NS]: enTranslations } },
-		});
-
-		await i18nPromise;
-
-		expect(i18n.language).toBe('en_GB');
-		expect(requestedLanguages()).toContain('en_GB');
 	});
 });

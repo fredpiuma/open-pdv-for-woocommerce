@@ -53,7 +53,6 @@ describe('settings screens while their data loads', () => {
 		['/cloud-print', <FormSkeleton rows={4} />],
 		['/access', <AccessSkeleton />],
 		['/logs', <ListSkeleton rows={8} />],
-		['/extensions', <CardGridSkeleton cards={4} />],
 	])('%s shows its loading skeleton', async (path, skeleton) => {
 		const expected = markupOf(skeleton);
 

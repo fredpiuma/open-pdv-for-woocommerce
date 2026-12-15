@@ -59,20 +59,6 @@ class Auth {
 	private const ALLOWED_SCHEMES = array( 'wcpos', 'wcpos-dev', 'wcpos-adhoc', 'https', 'http' );
 
 	/**
-	 * Web origins that may receive a login redirect besides the site's own.
-	 *
-	 * `https://wcpos.expo.app` is the hosted production client (monorepo
-	 * `.github/workflows/deploy.yml`, job "Deploy production"). Preview
-	 * deployments live on variable `wcpos--<id>.expo.app` hosts and are NOT
-	 * listed: any Expo account can register an `expo.app` subdomain, so a
-	 * wildcard would reopen the hole. A test store allows its preview origins
-	 * through `wcpos_auth_redirect_origin_allowed`.
-	 *
-	 * @var array
-	 */
-	private const ALLOWED_WEB_ORIGINS = array( 'https://wcpos.expo.app' );
-
-	/**
 	 * The redirect URI.
 	 *
 	 * @var string
@@ -274,15 +260,10 @@ class Auth {
 			}
 		}
 
-		if ( in_array( $origin, self::ALLOWED_WEB_ORIGINS, true ) ) {
-			$allowed = true;
-		}
-
 		/*
 		 * Allow a login redirect to a web origin the plugin does not know.
 		 *
-		 * Runs after the built-in checks (the site's own origin, the hosted
-		 * client, loopback hosts). Return true only for an origin you operate:
+		 * Runs after the built-in checks (the site's own origin, loopback hosts). Return true only for an origin you operate:
 		 * whoever receives the redirect receives the cashier's tokens.
 		 *
 		 * @param bool   $allowed Whether the origin passed the built-in checks.

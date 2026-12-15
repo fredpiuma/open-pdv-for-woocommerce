@@ -2,7 +2,6 @@ import { NavGroup, NavSidebar } from '@wcpos/ui';
 
 import { RouteNavItem } from './nav-item';
 import PosIcon from '../../assets/wcpos-icon.svg';
-import { useUpdateExtensionsCount } from '../screens/extensions/use-update-extensions-count';
 import { useUnreadLogCounts } from '../screens/logs/use-unread-log-counts';
 import { useRegisteredPages } from '../store/use-registry';
 import { t } from '../translations';
@@ -15,7 +14,6 @@ interface SettingsNavSidebarProps {
 export function SettingsNavSidebar({ isOpen, onNavItemClick }: SettingsNavSidebarProps) {
 	const toolsPages = useRegisteredPages('tools');
 	const accountPages = useRegisteredPages('account');
-	const updateExtensionsCount = useUpdateExtensionsCount();
 	const unreadLogCounts = useUnreadLogCounts();
 
 	return (
@@ -40,12 +38,6 @@ export function SettingsNavSidebar({ isOpen, onNavItemClick }: SettingsNavSideba
 				/>
 				<RouteNavItem to="/access" label={t('common.access')} onClick={onNavItemClick} />
 				<RouteNavItem to="/sessions" label={t('sessions.sessions')} onClick={onNavItemClick} />
-				<RouteNavItem
-					to="/extensions"
-					label={t('common.extensions', 'Extensions')}
-					badge={updateExtensionsCount ?? undefined}
-					onClick={onNavItemClick}
-				/>
 			</NavGroup>
 
 			<NavGroup heading={t('common.tools', 'Tools')}>

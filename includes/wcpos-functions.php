@@ -477,44 +477,6 @@ if ( ! \function_exists( 'wcpos_trim_html_string' ) ) {
 }
 
 /*
- * Get documentation URL.
- *
- * @param string $page Documentation page.
- * @return string Documentation URL.
- */
-if ( ! \function_exists( 'wcpos_doc_url' ) ) {
-	/**
-	 * Get documentation URL.
-	 *
-	 * @param string $page Documentation page.
-	 *
-	 * @return string Documentation URL.
-	 */
-	function wcpos_doc_url( $page ): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
-		return 'http://docs.wcpos.com/v/' . VERSION . '/en/' . $page;
-	}
-}
-
-/*
- * Get FAQ URL.
- *
- * @param string $page FAQ page.
- * @return string FAQ URL.
- */
-if ( ! \function_exists( 'wcpos_faq_url' ) ) {
-	/**
-	 * Get FAQ URL.
-	 *
-	 * @param string $page FAQ page.
-	 *
-	 * @return string FAQ URL.
-	 */
-	function wcpos_faq_url( $page ): string { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- uses wcpos_ prefix.
-		return 'http://faq.wcpos.com/v/' . VERSION . '/en/' . $page;
-	}
-}
-
-/*
  * Helper function to check whether an order is a POS order.
  *
  * @param \WC_Abstract_Order|int $order Order object or ID.

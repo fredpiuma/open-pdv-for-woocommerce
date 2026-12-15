@@ -119,51 +119,13 @@ class Frontend {
 	}
 
 	/**
-	 * Resolve the explicit web-bundle override, or null when unset.
-	 */
-	public static function explicit_web_bundle_ref(): ?string {
-		$explicit_bundle_ref = null;
-		$env_bundle_ref      = getenv( 'WCPOS_WEB_BUNDLE_REF' );
-		if ( \defined( 'WCPOS_WEB_BUNDLE_REF' ) && WCPOS_WEB_BUNDLE_REF ) {
-			$explicit_bundle_ref = WCPOS_WEB_BUNDLE_REF;
-		} elseif ( ! empty( $_ENV['WCPOS_WEB_BUNDLE_REF'] ) ) {
-			$explicit_bundle_ref = sanitize_text_field( wp_unslash( $_ENV['WCPOS_WEB_BUNDLE_REF'] ) );
-		} elseif ( false !== $env_bundle_ref && '' !== $env_bundle_ref ) {
-			$explicit_bundle_ref = sanitize_text_field( wp_unslash( $env_bundle_ref ) );
-		} elseif ( ! empty( $_SERVER['WCPOS_WEB_BUNDLE_REF'] ) ) {
-			$explicit_bundle_ref = sanitize_text_field( wp_unslash( $_SERVER['WCPOS_WEB_BUNDLE_REF'] ) );
-		}
-		return $explicit_bundle_ref;
-	}
-
-	/**
-	 * CDN lane shared by plugin assets and font packs.
-	 *
-	 * A released version resolves to the lane's `@<major.minor>` jsDelivr range.
-	 * A prerelease (`2.0.0-beta.2`) pins its own tag instead: jsDelivr's semver
-	 * range excludes prerelease tags, so `@2.0` is a 404 until `2.0.0` is cut.
-	 *
-	 * @param string|null $version Plugin version; defaults to the running VERSION.
-	 */
-	public static function cdn_ref( ?string $version = null ): string {
-		if ( 'next' === self::explicit_web_bundle_ref() ) {
-			return 'next';
-		}
-		$version = $version ?? VERSION;
-		if ( Web_Bundle_Loader_Config::is_prerelease( $version ) ) {
-			return $version;
-		}
-		return implode( '.', \array_slice( explode( '.', $version ), 0, 2 ) );
-	}
-
-	/**
 	 * Whether the site runs the POS in development mode (local bundles and assets).
 	 */
 	public static function is_development_mode(): bool {
 		/**
 		 * Filters whether the POS is in development mode.
 		 *
-		 * When true, loads the web bundle from localhost instead of CDN.
+		 * When true, development tooling may relax caching.
 		 * Useful for local development of the web application.
 		 *
 		 * @since 1.8.0
@@ -185,104 +147,38 @@ class Frontend {
 	 * Output the footer scripts.
 	 */
 	public function footer(): void {
-		$development = self::is_development_mode();
-
-		$user                 = wp_get_current_user();
-
-		$explicit_bundle_ref = self::explicit_web_bundle_ref();
-
-		// Default to the plugin's own major.minor so the stable lane tracks the
-		// version automatically: a 1.9.x plugin loads `@1.9`, a 1.10.x plugin loads
-		// `@1.10`, etc. — no edit needed as versions roll.
-
-		/*
-		 * One jsDelivr ref per lane, named after the lane (owner ruling, 2026-09-04):
-		 *   released lane → `@<major.minor>` (this default; the tag is cut at release)
-		 *   next lane     → `@next` — the `next` BRANCH of wcpos/web-bundle IS the dev
-		 *                   lane's tag. There is no versioned/prerelease tag for `next`.
-		 *                   dev-next sets WCPOS_WEB_BUNDLE_REF=next to load it.
-		 */
-		// When `next` becomes `main`, the released ref simply becomes the new
-		// major.minor (e.g. `@1.11`) via this default. Unlike cdn_ref(), a
-		// prerelease plugin stays on the range: wcpos/web-bundle cuts its own
-		// released tags (2.0.x), so `@2.0` resolves there while
-		// `web-bundle@2.0.0-beta.2` does not exist.
-		$default_bundle_ref = implode( '.', \array_slice( explode( '.', VERSION ), 0, 2 ) );
+		$user = wp_get_current_user();
 
 		/**
-		 * The web-bundle ref served from jsDelivr (or a full base URL).
+		 * Base URL of the bundled POS web app (the folder holding its `metadata.json`).
 		 *
-		 * Override via the WCPOS_WEB_BUNDLE_REF constant / env var or this filter to
-		 * point a site at another lane for testing the in-development build locally
-		 * or on staging: the `next` lane's ref is the branch `next`
-		 * (https://cdn.jsdelivr.net/gh/wcpos/web-bundle@next); a tag, a commit, or a
-		 * full base URL (anything containing `://`, e.g. a local dev server or an EAS
-		 * preview) also work.
+		 * The app ships inside the plugin; nothing is loaded from a remote host.
+		 * Only a site that builds the app itself should change this.
 		 *
-		 * @hook wcpos_web_bundle_ref
+		 * @hook wcpos_web_app_base_url
 		 */
-		$bundle_ref = apply_filters( 'wcpos_web_bundle_ref', $explicit_bundle_ref ?? $default_bundle_ref );
-		$bundle_ref = (string) apply_filters_deprecated( 'woocommerce_pos_web_bundle_ref', array( $bundle_ref ), '2.0.0', 'wcpos_web_bundle_ref' );
-		$bundle_ref = trim( $bundle_ref );
-		if ( '' === $bundle_ref ) {
-			$bundle_ref = $default_bundle_ref;
-		}
-		$bundle_overridden = $bundle_ref !== $default_bundle_ref;
+		$app_base_url = (string) apply_filters( 'wcpos_web_app_base_url', untrailingslashit( PLUGIN_URL . 'assets/app' ) );
+		$app_base_url = rtrim( $app_base_url, '/' );
 
-		// No trailing slash: Metro's runtime concatenates `cdnBaseUrl` with leading-slash paths
-		// (`/_expo/...`, `/assets/...`); a trailing slash here would produce `//`, which jsDelivr
-		// 301-redirects with a year-long cache, breaking lazy chunk loads in the browser.
-		if ( false !== strpos( (string) $bundle_ref, '://' ) ) {
-			// Full base URL (local dev server, EAS preview, etc.).
-			$cdn_base_url = rtrim( $bundle_ref, '/' );
-		} elseif ( $development && ! $bundle_overridden ) {
-			// Development default: the local web build server.
-			$cdn_base_url = 'http://localhost:4567/build';
-		} else {
-			// jsDelivr web-bundle lane (e.g. `1.9`, `1.10`, `next`, a tag or commit).
-			$cdn_base_url = 'https://cdn.jsdelivr.net/gh/wcpos/web-bundle@' . rawurlencode( $bundle_ref ) . '/build';
-		}
-		$wcpos_base_path      = rtrim( wp_parse_url( wcpos_url(), PHP_URL_PATH ), '/' );
-		$stores               = array_map(
+		$wcpos_base_path = rtrim( wp_parse_url( wcpos_url(), PHP_URL_PATH ), '/' );
+		$stores          = array_map(
 			function ( $store ) {
 				return $store->get_data();
 			},
 			wcpos_get_stores()
 		);
 
-		$site_uuid        = wcpos_get_site_uuid();
-		$opfs_worker_hash = hash_file( 'sha256', PLUGIN_PATH . 'assets/js/sqlite.worker.js' );
-		$worker_version   = false === $opfs_worker_hash ? null : Web_Bundle_Loader_Config::worker_rxdb_version( PLUGIN_PATH . 'assets/js/sqlite.worker.js', $opfs_worker_hash );
-		$sqlite_wasm_hash = hash_file( 'sha256', PLUGIN_PATH . 'assets/js/sqlite3.wasm' );
-		// Hash the concatenated worker and WASM SHA-256 digests so either asset busts
-		// the manifest and worker caches together (wcpos/monorepo#2242).
-		$opfs_worker_hash = false === $opfs_worker_hash || false === $sqlite_wasm_hash
-			? VERSION
-			: hash( 'sha256', $opfs_worker_hash . $sqlite_wasm_hash );
+		$site_uuid = wcpos_get_site_uuid();
 
 		// Pos_Uuid is the sole authority for `_woocommerce_pos_uuid`: the value here
 		// must match what /cashier and /customers serve, or the client forks identities.
 		$user_uuid = Pos_Uuid::ensure_user_uuid( $user );
 
-		$pro_version  = \defined( '\WCPOS\WooCommercePOSPro\VERSION' ) ? (string) \constant( '\WCPOS\WooCommercePOSPro\VERSION' ) : null;
-		$manifest_url = Web_Bundle_Loader_Config::uses_manifest( $bundle_ref, $development, $bundle_overridden )
-			? Web_Bundle_Loader_Config::manifest_url( $bundle_ref, VERSION, $pro_version, $worker_version, null !== $pro_version || Web_Bundle_Loader_Config::is_prerelease( VERSION ) ? $site_uuid : null )
-			: null;
+		$app_version = file_exists( PLUGIN_PATH . 'assets/app/metadata.json' ) ? (string) filemtime( PLUGIN_PATH . 'assets/app/metadata.json' ) : VERSION;
 
 		$vars = array(
-			'loader'         => array(
-				'manifest_url'      => $manifest_url,
-				'fallback_manifest' => $cdn_base_url . '/metadata.json?v=' . $opfs_worker_hash,
-				'fallback_base'     => $cdn_base_url,
-				'timeout_ms'        => Web_Bundle_Loader_Config::MANIFEST_TIMEOUT_MS,
-				'lane'              => 'next' === $bundle_ref ? 'next' : ( preg_match( '/^[0-9]+\.[0-9]+$/', $bundle_ref ) ? $bundle_ref : null ),
-				'worker_version'    => $worker_version,
-				'plugin_version'    => VERSION,
-				'pro_version'       => $pro_version,
-				'signing_keys'      => Web_Bundle_Loader_Config::SIGNING_PUBLIC_KEYS_JWK,
-			),
 			'version'        => VERSION,
-			'manifest'       => $cdn_base_url . '/metadata.json?v=' . $opfs_worker_hash,
+			'manifest'       => $app_base_url . '/metadata.json?v=' . $app_version,
 			'homepage'       => wcpos_url(),
 			'logout_url'     => $this->pos_logout_url(),
 			'site'           => array(
@@ -322,23 +218,17 @@ class Frontend {
 		$vars = apply_filters( 'wcpos_inline_vars', $vars );
 		$vars = apply_filters_deprecated( 'woocommerce_pos_inline_vars', array( $vars ), '2.0.0', 'wcpos_inline_vars' );
 		$initial_props = wp_json_encode( $vars );
-		$cdn_base_url  = wp_json_encode( $cdn_base_url );
+		$cdn_base_url  = wp_json_encode( $app_base_url );
 
 		/**
 		 * Add path to worker scripts.
 		 */
 		$idb_worker  = PLUGIN_URL . 'assets/js/indexeddb.worker.js';
-		$opfs_worker = add_query_arg(
-			'ver',
-			$opfs_worker_hash,
-			PLUGIN_URL . 'assets/js/sqlite.worker.js'
-		);
 
 		// Frontend globals and initialProps.
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Inline JavaScript for POS frontend
 		echo "<script>
     var idbWorker = '{$idb_worker}';
-    var opfsWorker = '{$opfs_worker}';
     var initialProps = {$initial_props};
     var cdnBaseUrl = {$cdn_base_url};
 	var baseUrl = '{$wcpos_base_path}';

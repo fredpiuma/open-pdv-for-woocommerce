@@ -59,19 +59,7 @@ export function GalleryLayout() {
 								: type === 'display'
 									? 'layout.display_description'
 									: 'layout.description'
-					)}{' '}
-					<a
-						href={
-							type === 'display'
-								? 'https://docs.wcpos.com/getting-started/free-vs-pro#customer-display'
-								: 'https://docs.wcpos.com/receipts'
-						}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="wcpos:text-wp-admin-theme-color wcpos:hover:underline"
-					>
-						{t('layout.learn_more')}
-					</a>
+					)}
 				</p>
 			</div>
 

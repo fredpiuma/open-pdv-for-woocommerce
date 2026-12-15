@@ -206,7 +206,7 @@ class Print_Job_Service {
 	 * Record a successful external (push-provider) submission against a job.
 	 *
 	 * @param int    $id       Job ID.
-	 * @param string $provider Provider key (e.g. 'printnode', 'star-online').
+	 * @param string $provider Provider key (e.g. 'star-cloudprnt', 'epson-sdp').
 	 * @param string $job_id   External job id (opaque string).
 	 * @param string $state    Submission state (e.g. 'submitted').
 	 */
@@ -308,7 +308,7 @@ class Print_Job_Service {
 					);
 				} catch ( \Throwable $e ) {
 					\WCPOS\WooCommercePOS\Logger::log(
-						sprintf( 'Cloud print: PrintNode PDF render failed for job %d: %s', (int) $job['id'], $e->getMessage() )
+						sprintf( 'Cloud print: PDF render failed for job %d: %s', (int) $job['id'], $e->getMessage() )
 					);
 
 					return self::nothing_to_print();
@@ -327,7 +327,7 @@ class Print_Job_Service {
 					);
 				} catch ( \Throwable $e ) {
 					\WCPOS\WooCommercePOS\Logger::log(
-						sprintf( 'Cloud print: PrintNode ESC/POS render failed for job %d: %s', (int) $job['id'], $e->getMessage() )
+						sprintf( 'Cloud print: ESC/POS render failed for job %d: %s', (int) $job['id'], $e->getMessage() )
 					);
 
 					return self::nothing_to_print();

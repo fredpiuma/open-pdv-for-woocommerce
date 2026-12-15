@@ -8,15 +8,11 @@
 namespace WCPOS\WooCommercePOS\API\V1;
 
 use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Interfaces\Push_Provider_Adapter_Interface;
 use WCPOS\WooCommercePOS\Services\Print_Job_Lifecycle;
-use WCPOS\WooCommercePOS\Services\Cloud_Print_Relay_Service;
 use WCPOS\WooCommercePOS\Services\Cloud_Print_Registry;
 use WCPOS\WooCommercePOS\Services\Cloud_Print_Trigger_Service;
-use WCPOS\WooCommercePOS\Services\PrintNode_Client;
 use WCPOS\WooCommercePOS\Services\Print_Job_Service;
 use WCPOS\WooCommercePOS\Services\Provider;
-use WCPOS\WooCommercePOS\Services\Star_Online_Client;
 use WP_Error;
 use WP_REST_Controller;
 use WP_REST_Request;
@@ -72,21 +68,14 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 	 */
 	public function wcpos_route_classifications(): array {
 		return array(
-			'public'          => array(
-				"/{$this->namespace}/{$this->rest_base}/relay-verification",
-			),
 			'printer_token'   => array(
 				"/{$this->namespace}/{$this->rest_base}/cloudprnt",
 				"/{$this->namespace}/{$this->rest_base}/epson-sdp",
 			),
-			// The wp-admin settings screen drives the queue, reprint, test print,
-			// relay registration and the PrintNode / Star lookups with cookie auth
-			// and no client protocol claim; unchanged at the 2.0.0 boundary. The
-			// two discovery routes sit at the namespace root, outside the prefix.
+			// The wp-admin settings screen drives the queue, reprint, test print
+			// with cookie auth and no client protocol claim.
 			'protocol_exempt' => array(
 				"/{$this->namespace}/{$this->rest_base}",
-				"/{$this->namespace}/printnode/printers",
-				"/{$this->namespace}/star-online/devices",
 			),
 		);
 	}
@@ -189,26 +178,6 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 
 		register_rest_route(
 			$this->namespace,
-			'/' . $this->rest_base . '/relay-verification',
-			array(
-				'methods'             => WP_REST_Server::READABLE,
-				'callback'            => array( $this, 'relay_verification' ),
-				'permission_callback' => '__return_true',
-			)
-		);
-
-		register_rest_route(
-			$this->namespace,
-			'/' . $this->rest_base . '/relay/register',
-			array(
-				'methods'             => WP_REST_Server::CREATABLE,
-				'callback'            => array( $this, 'relay_register' ),
-				'permission_callback' => array( $this, 'relay_manage_permissions_check' ),
-			)
-		);
-
-		register_rest_route(
-			$this->namespace,
 			'/' . $this->rest_base . '/cloudprnt',
 			array(
 				array(
@@ -258,153 +227,6 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 			)
 		);
 
-		register_rest_route(
-			$this->namespace,
-			'/printnode/printers',
-			array(
-				array(
-					'methods'             => WP_REST_Server::CREATABLE,
-					'callback'            => array( $this, 'printnode_printers' ),
-					'permission_callback' => array( $this, 'manage_permissions_check' ),
-				),
-			)
-		);
-
-		register_rest_route(
-			$this->namespace,
-			'/star-online/devices',
-			array(
-				array(
-					'methods'             => WP_REST_Server::CREATABLE,
-					'callback'            => array( $this, 'star_online_devices' ),
-					'permission_callback' => array( $this, 'manage_permissions_check' ),
-				),
-			)
-		);
-	}
-
-	/**
-	 * Proxy the PrintNode account's printer list for the add-printer wizard.
-	 *
-	 * The API key is supplied in the POST body (never the URL/query, so it does
-	 * not leak through logs or history) and is used only for this request; it is
-	 * never returned. Only id/name/state are surfaced to the client.
-	 *
-	 * @param WP_REST_Request $request Request.
-	 *
-	 * @return \WP_REST_Response|WP_Error
-	 */
-	public function printnode_printers( $request ) {
-		// The API key is a secret: read it from the request body only, never the
-		// query string, so it can't leak through server logs or browser history.
-		// get_param() merges query + body, so it is deliberately avoided here.
-		$query = $request->get_query_params();
-		if ( isset( $query['api_key'] ) ) {
-			return new WP_Error(
-				'wcpos_printnode_api_key_in_query',
-				__( 'The PrintNode API key must be sent in the request body, not the query string.', 'woocommerce-pos' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		// JSON bodies land in the JSON param set, form-encoded bodies in POST;
-		// read both (cast handles the null-on-absent case) and never the query set.
-		$json    = (array) $request->get_json_params();
-		$body    = (array) $request->get_body_params();
-		$api_key = (string) ( $json['api_key'] ?? $body['api_key'] ?? '' );
-		if ( '' === $api_key ) {
-			return new WP_Error(
-				'wcpos_printnode_missing_api_key',
-				__( 'A PrintNode API key is required.', 'woocommerce-pos' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		$result = ( new PrintNode_Client( $api_key ) )->printers();
-		if ( is_wp_error( $result ) ) {
-			// A rejected key is a client input error (the value just typed into
-			// the wizard) → 400 so the UI can prompt for a correct key. Any other
-			// PrintNode failure is an upstream/transport error → 502 (matching
-			// test_print_printnode()).
-			$status = 'wcpos_printnode_unauthorized' === $result->get_error_code() ? 400 : 502;
-
-			return new WP_Error(
-				'wcpos_printnode_printers_failed',
-				$result->get_error_message(),
-				array( 'status' => $status )
-			);
-		}
-
-		$printers = array();
-		foreach ( (array) $result as $printer ) {
-			if ( ! is_array( $printer ) || ! isset( $printer['id'] ) ) {
-				continue;
-			}
-			$printers[] = array(
-				'id'    => (int) $printer['id'],
-				'name'  => (string) ( $printer['name'] ?? '' ),
-				'state' => (string) ( $printer['state'] ?? '' ),
-			);
-		}
-
-		return new WP_REST_Response( array( 'printers' => $printers ), 200 );
-	}
-
-	/**
-	 * Proxy the stario.online device list for the add-printer wizard.
-	 *
-	 * @param WP_REST_Request $request Request.
-	 *
-	 * @return \WP_REST_Response|WP_Error
-	 */
-	public function star_online_devices( $request ) {
-		$query = $request->get_query_params();
-		if ( isset( $query['api_key'] ) ) {
-			return new WP_Error(
-				'wcpos_star_online_api_key_in_query',
-				__( 'The Star Online API key must be sent in the request body, not the query string.', 'woocommerce-pos' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		$json    = (array) $request->get_json_params();
-		$body    = (array) $request->get_body_params();
-		$api_key = (string) ( $json['api_key'] ?? $body['api_key'] ?? '' );
-		$url     = (string) ( $json['cloudprnt_url'] ?? $body['cloudprnt_url'] ?? '' );
-
-		$api_base = Star_Online_Client::api_base_from_cloudprnt_url( $url );
-		$group    = Star_Online_Client::group_from_cloudprnt_url( $url );
-		if ( '' === $api_key || null === $api_base || '' === $group ) {
-			return new WP_Error(
-				'wcpos_star_online_invalid_request',
-				__( 'A Star Online API key and a valid stario.online CloudPRNT URL are required.', 'woocommerce-pos' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		$result = ( new Star_Online_Client( $api_base, $api_key ) )->devices( $group );
-		if ( is_wp_error( $result ) ) {
-			return $result;
-		}
-
-		$devices = array();
-		foreach ( $result as $device ) {
-			if ( ! \is_array( $device ) || empty( $device['AccessIdentifier'] ) ) {
-				continue;
-			}
-			$state  = 'unknown';
-			$status = isset( $device['Status'] ) && \is_array( $device['Status'] ) ? $device['Status'] : array();
-			if ( array_key_exists( 'Online', $status ) ) {
-				$state = $status['Online'] ? 'online' : 'offline';
-			}
-			$devices[] = array(
-				'id'    => (string) $device['AccessIdentifier'],
-				'name'  => (string) ( $device['ClientType'] ?? $device['AccessIdentifier'] ),
-				'state' => $state,
-			);
-		}
-
-		return new WP_REST_Response( array( 'devices' => $devices ), 200 );
 	}
 
 
@@ -623,9 +445,7 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 			$printers[] = array(
 				'printer_id'         => $printer_id,
 				'name'               => (string) ( $printer['name'] ?? $printer_id ),
-				// Push providers (PrintNode, Star Online) never poll, so
-				// last-seen staleness is meaningless for them — the UI must
-				// not show a "never fetched" banner. A missing provider
+				// A missing provider
 				// defaults to star-cloudprnt exactly like the print path, so
 				// legacy rows without the field keep their stale warnings.
 				'polling'            => Provider::is_polling(
@@ -769,10 +589,7 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 			if ( null !== $printer ) {
 				// Provider::format() refreshes both halves together. A legacy job
 				// can carry a media type from before the provider declared its own,
-				// but content_type and pn_kind must keep agreeing: reprinting a
-				// raw (escpos) PrintNode job through printer_content_type()
-				// relabels it application/pdf in the queue view, even though
-				// submit still sends raw bytes off the stored pn_kind.
+				// but content_type and pn_kind must keep agreeing.
 				$fmt = null === $template ? array( 'kind' => '' ) : Provider::format( $printer, $template );
 				if ( '' === (string) $fmt['kind'] ) {
 					// No loadable template, or one this printer can no longer
@@ -821,15 +638,6 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 				__( 'Print job retry could not be recorded.', 'woocommerce-pos' ),
 				array( 'status' => 500 )
 			);
-		}
-
-		// Push providers (PrintNode, Star Online) never poll the queue — their
-		// jobs only move when CRON_SUBMIT fires. Without this the replacement
-		// job stays pending forever and Retry silently does nothing.
-		$printer  = $this->registry->get_printer( (string) $source['printer_id'] );
-		$provider = null !== $printer ? (string) ( $printer['provider'] ?? '' ) : '';
-		if ( Provider::requires_submit( $provider ) ) {
-			wp_schedule_single_event( time(), Cloud_Print_Trigger_Service::CRON_SUBMIT, array( $new_id ) );
 		}
 
 		$response = rest_ensure_response( $this->jobs->get( $new_id ) );
@@ -971,19 +779,9 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 
 		$provider = null !== $printer ? (string) ( $printer['provider'] ?? '' ) : '';
 
-		// PrintNode never polls, so a raw payload could never be delivered — a
-		// PrintNode job must be order-based (rendered + submitted out-of-band).
-		if ( 'printnode' === $provider && ( 0 === $order_id || '' === $template_id ) ) {
-			return new WP_Error(
-				'wcpos_print_job_printnode_requires_template',
-				__( 'PrintNode print jobs require an order and a template.', 'woocommerce-pos' ),
-				array( 'status' => 400 )
-			);
-		}
-
 		// Order-based job: render server-side from the order + template, deriving
 		// the wire format from the printer's provider (shared with the auto-print
-		// trigger). Star/Epson are fetched on poll; PrintNode is submitted.
+		// trigger). Star/Epson printers fetch the job on poll.
 		if ( 0 !== $order_id && '' !== $template_id ) {
 			if ( null === $printer ) {
 				// Without a known printer there is no provider to render for, and
@@ -1100,9 +898,6 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		$provider = Provider::normalize( \is_string( $printer['provider'] ?? null ) ? $printer['provider'] : null );
 
 		$adapter = Provider::adapter( $provider );
-		if ( $adapter instanceof Push_Provider_Adapter_Interface ) {
-			return $adapter->test_print( $printer );
-		}
 		$diag = $adapter->diagnostic( (string) $printer['name'] );
 
 		$id = $this->jobs->create(
@@ -1208,48 +1003,6 @@ class Print_Jobs_Controller extends WP_REST_Controller {
 		}
 
 		return true;
-	}
-
-	/**
-	 * Serve the pending relay verification token (public; consent callback).
-	 *
-	 * @param \WP_REST_Request $request Request carrying the relay's `challenge`.
-	 *
-	 * @return \WP_REST_Response|WP_Error
-	 */
-	public function relay_verification( $request ) {
-		$challenge = $request->get_param( 'challenge' );
-		$token     = Cloud_Print_Relay_Service::pending_verification_token( \is_string( $challenge ) ? $challenge : '' );
-		if ( null === $token ) {
-			return new WP_Error(
-				'wcpos_relay_no_pending_verification',
-				__( 'No relay verification is pending.', 'woocommerce-pos' ),
-				array( 'status' => 404 )
-			);
-		}
-
-		return rest_ensure_response( array( 'token' => $token ) );
-	}
-
-	/**
-	 * Register this site with the WCPOS Cloud Print relay.
-	 *
-	 * @return \WP_REST_Response|WP_Error
-	 */
-	public function relay_register() {
-		$result = Cloud_Print_Relay_Service::register_site();
-
-		return is_wp_error( $result ) ? $result : rest_ensure_response( $result );
-	}
-
-	/**
-	 * Permission check for relay registration routes.
-	 *
-	 * Registering rotates the site's relay credentials, so it needs the
-	 * settings-management capability, not the cashier-level print capability.
-	 */
-	public function relay_manage_permissions_check(): bool {
-		return current_user_can( 'manage_woocommerce_pos' );
 	}
 
 	/**

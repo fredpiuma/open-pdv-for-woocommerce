@@ -9,7 +9,6 @@
 
 namespace WCPOS\WooCommercePOS\API\V1;
 
-use WCPOS\WooCommercePOS\Services\Extensions;
 use WP_REST_Controller;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -176,30 +175,6 @@ class Logs extends WP_REST_Controller {
 				'is_core'      => true,
 			),
 		);
-
-		if ( ! class_exists( Extensions::class ) ) {
-			return $sources;
-		}
-
-		foreach ( Extensions::instance()->get_extensions() as $entry ) {
-			$log_source = $entry['log_source'] ?? '';
-			$status     = $entry['status'] ?? 'not_installed';
-
-			if ( ! \is_string( $log_source ) || '' === $log_source || 'not_installed' === $status ) {
-				continue;
-			}
-
-			if ( self::CORE_SOURCE === $log_source ) {
-				continue;
-			}
-
-			$sources[] = array(
-				'source'       => $log_source,
-				'name'         => (string) ( $entry['name'] ?? $log_source ),
-				'requires_pro' => (bool) ( $entry['requires_pro'] ?? false ),
-				'is_core'      => false,
-			);
-		}
 
 		return $sources;
 	}

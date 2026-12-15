@@ -254,11 +254,7 @@ describe('GalleryGrid display templates', () => {
 		expect(container.querySelector('a.page-title-action')?.getAttribute('href')).toBe(
 			'https://example.test/wp-admin/post-new.php?post_type=wcpos_template&wcpos_type=display'
 		);
-		expect(
-			container.querySelector(
-				'a[href="https://docs.wcpos.com/getting-started/free-vs-pro#customer-display"]'
-			)
-		).not.toBeNull();
+		expect(container.querySelector('a[href*="docs.wcpos.com"]')).toBeNull();
 		expect(container.querySelector('input[name="filter-format"]')).toBeNull();
 		expect(container.querySelector('input[name="filter-direction"]')).toBeNull();
 		expect(container.querySelector('button[aria-label="common.preview"]')).not.toBeNull();

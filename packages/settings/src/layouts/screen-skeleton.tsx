@@ -16,7 +16,6 @@ const screenSkeletons: Record<string, React.ReactNode> = {
 	'/cloud-print': <FormSkeleton rows={4} />,
 	'/access': <AccessSkeleton />,
 	'/sessions': <SessionsSkeleton />,
-	'/extensions': <CardGridSkeleton cards={4} />,
 	'/export-closures': <FormSkeleton rows={1} />,
 	'/logs': <ListSkeleton rows={8} />,
 };

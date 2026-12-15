@@ -17,20 +17,14 @@ class Cloud_Print_Trigger_Service {
 	 * The Cloud Print settings option key.
 	 *
 	 * Read directly rather than through Cloud_Print_Section: the section's
-	 * read() decorates rows with live printer status, which means outbound
-	 * HTTP, and this class runs on woocommerce_new_order and
-	 * woocommerce_order_status_changed. Network calls do not belong on the
-	 * checkout path. It also redacts secrets, which the printer-poll and
-	 * PrintNode paths need intact.
+	 * read() decorates rows with live printer status, which means extra
+	 * queries, and this class runs on woocommerce_new_order and
+	 * woocommerce_order_status_changed. Heavy work does not belong on the
+	 * checkout path. It also redacts secrets, which the printer-poll path needs intact.
 	 *
 	 * @var string
 	 */
 	const OPTION = 'woocommerce_pos_settings_cloud_print';
-
-	/**
-	 * Cron hook used to submit a PrintNode job out-of-band (never on checkout).
-	 */
-	const CRON_SUBMIT = 'wcpos_cloud_print_submit';
 
 	/**
 	 * Seconds before an abandoned assignment lock may be reclaimed.
@@ -442,9 +436,8 @@ class Cloud_Print_Trigger_Service {
 	 * the printer's provider. Shared by the order-event trigger and the manual
 	 * print-jobs endpoint so the two cannot drift.
 	 *
-	 * For PrintNode the job's submit event is scheduled out-of-band (PrintNode
-	 * does not poll). For polling providers (Star/Epson) the printer fetches the
-	 * job on its next poll, so no submit is scheduled.
+	 * The printer (Star CloudPRNT or Epson Server Direct Print) fetches the job on
+	 * its next poll of this site, so nothing is pushed to any outside service.
 	 *
 	 * @param Print_Job_Service $jobs        Job store.
 	 * @param string            $printer_id  Registered printer id.
@@ -458,8 +451,7 @@ class Cloud_Print_Trigger_Service {
 	 * @return int Created job id, or 0 when the template is not printable on the provider.
 	 */
 	public static function enqueue_order_job( Print_Job_Service $jobs, string $printer_id, array $printer, int $order_id, string $template_id, array $template, array $drawer_options = array(), string $trigger = '' ): int {
-		// Normalize before EVERY consumer below (drawer options, printability,
-		// requires_submit) — a legacy row without a provider is star-cloudprnt.
+		// Normalize before EVERY consumer below (drawer options, printability) — a legacy row without a provider is star-cloudprnt.
 		$provider       = Provider::normalize( (string) ( $printer['provider'] ?? '' ) );
 		$drawer_options = self::drawer_options_for_provider( $provider, $drawer_options );
 
@@ -479,16 +471,7 @@ class Cloud_Print_Trigger_Service {
 			'auto_open_drawer' => ! empty( $drawer_options['auto_open_drawer'] ),
 			'drawer_connector' => $drawer_options['drawer_connector'],
 		);
-		if ( Provider::stores_job_kind( $provider ) ) {
-			$job_args['pn_kind'] = $fmt['kind'];
-		}
-
 		$job_id = $jobs->create( $job_args );
-
-		// Push providers (e.g. Star Online) don't poll us; submit out-of-band.
-		if ( $job_id > 0 && Provider::requires_submit( $provider ) ) {
-			wp_schedule_single_event( time(), self::CRON_SUBMIT, array( $job_id ) );
-		}
 
 		return $job_id;
 	}
@@ -498,8 +481,7 @@ class Cloud_Print_Trigger_Service {
 	 *
 	 * Zeroing it elsewhere is not cosmetic: a job that carries drawer metadata a
 	 * renderer never reads would promise the cashier a drawer kick that never
-	 * fires. Star Online is the remaining opt-out — stario.online renders our
-	 * markup and the markup has no drawer verb.
+	 * fires.
 	 *
 	 * @param string $provider       Provider key.
 	 * @param array  $drawer_options Drawer options.

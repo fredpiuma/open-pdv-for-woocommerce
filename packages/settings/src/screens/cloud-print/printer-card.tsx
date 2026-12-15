@@ -18,7 +18,7 @@ import { KebabMenuTrigger } from '../../components/kebab-menu-trigger';
 import { i18n, t } from '../../translations';
 import ConfirmDialog from '../sessions/confirm-dialog';
 
-import type { CloudPrinter, PrintnodeFormat } from '../../hooks/use-cloud-print-settings';
+import type { CloudPrinter } from '../../hooks/use-cloud-print-settings';
 
 export interface PrinterCardProps {
 	printer: CloudPrinter;
@@ -38,24 +38,13 @@ function blockedExplanation(detail?: string | null): string {
 	if (detail && /^http-5/.test(detail)) {
 		return t(
 			'cloud_print.blocked_site_error',
-			'WCPOS Cloud Print reached your site, but the site responded with a server error. Check your site health and error logs.'
+			'The printer reached your site, but the site responded with a server error. Check your site health and error logs.'
 		);
 	}
 	return t(
 		'cloud_print.blocked_security',
-		"A security service (like Cloudflare or a firewall plugin) is blocking WCPOS Cloud Print, so receipts can't reach this printer. Allowlist the relay to restore printing — see wcpos.com/cloudprint."
+		"A security service (like Cloudflare or a firewall plugin) is blocking the printer, so receipts can't reach it. Allow the printer's requests to restore printing."
 	);
-}
-
-/** PDF/RAW options for the PrintNode format control. */
-function formatOptions(): { value: PrintnodeFormat; label: string }[] {
-	return [
-		{ value: 'pdf', label: t('cloud_print.format_pdf', 'PDF (recommended)') },
-		{
-			value: 'raw',
-			label: t('cloud_print.format_raw', 'ESC/POS RAW — thermal templates only'),
-		},
-	];
 }
 
 const RELATIVE_UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
@@ -126,10 +115,6 @@ export function PrinterCard({
 	// Live status so the blocked explanation appears/disappears with the
 	// background refresh, not only on full settings reloads.
 	const { status: liveStatus, statusDetail } = usePrinterStatus(printer);
-	const isPrintNode = printer.provider === 'printnode';
-	const isStarOnline = printer.provider === 'star-online';
-	// Render the absent field as the server default ('pdf').
-	const format: PrintnodeFormat = printer.printnode_format ?? 'pdf';
 
 	const [name, setName] = React.useState(printer.name);
 	const [testing, setTesting] = React.useState(false);
@@ -177,9 +162,7 @@ export function PrinterCard({
 				status: 'success',
 			});
 		} catch (err) {
-			// PrintNode is now a supported test-print target; surface the server's
-			// error message (e.g. unconfigured 400, submit-failure 502) rather than
-			// the old "not available yet" copy.
+			// Surface the server's error message when it sends one.
 			const message =
 				typeof err === 'object' &&
 				err !== null &&
@@ -298,54 +281,6 @@ export function PrinterCard({
 							</span>
 						</Tooltip>
 					</dd>
-
-					{isStarOnline && (
-						<>
-							<dt className="wcpos:text-gray-500">{t('cloud_print.star_device', 'Device')}</dt>
-							<dd
-								className="wcpos:text-gray-900"
-								data-testid={`printer-card-star-device-${printer.id}`}
-							>
-								{printer.star_client_type || PROVIDERS['star-online'].label}
-							</dd>
-							<dt className="wcpos:text-gray-500">{t('cloud_print.star_group', 'Group')}</dt>
-							<dd
-								className="wcpos:text-gray-900"
-								data-testid={`printer-card-star-group-${printer.id}`}
-							>
-								{starGroupFromUrl(printer.star_cloudprnt_url) || '—'}
-							</dd>
-							<dt className="wcpos:text-gray-500">
-								{t('cloud_print.star_device_id', 'AccessIdentifier')}
-							</dt>
-							<dd
-								className="wcpos:text-gray-900"
-								data-testid={`printer-card-star-device-id-${printer.id}`}
-							>
-								<code className="wcpos:rounded wcpos:bg-gray-100 wcpos:px-1 wcpos:py-0.5">
-									{printer.star_device_id}
-								</code>
-							</dd>
-						</>
-					)}
-
-					{isPrintNode && (
-						<>
-							<dt className="wcpos:text-gray-500">{t('cloud_print.format', 'Print format')}</dt>
-							<dd className="wcpos:text-gray-900">
-								<Select
-									data-testid={`printer-card-format-${printer.id}`}
-									aria-label={t('cloud_print.format', 'Print format')}
-									className="wcpos:w-auto"
-									value={format}
-									options={formatOptions()}
-									onChange={({ value }) =>
-										onUpdate(printer.id, { printnode_format: value as PrintnodeFormat })
-									}
-								/>
-							</dd>
-						</>
-					)}
 				</dl>
 			</Card.Body>
 

@@ -200,8 +200,6 @@ final class Service_Groups {
 		new Templates();
 		new Print_Job_Service();
 		new Cloud_Print_Trigger_Service();
-		new Cloud_Print_Submit_Service();
-		new Cloud_Print_Relay_Service();
 
 		/**
 		 * Fires once per request when the POS order-event services exist:
@@ -224,7 +222,6 @@ final class Service_Groups {
 	 * Services only POS, admin, REST, cron and CLI requests use.
 	 */
 	private static function construct_pos(): void {
-		Extensions::instance();
 		new Decimal_Quantities();
 		new Customer_Meta_Parity();
 	}

@@ -4,18 +4,14 @@ import { Button, Callout, FormSection, useSnackbar } from '@wcpos/ui';
 
 import { AddPrinterWizard, type NewPrinterInput } from './add-printer-wizard';
 import { AutoPrintRules } from './auto-print-rules';
-import { fetchPrintNodePrinters } from './fetch-printnode-printers';
-import { fetchStarDevices } from './fetch-star-devices';
 import { PrintQueue } from './print-queue';
 import { PrinterCard } from './printer-card';
 import { PROVIDERS } from './providers';
-import Book from '../../../assets/book.svg';
 import { CardGrid } from '../../components/card-grid';
 import {
 	type CloudPrintSettings,
 	type CloudPrintSettingsResponse,
 	type CloudPrinter,
-	useCloudPrintRelay,
 	useCloudPrintSettings,
 } from '../../hooks/use-cloud-print-settings';
 import { useReceiptTemplateOptions } from '../../hooks/use-receipt-templates';
@@ -46,7 +42,6 @@ type WizardState = {
 
 function CloudPrint() {
 	const { settings, save } = useCloudPrintSettings();
-	const { register: registerRelay } = useCloudPrintRelay();
 	const templateOptions = useReceiptTemplateOptions();
 	const rawStoreOptions = window.wcpos?.settings?.cloudPrintStoreOptions;
 	const storeOptions = Array.isArray(rawStoreOptions) ? rawStoreOptions : [];
@@ -146,20 +141,6 @@ function CloudPrint() {
 				name: input.name,
 				provider: input.provider,
 				store_id: 0,
-				...(input.provider === 'printnode'
-					? {
-							printnode_api_key: input.printnode_api_key,
-							printnode_printer_id: input.printnode_printer_id,
-							printnode_format: 'pdf' as const,
-						}
-					: {}),
-				...(input.provider === 'star-online'
-					? {
-							star_api_key: input.star_api_key,
-							star_cloudprnt_url: input.star_cloudprnt_url,
-							star_device_id: input.star_device_id,
-						}
-					: {}),
 			};
 			const saved = await saveDraft({
 				...current,
@@ -215,24 +196,6 @@ function CloudPrint() {
 		[saveDraft]
 	);
 
-	const relay = settings.relay;
-
-	// The relay is on by default and has no admin toggle: silently register
-	// this site the first time the Cloud Print screen loads. Failure (site
-	// unreachable from the relay, opt-out filter, network) falls back to
-	// direct printer URLs without bothering the admin.
-	const relayRegistrationAttempted = React.useRef(false);
-	React.useEffect(() => {
-		if (!relay || relay.enabled || relay.available === false) {
-			return;
-		}
-		if (relayRegistrationAttempted.current) {
-			return;
-		}
-		relayRegistrationAttempted.current = true;
-		registerRelay.mutate(undefined, { onError: () => undefined });
-	}, [relay, registerRelay]);
-
 	return (
 		<div className="wcpos:flex wcpos:flex-col wcpos:gap-6 wcpos:px-4 wcpos:pb-5">
 			<Callout status="info" title={t('cloud_print.intro_title', 'What is cloud printing?')}>
@@ -258,19 +221,7 @@ function CloudPrint() {
 					{t(
 						'cloud_print.intro_p3',
 						'Cashiers can also print to a cloud printer manually from the POS.'
-					)}{' '}
-					<a
-						href="https://docs.wcpos.com/receipts/cloud-printing"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="wcpos:inline-flex wcpos:items-center wcpos:gap-1"
-					>
-						<span className="wcpos:h-3.5 wcpos:w-3.5">
-							<Book fill="currentColor" />
-						</span>
-						{t('cloud_print.learn_more', 'Learn more')}
-						<span className="wcpos:sr-only"> (opens in new tab)</span>
-					</a>
+					)}
 				</p>
 			</Callout>
 
@@ -329,9 +280,6 @@ function CloudPrint() {
 				setupPrinter={wizard.printer}
 				onClose={() => setWizard((w) => ({ ...w, open: false }))}
 				onCreate={handleCreate}
-				fetchPrintNodePrinters={fetchPrintNodePrinters}
-				fetchStarDevices={fetchStarDevices}
-				relay={relay}
 			/>
 		</div>
 	);

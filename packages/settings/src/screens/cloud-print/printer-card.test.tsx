@@ -86,109 +86,6 @@ describe('PrinterCard', () => {
 		expect(chip).toHaveTextContent('Offline');
 	});
 
-	it('renders a success "Online" Chip for a PrintNode printer reported online', () => {
-		const printer = makePrinter({ id: 'p-pn', provider: 'printnode', status: 'online' });
-		renderCard({ printer });
-		const chip = screen.getByTestId(`printer-card-status-${printer.id}`);
-		// The Chip prepends an icon glyph, so match a substring.
-		expect(chip).toHaveTextContent(/Online/);
-	});
-
-	it('renders an error "Offline" Chip for a PrintNode printer reported offline', () => {
-		const printer = makePrinter({ id: 'p-pn', provider: 'printnode', status: 'offline' });
-		renderCard({ printer });
-		const chip = screen.getByTestId(`printer-card-status-${printer.id}`);
-		expect(chip).toHaveTextContent(/Offline/);
-	});
-
-	it('renders a neutral "Unknown" Chip for a PrintNode printer with unknown/undefined status', () => {
-		const printer = makePrinter({ id: 'p-pn', provider: 'printnode', status: 'unknown' });
-		renderCard({ printer });
-		const chip = screen.getByTestId(`printer-card-status-${printer.id}`);
-		expect(chip).toHaveTextContent(/Unknown/);
-		expect(chip).not.toHaveTextContent('Waiting');
-	});
-
-	it('treats an undefined status on a PrintNode printer as Unknown', () => {
-		const printer = makePrinter({ id: 'p-pn2', provider: 'printnode', status: undefined });
-		renderCard({ printer });
-		const chip = screen.getByTestId(`printer-card-status-${printer.id}`);
-		expect(chip).toHaveTextContent(/Unknown/);
-	});
-
-	it('refreshes only the status chip and does not overwrite an in-progress name edit', async () => {
-		vi.useFakeTimers();
-		const printer = makePrinter({ id: 'p-pn', provider: 'printnode', status: 'unknown' });
-		apiFetchMock.mockResolvedValue({
-			printers: [{ ...printer, status: 'online', name: 'Server Name' }],
-			assignments: [],
-		});
-		renderCard({ printer });
-		const name = screen.getByTestId(`printer-card-name-${printer.id}`) as HTMLInputElement;
-
-		fireEvent.change(name, { target: { value: 'Typing a new name' } });
-		expect(screen.getByTestId(`printer-card-status-${printer.id}`)).toHaveTextContent('Unknown');
-
-		await act(async () => {
-			await vi.advanceTimersByTimeAsync(30001);
-			await Promise.resolve();
-		});
-
-		expect(screen.getByTestId(`printer-card-status-${printer.id}`)).toHaveTextContent('Online');
-		expect(name.value).toBe('Typing a new name');
-	});
-
-	it('shares one status refresh request across multiple printer cards', async () => {
-		vi.useFakeTimers();
-		const kitchen = makePrinter({ id: 'p-kitchen', provider: 'printnode', status: 'unknown' });
-		const bar = makePrinter({ id: 'p-bar', provider: 'printnode', status: 'unknown' });
-		apiFetchMock.mockResolvedValue({
-			printers: [
-				{ ...kitchen, status: 'online' },
-				{ ...bar, status: 'offline' },
-			],
-			assignments: [],
-		});
-
-		renderCard({ printer: kitchen });
-		renderCard({ printer: bar });
-
-		await act(async () => {
-			await vi.advanceTimersByTimeAsync(30001);
-			await Promise.resolve();
-		});
-
-		expect(apiFetchMock).toHaveBeenCalledTimes(1);
-		expect(screen.getByTestId(`printer-card-status-${kitchen.id}`)).toHaveTextContent('Online');
-		expect(screen.getByTestId(`printer-card-status-${bar.id}`)).toHaveTextContent('Offline');
-	});
-
-	it('renders a PDF/RAW format control only for PrintNode printers', () => {
-		const pn = makePrinter({ id: 'p-pn', provider: 'printnode', status: 'online' });
-		const { unmount } = renderCard({ printer: pn });
-		expect(screen.getByTestId(`printer-card-format-${pn.id}`)).toBeInTheDocument();
-		unmount();
-
-		const star = makePrinter({ id: 'p-star', provider: 'star-cloudprnt' });
-		renderCard({ printer: star });
-		expect(screen.queryByTestId(`printer-card-format-${star.id}`)).not.toBeInTheDocument();
-	});
-
-	it('defaults the format control to PDF when printnode_format is absent', () => {
-		const pn = makePrinter({ id: 'p-pn', provider: 'printnode', status: 'online' });
-		renderCard({ printer: pn });
-		const select = screen.getByTestId(`printer-card-format-${pn.id}`) as HTMLSelectElement;
-		expect(select.value).toBe('pdf');
-	});
-
-	it('persists printnode_format via onUpdate when changed to RAW', () => {
-		const pn = makePrinter({ id: 'p-pn', provider: 'printnode', status: 'online' });
-		const { onUpdate } = renderCard({ printer: pn });
-		const select = screen.getByTestId(`printer-card-format-${pn.id}`);
-		fireEvent.change(select, { target: { value: 'raw' } });
-		expect(onUpdate).toHaveBeenCalledWith(pn.id, { printnode_format: 'raw' });
-	});
-
 	it('commits a renamed value on blur', () => {
 		const { onRename, printer } = renderCard();
 		const input = screen.getByTestId(`printer-card-name-${printer.id}`) as HTMLInputElement;
@@ -277,42 +174,16 @@ describe('PrinterCard', () => {
 		expect(await screen.findByText('Sent a test print to Kitchen.')).toBeInTheDocument();
 	});
 
-	it('shows the server error message on a 400 (printnode now supported)', async () => {
-		apiFetchMock.mockRejectedValue({
-			code: 'wcpos_print_job_printnode_unconfigured',
-			message: 'This PrintNode printer is not fully configured.',
-			data: { status: 400 },
-		});
-		const printer = makePrinter({ provider: 'printnode' });
-		renderCard({ printer });
-		fireEvent.click(screen.getByTestId(`printer-card-test-${printer.id}`));
-		expect(
-			await screen.findByText('This PrintNode printer is not fully configured.')
-		).toBeInTheDocument();
-		// The old "not available yet" info copy must NOT appear.
-		expect(
-			screen.queryByText("Test print isn't available for this printer yet.")
-		).not.toBeInTheDocument();
-	});
-
-	it('submits a test print for a printnode printer and shows the success snackbar', async () => {
-		apiFetchMock.mockResolvedValue({ submitted: true, pn_job_id: 42 });
-		const printer = makePrinter({ id: 'p-pn', name: 'Counter', provider: 'printnode' });
-		renderCard({ printer });
-		fireEvent.click(screen.getByTestId(`printer-card-test-${printer.id}`));
-		expect(await screen.findByText('Sent a test print to Counter.')).toBeInTheDocument();
-	});
-
 	it('shows the server error message on a 502 test-print failure', async () => {
 		apiFetchMock.mockRejectedValue({
 			code: 'wcpos_print_job_submit_failed',
-			message: 'PrintNode rejected the job.',
+			message: 'The printer rejected the job.',
 			data: { status: 502 },
 		});
-		const printer = makePrinter({ provider: 'printnode' });
+		const printer = makePrinter({ provider: 'star-cloudprnt' });
 		renderCard({ printer });
 		fireEvent.click(screen.getByTestId(`printer-card-test-${printer.id}`));
-		expect(await screen.findByText('PrintNode rejected the job.')).toBeInTheDocument();
+		expect(await screen.findByText('The printer rejected the job.')).toBeInTheDocument();
 	});
 
 	it('shows an error snackbar with the message on other failures', async () => {
@@ -356,7 +227,6 @@ describe('PrinterCard blocked status', () => {
 
 		const note = screen.getByTestId('printer-card-blocked-kitchen-1');
 		expect(note.textContent).toContain('security service');
-		expect(note.textContent).toContain('wcpos.com/cloudprint');
 	});
 
 	it('explains a 5xx signal as a site error, not a block', () => {

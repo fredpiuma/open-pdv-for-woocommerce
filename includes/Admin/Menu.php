@@ -234,12 +234,7 @@ class Menu {
 	 * Get the preview host for the site's development or release lane.
 	 */
 	private function gallery_preview_base_url(): string {
-		// Same development signal as the web bundle (constant, env, or filter), so a
-		// local setup previews its working-tree images instead of the CDN's.
-		if ( Frontend::is_development_mode() ) {
-			return PLUGIN_URL . 'assets/img/template-gallery/previews';
-		}
-		$url = 'https://cdn.jsdelivr.net/gh/wcpos/woocommerce-pos@' . Frontend::cdn_ref() . '/assets/img/template-gallery/previews';
+		$url = PLUGIN_URL . 'assets/img/template-gallery/previews';
 
 		/**
 		 * Filters the preview base URL so a site can use its own host.

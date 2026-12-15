@@ -15,7 +15,7 @@ class Cloud_Print_Registry {
 
 	const RUNTIME_OPTION = 'woocommerce_pos_cloud_print_runtime';
 	const SEEN_TTL       = 150; // Seconds; connected if seen within this window.
-	const PN_STATUS_TTL  = 60;  // Seconds; PrintNode live-status cache window.
+	const PN_STATUS_TTL  = 60;  // Seconds; status cache window.
 
 	/**
 	 * Per-printer CloudPRNT client capabilities, keyed by printer id.
@@ -446,9 +446,7 @@ class Cloud_Print_Registry {
 	/**
 	 * Connection status for a printer.
 	 *
-	 * For PrintNode printers this returns PrintNode's live vocabulary
-	 * ('online'|'offline'|'unknown'), cached briefly. For polling printers
-	 * (Star/Epson) it returns 'waiting' (never polled), 'connected' (polled
+	 * For polling printers (Star/Epson) it returns 'waiting' (never polled), 'connected' (polled
 	 * within SEEN_TTL), or 'offline' (polled, but stale).
 	 *
 	 * @param string $printer_id Printer id.
@@ -468,7 +466,7 @@ class Cloud_Print_Registry {
 						'seen'         => $this->get_seen( $printer_id ),
 						'seen_ttl'     => self::SEEN_TTL,
 						'cache_ttl'    => self::PN_STATUS_TTL,
-						'relay_status' => Provider::is_polling( $provider ) ? Cloud_Print_Relay_Service::status( $printer_id ) : null,
+						'relay_status' => null,
 					)
 				);
 			}
@@ -488,19 +486,5 @@ class Cloud_Print_Registry {
 		}
 
 		return ( time() - $seen ) <= self::SEEN_TTL ? 'connected' : 'offline';
-	}
-
-	/**
-	 * The relay's block signal for a printer, when it reports one.
-	 *
-	 * Delegates to the relay service's transient-cached status, so this is
-	 * safe to call in any order relative to status_for().
-	 *
-	 * @param string $printer_id Printer ID.
-	 *
-	 * @return string|null
-	 */
-	public function status_detail_for( string $printer_id ): ?string {
-		return Cloud_Print_Relay_Service::status_detail( $printer_id );
 	}
 }

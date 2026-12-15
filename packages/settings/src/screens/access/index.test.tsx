@@ -87,31 +87,6 @@ afterEach(() => {
 	swapped.clear();
 });
 
-describe('Access screen notice', () => {
-	it('links the documentation word to the access docs page', () => {
-		seed(makeCapabilities());
-		render(<Access />);
-
-		expect(screen.getByRole('link', { name: 'documentation' })).toHaveAttribute(
-			'href',
-			'https://docs.wcpos.com/settings/wp-admin/access'
-		);
-	});
-
-	it('a translation still using <link> shows no raw tag', () => {
-		swapMessage(
-			'access.visit_documentation',
-			'For more information please visit the <link>documentation</link>.'
-		);
-		seed(makeCapabilities());
-		render(<Access />);
-
-		expect(document.body.textContent).toContain('documentation');
-		expect(document.body.textContent).not.toContain('<link>');
-		expect(document.body.textContent).not.toContain('</link>');
-	});
-});
-
 describe('Access screen task groups', () => {
 	it('renders a task group as checked when every member capability is granted', () => {
 		seed(makeCapabilities(PRODUCT_EDIT_CAPS));
@@ -314,15 +289,6 @@ describe('Access screen advanced disclosure', () => {
 });
 
 describe('Access screen defaults and mixed tasks', () => {
-	it('links the documentation notice to the Access docs page', () => {
-		seed(makeCapabilities());
-		const { container } = render(<Access />);
-
-		expect(
-			container.querySelector('a[href="https://docs.wcpos.com/settings/wp-admin/access"]')
-		).not.toBeNull();
-	});
-
 	it('shows the granted count and lets Review open advanced permissions', () => {
 		seed(makeCapabilities(PRODUCT_EDIT_CAPS.slice(0, 3)));
 		render(<Access />);

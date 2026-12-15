@@ -40,14 +40,6 @@ describe('AddPrinterWizard', () => {
 		render(<AddPrinterWizard open mode="add" onClose={vi.fn()} onCreate={vi.fn()} />);
 
 		// No provider should be pre-selected on open.
-		expect(screen.getByTestId('provider-choice-printnode')).toHaveAttribute(
-			'aria-pressed',
-			'false'
-		);
-		expect(screen.getByTestId('provider-choice-star-online')).toHaveAttribute(
-			'aria-pressed',
-			'false'
-		);
 		expect(screen.getByTestId('provider-choice-star-cloudprnt')).toHaveAttribute(
 			'aria-pressed',
 			'false'
@@ -78,10 +70,9 @@ describe('AddPrinterWizard', () => {
 
 		render(<AddPrinterWizard open mode="add" onClose={onClose} onCreate={onCreate} />);
 
-		// Step 0: three provider choices.
+		// Step 0: the two direct-polling providers.
 		expect(screen.getByTestId('provider-choice-star-cloudprnt')).toBeInTheDocument();
 		expect(screen.getByTestId('provider-choice-epson-sdp')).toBeInTheDocument();
-		expect(screen.getByTestId('provider-choice-printnode')).toBeInTheDocument();
 
 		// Select Epson, then continue.
 		fireEvent.click(screen.getByTestId('provider-choice-epson-sdp'));
@@ -101,7 +92,6 @@ describe('AddPrinterWizard', () => {
 		expect(arg.name).toBe('Kitchen printer');
 		expect(arg.provider).toBe('epson-sdp');
 		expect(arg.id).toBeUndefined();
-		expect('printnode_api_key' in arg).toBe(false);
 
 		// Step 2: poll URL (token embedded, no separate token row) + one-time copy.
 		const expectedUrl =
@@ -139,47 +129,6 @@ describe('AddPrinterWizard', () => {
 		);
 	});
 
-	it('add mode: printnode flow collects api key + printer id and shows linked confirmation', async () => {
-		const onCreate = vi.fn().mockResolvedValue({
-			printer: makePrinter({ id: 'pn-1', provider: 'printnode' }),
-		});
-
-		render(<AddPrinterWizard open mode="add" onClose={vi.fn()} onCreate={onCreate} />);
-
-		fireEvent.click(screen.getByTestId('provider-choice-printnode'));
-		fireEvent.click(screen.getByTestId('wizard-continue'));
-
-		// Step 1 printnode fields + note.
-		fireEvent.change(screen.getByTestId('wizard-name-input'), {
-			target: { value: 'Receipt printer' },
-		});
-		const apiKey = screen.getByTestId('wizard-printnode-api-key');
-		const printerId = screen.getByTestId('wizard-printnode-printer-id');
-		expect(apiKey).toBeInTheDocument();
-		expect(printerId).toBeInTheDocument();
-		expect(screen.getByText(/Install the small PrintNode client/i)).toBeInTheDocument();
-
-		fireEvent.change(apiKey, { target: { value: 'secret-key' } });
-		fireEvent.change(printerId, { target: { value: '12345' } });
-		fireEvent.click(screen.getByTestId('wizard-continue'));
-
-		await waitFor(() => expect(onCreate).toHaveBeenCalledTimes(1));
-		const arg = onCreate.mock.calls[0][0] as NewPrinterInput & { id?: unknown };
-		expect(arg).toMatchObject({
-			name: 'Receipt printer',
-			provider: 'printnode',
-			printnode_api_key: 'secret-key',
-			printnode_printer_id: 12345,
-		});
-		expect(typeof arg.printnode_printer_id).toBe('number');
-		expect(arg.id).toBeUndefined();
-
-		// Step 2: linked confirmation, no URL/token.
-		await waitFor(() => expect(screen.getByText(/Linked to PrintNode/)).toBeInTheDocument());
-		expect(screen.queryByTestId('wizard-poll-url')).not.toBeInTheDocument();
-		expect(screen.queryByTestId('wizard-poll-token')).not.toBeInTheDocument();
-	});
-
 	it('add mode: shows a guard notice (no broken URL) when a polling provider returns no token', async () => {
 		const onCreate = vi.fn().mockResolvedValue({
 			printer: makePrinter({ provider: 'star-cloudprnt' }),
@@ -200,140 +149,6 @@ describe('AddPrinterWizard', () => {
 		// No broken poll URL or empty token row.
 		expect(screen.queryByTestId('wizard-poll-url')).not.toBeInTheDocument();
 		expect(screen.queryByTestId('wizard-poll-token')).not.toBeInTheDocument();
-	});
-
-	it('printnode flow: fetch my printers populates a select and picking one fills the printer id', async () => {
-		const fetchPrintNodePrinters = vi.fn().mockResolvedValue([
-			{ id: 73, name: 'Front Desk', state: 'online' },
-			{ id: 88, name: 'Kitchen', state: 'offline' },
-		]);
-		const onCreate = vi.fn().mockResolvedValue({
-			printer: makePrinter({ id: 'pn-1', provider: 'printnode' }),
-		});
-
-		render(
-			<AddPrinterWizard
-				open
-				mode="add"
-				onClose={vi.fn()}
-				onCreate={onCreate}
-				fetchPrintNodePrinters={fetchPrintNodePrinters}
-			/>
-		);
-
-		fireEvent.click(screen.getByTestId('provider-choice-printnode'));
-		fireEvent.click(screen.getByTestId('wizard-continue'));
-		fireEvent.change(screen.getByTestId('wizard-name-input'), {
-			target: { value: 'Receipt printer' },
-		});
-		fireEvent.change(screen.getByTestId('wizard-printnode-api-key'), {
-			target: { value: 'secret-key' },
-		});
-
-		fireEvent.click(screen.getByTestId('wizard-printnode-fetch'));
-		await waitFor(() => expect(fetchPrintNodePrinters).toHaveBeenCalledWith('secret-key'));
-
-		const select = await screen.findByTestId('wizard-printnode-printer-select');
-		fireEvent.change(select, { target: { value: '88' } });
-
-		fireEvent.click(screen.getByTestId('wizard-continue'));
-		await waitFor(() => expect(onCreate).toHaveBeenCalledTimes(1));
-		expect(onCreate.mock.calls[0][0].printnode_printer_id).toBe(88);
-	});
-
-	it('printnode flow: shows a "no printers" message when the account has none', async () => {
-		const fetchPrintNodePrinters = vi.fn().mockResolvedValue([]);
-
-		render(
-			<AddPrinterWizard
-				open
-				mode="add"
-				onClose={vi.fn()}
-				onCreate={vi.fn()}
-				fetchPrintNodePrinters={fetchPrintNodePrinters}
-			/>
-		);
-
-		fireEvent.click(screen.getByTestId('provider-choice-printnode'));
-		fireEvent.click(screen.getByTestId('wizard-continue'));
-		fireEvent.change(screen.getByTestId('wizard-printnode-api-key'), {
-			target: { value: 'valid-key' },
-		});
-		fireEvent.click(screen.getByTestId('wizard-printnode-fetch'));
-
-		await waitFor(() =>
-			expect(screen.getByTestId('wizard-printnode-fetch-error')).toBeInTheDocument()
-		);
-		expect(screen.getByTestId('wizard-printnode-fetch-error')).toHaveTextContent(
-			/No printers found/i
-		);
-		expect(screen.queryByTestId('wizard-printnode-printer-select')).not.toBeInTheDocument();
-	});
-
-	it('printnode flow: surfaces an error when fetching the printer list fails', async () => {
-		const fetchPrintNodePrinters = vi.fn().mockRejectedValue(new Error('bad key'));
-
-		render(
-			<AddPrinterWizard
-				open
-				mode="add"
-				onClose={vi.fn()}
-				onCreate={vi.fn()}
-				fetchPrintNodePrinters={fetchPrintNodePrinters}
-			/>
-		);
-
-		fireEvent.click(screen.getByTestId('provider-choice-printnode'));
-		fireEvent.click(screen.getByTestId('wizard-continue'));
-		fireEvent.change(screen.getByTestId('wizard-printnode-api-key'), {
-			target: { value: 'bad' },
-		});
-		fireEvent.click(screen.getByTestId('wizard-printnode-fetch'));
-
-		await waitFor(() =>
-			expect(screen.getByTestId('wizard-printnode-fetch-error')).toBeInTheDocument()
-		);
-	});
-
-	it('clears provider-scoped state when switching providers', async () => {
-		const fetchStarDevices = vi
-			.fn()
-			.mockResolvedValue([{ id: 'star-1', name: 'Star One', state: 'online' }]);
-
-		render(
-			<AddPrinterWizard
-				open
-				mode="add"
-				onClose={vi.fn()}
-				onCreate={vi.fn()}
-				fetchStarDevices={fetchStarDevices}
-			/>
-		);
-
-		fireEvent.click(screen.getByTestId('provider-choice-star-online'));
-		fireEvent.click(screen.getByTestId('wizard-continue'));
-		fireEvent.change(screen.getByTestId('wizard-name-input'), {
-			target: { value: 'Star printer' },
-		});
-		fireEvent.change(screen.getByTestId('wizard-star-cloudprnt-url'), {
-			target: { value: 'https://eu-device.stario.online/cloudprnt/kilbot' },
-		});
-		fireEvent.change(screen.getByTestId('wizard-star-api-key'), {
-			target: { value: 'STAR-KEY' },
-		});
-		fireEvent.click(screen.getByTestId('wizard-star-fetch'));
-		const starSelect = await screen.findByTestId('wizard-star-device-select');
-		fireEvent.change(starSelect, { target: { value: 'star-1' } });
-		expect(screen.getByTestId('wizard-star-device-id')).toHaveValue('star-1');
-
-		fireEvent.click(screen.getByTestId('wizard-back'));
-		fireEvent.click(screen.getByTestId('provider-choice-printnode'));
-		fireEvent.click(screen.getByTestId('wizard-continue'));
-
-		expect(screen.getByTestId('wizard-name-input')).toHaveValue('Star printer');
-		expect(screen.getByTestId('wizard-printnode-api-key')).toHaveValue('');
-		expect(screen.getByTestId('wizard-printnode-printer-id')).toHaveValue(null);
-		expect(screen.queryByTestId('wizard-star-device-select')).not.toBeInTheDocument();
 	});
 
 	it('setup mode: opens at step 2 with masked token and does not call onCreate', () => {
@@ -394,57 +209,5 @@ describe('buildPollUrl relay routing', () => {
 		);
 	});
 
-	it('builds on the relay printer base URL when provided', () => {
-		expect(buildPollUrl('epson-sdp', 'front', 'tok', 'https://cloudprint.wcpos.com/p/abc123')).toBe(
-			'https://cloudprint.wcpos.com/p/abc123/front/tok/epson-sdp'
-		);
-	});
-
-	it('tolerates a trailing slash on the relay base URL', () => {
-		expect(
-			buildPollUrl('star-cloudprnt', 'kitchen', 'tok', 'https://cloudprint.wcpos.com/p/abc123/')
-		).toBe('https://cloudprint.wcpos.com/p/abc123/kitchen/tok/cloudprnt');
-	});
 });
 
-describe('AddPrinterWizard relay display', () => {
-	it('setup mode with relay: relay URL is primary, direct URL sits behind Advanced', () => {
-		render(
-			<AddPrinterWizard
-				open
-				mode="setup"
-				setupPrinter={makePrinter()}
-				onClose={vi.fn()}
-				onCreate={vi.fn()}
-				relay={{ enabled: true, printer_base_url: 'https://cloudprint.wcpos.com/p/abc123' }}
-			/>
-		);
-
-		expect(screen.getByTestId('wizard-poll-url').textContent).toContain(
-			'https://cloudprint.wcpos.com/p/abc123/kitchen/••••/cloudprnt'
-		);
-		expect(screen.getByTestId('wizard-relay-docs-note')).toHaveTextContent(
-			"For more information on why we're using a relay server."
-		);
-		expect(screen.getByTestId('wizard-direct-disclosure')).toBeInTheDocument();
-		// Direct is framed as an opt-out from the relay, not a troubleshooting step.
-		expect(screen.getByText(/rather not route print jobs through a relay/i)).toBeInTheDocument();
-		expect(screen.getByTestId('wizard-direct-url').textContent).toContain(
-			'https://mystore.com/wp-json/wcpos/v2/print-jobs/cloudprnt/kitchen/••••'
-		);
-	});
-
-	it('setup mode without relay: no Advanced disclosure is rendered', () => {
-		render(
-			<AddPrinterWizard
-				open
-				mode="setup"
-				setupPrinter={makePrinter()}
-				onClose={vi.fn()}
-				onCreate={vi.fn()}
-			/>
-		);
-
-		expect(screen.queryByTestId('wizard-direct-disclosure')).toBeNull();
-	});
-});

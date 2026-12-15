@@ -137,7 +137,7 @@ final class Route_Classifier {
 	 *
 	 * One rule: every `public` route and every `printer_token` route is exempt
 	 * by derivation — public routes are the pre-login connect probes, and
-	 * printer-token routes are polled by printers and the cloud-print relay,
+	 * printer-token routes are polled by printers,
 	 * so neither caller carries a client protocol signal by construction and
 	 * "update required" would be a lie. Anything else must be declared in
 	 * `protocol_exempt`; an entry covers itself and every route below it

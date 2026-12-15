@@ -12,7 +12,6 @@ namespace WCPOS\WooCommercePOS\Admin;
 
 use WCPOS\WooCommercePOS\API\V1\Logs;
 use WCPOS\WooCommercePOS\Services\Cloudflare_Detector;
-use WCPOS\WooCommercePOS\Services\Extensions as ExtensionsService;
 use WCPOS\WooCommercePOS\Services\Order_Meta_Store;
 use WCPOS\WooCommercePOS\Services\Settings as SettingsService;
 use const WCPOS\WooCommercePOS\PLUGIN_NAME;
@@ -142,7 +141,6 @@ class Settings {
 		$settings_service = SettingsService::instance();
 		$barcodes         = array_values( $settings_service->get_barcodes() );
 		$order_statuses   = $settings_service->get_order_statuses();
-		$update_ext_count = $this->get_update_available_count();
 		$unread_logs      = Logs::get_unread_counts( get_current_user_id() );
 		$current_user_id  = get_current_user_id();
 		$countries        = function_exists( 'WC' )
@@ -166,7 +164,6 @@ class Settings {
             currencySymbol: %s,
             currencyDecimals: %s,
             cloudPrintStoreOptions: %s,
-            updateExtensionsCount: %s,
             unreadLogCounts: %s,
             currentUserId: %s
         }; wcpos.translationVersion = %s;',
@@ -187,59 +184,9 @@ class Settings {
 			wp_json_encode( html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ), $json_flags ),
 			wp_json_encode( function_exists( 'wc_get_price_decimals' ) ? wc_get_price_decimals() : 2, $json_flags ),
 			wp_json_encode( array_values( (array) $store_options ), $json_flags ),
-			wp_json_encode( $update_ext_count, $json_flags ),
 			wp_json_encode( $unread_logs, $json_flags ),
 			wp_json_encode( $current_user_id, $json_flags ),
 			wp_json_encode( TRANSLATION_VERSION, $json_flags )
 		);
-	}
-
-	/**
-	 * Get the count of extensions that have updates available.
-	 *
-	 * Uses the cached catalog transient and local plugin versions to avoid
-	 * remote fetches on every page load. Returns null if the catalog hasn't
-	 * been fetched yet.
-	 *
-	 * @return int|null
-	 */
-	private function get_update_available_count(): ?int {
-		$cached = get_transient( ExtensionsService::TRANSIENT_KEY );
-
-		if ( false === $cached || ! \is_array( $cached ) ) {
-			return null;
-		}
-
-		if ( ! \function_exists( 'get_plugins' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-
-		$installed_plugins = get_plugins();
-		$installed_by_slug = array();
-		$count             = 0;
-		$extensions        = ExtensionsService::instance();
-
-		foreach ( $installed_plugins as $plugin_file => $plugin_data ) {
-			$parts = explode( '/', $plugin_file, 2 );
-			if ( isset( $parts[1] ) ) {
-				$installed_by_slug[ $parts[0] ] = $plugin_data['Version'] ?? '';
-			}
-		}
-
-		foreach ( $cached as $entry ) {
-			if ( ! \is_array( $entry ) || ! $extensions->site_meets_wcpos_requirement( $entry ) ) {
-				continue;
-			}
-			$slug       = $entry['slug'] ?? '';
-			$remote_ver = $entry['latest_version'] ?? $entry['version'] ?? '';
-
-			if ( $slug && $remote_ver && isset( $installed_by_slug[ $slug ] ) ) {
-				if ( version_compare( $installed_by_slug[ $slug ], $remote_ver, '<' ) ) {
-					++$count;
-				}
-			}
-		}
-
-		return $count;
 	}
 }

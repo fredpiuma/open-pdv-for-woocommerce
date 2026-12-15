@@ -3,8 +3,6 @@ import * as React from 'react';
 import Notice from '../../components/notice';
 import { t } from '../../translations';
 
-const ORDER_STORAGE_DOCS_URL = 'https://docs.wcpos.com/support/performance/order-storage';
-
 /**
  * Recommends High-Performance Order Storage on stores still using legacy
  * order storage. Renders nothing on HPOS stores, or when an older cached
@@ -33,14 +31,6 @@ export function HposNotice() {
 						className="wcpos:underline"
 					>
 						{t('checkout.hpos_notice_settings_link', "Open WooCommerce's order storage setting")}
-					</a>
-					<a
-						href={ORDER_STORAGE_DOCS_URL}
-						target="_blank"
-						rel="noreferrer"
-						className="wcpos:underline"
-					>
-						{t('checkout.hpos_notice_docs_link', 'How to switch')}
 					</a>
 				</p>
 			</Notice>

@@ -64,7 +64,7 @@ class Template_Pdf_Service {
 
 			// Narrow continuous-roll receipt page at the template's declared paper
 			// width (58/80mm). Render on a tall probe page, then let Pdf_Renderer
-			// fit the height to the content so downloaded PDFs and PrintNode PDFs
+			// fit the height to the content so downloaded PDFs
 			// avoid blank tails/overflow pages.
 			return ( new Pdf_Renderer() )->render_html(
 				$html,

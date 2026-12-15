@@ -148,10 +148,10 @@ export function AutoPrintRules({
 		{ value: 'created', label: t('cloud_print.trigger_created', "as soon as it's created") },
 	];
 
-	// The provider for a printer id (falls back to PrintNode-style "all
-	// templates" when the printer can't be found, e.g. a stale assignment).
+	// The provider for a printer id (falls back to the default provider when
+	// the printer can't be found, e.g. a stale assignment).
 	const providerFor = (printerId: string): CloudProvider =>
-		printers.find((p) => p.id === printerId)?.provider ?? 'printnode';
+		printers.find((p) => p.id === printerId)?.provider ?? 'star-cloudprnt';
 
 	// Template options valid for the printer driving a given assignment row.
 	const optionsForPrinter = (printerId: string) =>

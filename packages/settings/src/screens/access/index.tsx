@@ -97,24 +97,11 @@ function Access() {
 		[mutate, selected]
 	);
 
-	const documentationLink = (
-		<a href="https://docs.wcpos.com/settings/wp-admin/access" target="_blank" rel="noreferrer" />
-	);
-
 	return (
 		<>
 			<div className="wcpos:p-4">
 				<Notice status="info" isDismissible={false}>
 					<Trans i18nKey="access.default_roles_warning" components={{ strong: <strong /> }} />
-					&nbsp;
-					<Trans
-						i18nKey="access.visit_documentation"
-						components={{
-							a: documentationLink,
-							// Translations made before 2.0.1 still use <link>; drop once wcpos/translations has none.
-							link: documentationLink,
-						}}
-					/>
 				</Notice>
 			</div>
 			<div className="wcpos:sm:grid wcpos:sm:grid-cols-3 wcpos:sm:gap-4 wcpos:p-4 wcpos:pt-0">

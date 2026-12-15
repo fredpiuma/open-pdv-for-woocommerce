@@ -10,8 +10,6 @@ import { t } from '../../translations';
 
 import type { StoreDefaults } from './index';
 
-const STORE_TAX_IDS_DOCS_URL = 'https://docs.wcpos.com/settings/wp-admin/store-tax-ids';
-
 export interface StoreDetailsBlockProps {
 	data?: {
 		store_name?: unknown;
@@ -73,15 +71,7 @@ export function StoreDetailsBlock({ data, mutate, storeDefaults }: StoreDetailsB
 					{t('settings.store_tax_ids_section_title')}
 				</h4>
 				<p className="wcpos:text-sm wcpos:text-gray-500 wcpos:mb-3">
-					{t('settings.store_tax_ids_section_description')}{' '}
-					<a
-						href={STORE_TAX_IDS_DOCS_URL}
-						target="_blank"
-						rel="noreferrer noopener"
-						className="wcpos:text-wp-admin-theme-color wcpos:underline"
-					>
-						{t('settings.store_tax_ids_learn_more')}
-					</a>
+					{t('settings.store_tax_ids_section_description')}
 				</p>
 				<TaxIdsField
 					value={Array.isArray(data?.store_tax_ids) ? (data.store_tax_ids as TaxId[]) : null}

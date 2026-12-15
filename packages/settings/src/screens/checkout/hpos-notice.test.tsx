@@ -30,7 +30,7 @@ describe('HposNotice', () => {
 		expect(container).toBeEmptyDOMElement();
 	});
 
-	it('shows the recommendation with both links on legacy order storage', () => {
+	it('shows the recommendation with the settings link on legacy order storage', () => {
 		window.wcpos = {
 			settings: { environment: { order_storage: { hpos: false, settings_url: SETTINGS_URL } } },
 		};
@@ -44,14 +44,6 @@ describe('HposNotice', () => {
 		expect(settingsLink).toHaveAttribute('href', SETTINGS_URL);
 		expect(settingsLink).toHaveAttribute('target', '_blank');
 		expect(settingsLink).toHaveAttribute('rel', 'noreferrer');
-
-		const docsLink = screen.getByRole('link', { name: 'How to switch' });
-		expect(docsLink).toHaveAttribute(
-			'href',
-			'https://docs.wcpos.com/support/performance/order-storage'
-		);
-		expect(docsLink).toHaveAttribute('target', '_blank');
-		expect(docsLink).toHaveAttribute('rel', 'noreferrer');
 	});
 
 	it('has no dismiss control', () => {

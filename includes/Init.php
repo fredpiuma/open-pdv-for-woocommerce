@@ -223,7 +223,7 @@ class Init {
 				'callback' => array( Rest_Cors::class, 'register_hooks' ),
 				'priority' => 10,
 				'args'     => 0,
-				'reason'   => 'Unconditional for unmarked preflights/relay; serve at 20 after core CORS at 10 so WCPOS is the last writer.',
+				'reason'   => 'Unconditional for unmarked preflights; serve at 20 after core CORS at 10 so WCPOS is the last writer.',
 				'phase'    => 'post-latch',
 			),
 			array(
@@ -356,34 +356,8 @@ class Init {
 			}
 			new API();
 		} else {
-			// Queue the registration at a later priority of the SAME
-			// rest_api_init pass this method runs on (priority 20), so
-			// register_rest_route() executes during the action as WP requires.
-			// When this method is called outside the action (tests), the
-			// add_action is simply inert.
-			add_action( 'rest_api_init', array( $this, 'register_public_relay_routes' ), 30 );
 			new WC_API();
 		}
-	}
-
-	/**
-	 * Register the relay's public consent-callback route for unmarked requests.
-	 *
-	 * The WCPOS Cloud Print relay proves site consent by fetching
-	 * print-jobs/relay-verification WITHOUT the WCPOS request marker, so this
-	 * single public route must exist even when the full WCPOS API is not
-	 * loaded. Everything else stays behind the marker.
-	 */
-	public function register_public_relay_routes(): void {
-		register_rest_route(
-			SHORT_NAME . '/v1',
-			'/print-jobs/relay-verification',
-			array(
-				'methods'             => 'GET',
-				'callback'            => array( new API\V1\Print_Jobs_Controller(), 'relay_verification' ),
-				'permission_callback' => '__return_true',
-			)
-		);
 	}
 
 	/**
@@ -405,10 +379,9 @@ class Init {
 			return;
 		}
 
-		// The relay's consent callback and the payment providers' webhooks are expected
-		// unmarked traffic (the relay and SumUp/Stripe/Mollie send no WCPOS header), not a
-		// misconfigured client; every card payment was logging this warning.
-		if ( in_array( $route, array( '/wcpos/v1/print-jobs/relay-verification', '/wcpos/v2/payments/webhook' ), true ) ) {
+		// The payment providers' webhooks are expected unmarked traffic (they send no
+		// WCPOS header), not a misconfigured client.
+		if ( in_array( $route, array( '/wcpos/v2/payments/webhook' ), true ) ) {
 			return;
 		}
 

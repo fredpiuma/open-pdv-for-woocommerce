@@ -62,13 +62,7 @@ describe('gallery search routes', () => {
 						true
 					);
 				}
-				expect(
-					container.querySelector('h1')?.parentElement?.querySelector('a')?.getAttribute('href')
-				).toBe(
-					type === 'display'
-						? 'https://docs.wcpos.com/getting-started/free-vs-pro#customer-display'
-						: 'https://docs.wcpos.com/receipts'
-				);
+				expect(container.querySelector('h1')?.parentElement?.querySelector('a')).toBeNull();
 				const display = Array.from(container.querySelectorAll('button')).find(
 					(button) => button.textContent === 'tabs.display'
 				);
@@ -77,9 +71,7 @@ describe('gallery search routes', () => {
 				});
 				expect(container.querySelector('h1')?.textContent).toBe('layout.display_title');
 				expect(container.textContent).toContain('layout.display_description');
-				expect(
-					container.querySelector('h1')?.parentElement?.querySelector('a')?.getAttribute('href')
-				).toBe('https://docs.wcpos.com/getting-started/free-vs-pro#customer-display');
+				expect(container.querySelector('h1')?.parentElement?.querySelector('a')).toBeNull();
 			} finally {
 				act(() => root.unmount());
 				queryClient.clear();

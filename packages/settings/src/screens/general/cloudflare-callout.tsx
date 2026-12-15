@@ -4,8 +4,6 @@ import { Callout } from '@wcpos/ui';
 
 import { t } from '../../translations';
 
-const CLOUDFLARE_DOCS_URL = 'https://docs.wcpos.com/support/troubleshooting/cloudflare';
-
 export function CloudflareCallout() {
 	const cloudflare = window.wcpos?.settings?.environment?.cloudflare;
 	if (cloudflare?.proxied !== true) {
@@ -29,14 +27,6 @@ export function CloudflareCallout() {
 						)}
 					</p>
 				)}
-				<a
-					href={CLOUDFLARE_DOCS_URL}
-					target="_blank"
-					rel="noreferrer"
-					className="wcpos:text-wp-admin-theme-color wcpos:underline"
-				>
-					{t('cloudflare.docs_link', 'How to add the rule')}
-				</a>
 			</Callout>
 		</div>
 	);

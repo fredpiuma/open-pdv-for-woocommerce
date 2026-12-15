@@ -8,7 +8,6 @@
 namespace WCPOS\WooCommercePOS\Services;
 
 use WCPOS\WooCommercePOS\Logger;
-use WCPOS\WooCommercePOS\Templates\Frontend;
 use const WCPOS\WooCommercePOS\PLUGIN_PATH;
 
 // phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.PHP.NoSilencedErrors.Discouraged -- Local atomic file writes; expected IO failures are logged once per pack.
@@ -17,9 +16,9 @@ use const WCPOS\WooCommercePOS\PLUGIN_PATH;
 class Font_Pack_Loader {
 	/** Background font installation hook. */
 	const ACTION = 'wcpos_install_font_packs';
-	/** One base URL per pack so a heavy pack (CJK) can later live in another repo; %s is Frontend::cdn_ref(). */
-	const PACKS = array( 'dejavu' => 'https://cdn.jsdelivr.net/gh/wcpos/woocommerce-pos@%s/fonts/packs/dejavu/' );
-	/** A dead CDN or read-only uploads must not be re-probed on every receipt. */
+	/** Packs bundled in the plugin's `fonts/packs` folder; the value is the pack folder name. Nothing is downloaded. */
+	const PACKS = array( 'dejavu' => 'dejavu' );
+	/** A read-only uploads folder must not be re-probed on every receipt. */
 	const FAILED_TTL = HOUR_IN_SECONDS;
 	/** Avoid overlapping installs while allowing an interrupted request to expire. */
 	const LOCK_TTL = 2 * MINUTE_IN_SECONDS;
@@ -34,17 +33,16 @@ class Font_Pack_Loader {
 	}
 
 	/**
-	 * Pack sources: pack name → base URL containing `%s` for the CDN lane ref.
+	 * Pack sources: pack name → bundled pack folder.
 	 *
 	 * @return array<string, string> Sources.
 	 */
 	public static function sources(): array {
 		/**
-		 * Filters the font pack sources so a site can add a pack (for example a
-		 * CJK face hosted elsewhere) or replace where a pack is fetched from.
+		 * Filters the bundled font pack sources.
 		 *
 		 * @since 2.0.0
-		 * @param array<string, string> $sources Pack name → base URL with `%s` for the lane ref.
+		 * @param array<string, string> $sources Pack name → bundled pack folder.
 		 * @hook wcpos_font_pack_sources
 		 */
 		$filtered = apply_filters( 'wcpos_font_pack_sources', self::PACKS );
@@ -190,10 +188,11 @@ class Font_Pack_Loader {
 		$staged    = array();
 		$published = 0;
 		try {
-			$local    = $this->local_pack_dir( $pack );
-			$local    = '' !== $local && is_file( $local . '/pack.json' ) ? $local : '';
-			$base     = sprintf( $sources[ $pack ], Frontend::cdn_ref() );
-			$json     = $this->read( $local, $base, 'pack.json' );
+			$local = $this->local_pack_dir( $pack );
+			if ( ! is_file( $local . '/pack.json' ) ) {
+				throw new \RuntimeException( 'Font pack not bundled' );
+			}
+			$json     = $this->read( $local, 'pack.json' );
 			$manifest = json_decode( $json, true );
 			if ( ! is_array( $manifest['files'] ?? null ) || empty( $manifest['files'] ) || ! is_array( $manifest['families'] ?? null ) ) {
 				throw new \RuntimeException( 'Invalid manifest' );
@@ -208,7 +207,7 @@ class Font_Pack_Loader {
 				if ( basename( $file ) !== $file || ! in_array( pathinfo( $file, PATHINFO_EXTENSION ), array( 'ttf', 'ufm' ), true ) ) {
 					throw new \RuntimeException( 'Invalid font filename' );
 				}
-				$bytes = $this->read( $local, $base, $file );
+				$bytes = $this->read( $local, $file );
 				if ( hash( 'sha256', $bytes ) !== $hash ) {
 					throw new \RuntimeException( 'Hash mismatch: ' . $file );
 				}
@@ -320,7 +319,7 @@ class Font_Pack_Loader {
 	}
 
 	/**
-	 * Checkout source directory; absent in plugin builds.
+	 * Bundled pack directory.
 	 *
 	 * @param string $pack Pack name.
 	 * @return string Local directory.
@@ -353,27 +352,19 @@ class Font_Pack_Loader {
 	}
 
 	/**
-	 * Read a local file or fetch it from the pack's CDN.
+	 * Read a file from the bundled pack.
 	 *
-	 * @param string $local Local directory, or empty for CDN.
-	 * @param string $base CDN base URL.
-	 * @param string $file Filename.
+	 * @param string $local Bundled pack directory.
+	 * @param string $file  Filename.
 	 * @return string File bytes.
-	 * @throws \RuntimeException On a read or HTTP failure.
+	 * @throws \RuntimeException On a read failure.
 	 */
-	private function read( string $local, string $base, string $file ): string {
-		if ( '' !== $local ) {
-			$bytes = @file_get_contents( $local . '/' . $file );
-			if ( false === $bytes ) {
-				throw new \RuntimeException( 'Cannot read ' . esc_html( $file ) );
-			}
-			return $bytes;
+	private function read( string $local, string $file ): string {
+		$bytes = @file_get_contents( $local . '/' . $file );
+		if ( false === $bytes ) {
+			throw new \RuntimeException( 'Cannot read ' . esc_html( $file ) );
 		}
-		$response = wp_remote_get( $base . $file, array( 'timeout' => 15 ) );
-		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
-			throw new \RuntimeException( 'Download failed: ' . esc_html( $file ) . ' (' . esc_html( (string) ( is_wp_error( $response ) ? $response->get_error_message() : wp_remote_retrieve_response_code( $response ) ) ) . ')' );
-		}
-		return wp_remote_retrieve_body( $response );
+		return $bytes;
 	}
 
 	/**
