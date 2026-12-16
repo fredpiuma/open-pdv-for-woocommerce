@@ -127,6 +127,14 @@ class Init {
 			),
 			array(
 				'hook'     => null,
+				'callback' => array( Services\Grouped_Products::class, 'register_hooks' ),
+				'priority' => 10,
+				'args'     => 0,
+				'reason'   => 'Default; product response filters at 20 run after the POS augmentation at 10; the index refreshes at shutdown.',
+				'phase'    => 'post-latch',
+			),
+			array(
+				'hook'     => null,
 				'callback' => array( Services\Settings\Visibility_Section::class, 'register_read_cache_hooks' ),
 				'priority' => 10,
 				'args'     => 0,

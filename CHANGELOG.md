@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0] - 2026-12-16
+
+### Produtos agrupados
+- No PDV, os grupos do **WPC Grouped Product** (`woosg`) e os pacotes do **WPC Product Bundles** (`woosb`) deixam de aparecer. No lugar deles aparecem os produtos de dentro (simples ou variáveis), também nas categorias do grupo. Antes, um grupo entrava no carrinho com R$ 0.
+- A loja online e o cadastro dos produtos não mudam.
+
+### Limitações
+- O preço fixo ou o desconto do pacote não é aplicado: cada item é vendido pelo próprio preço.
+- A quantidade definida no grupo não é aplicada, e um grupo que fixa uma variação mostra o produto com todas as variações.
+- Se o grupo estiver configurado para vender também o produto principal, ele não aparece no PDV.
+
 ## 1.0.0 – 2026-12-15
 
 Primeira versão do **Open PDV for WooCommerce**, fork do WCPOS 2.0.11 (histórico original em `docs/CHANGELOG-wcpos-upstream.md`).

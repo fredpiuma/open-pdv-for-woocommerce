@@ -7,6 +7,7 @@
 
 namespace OpenPDV\API\V2\Proxy;
 
+use OpenPDV\Services\Grouped_Products;
 use OpenPDV\Sync\Pos_Visibility;
 use WP_Term;
 
@@ -75,6 +76,21 @@ final class Terms_Proxy_Behavior extends Scoped_Proxy_Behavior {
 			foreach ( $owners[ $relationship->term_taxonomy_id ] as $key => $unused ) {
 				// A product assigned to both a term and its descendant counts only once.
 				$products[ $key ][ $relationship->object_id ] = true;
+			}
+		}
+		// Components of group products count in the categories they inherit.
+		$term_taxonomy_ids = array();
+		foreach ( Grouped_Products::inherited_categories() as $product_id => $term_ids ) {
+			foreach ( $term_ids as $term_id ) {
+				if ( ! isset( $term_taxonomy_ids[ $term_id ] ) ) {
+					$term                          = get_term( $term_id, 'product_cat' );
+					$term_taxonomy_ids[ $term_id ] = $term instanceof WP_Term ? $term->term_taxonomy_id : 0;
+				}
+				if ( isset( $owners[ $term_taxonomy_ids[ $term_id ] ] ) && 'publish' === get_post_status( $product_id ) ) {
+					foreach ( $owners[ $term_taxonomy_ids[ $term_id ] ] as $key => $unused ) {
+						$products[ $key ][ $product_id ] = true;
+					}
+				}
 			}
 		}
 		foreach ( $products as $key => $ids ) {

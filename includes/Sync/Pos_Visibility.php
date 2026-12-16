@@ -7,6 +7,7 @@
 
 namespace OpenPDV\Sync;
 
+use OpenPDV\Services\Grouped_Products;
 use OpenPDV\Services\Settings;
 use OpenPDV\Services\Settings\Abstract_Section;
 
@@ -47,6 +48,11 @@ use OpenPDV\Services\Settings\Abstract_Section;
  * `open_pdv_online_only_variations_visibility_settings`). Reading the raw option would bypass
  * all of it, so an extension that hides a product would be honoured on some lanes and ignored on
  * others. Routing every lane through this class routes every lane through those filters.
+ *
+ * # Group products
+ *
+ * Group products ({@see Grouped_Products}) are always in the product and catalog hidden sets,
+ * whatever the feature gate below says.
  *
  * # Feature gate
  *
@@ -125,6 +131,26 @@ final class Pos_Visibility {
 	 * @return int[]
 	 */
 	public function hidden_ids( string $type, ?string $scope = null ): array {
+		$configured = $this->configured_hidden_ids( $type, $scope );
+
+		// Group products are always hidden: the POS sells their components.
+		if ( self::VARIATIONS === self::normalize_type( $type ) ) {
+			return $configured;
+		}
+		$groups = Grouped_Products::group_ids();
+
+		return array() === $groups ? $configured : array_values( array_unique( array_merge( $configured, $groups ) ) );
+	}
+
+	/**
+	 * The ids the merchant hid from the POS. Empty while the POS Only feature is off.
+	 *
+	 * @param string      $type  Hidden-set type.
+	 * @param null|string $scope Visibility scope.
+	 *
+	 * @return int[]
+	 */
+	private function configured_hidden_ids( string $type, ?string $scope ): array {
 		if ( ! Settings::instance()->pos_only_products_enabled() ) {
 			return array();
 		}

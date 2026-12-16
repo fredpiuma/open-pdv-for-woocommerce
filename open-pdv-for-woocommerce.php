@@ -3,7 +3,7 @@
  * Plugin Name:       Open PDV for WooCommerce
  * Plugin URI:        https://www.fredericodecastro.com.br/plugins/open-pdv-for-woocommerce/
  * Description:       Ponto de venda (PDV) livre para WooCommerce, com todos os recursos liberados, sem licença, sem telemetria e sem conexões externas. Requer WooCommerce.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Author:            Frederico de Castro
  * Author URI:        https://www.fredericodecastro.com.br
  * Text Domain:       open-pdv-for-woocommerce
@@ -27,7 +27,7 @@ namespace OpenPDV;
 
 // Define plugin constants (use define() with checks to avoid conflicts when Pro plugin is active).
 if ( ! \defined( __NAMESPACE__ . '\VERSION' ) ) {
-	\define( __NAMESPACE__ . '\VERSION', '1.0.0' );
+	\define( __NAMESPACE__ . '\VERSION', '1.1.0' );
 }
 
 /*
