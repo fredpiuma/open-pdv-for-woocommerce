@@ -108,7 +108,7 @@ class Auth {
 	}
 
 	/**
-	 * Extract a Open PDV token from an authorization value.
+	 * Extract an Open PDV token from an authorization value.
 	 *
 	 * @param mixed $auth_value Authorization value.
 	 *

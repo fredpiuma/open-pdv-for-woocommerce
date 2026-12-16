@@ -380,7 +380,7 @@ class Templates {
 	 * @return bool True on success, false if the guards rejected the call or the DB write failed.
 	 */
 	public static function save_raw_post_content( int $post_id, string $content ): bool {
-		// Refuse anything that isn't a Open PDV template — the bypass is only safe
+		// Refuse anything that isn't an Open PDV template — the bypass is only safe
 		// for content that flows through the Open PDV render pipeline.
 		if ( 'wcpos_template' !== get_post_type( $post_id ) ) {
 			return false;

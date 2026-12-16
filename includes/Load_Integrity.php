@@ -85,7 +85,7 @@ class Load_Integrity {
 	}
 
 	/**
-	 * SPL entry point. Free until a Open PDV class misses every earlier loader.
+	 * SPL entry point. Free until an Open PDV class misses every earlier loader.
 	 *
 	 * @param string $class_name Class being loaded.
 	 */
@@ -160,7 +160,7 @@ class Load_Integrity {
 	}
 
 	/**
-	 * Map a Open PDV class to its PSR-4 file.
+	 * Map an Open PDV class to its PSR-4 file.
 	 *
 	 * @param string $class_name Class name.
 	 * @param string $base_dir   includes/ directory, with a trailing slash.
@@ -191,14 +191,14 @@ class Load_Integrity {
 
 	/**
 	 * The Open PDV file an error is about: the PSR-4 file of a missing Open PDV class,
-	 * or a Open PDV file that failed to parse (torn mid-copy, which Composer's own
+	 * or an Open PDV file that failed to parse (torn mid-copy, which Composer's own
 	 * include throws before the fallback ever runs).
 	 *
 	 * @param string $message        Error message.
 	 * @param string $file           File the error was raised in.
 	 * @param bool   $is_parse_error Whether the error is a parse error.
 	 *
-	 * @return string|null Absolute path, or null when the error is not about a Open PDV file.
+	 * @return string|null Absolute path, or null when the error is not about an Open PDV file.
 	 */
 	public static function affected_file( string $message, string $file, bool $is_parse_error ): ?string {
 		$base       = self::base();
@@ -280,11 +280,11 @@ class Load_Integrity {
 	}
 
 	/**
-	 * A retryable 503 for a Open PDV file missing or torn by an update, or null for
+	 * A retryable 503 for an Open PDV file missing or torn by an update, or null for
 	 * any other error. Files that are simply missing stay an error: retrying
 	 * would never fix them.
 	 *
-	 * @param \Error $error Error thrown inside a Open PDV route.
+	 * @param \Error $error Error thrown inside an Open PDV route.
 	 *
 	 * @return \WP_REST_Response|null
 	 */
@@ -344,8 +344,8 @@ class Load_Integrity {
 	}
 
 	/**
-	 * Turn WordPress's fatal-error page into a retryable 503 for a Open PDV REST
-	 * request that died on a Open PDV file an update moved aside. This covers the
+	 * Turn WordPress's fatal-error page into a retryable 503 for an Open PDV REST
+	 * request that died on an Open PDV file an update moved aside. This covers the
 	 * stages before dispatch (authentication, CORS, permission checks). The fatal
 	 * itself is untouched and still reported at shutdown.
 	 *

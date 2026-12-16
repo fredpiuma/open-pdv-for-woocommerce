@@ -31,7 +31,7 @@ use WP_REST_Server;
  * Origin`. `WP_REST_Server::send_header()` calls PHP's `header()` with
  * `$replace = true`, so the last writer wins: running at 20 is what makes the
  * Open PDV `*` origin survive on the lanes that are ours, including a preflight
- * to a non-OpenPDV namespace (`/wc/v3/...`) that announces a Open PDV header,
+ * to a non-OpenPDV namespace (`/wc/v3/...`) that announces an Open PDV header,
  * where API is never constructed. Everything Open PDV writes must therefore run
  * after 10 — and, because a later writer WINS rather than merely adds, what
  * we claim has to be exactly ours ({@see self::owns_request()}).
@@ -352,7 +352,7 @@ final class Rest_Cors {
 	}
 
 	/**
-	 * Whether a preflight says the request it precedes will be a Open PDV one.
+	 * Whether a preflight says the request it precedes will be an Open PDV one.
 	 *
 	 * The browser builds `Access-Control-Request-Headers` from the headers the
 	 * real request carries, so a marked request to a route outside our

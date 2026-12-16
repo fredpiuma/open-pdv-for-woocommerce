@@ -32,7 +32,7 @@ use OpenPDV\Services\Order_Write_Intent;
  *
  * The plugin has no filter and no status gate, and its integration object is
  * held privately by its loader, so its callbacks are located on the hooks
- * themselves. When a Open PDV request recalculates an order that is open, or that
+ * themselves. When an Open PDV request recalculates an order that is open, or that
  * the request is putting back into an open status, both of the plugin's
  * callbacks are unhooked for that one recalculation and hooked again as soon as
  * it finishes. Paid orders and non-POS requests keep the plugin's behaviour.

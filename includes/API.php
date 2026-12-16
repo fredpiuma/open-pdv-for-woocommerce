@@ -494,7 +494,7 @@ class API {
 	 * @param string          $route           Route matched for the request.
 	 * @param array           $handler         Route handler used for the request.
 	 *
-	 * @throws \Error Any Error other than a Open PDV file missing mid-update, unchanged.
+	 * @throws \Error Any Error other than an Open PDV file missing mid-update, unchanged.
 	 *
 	 * @return mixed
 	 */
@@ -542,7 +542,7 @@ class API {
 	}
 
 	/**
-	 * Put back the answer a Open PDV controller made on rest_dispatch_request.
+	 * Put back the answer an Open PDV controller made on rest_dispatch_request.
 	 *
 	 * When a later listener nulls that answer, core runs the paginated callback and the
 	 * POS would sync one page as the whole catalogue. Runs first on
@@ -574,9 +574,9 @@ class API {
 	}
 
 	/**
-	 * Run a Open PDV route's callback at the update-window boundary.
+	 * Run an Open PDV route's callback at the update-window boundary.
 	 *
-	 * Core's respond_to_request() calls the callback with no try/catch, so a Open PDV
+	 * Core's respond_to_request() calls the callback with no try/catch, so an Open PDV
 	 * class an in-place update has moved aside fatals the request. Running last on
 	 * rest_dispatch_request, after every other listener has had its chance to
 	 * answer or halt, this calls the callback itself and answers 503 +
@@ -588,7 +588,7 @@ class API {
 	 * @param string          $route           Route matched for the request.
 	 * @param array           $handler         Route handler used for the request.
 	 *
-	 * @throws \Error Any Error other than a Open PDV file missing mid-update, unchanged.
+	 * @throws \Error Any Error other than an Open PDV file missing mid-update, unchanged.
 	 *
 	 * @return mixed
 	 */
@@ -605,9 +605,9 @@ class API {
 	}
 
 	/**
-	 * The 503 for a Open PDV file missing mid-update, or the error rethrown.
+	 * The 503 for an Open PDV file missing mid-update, or the error rethrown.
 	 *
-	 * @param \Error $error Error thrown by a Open PDV route.
+	 * @param \Error $error Error thrown by an Open PDV route.
 	 *
 	 * @throws \Error The same error, when it is anything else.
 	 *

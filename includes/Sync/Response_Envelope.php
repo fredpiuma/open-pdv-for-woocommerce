@@ -119,7 +119,7 @@ final class Response_Envelope {
 	}
 
 	/**
-	 * Whether this is a Open PDV namespace route or explicitly marked request.
+	 * Whether this is an Open PDV namespace route or explicitly marked request.
 	 *
 	 * The marker is read from BOTH carriers, exactly as `open_pdv_request()` reads
 	 * it, and for the reason that helper has two: a proxy or WAF that strips

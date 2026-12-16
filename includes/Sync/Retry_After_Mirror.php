@@ -87,7 +87,7 @@ final class Retry_After_Mirror {
 		return $response;
 	}
 	/**
-	 * Whether this is a Open PDV namespace route or explicitly marked request.
+	 * Whether this is an Open PDV namespace route or explicitly marked request.
 	 *
 	 * @param WP_REST_Request $request REST request.
 	 * @param string          $route   Normalized REST route.

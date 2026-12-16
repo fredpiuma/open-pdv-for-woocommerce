@@ -190,7 +190,7 @@ final class Core_Order_Audit_Guard {
 	}
 
 	/**
-	 * Whether the route belongs to a Open PDV REST namespace (case-insensitive,
+	 * Whether the route belongs to an Open PDV REST namespace (case-insensitive,
 	 * mirroring WordPress route matching). Same namespace list as
 	 * API::get_route_namespaces(), which is not static and lives on the
 	 * X-WCPOS-gated API class this guard must not depend on being constructed.
@@ -258,7 +258,7 @@ final class Core_Order_Audit_Guard {
 	}
 
 	/**
-	 * Whether the current request was authenticated by a Open PDV token.
+	 * Whether the current request was authenticated by an Open PDV token.
 	 *
 	 * Authentication filters before Open PDV's priority-20 filter retain provenance
 	 * for cookie and other credentials. If determine_current_user was skipped

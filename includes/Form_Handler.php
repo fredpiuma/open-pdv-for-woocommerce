@@ -192,7 +192,7 @@ class Form_Handler {
 	 * Lift Stripe's required customer fields for a request with no email.
 	 *
 	 * Returns no required fields rather than dropping only 'email': with no
-	 * Stripe context, 'name' and 'address' are required too, and a Open PDV guest
+	 * Stripe context, 'name' and 'address' are required too, and an Open PDV guest
 	 * has neither.
 	 *
 	 * @param array $required_fields         The fields Stripe requires.

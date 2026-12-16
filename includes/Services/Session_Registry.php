@@ -818,7 +818,7 @@ final class Session_Registry {
 			}
 		}
 
-		// Detect browser (skip if we already detected a Open PDV app).
+		// Detect browser (skip if we already detected an Open PDV app).
 		if ( self::APP_BROWSER_LABEL !== $device_info['browser'] ) {
 			if ( preg_match( '/MSIE|Trident/i', $user_agent ) ) {
 				$device_info['browser'] = 'Internet Explorer';

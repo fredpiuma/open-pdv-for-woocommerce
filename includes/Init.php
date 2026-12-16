@@ -361,7 +361,7 @@ class Init {
 	}
 
 	/**
-	 * Log requests for a Open PDV namespace that omitted the request marker.
+	 * Log requests for an Open PDV namespace that omitted the request marker.
 	 *
 	 * Namespace detection registers the routes anyway; this surfaces that a
 	 * proxy/WAF is stripping the X-WCPOS marker so misconfigured hosts stay
