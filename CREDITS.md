@@ -27,10 +27,10 @@ modificado (repositório `open-pdv-app`), e o seu aviso MIT acompanha o código-
 | ramsey/uuid, ramsey/collection, brick/math | MIT |
 | erusev/parsedown, mustache/mustache | MIT |
 | symfony/polyfill-ctype, -php80, -php81 | MIT |
-| dompdf/dompdf, dompdf/php-font-lib | LGPL-2.1 |
-| dompdf/php-svg-lib | LGPL-3.0 |
-| picqer/php-barcode-generator | MIT |
-| chillerlan/php-qrcode, php-settings-container | MIT / Apache-2.0 |
+| dompdf/dompdf, dompdf/php-font-lib | LGPL-2.1 (cabeçalhos dos arquivos-fonte) |
+| dompdf/php-svg-lib | LGPL-3.0-or-later (cabeçalhos dos arquivos-fonte) |
+| picqer/php-barcode-generator | LGPL-3.0-or-later (cabeçalhos dos arquivos-fonte) |
+| chillerlan/php-qrcode, php-settings-container | MIT e Apache-2.0 (cabeçalhos dos arquivos-fonte) |
 | firebase/php-jwt | BSD-3-Clause |
 | masterminds/html5 | MIT |
 | sabberworm/php-css-parser | MIT |
@@ -38,7 +38,7 @@ modificado (repositório `open-pdv-app`), e o seu aviso MIT acompanha o código-
 
 As bibliotecas de `vendor_prefixed/` foram prefixadas com o namespace `OpenPDV\Vendor`. O código-fonte
 original das bibliotecas LGPL está nos repositórios dos respectivos autores. **Conferir** os textos de licença
-de cada pacote antes de uma distribuição oficial (os arquivos LICENSE foram removidos do pacote original).
+de cada pacote antes de uma distribuição oficial: as licenças acima foram lidas nos cabeçalhos dos arquivos-fonte, pois os arquivos LICENSE e `composer.json` das bibliotecas prefixadas não vieram no pacote original.
 
 ## Fontes e ativos
 
