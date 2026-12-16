@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+env:
+  SLUG: open-pdv-for-woocommerce
+  MAIN: open-pdv-for-woocommerce.php
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Conferir que a versão do código é a da tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          WANTED="${TAG#v}"
+          HEADER="$(sed -n 's/^[ *]*Version: *//p' "$MAIN" | head -1 | tr -d '\r ')"
+          CONST="$(sed -n "s/.*VERSION', '\([0-9][^']*\)'.*/\1/p" "$MAIN" | head -1)"
+          STABLE="$(sed -n 's/^Stable tag: *//p' readme.txt | head -1 | tr -d '\r ')"
+          echo "tag=$WANTED cabeçalho=$HEADER constante=$CONST stable=$STABLE"
+          for v in "$HEADER" "$CONST" "$STABLE"; do
+            [ "$v" = "$WANTED" ] || { echo "A versão da tag ($WANTED) não bate com a do código ($v)." >&2; exit 1; }
+          done
+
+      - name: Gerar o zip
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          EXCLUDE=(.github docs packages node_modules CLAUDE.md AGENTS.md GEMINI.md README.md CHANGELOG.md CONTEXT.md GLOSSARY.md .gitignore .gitattributes .distignore package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json eslint.config.mjs)
+          PATHSPEC=(.)
+          for p in "${EXCLUDE[@]}"; do PATHSPEC+=(":(exclude)$p"); done
+          mkdir -p out
+          git archive --format=zip --prefix="$SLUG/" -o "out/$SLUG-${TAG#v}.zip" HEAD -- "${PATHSPEC[@]}"
+          cp "out/$SLUG-${TAG#v}.zip" "out/$SLUG.zip"
+
+      - name: Conferir o conteúdo do zip
+        run: |
+          unzip -Z1 "out/$SLUG.zip" > lista.txt
+          if grep -v "^$SLUG/" lista.txt | grep -q .; then
+            echo "O zip tem arquivos fora da pasta $SLUG/" >&2; exit 1
+          fi
+          if grep -E "^$SLUG/(\.github/|docs/|packages/|CLAUDE\.md|AGENTS\.md|GEMINI\.md|README\.md|CHANGELOG\.md)" lista.txt; then
+            echo "O zip tem arquivos de desenvolvimento" >&2; exit 1
+          fi
+          grep -qx "$SLUG/$MAIN" lista.txt
+          grep -qx "$SLUG/assets/app/index.html" lista.txt || grep -q "^$SLUG/assets/app/" lista.txt
+
+      - name: Anexar os zips ao release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" out/*.zip --clobber
