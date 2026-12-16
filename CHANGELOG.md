@@ -4,6 +4,9 @@
 
 Primeira versão do **Open PDV for WooCommerce**, fork do WCPOS 2.0.11 (histórico original em `docs/CHANGELOG-wcpos-upstream.md`).
 
+### Distribuição
+- Instalação pelo zip do último release (painel do WordPress e WP-CLI) e workflow que gera e anexa o zip a cada release.
+
 ### Liberado
 - Todos os recursos antes "Pro" ficam ativos: reembolsos, edição de produtos, estoque, preços, clientes e cupons, vários caixas, relatórios com histórico, modelos e exportações.
 - Novas formas de pagamento **PIX** e **cartão de débito**, com mapeamento para um gateway do WooCommerce.

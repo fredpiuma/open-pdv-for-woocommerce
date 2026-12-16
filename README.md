@@ -24,10 +24,29 @@ WordPress 5.6+, PHP 7.4+, WooCommerce 9.0+.
 
 ## Instalação
 
-1. Baixe o zip da última [versão](https://github.com/fredpiuma/open-pdv-for-woocommerce/releases) e instale em **Plugins › Adicionar novo › Enviar plugin**, ou copie a pasta `open-pdv-for-woocommerce` para `wp-content/plugins/`.
-2. Ative o plugin (o WooCommerce precisa estar ativo).
-3. Em **Configurações › Permalinks**, salve uma vez para atualizar as regras de URL.
-4. Abra **Open PDV › PDV** ou acesse `https://seusite.com.br/pos/`.
+**[Baixar o plugin (zip da última versão)](https://github.com/fredpiuma/open-pdv-for-woocommerce/releases/latest/download/open-pdv-for-woocommerce.zip)**
+
+Esse zip tem só os arquivos do plugin. Não use o "Source code (zip)" do GitHub para instalar: ele traz arquivos de desenvolvimento e a pasta fica com o nome errado.
+
+### Pelo painel do WordPress
+
+1. Baixe o zip pelo link acima.
+2. Em **Plugins → Adicionar novo → Enviar plugin**, escolha o arquivo e clique em **Instalar agora**.
+3. Ative o **Open PDV for WooCommerce** (o WooCommerce precisa estar ativo).
+4. Em **Configurações → Links permanentes**, salve uma vez para atualizar as regras de URL.
+5. Abra **PDV** no menu ou acesse `https://seusite.com.br/pos/`.
+
+Para atualizar, envie o zip da versão nova da mesma forma e confirme a substituição da versão instalada.
+
+### Pelo WP-CLI
+
+```bash
+wp plugin install https://github.com/fredpiuma/open-pdv-for-woocommerce/releases/latest/download/open-pdv-for-woocommerce.zip --force --activate
+```
+
+O mesmo comando instala e atualiza: o `--force` substitui a versão instalada pela última, já que o plugin não tem atualização automática pelo painel.
+
+Requer WordPress 5.6+, PHP 7.4+ e WooCommerce 9.0+.
 
 ## Compatibilidade com o ecossistema WCPOS
 
@@ -35,6 +54,7 @@ Para manter a compatibilidade de protocolo entre o plugin e o app, ficam inalter
 
 ## Desenvolvimento
 
+- Lançar uma versão: veja a seção "Versões e releases" do `AGENTS.md`.
 - Painel administrativo: `pnpm install && pnpm build` (Vite, React; gera `assets/js` e `assets/css`).
 - App do PDV (Expo / React Native web): repositório `open-pdv-app`, `node scripts/build-plugin-web.mjs <pasta-do-plugin>`.
 - Testes: `pnpm --filter @open-pdv/settings test` (e `template-gallery`, `template-editor`).
