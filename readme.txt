@@ -4,7 +4,7 @@ Tags: pos, point of sale, woocommerce, pdv, pix
 Requires at least: 5.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -39,6 +39,9 @@ Frederico de Castro, Senior Web Developer & Software Architect. https://www.fred
 3. Salve os permalinks uma vez e abra `/pos/`.
 
 == Changelog ==
+
+= 1.2.0 =
+No PDV, os itens de cada conjunto aparecem juntos na ordem por nome.
 
 = 1.1.0 =
 Produtos agrupados (WPC Grouped Product e WPC Product Bundles) são vendidos pelos itens no PDV.

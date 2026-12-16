@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0] - 2026-12-16
+
+### Produtos agrupados em sequência
+- Na ordem por nome do PDV, os itens de cada conjunto aparecem lado a lado. Primeiro vêm os produtos fora de grupos, em ordem alfabética; depois os conjuntos, pela ordem alfabética do nome do grupo, e dentro de cada um a ordem cadastrada no grupo.
+- Não é preciso configurar nada nos aparelhos. O PDV aplica a nova ordem na primeira sincronização (cerca de um minuto depois de aberto).
+
 ## [1.1.0] - 2026-12-16
 
 ### Produtos agrupados

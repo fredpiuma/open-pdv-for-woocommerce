@@ -2,6 +2,18 @@
 
 Plugin WordPress de ponto de venda (PDV) para WooCommerce, fork livre do WCPOS 2.0.11. Namespace `OpenPDV`, prefixo `open_pdv_`, text domain `open-pdv-for-woocommerce`. O app do PDV (web) vem pronto em `assets/app/`, gerado a partir do repositório `open-pdv-app`. Veja `CREDITS.md` e `docs/DECISOES.md`.
 
+## Produtos agrupados (woosg e woosb)
+
+`includes/Services/Grouped_Products.php`: no PDV os grupos ficam ocultos e os itens são servidos nas categorias do grupo, com `menu_order` a partir de 1.000.000.000 para ficarem juntos na ordem por nome. O app usa esse valor em `promotedProductColumns()` (`open-pdv-app/packages/sync-core/src/protocol.ts`); mude os dois lados juntos. Mudança no que o PDV recebe sem salvar o registro precisa de `do_action( 'open_pdv_invalidate', $tipo, $id )`. Preço e desconto de pacote não são aplicados (decisão do dono).
+
+## Build do app
+
+`node scripts/build-plugin-web.mjs` apaga `assets/app/translations` quando `OPEN_PDV_TRANSLATIONS` não está definido. Sem a pasta de origem, restaure depois do build: `git checkout -- assets/app/translations`.
+
+## Testes locais
+
+O site `../lando-test` (https://openpdv-test.lndo.site) monta esta pasta como plugin. O WP-CLI roda no container: `docker exec openpdvtest_appserver_1 wp --allow-root --path=/app/wp`. O container não tem acesso à internet. O PDV aberto busca mudanças cerca de um minuto depois de carregar.
+
 ## Versões e releases
 
 Toda melhoria ou correção entregue vira uma versão nova publicada no GitHub. Não termine a tarefa sem o release.

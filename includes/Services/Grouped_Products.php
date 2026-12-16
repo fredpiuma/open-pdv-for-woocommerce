@@ -3,7 +3,7 @@
  * Grouped products (WPC Grouped Product and WPC Product Bundles) on the POS.
  *
  * The POS does not sell the group itself: it is hidden, and its components are served as
- * members of the group's categories. Nothing changes in the online store or in the database
+ * members of the group's categories, numbered so that one group's items stay together. Nothing changes in the online store or in the database
  * records of the products.
  *
  * @package OpenPDV
@@ -35,9 +35,15 @@ final class Grouped_Products {
 	private const TYPES = array( 'woosg', 'woosb' );
 
 	/**
+	 * Components are served with `menu_order` from this value up. The POS app sorts them after
+	 * all other products, in this order (`GROUPED_MENU_ORDER_BASE` in the app's sync-core).
+	 */
+	public const MENU_ORDER_BASE = 1000000000;
+
+	/**
 	 * Index computed in this request while the option does not exist yet.
 	 *
-	 * @var null|array{groups: int[], members: array<int, int[]>}
+	 * @var null|array{groups: int[], members: array<int, int[]>, order: array<int, int>}
 	 */
 	private static $computed = null;
 
@@ -58,12 +64,13 @@ final class Grouped_Products {
 		add_action( 'delete_product_cat', array( __CLASS__, 'schedule_refresh' ) );
 
 		// After the POS product augmentation at 10, which rebuilds the response data.
-		add_filter( 'woocommerce_rest_prepare_product_object', array( __CLASS__, 'add_inherited_categories' ), 20, 2 );
-		add_filter( 'woocommerce_rest_pre_insert_product_object', array( __CLASS__, 'remove_inherited_categories' ), 20, 2 );
+		add_filter( 'woocommerce_rest_prepare_product_object', array( __CLASS__, 'serve_component' ), 20, 2 );
+		add_filter( 'woocommerce_rest_pre_insert_product_object', array( __CLASS__, 'restore_component' ), 20, 2 );
 		add_filter( 'woocommerce_rest_product_object_query', array( __CLASS__, 'include_components_in_category_query' ), 20, 2 );
 
-		// First load after install or upgrade.
-		if ( false === get_option( self::OPTION ) ) {
+		// First load after install, or after an upgrade from an index without the order.
+		$stored = get_option( self::OPTION );
+		if ( ! isset( $stored['order'] ) ) {
 			self::schedule_refresh();
 		}
 	}
@@ -127,6 +134,7 @@ final class Grouped_Products {
 		$before = null === $before ? array(
 			'groups'  => array(),
 			'members' => array(),
+			'order'   => array(),
 		) : $before;
 		$after  = self::compute();
 
@@ -148,17 +156,30 @@ final class Grouped_Products {
 			}
 		}
 
-		$members = array_keys( $before['members'] + $after['members'] );
+		$categories = array();
+		$members    = array_keys( $before['members'] + $after['members'] );
 		foreach ( $members as $id ) {
-			if ( ( $before['members'][ $id ] ?? null ) !== ( $after['members'][ $id ] ?? null ) ) {
+			if (
+				( $before['members'][ $id ] ?? null ) !== ( $after['members'][ $id ] ?? null )
+				|| ( $before['order'][ $id ] ?? null ) !== ( $after['order'][ $id ] ?? null )
+			) {
 				// The public hook for a change in what a record serves without a save.
 				do_action( 'open_pdv_invalidate', 'product', $id );
+				$categories = array_merge( $categories, $before['members'][ $id ] ?? array(), $after['members'][ $id ] ?? array() );
 			}
+		}
+
+		// The tills keep each category's product count, which includes its subcategories.
+		foreach ( $categories as $term_id ) {
+			$categories = array_merge( $categories, get_ancestors( $term_id, 'product_cat', 'taxonomy' ) );
+		}
+		foreach ( array_unique( $categories ) as $term_id ) {
+			do_action( 'open_pdv_invalidate', 'category', $term_id );
 		}
 	}
 
 	/**
-	 * Add the inherited categories to a product served to the POS.
+	 * Serve a component to the POS with its group's categories and its place in the group order.
 	 *
 	 * This filter feeds every POS read lane, the revision hash included, so they all agree.
 	 *
@@ -167,26 +188,32 @@ final class Grouped_Products {
 	 *
 	 * @return WP_REST_Response
 	 */
-	public static function add_inherited_categories( $response, $product ) {
+	public static function serve_component( $response, $product ) {
 		if ( ! $response instanceof WP_REST_Response || ! $product instanceof WC_Product || ! self::is_pos_context() ) {
 			return $response;
 		}
 
-		$inherited = self::inherited_categories()[ $product->get_id() ] ?? array();
-		$data      = $response->get_data();
-		if ( array() === $inherited || ! isset( $data['categories'] ) || ! \is_array( $data['categories'] ) ) {
+		$index = self::index();
+		$id    = $product->get_id();
+		if ( ! isset( $index['members'][ $id ] ) ) {
 			return $response;
 		}
 
-		$present = array_map( 'intval', array_column( $data['categories'], 'id' ) );
-		foreach ( array_diff( $inherited, $present ) as $term_id ) {
-			$term = get_term( $term_id, 'product_cat' );
-			if ( $term instanceof \WP_Term ) {
-				$data['categories'][] = array(
-					'id'   => $term->term_id,
-					'name' => $term->name,
-					'slug' => $term->slug,
-				);
+		$data = $response->get_data();
+		if ( isset( $data['menu_order'], $index['order'][ $id ] ) ) {
+			$data['menu_order'] = self::MENU_ORDER_BASE + $index['order'][ $id ];
+		}
+		if ( isset( $data['categories'] ) && \is_array( $data['categories'] ) ) {
+			$present = array_map( 'intval', array_column( $data['categories'], 'id' ) );
+			foreach ( array_diff( $index['members'][ $id ], $present ) as $term_id ) {
+				$term = get_term( $term_id, 'product_cat' );
+				if ( $term instanceof \WP_Term ) {
+					$data['categories'][] = array(
+						'id'   => $term->term_id,
+						'name' => $term->name,
+						'slug' => $term->slug,
+					);
+				}
 			}
 		}
 		$response->set_data( $data );
@@ -195,20 +222,24 @@ final class Grouped_Products {
 	}
 
 	/**
-	 * Keep inherited categories out of the database when the POS saves a component.
+	 * Keep the served categories and order out of the database when the POS saves a component.
 	 *
 	 * @param mixed           $product Product about to be saved.
 	 * @param WP_REST_Request $request Request.
 	 *
 	 * @return mixed
 	 */
-	public static function remove_inherited_categories( $product, $request ) {
-		if ( ! $product instanceof WC_Product || ! $request->has_param( 'categories' ) || ! self::is_pos_context() ) {
+	public static function restore_component( $product, $request ) {
+		if ( ! $product instanceof WC_Product || ! self::is_pos_context() ) {
 			return $product;
 		}
 
+		if ( (int) $request->get_param( 'menu_order' ) >= self::MENU_ORDER_BASE ) {
+			$product->set_menu_order( (int) get_post_field( 'menu_order', $product->get_id(), 'raw' ) );
+		}
+
 		$inherited = self::inherited_categories()[ $product->get_id() ] ?? array();
-		if ( array() !== $inherited ) {
+		if ( $request->has_param( 'categories' ) && array() !== $inherited ) {
 			// Categories the product already has in the store stay.
 			$native    = array_map( 'intval', wp_get_post_terms( $product->get_id(), 'product_cat', array( 'fields' => 'ids' ) ) );
 			$borrowed  = array_diff( $inherited, $native );
@@ -310,7 +341,7 @@ final class Grouped_Products {
 	/**
 	 * The stored index, or one computed on the spot before the first refresh.
 	 *
-	 * @return array{groups: int[], members: array<int, int[]>}
+	 * @return array{groups: int[], members: array<int, int[]>, order: array<int, int>}
 	 */
 	private static function index(): array {
 		$stored = self::stored();
@@ -321,6 +352,7 @@ final class Grouped_Products {
 			return array(
 				'groups'  => array(),
 				'members' => array(),
+				'order'   => array(),
 			);
 		}
 		if ( null === self::$computed ) {
@@ -333,18 +365,23 @@ final class Grouped_Products {
 	/**
 	 * Read the stored index.
 	 *
-	 * @return null|array{groups: int[], members: array<int, int[]>}
+	 * @return null|array{groups: int[], members: array<int, int[]>, order: array<int, int>}
 	 */
 	private static function stored(): ?array {
 		$stored = get_option( self::OPTION );
 
-		return \is_array( $stored ) && isset( $stored['groups'], $stored['members'] ) ? $stored : null;
+		if ( ! \is_array( $stored ) || ! isset( $stored['groups'], $stored['members'] ) ) {
+			return null;
+		}
+
+		// Version 1.1.0 stored no order.
+		return $stored + array( 'order' => array() );
 	}
 
 	/**
 	 * Read every published group and its items.
 	 *
-	 * @return array{groups: int[], members: array<int, int[]>}
+	 * @return array{groups: int[], members: array<int, int[]>, order: array<int, int>}
 	 */
 	private static function compute(): array {
 		$types  = self::types();
@@ -372,7 +409,8 @@ final class Grouped_Products {
 
 		$groups  = array_map( 'intval', $groups );
 		$members = array();
-		foreach ( $groups as $group_id ) {
+		$order   = array();
+		foreach ( self::sort_by_name( $groups ) as $group_id ) {
 			$categories = array_map( 'intval', wc_get_product_term_ids( $group_id, 'product_cat' ) );
 			foreach ( $types as $type ) {
 				if ( ! has_term( $type, 'product_type', $group_id ) ) {
@@ -384,6 +422,8 @@ final class Grouped_Products {
 						$item_id = (int) wp_get_post_parent_id( $item_id );
 					}
 					if ( 'product' === get_post_type( $item_id ) && ! \in_array( $item_id, $groups, true ) ) {
+						// An item of several groups stays with the first one.
+						$order[ $item_id ]   = $order[ $item_id ] ?? \count( $order );
 						$members[ $item_id ] = array_merge( $members[ $item_id ] ?? array(), $categories );
 					}
 				}
@@ -399,7 +439,26 @@ final class Grouped_Products {
 		return array(
 			'groups'  => $groups,
 			'members' => $members,
+			'order'   => $order,
 		);
+	}
+
+	/**
+	 * Group ids in the order their items are listed: by name, ignoring case and accents.
+	 *
+	 * @param int[] $ids Group ids.
+	 *
+	 * @return int[]
+	 */
+	private static function sort_by_name( array $ids ): array {
+		$names = array();
+		foreach ( $ids as $id ) {
+			$names[ $id ] = remove_accents( (string) get_post_field( 'post_title', $id, 'raw' ) );
+		}
+		// Stable sort: equal names keep the id order.
+		uasort( $names, 'strnatcasecmp' );
+
+		return array_keys( $names );
 	}
 
 	/**
