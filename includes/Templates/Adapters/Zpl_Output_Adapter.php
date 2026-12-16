@@ -38,7 +38,7 @@ class Zpl_Output_Adapter implements Receipt_Output_Adapter_Interface {
 			'^LL' . max( 300, $length ),
 			'^CF0,28',
 			'^FO30,30^FD' . $this->sanitize_zpl_text( $store_name ) . '^FS',
-			'^FO30,65^FDOpenPDV RECEIPT^FS',
+			'^FO30,65^FDOPEN PDV RECEIPT^FS',
 			'^FO30,75^FDOrder #' . $order_number . '^FS',
 			'^FO30,120^FDTotal ' . wc_format_decimal( $total, wc_get_price_decimals() ) . '^FS',
 		);
